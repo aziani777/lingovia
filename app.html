@@ -300,6 +300,16 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .plan b{font-size:18px}.plan em{font-style:normal;float:right;font-weight:800;font-size:18px}
 .plan span{display:block;color:var(--muted);font-size:14px;margin:4px 0 12px}
 #toast.on{opacity:1;transform:translateX(-50%)}
+
+/* wide screens: the tutor in the middle, the conversation beside them */
+@media (min-width:900px) and (min-height:560px){
+  #app:has(#lesson.on){max-width:1060px}
+  #lesson.on{flex-direction:row;background:var(--bg);gap:18px;padding:18px}
+  #lesson .stage,#lesson.call .stage{flex:none;height:100%;max-height:none;min-height:0;aspect-ratio:9/15;border-radius:26px}
+  #lesson .sheet,#lesson.call .sheet{display:flex;flex:1;min-width:0;margin-top:0;border-radius:26px;border:1px solid var(--line);overflow:hidden}
+  #lesson.call .subs{display:none}
+  #lesson #chat{padding:20px 18px 10px}
+}
 </style>
 </head>
 <body>
@@ -393,6 +403,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 
 <script src="/config.js"></script>
 <script src="/langs.js"></script>
+<script src="/i18n-data.js"></script>
 <script src="/avatars.js"></script>
 <script src="/onboarding.js"></script>
 <script>
@@ -507,7 +518,7 @@ const acct = {
   async sync(isNew) {
     const i = await this.refresh(); if (!i) return;
     const far = st => st && st.profile && st.profile.done ? 1 + Object.values(st.plans || {}).reduce((a, pl) => a + (pl.past || 0) + pl.themes.reduce((b, t) => b + t.lessons.filter(l => l.done).length, 0), 0) : 0;
-    if (!isNew && far(i.state) > far(S)) { S = Object.assign({}, DEF, i.state); S.set = Object.assign({}, DEF.set, S.set); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+    if (!isNew && far(i.state) > far(S)) { S = Object.assign({}, DEF, i.state); S.set = Object.assign({}, DEF.set, S.set); UI.all(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
     else this.push();
   },
   queue() { if (!this.on || !this.s) return; clearTimeout(this.t); this.t = setTimeout(() => this.push(), 4000); },
@@ -578,6 +589,57 @@ $('#gate').addEventListener('submit', async e => {
   catch (er) { $('#authErr').textContent = AUTH_ERR[er.message] || 'Connexion impossible. Vérifie tes informations et réessaie.'; if (er.message === 'confirm') gate('login', AUTH_ERR.confirm); }
   btn.disabled = false;
 });
+
+/* ---------- interface language ----------
+   The app is written in French. For another language, every piece of interface text is looked up in i18n-data.js
+   (French text -> translation) as it reaches the screen, so the screens themselves need no change.
+   Texts with a value inside ("Appeler Sanne") are matched through their template ("Appeler $1"). */
+const UI = (() => {
+  const data = window.I18N || {}, built = {}, orig = new WeakMap(), shown = new WeakMap(), ATTRS = ['placeholder', 'aria-label'];
+  const esc2 = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function table(lang) {
+    if (built[lang]) return built[lang];
+    const d = data[lang] || {}, exact = new Map(), rx = [];
+    for (const k in d) {
+      if (!/\$\d/.test(k)) { exact.set(k, d[k]); continue; }
+      const parts = k.split(/(\$\d)/);
+      rx.push([new RegExp('^' + parts.map(x => /^\$\d$/.test(x) ? '(.+?)' : esc2(x)).join('') + '$'), d[k], parts.filter(x => /^\$\d$/.test(x))]);
+    }
+    return built[lang] = { exact, rx };
+  }
+  function find(t, core) {
+    const hit = t.exact.get(core); if (hit != null) return hit;
+    for (const [re, to, names] of t.rx) { const m = re.exec(core); if (m) return to.replace(/\$\d/g, x => { const v = m[names.indexOf(x) + 1]; return t.exact.get(v) ?? v; }); }
+    return null;
+  }
+  function tr(str) {
+    const lang = S.native; if (!str || lang === 'fr' || !data[lang]) return str;
+    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(str), core = m[2].replace(/\s+/g, ' '); if (!/\p{L}/u.test(core)) return str;
+    const t = table(lang); let out = find(t, core);
+    if (out == null) { const p = /^([^\p{L}$]+)(.+)$/u.exec(core); if (p) { const r = find(t, p[2]); if (r != null) out = p[1] + r; } }   // "💡 Que dire ?", "‹ Parcours"
+    return out == null ? str : m[1] + out + m[3];
+  }
+  function text(n) {
+    const cur = n.nodeValue, src = shown.get(n) === cur && orig.has(n) ? orig.get(n) : cur;
+    orig.set(n, src); const out = tr(src); shown.set(n, out); if (out !== cur) n.nodeValue = out;
+  }
+  function attrs(el) {
+    for (const a of ATTRS) { if (!el.hasAttribute(a)) continue; const store = el.__fr || (el.__fr = {}), cur = el.getAttribute(a);
+      if (!(a in store) || tr(store[a]) !== cur && store['_' + a] !== cur) store[a] = cur;
+      const out = tr(store[a]); store['_' + a] = out; if (out !== cur) el.setAttribute(a, out); }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { const pe = root.parentElement; if (pe && !pe.closest('script,style,[data-raw]')) text(root); return; }
+    if (root.nodeType !== 1 || root.closest('script,style,[data-raw]')) return;
+    attrs(root); root.querySelectorAll('[placeholder],[aria-label]').forEach(attrs);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const pe = n.parentElement; if (pe && !pe.closest('script,style,[data-raw]')) text(n); }
+  }
+  const all = () => { document.documentElement.lang = S.native || 'fr'; walk(document.body); };
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk); } })
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  return { tr, all, locale: () => (LANGS[S.native] || LANGS.fr).speech };
+})();
 
 let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); }
@@ -1639,12 +1701,12 @@ function renderSettings() {
   const s = S.set, c = C();
   const a = acct.info, acc = !acct.on ? '' : !acct.s ? `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>Connecte-toi pour garder ta progression sur tous tes appareils.</span></div><button class="btn" id="accLogin">Me connecter</button></div></div>`
     : `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>${esc(acct.s.email || '')}</span></div><button class="btn ghost" id="accOut">Déconnexion</button></div>
-    <div class="set"><div><b>Offre ${a ? PLAN_NAMES[a.plan] : '…'}</b><span>${a ? `${Math.floor(a.leftSeconds / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString('fr-FR') : ''}` : 'Chargement…'}</span></div>${a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div></div>`;
+    <div class="set"><div><b>Offre ${a ? PLAN_NAMES[a.plan] : '…'}</b><span>${a ? `${Math.floor(a.leftSeconds / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div></div>`;
   if (acct.on && acct.s && !a) acct.refresh().then(i => { if (i && $('#settings').classList.contains('on')) renderSettings(); });
   $('#settingsBody').innerHTML = `${acc}<div class="card">
-    <div class="set"><div><b>Mon prof</b><span>${esc(AV().name)}, ${esc(AV().trait.toLowerCase())}. Touche un visage pour changer.</span>
+    <div class="set"><div><b>Mon prof</b><span>${esc(AV().name)}. Touche un visage pour changer.</span>
       <div class="pick" id="pickTutor">${window.AVATARS.map(a => `<button data-av="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div></div></div>
-    <div class="set"><div><b>Mon profil</b><span>${S.profile && S.profile.done === true ? `${esc(S.profile.name)} · ${esc(OB().levels[S.profile.level || 0])} · ${S.profile.variant === 'be' ? 'Belgique' : 'Pays-Bas'} · ${S.profile.minutes || 10} min par jour` : 'Questionnaire pas encore rempli.'}</span></div><button class="btn ghost" id="editProfile">Modifier</button></div>
+    <div class="set"><div><b>Mon profil</b><span>${S.profile && S.profile.done === true ? `${esc(S.profile.name)} · ${LEVELS[levelIdx()]} · ${S.profile.minutes || 10} min par jour` : 'Questionnaire pas encore rempli.'}</span></div><button class="btn ghost" id="editProfile">Modifier</button></div>
     <div class="set"><div><b>Ma langue</b><span>${c.target.flag} ${esc(c.target.name)} · niveau ${esc((PLAN() || {}).level || LEVELS[levelIdx()])}</span></div><button class="btn ghost" id="editCourse">Ajuster</button></div>
     <div class="set"><div><b>Vitesse de la voix</b><span>Ralentis au début, accélère ensuite.</span></div><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${s.rate}"></div>
     <div class="set"><div><b>Afficher les traductions</b><span>Désactive pour deviner avant de toucher la phrase.</span></div><button class="sw ${s.showTr ? 'on' : ''}" data-k="showTr" aria-label="Traductions"></button></div>
@@ -1668,7 +1730,7 @@ $('#settingsBody').addEventListener('click', e => {
   if (e.target.closest('#accPortal')) return acct.api('?do=portal', { method: 'POST' }).then(r => r.json()).then(j => j.url ? location.assign(j.url) : toast('Indisponible pour le moment')).catch(() => toast('Indisponible pour le moment'));
   if (e.target.closest('#editCourse')) return gate('course');
   if (e.target.closest('#editProfile')) return startOnb(true);
-  if (e.target.closest('#reset') && confirm('Effacer toute ta progression ?')) { S = structuredClone(DEF); save(); R = null; startOnb(); toast('Progression effacée'); }
+  if (e.target.closest('#reset') && confirm(UI.tr('Effacer toute ta progression ?'))) { S = structuredClone(DEF); save(); R = null; UI.all(); startOnb(); toast('Progression effacée'); }
 });
 $('#settingsBody').addEventListener('change', e => { if (e.target.id === 'rate') { S.set.rate = +e.target.value; save(); } if (e.target.id === 'lipSpeed') { S.set.lipSpeed = +e.target.value; save(); } if (e.target.id === 'liveZoom') { S.set.liveZoom = +e.target.value; save(); } if (e.target.id === 'lipDelay') { S.set.lipDelay = +e.target.value; save(); renderSettings(); } });
 
@@ -1780,7 +1842,7 @@ $('#onb').addEventListener('click', e => {
     const v = opt.dataset.o;
     if (step === 'name') { p.gender = v; save(); return renderOnb(); }
     if (step === 'places' || step === 'skills') { const k = step, a = new Set(p[k] || []); a.has(v) ? a.delete(v) : a.add(v); p[k] = [...a]; save(); return renderOnb(); }
-    if (step === 'native') { S.native = v; ob.nat = true; if (S.target === v) S.target = v === 'nl' ? 'fr' : 'nl'; }
+    if (step === 'native') { S.native = v; ob.nat = true; if (S.target === v) S.target = v === 'nl' ? 'fr' : 'nl'; UI.all(); }
     else if (step === 'target') { S.target = v; ob.tgt = true; }
     else if (step === 'level') { if (p.level !== +v && PLAN() && PLAN().level !== LEVELS[+v]) delete S.plans[S.target]; p.level = +v; }
     else if (step === 'goal') { if (p.goal !== v) p.places = []; p.goal = v; }
@@ -1799,6 +1861,7 @@ $('#onb').addEventListener('click', e => {
 /* ---------- boot ---------- */
 if (!LANGS[S.native]) S.native = 'fr'; if (!LANGS[S.target] || S.target === S.native) S.target = S.native === 'nl' ? 'fr' : 'nl';
 S.plans = S.plans || {}; delete S.done; delete S.start; delete S.pair;
+UI.all();
 if (!S.profile || !S.profile.done) startOnb(); else renderHome();
 // arriving from the "forgot password" email: the link carries a short session, used to set the new password
 { const h = new URLSearchParams(location.hash.slice(1));
