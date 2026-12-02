@@ -64,6 +64,9 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .day.done::after{content:"✓";position:absolute;right:5px;top:2px;font-size:10px}
 .day.cur{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(242,107,29,.4)}
 .day.lock{opacity:.5}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 8px;text-align:center}
+.tile b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--teal)}.tile span{font-size:12px;color:var(--muted);font-weight:600}
 .les{display:grid;gap:8px;margin-top:10px}
 .lrow{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line)}
 .lrow i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:var(--card);color:var(--muted);border:1.5px solid var(--line)}
@@ -205,6 +208,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .rowsw{display:flex;align-items:center;gap:12px;padding:12px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .rowsw div{flex:1}.rowsw b{display:block;font-size:15px}.rowsw span{font-size:13px;color:var(--muted)}
 .msg.her.tap{cursor:pointer}
+.msg .rep{float:right;margin:-2px 0 0 10px;color:var(--teal)}.msg .rep svg{width:16px;height:16px}
 .msg.her .tr{font-size:14px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .msg.her .hint{font-size:11px;color:var(--muted);margin-top:4px;opacity:.8}
 .pc{align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--teal-soft);border-radius:14px;padding:9px 12px;max-width:88%;animation:in .25s ease;text-align:left}
@@ -213,7 +217,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .score{font-size:40px;font-weight:800;color:var(--teal);line-height:1}
 .rep h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .rep ul{margin:0;padding-left:18px}.rep li{margin:3px 0;font-size:15px}
-.rep .fx{border-top:1px solid var(--line);padding:8px 0}.rep .fx s{color:var(--muted);font-size:14px}.rep .fx b{display:block;color:var(--ok)}.rep .fx span{font-size:13px;color:var(--muted)}
+.fx{border-top:1px solid var(--line);padding:8px 0}.fx s{color:var(--muted);font-size:14px}.fx b{display:block;color:var(--ok)}.fx span{font-size:13px;color:var(--muted)}
 /* review + settings */
 .flash{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:28px 20px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .flash .q{font-size:20px;font-weight:700}
@@ -317,6 +321,12 @@ input[type=range]{width:120px;accent-color:var(--accent)}
     <div class="scroll" id="reviewBody"></div>
   </section>
 
+  <!-- PROGRESS -->
+  <section class="view" id="stats">
+    <div class="top"><div class="brand">Progrès</div><span class="pair" id="statsTag"></span></div>
+    <div class="scroll" id="statsBody"></div>
+  </section>
+
   <!-- SETTINGS -->
   <section class="view" id="settings">
     <div class="top"><div class="brand">Réglages</div></div>
@@ -344,7 +354,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
         <button class="pill" id="backBtn" aria-label="Retour">‹ Parcours</button>
         <span class="pill" id="dayPill" style="margin-left:auto"></span>
         <button class="pill" id="endBtn" hidden>Terminer</button>
-        <button class="pill" id="helpBtn" hidden>Aide</button>
+        <button class="pill" id="helpBtn" hidden>💡 Que dire ?</button>
       </div>
       <div class="who"><b id="tutorName">Sanne</b><span><i class="dot"></i><em id="status" style="font-style:normal">À l'écoute</em><em id="timer" style="font-style:normal"></em><em id="liveTag" hidden style="font-style:normal;margin-left:6px;padding:1px 6px;border-radius:6px;background:#e5484d;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em">LIVE</em></span></div>
       <div class="orb" id="orb"><i></i><b></b></div>
@@ -374,6 +384,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
   <nav class="tabs" id="tabs">
     <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13M4 19a2 2 0 0 0 2 2h14M9 8h6M9 12h6"/></svg>Parcours</button>
     <button data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Réviser</button>
+    <button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Progrès</button>
     <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
   </nav>
   <div id="gate" hidden><div class="gatebox"><button id="gateX" aria-label="Fermer">✕</button><div id="gateBody"></div></div></div>
@@ -580,6 +591,7 @@ function show(v) {
   if (v === 'home') renderHome();
   if (v === 'review') renderReview();
   if (v === 'settings') renderSettings();
+  if (v === 'stats') renderStats();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
 
@@ -624,6 +636,24 @@ function levelUp(to) {
   delete S.plans[S.target]; save();
   makePlan(avoid, past).then(renderHome).catch(() => {});   // started before the home screen asks for a plan of its own
   renderHome();
+}
+
+/* ---------- progress ---------- */
+function renderStats() {
+  const pl = PLAN(), st = S.stats || { secs: 0, calls: 0 }, all = pl ? lessonsOf(pl) : [], done = all.filter(x => x.l.done).length + ((pl && pl.past) || 0);
+  const cards = S.cards || [], known = cards.filter(c => (c.box || 0) >= 3).length, errs = ((S.errs || {})[S.target] || []).slice(-5).reverse();
+  const sc = st.scores || [], avg = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null;
+  $('#statsTag').textContent = `${C().target.flag} ${pl ? pl.level : LEVELS[levelIdx()]}`;
+  const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
+  let h = `<div class="tiles">${tile(Math.round(st.secs / 60), 'minutes parlées')}${tile(st.calls, 'appels')}${tile(done, 'leçons terminées')}${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(S.streak, 'jours de suite')}</div>`;
+  if (avg != null) h += `<div class="card" style="margin-top:14px"><div class="overall" style="margin:0 0 6px"><span>Note moyenne de tes derniers appels</span><span>${avg} / 100</span></div><div class="bar"><b style="width:${avg}%"></b></div></div>`;
+  if (pl) {
+    h += `<div class="card" style="margin-top:14px"><h3 style="font-size:17px">Niveau ${esc(pl.level)}</h3>`;
+    pl.themes.forEach(t => { const d = t.lessons.filter(l => l.done).length; h += `<div class="overall"><span>${esc(t.emoji || '')} ${esc(t.title)}</span><span>${d} / ${t.lessons.length}</span></div><div class="bar"><b style="width:${d / t.lessons.length * 100}%"></b></div>`; });
+    h += `</div>`;
+  }
+  h += `<div class="card" style="margin-top:14px"><h3 style="font-size:17px">À retravailler</h3>${errs.length ? errs.map(f => `<div class="fx"><s>${esc(f.said)}</s><b>${esc(f.correct)}</b><span>${esc(f.why || '')}</span></div>`).join('') : '<p class="sub" style="margin:8px 0 0">Tes erreurs les plus récentes apparaîtront ici après tes appels.</p>'}</div>`;
+  $('#statsBody').innerHTML = h;
 }
 
 /* ---------- speech out ---------- */
@@ -1058,7 +1088,8 @@ function openLesson(info, trial) {
   face.use(AV()); face.start(); av3d.show();
   add(`<h3>${esc(info.title)}</h3><p class="sub">${esc(info.intro || info.focus)}</p>
     ${info.phrases.map((p, i) => `<button class="ph" data-say="${i}"><div><b>${esc(p.target)}</b><span>${esc(p.native)}</span></div>${ICON.spk}</button>`).join('')}
-    <button class="btn block" id="startBtn" style="margin-top:14px">Appeler ${esc(AV().name)}</button>
+    <div class="pick" id="lessonTutor" style="margin-top:12px">${window.AVATARS.map(a => `<button data-tutor="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div>
+    <button class="btn block" id="startBtn" style="margin-top:10px">Appeler ${esc(AV().name)}</button>
     <div class="rowsw"><div><b>Mode audio seul</b><span>Sans avatar, pour pratiquer en marchant.</span></div><button class="sw ${S.set.audioOnly ? 'on' : ''}" id="audioSw" aria-label="Mode audio seul"></button></div>`, 'card');
   paintMic();
 }
@@ -1074,6 +1105,9 @@ chat.addEventListener('click', e => {
   if (e.target.closest('#textBtn')) { e.target.closest('.card').remove(); return textMode(); }
   const sw = e.target.closest('#audioSw'); if (sw) { S.set.audioOnly = !S.set.audioOnly; save(); return sw.classList.toggle('on', S.set.audioOnly); }
   const pc = e.target.closest('.pc'); if (pc) return speak([{ lang: 'target', text: pc.dataset.t }]);
+  const tu = e.target.closest('[data-tutor]');
+  if (tu && L && !L.started) { S.set.avatar = tu.dataset.tutor; save(); simli.stop(); const keep = L.trial; return openLesson(L.info, keep); }
+  const rp = e.target.closest('[data-rep]'); if (rp) { e.stopPropagation(); if (L && L.conv) return toast('Disponible après l\'appel'); unlockAudio(); return speak([{ lang: 'target', text: rp.closest('.msg').dataset.x }]); }
   const tap = e.target.closest('.msg.her.tap'); if (tap) return translate(tap);
   if (e.target.closest('#startBtn')) { e.target.closest('#startBtn').remove(); return begin(); }
   if (e.target.closest('#doneBtn')) return finish();
@@ -1174,6 +1208,14 @@ function greeting(info, resume) {
   if (levelIdx() >= 2) return GREET_T[S.target];
   return info.free ? g.free(h, a.name) : g.back(h, a.name, info.title);
 }
+// What the tutor remembers from earlier calls in this language: notes from the last reports and the mistakes worth revisiting.
+function memoryText() {
+  const m = (S.mem || {})[S.target] || [], e = (S.errs || {})[S.target] || [];
+  if (!m.length && !e.length) return '';
+  return ['# What you remember from earlier calls with this learner', ...m.slice(-5).map(x => `- ${x.d}, "${x.t}": ${x.m}`),
+    e.length ? 'Mistakes they made recently. Bring one or two back naturally to check they have it now:' : '', ...e.slice(-5).map(x => `- said "${x.said}", correct "${x.correct}"`),
+    'Mention something you remember now and then, the way a teacher who knows their student would. Never recite these notes.'].filter(Boolean).join('\n');
+}
 // what the tutor knows about the learner, from the questionnaire
 function learnerText() {
   const p = S.profile, o = OB(), n = C().native.en, t = C().target.en;
@@ -1241,7 +1283,7 @@ async function startCall0(resume) {
       phrases: i.phrases.map(p => `- ${p.target} = ${p.native}`).join('\n'), balance: balance(), target_language: C().target.en + (S.target === 'nl' && S.profile && S.profile.variant === 'be' ? ' (Flemish, as spoken in Belgium)' : ''), native_language: C().native.en,
       greeting: greeting(i, resume),
       tutor_name: av.name, persona: av.persona, learner: learnerText(),
-      recap: resume && L.log.length ? '# Earlier in this call (the line dropped, you are picking up where you left off)\n' + L.log.slice(-8).map(m => `${m.role === 'user' ? 'Learner' : 'You'}: ${m.text}`).join('\n') : '',
+      recap: [memoryText(), resume && L.log.length ? '# Earlier in this call (the line dropped, you are picking up where you left off)\n' + L.log.slice(-8).map(m => `${m.role === 'user' ? 'Learner' : 'You'}: ${m.text}`).join('\n') : ''].filter(Boolean).join('\n\n'),
       ...(L.trial ? { lesson_title: 'Premier appel de découverte', scenario: 'A first call of about two minutes. Get to know the learner in a few words, then teach one or two useful phrases linked to their goal. When about two minutes have passed, wrap up warmly and say you look forward to the next call.' } : {}) },
     overrides: { tts: { voiceId: tutorVoice() }, agent: { language: S.native } },   // speech recognition follows the learner's own language
     clientTools: {
@@ -1262,7 +1304,7 @@ async function startCall0(resume) {
       L.log.push({ role: me ? 'user' : 'tutor', text: m.message });
       if (me) { L.turns++; add(esc(m.message), 'msg me'); if (S.set.subs) sub(esc(m.message), 'line me', 5000);
         if (L.state !== 'speaking') { setState('thinking'); if (Math.random() < 0.45) reactTo('nod', 2); } }
-      else { add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire</div>`, 'msg her tap').dataset.x = m.message; subTutor(m.message); }
+      else { add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire <button class="rep" data-rep aria-label="Réécouter">${ICON.spk}</button></div>`, 'msg her tap').dataset.x = m.message; subTutor(m.message); }
     },
     onModeChange: ({ mode }) => {
       if (L !== mine) return;
@@ -1355,7 +1397,9 @@ async function afterCall() {
   camOff(); $('#subs').innerHTML = ''; setState('ended'); $('#timer').textContent = '';
   if (S.set.audioOnly) av3d.show(); else av3d.view(false);
   const said = L.log.filter(m => m.role === 'user').length;
-  const secs = Math.max(1, Math.round((Date.now() - L.t0) / 1000)), dur = `${Math.floor(secs / 60)} min ${String(secs % 60).padStart(2, '0')} s`;
+  const secs = Math.max(1, Math.round((Date.now() - L.t0) / 1000));
+  S.stats = S.stats || { secs: 0, calls: 0 }; S.stats.secs += secs; S.stats.calls++; save();
+  const dur = `${Math.floor(secs / 60)} min ${String(secs % 60).padStart(2, '0')} s`;
   if (said < 2) return add(`<h3>Appel terminé</h3><p class="sub">Durée ${dur}. L'appel a été trop court pour faire un bilan.</p><button class="btn block" id="againBtn">Rappeler ${esc(AV().name)}</button>`, 'card');
   const card = add(`<h3>Appel terminé</h3><p class="sub">Durée ${dur}. ${esc(AV().name)} prépare ton bilan…</p><div class="typing"><i></i><i></i><i></i></div>`, 'card rep');
   let rep = null;
@@ -1367,6 +1411,11 @@ async function afterCall() {
   if (L !== mine) return;
   if (!rep) rep = { summary: L.praise || 'Bel appel.', takeaways: L.learned.slice(0, 3).map(p => `${p.target} = ${p.native}`), corrections: L.fixes, phrases: [], score: null };
   for (const p of rep.phrases || []) learn(p);
+  // keep what the tutor should remember, and the mistakes to come back to
+  if (rep.memory) { S.mem = S.mem || {}; (S.mem[S.target] = S.mem[S.target] || []).push({ d: today(), t: i.title, m: String(rep.memory).slice(0, 500) }); S.mem[S.target] = S.mem[S.target].slice(-8); }
+  if ((rep.corrections || []).length) { S.errs = S.errs || {}; S.errs[S.target] = [...(S.errs[S.target] || []), ...rep.corrections.slice(0, 3).map(f => ({ said: f.said, correct: f.correct, why: f.why, d: today() }))].slice(-30); }
+  if (rep.score != null) { S.stats.scores = [...(S.stats.scores || []), Math.round(rep.score)].slice(-20); }
+  save();
   const keep = (rep.takeaways || []).slice(0, 3), fixes = (rep.corrections || []).slice(0, 3);
   card.innerHTML = `<div style="display:flex;align-items:flex-end;gap:12px;justify-content:space-between"><div><h3>Appel terminé</h3><p class="sub" style="margin:0">Durée ${dur} · ${said} prises de parole</p></div>${rep.score != null ? `<div class="score">${Math.round(rep.score)}</div>` : ''}</div>
     <p style="margin:12px 0 0">${esc(rep.summary)}</p>
@@ -1396,7 +1445,20 @@ $('#spkBtn').addEventListener('click', () => { if (!L || !L.conv) return; L.quie
 $('#ccBtn').addEventListener('click', () => { S.set.subs = (S.set.subs + 1) % 3; save(); paintCall(); if (!S.set.subs) $('#subs').querySelectorAll('.line').forEach(e => e.remove());
   toast(['Sous-titres désactivés', 'Sous-titres activés', 'Sous-titres avec traduction'][S.set.subs]); });
 $('#hangBtn').addEventListener('click', endCall);
-$('#helpBtn').addEventListener('click', () => { if (L && L.conv) { try { L.conv.sendUserMessage('Je suis bloqué. Aide-moi: donne-moi la phrase à dire, lentement, avec sa traduction.'); } catch {} toast(`${AV().name} va t'aider`); } });
+$('#helpBtn').addEventListener('click', async () => {
+  if (!L || !L.conv || L.hinting) return;
+  const mine = L, btn = $('#helpBtn'); L.hinting = true; btn.style.opacity = .5;
+  try {
+    const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ suggest: true, targetName: C().target.en, nativeName: C().native.en, level: L.info.level, title: L.info.title, transcript: L.log }) });
+    if (!r.ok) throw new Error('hint');
+    const d = await r.json(); if (L !== mine || !L.conv) return;
+    const list = (d.suggestions || []).slice(0, 2); if (!list.length) throw new Error('hint');
+    sub(`<h4>Tu peux dire</h4>${list.map(x => `<b>${esc(x.target)}</b><span>${esc(x.native)}</span>`).join('')}`, 'tcard', 12000);
+    add(`<h4>Tu peux dire</h4>${list.map(x => `<div class="good">${esc(x.target)}</div><p>${esc(x.native)}</p>`).join('')}`, 'fix');
+  } catch {   // no suggestion available: ask the tutor to help out loud instead
+    if (L === mine && L.conv) { try { L.conv.sendUserMessage('I am stuck. Help me: give me the sentence to say, slowly, with its translation.'); } catch {} toast(`${AV().name} va t'aider`); }
+  } finally { mine.hinting = false; btn.style.opacity = ''; }
+});
 $('#resumeBtn').addEventListener('click', async () => {
   if (!L) return; const mine = L; $('#lost').hidden = true;
   try { await startCall(true); } catch { if (L === mine) { $('#lost').hidden = false; toast('Toujours pas de connexion. Réessaie dans un instant.'); } }
