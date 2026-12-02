@@ -244,7 +244,10 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 #obBody .lead{color:var(--muted);text-align:center;margin:0 0 20px;font-size:15px;max-width:340px}
 .opts{width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:18px;padding:14px 16px;font-weight:600;font-size:16px;box-shadow:0 2px 10px rgba(60,40,10,.05)}
-.opt .em{font-size:24px;width:30px;text-align:center;flex:none}
+.opt .em{font-size:24px;width:44px;text-align:center;flex:none}
+.opt .em img{display:block;width:44px;height:44px}
+.wchip img{width:26px;height:26px;vertical-align:-7px;margin-right:2px}
+.obhead{display:block;width:min(100%,340px);aspect-ratio:16/9;object-fit:cover;border-radius:24px;margin:0 auto 12px;background:#fbeedd}
 .opt small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:1px}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
 .obin{width:100%;max-width:380px;height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:var(--ink);outline:none;margin-bottom:18px;text-align:center}
@@ -1750,6 +1753,12 @@ function obGo(d) {
   S.profile.step = ob.i; save();                      // so the learner can leave and come back
   renderOnb(); $('#obBody').scrollTop = 0;
 }
+// Questionnaire pictures: a 3D icon for each answer (assets/icons) and an illustration for each question (assets/onb).
+// An answer without its own icon keeps its emoji.
+const OB_ICONS = new Set('admin all books brain business calm chat class classic clients coffee cool culture directions doctor exam family familylife film flow food friends fun funny grammar home hotel housing inlaws interview key kids listen live man meet meeting messages museum music nature neighbours news phone present pron restaurant school shops speak sport students study tech transport travel unknown vocab warm woman work world'.split(' '));
+const OB_ALIAS = { 'travel.shops': 'restaurant', 'fun.daily': 'chat', 'family.daily': 'home', 'family.phone': 'messages', 'int.travel': 'world', 'int.family': 'familylife', 'int.culture': 'museum', 'style.fun': 'funny', m: 'man', f: 'woman', x: 'unknown' };
+const OB_HEADS = new Set(['native', 'target', 'name', 'level', 'goal', 'places', 'variant', 'skills', 'interests', 'correct', 'style', 'ready']);
+const ic = (name, em) => { const n = OB_ALIAS[name] || name.split('.').pop(); return OB_ICONS.has(n) ? `<img src="/assets/icons/${n}.webp" alt="">` : em; };
 const optRow = (id, em, t, sub, sel) => `<button class="opt ${sel ? 'sel' : ''}" data-o="${esc(id)}"><span class="em">${em}</span><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
 const tagsOf = a => `<div class="tags">${a.tags.map(x => `<span>${esc(x)}</span>`).join('')}<span>${a.age} ans</span></div>`;
 function renderOnb() {
@@ -1772,26 +1781,26 @@ function renderOnb() {
     body.innerHTML = `<h1>Comment tu t'appelles ?</h1><p class="lead">Ton prof t'appellera par ton prénom.</p>
       <input class="obin" id="obName" placeholder="Ton prénom" maxlength="24" autocomplete="given-name" value="${esc(p.name || '')}">
       <p class="lead" style="margin-bottom:10px">Pour que ton prof accorde bien ses phrases :</p>
-      <div class="opts">${optRow('m', '👨', 'Homme', '', p.gender === 'm')}${optRow('f', '👩', 'Femme', '', p.gender === 'f')}${optRow('x', '🤔', 'Je préfère ne pas le dire', '', p.gender === 'x')}</div>`;
+      <div class="opts">${optRow('m', ic('m', '👨'), 'Homme', '', p.gender === 'm')}${optRow('f', ic('f', '👩'), 'Femme', '', p.gender === 'f')}${optRow('x', ic('x', '🤔'), 'Je préfère ne pas le dire', '', p.gender === 'x')}</div>`;
     foot.innerHTML = next('Continuer', !!(p.name && p.gender));
   } else if (step === 'goal') {
-    body.innerHTML = `<h1>Pourquoi veux-tu apprendre cette langue ?</h1><p class="lead"></p><div class="opts">${o.goals.map(g => optRow(g.id, g.e, g.t, '', p.goal === g.id)).join('')}</div>`;
+    body.innerHTML = `<h1>Pourquoi veux-tu apprendre cette langue ?</h1><p class="lead"></p><div class="opts">${o.goals.map(g => optRow(g.id, ic(g.id, g.e), g.t, '', p.goal === g.id)).join('')}</div>`;
   } else if (step === 'places') {
-    body.innerHTML = `<h1>Où vas-tu t'en servir ?</h1><p class="lead">Choisis tout ce qui te concerne.</p><div class="opts">${(o.places[p.goal] || o.places.fun).map(x => optRow(x[0], x[1], x[2], '', (p.places || []).includes(x[0]))).join('')}</div>`;
+    body.innerHTML = `<h1>Où vas-tu t'en servir ?</h1><p class="lead">Choisis tout ce qui te concerne.</p><div class="opts">${(o.places[p.goal] || o.places.fun).map(x => optRow(x[0], ic((p.goal || 'fun') + '.' + x[0], x[1]), x[2], '', (p.places || []).includes(x[0]))).join('')}</div>`;
     foot.innerHTML = next('Continuer', (p.places || []).length > 0);
   } else if (step === 'variant') {
     body.innerHTML = `<h1>Quel néerlandais veux-tu parler ?</h1><p class="lead">Le vocabulaire et l'accent de ton prof s'adaptent.</p><div class="opts">${o.variants.map(v => optRow(v.id, v.e, v.t, v.s, p.variant === v.id)).join('')}</div>`;
   } else if (step === 'skills') {
-    body.innerHTML = `<h1>Que veux-tu améliorer en priorité ?</h1><p class="lead">Choisis une ou plusieurs réponses.</p><div class="opts">${o.skills.map(x => optRow(x[0], x[1], x[2], '', (p.skills || []).includes(x[0]))).join('')}</div>`;
+    body.innerHTML = `<h1>Que veux-tu améliorer en priorité ?</h1><p class="lead">Choisis une ou plusieurs réponses.</p><div class="opts">${o.skills.map(x => optRow(x[0], ic(x[0], x[1]), x[2], '', (p.skills || []).includes(x[0]))).join('')}</div>`;
     foot.innerHTML = next('Continuer', (p.skills || []).length > 0);
   } else if (step === 'interests') {
-    body.innerHTML = `<h1>De quoi aimes-tu parler ?</h1><p class="lead">Ton prof choisira ses sujets de conversation là-dedans.</p><div class="chips">${o.interests.map(x => `<button class="wchip ${(p.interests || []).includes(x[0]) ? 'sel' : ''}" data-int="${x[0]}">${x[1]} ${esc(x[2])}</button>`).join('')}</div>`;
+    body.innerHTML = `<h1>De quoi aimes-tu parler ?</h1><p class="lead">Ton prof choisira ses sujets de conversation là-dedans.</p><div class="chips">${o.interests.map(x => `<button class="wchip ${(p.interests || []).includes(x[0]) ? 'sel' : ''}" data-int="${x[0]}">${ic('int.' + x[0], x[1])} ${esc(x[2])}</button>`).join('')}</div>`;
     foot.innerHTML = next('Continuer', (p.interests || []).length > 0);
   } else if (step === 'correct') {
-    body.innerHTML = `<h1>À quel point veux-tu qu'on te corrige ?</h1><p class="lead"></p><div class="opts">${optRow('key', '🎯', 'Seulement les fautes importantes', 'Pour parler sans s\'arrêter', p.correct === 'key')}${optRow('flow', '🌊', 'Au fur et à mesure', 'Ton prof reformule en douceur', p.correct === 'flow')}${optRow('all', '🔍', 'Corrige tout', 'Chaque faute, tout de suite', p.correct === 'all')}</div>`;
+    body.innerHTML = `<h1>À quel point veux-tu qu'on te corrige ?</h1><p class="lead"></p><div class="opts">${optRow('key', ic('key', '🎯'), 'Seulement les fautes importantes', 'Pour parler sans s\'arrêter', p.correct === 'key')}${optRow('flow', ic('flow', '🌊'), 'Au fur et à mesure', 'Ton prof reformule en douceur', p.correct === 'flow')}${optRow('all', ic('all', '🔍'), 'Corrige tout', 'Chaque faute, tout de suite', p.correct === 'all')}</div>`;
   } else if (step === 'style') {
     const st = [['warm', '👋', 'Sympa et chaleureux'], ['calm', '🍃', 'Calme et doux'], ['cool', '😎', 'Cool et moderne'], ['fun', '🤪', 'Enjoué et amusant'], ['classic', '🎓', 'Classique et méthodique']];
-    body.innerHTML = `<h1>Quel style de prof te plairait le plus ?</h1><p class="lead"></p><div class="opts">${st.map(x => optRow(x[0], x[1], x[2], '', p.style === x[0])).join('')}</div>`;
+    body.innerHTML = `<h1>Quel style de prof te plairait le plus ?</h1><p class="lead"></p><div class="opts">${st.map(x => optRow(x[0], ic('style.' + x[0], x[1]), x[2], '', p.style === x[0])).join('')}</div>`;
   } else if (step === 'match') {
     if (ob.picking) {
       body.innerHTML = `<h1>Choisis ton prof</h1><p class="lead">Tu pourras en changer à tout moment.</p><div class="opts" style="max-width:400px">${window.AVATARS.map(a => `<div class="trow ${a.id === AV().id ? 'sel' : ''}" data-pick="${a.id}"><img src="${a.thumb}" alt=""><div style="flex:1;min-width:0"><b>${esc(a.name)}</b><small>${esc(a.bio)}</small>${tagsOf(a)}</div><button class="play" data-play="${a.id}">${ICON.spk}</button></div>`).join('')}</div>`;
@@ -1816,6 +1825,7 @@ function renderOnb() {
     foot.innerHTML = ob.failed ? `<button class="btn" id="obRetry">Réessayer</button><button class="btn ghost" id="obLater">Plus tard</button>`
       : `<button class="btn" id="obTrial" ${pl ? '' : 'disabled'}>Faire mon premier appel (2 min)</button><button class="btn ghost" id="obLater">Plus tard</button>`;
   }
+  if (OB_HEADS.has(step)) body.insertAdjacentHTML('afterbegin', `<img class="obhead" src="/assets/onb/${step}.webp" alt="">`);
 }
 function obFinish(trial) {
   const p = S.profile; p.done = true; p.step = 0; save(); ob = null;
