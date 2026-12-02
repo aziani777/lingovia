@@ -361,5 +361,13 @@
 "Arrêter",
 "Envoyer",
 "Bel appel.",
-"$1 min"
+"$1 min",
+"Supprimer mon compte",
+"Efface ton compte, ta progression et arrête ton offre. C'est définitif.",
+"Supprimer",
+"Supprimer définitivement ton compte et toutes tes données ?",
+"Compte supprimé",
+"Suppression impossible pour le moment. Réessaie plus tard.",
+"Tes minutes reviennent au prochain renouvellement de ton offre.",
+"Compris"
 ]

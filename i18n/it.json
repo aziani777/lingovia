@@ -361,5 +361,13 @@
 "Arrêter": "Interrompi",
 "Envoyer": "Invia",
 "Bel appel.": "Bella chiamata.",
-"$1 min": "$1 min"
+"$1 min": "$1 min",
+"Supprimer mon compte": "Elimina il mio account",
+"Efface ton compte, ta progression et arrête ton offre. C'est définitif.": "Cancella il tuo account e i tuoi progressi e interrompe il tuo piano. È definitivo.",
+"Supprimer": "Elimina",
+"Supprimer définitivement ton compte et toutes tes données ?": "Eliminare definitivamente il tuo account e tutti i tuoi dati?",
+"Compte supprimé": "Account eliminato",
+"Suppression impossible pour le moment. Réessaie plus tard.": "Impossibile eliminare al momento. Riprova più tardi.",
+"Tes minutes reviennent au prochain renouvellement de ton offre.": "I tuoi minuti tornano al prossimo rinnovo del tuo piano.",
+"Compris": "Ho capito"
 }

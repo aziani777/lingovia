@@ -361,5 +361,13 @@
 "Arrêter": "Stop",
 "Envoyer": "Send",
 "Bel appel.": "Great call.",
-"$1 min": "$1 min"
+"$1 min": "$1 min",
+"Supprimer mon compte": "Delete my account",
+"Efface ton compte, ta progression et arrête ton offre. C'est définitif.": "Deletes your account and progress and stops your plan. This cannot be undone.",
+"Supprimer": "Delete",
+"Supprimer définitivement ton compte et toutes tes données ?": "Permanently delete your account and all your data?",
+"Compte supprimé": "Account deleted",
+"Suppression impossible pour le moment. Réessaie plus tard.": "Could not delete right now. Try again later.",
+"Tes minutes reviennent au prochain renouvellement de ton offre.": "Your minutes come back when your plan next renews.",
+"Compris": "Got it"
 }

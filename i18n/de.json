@@ -361,5 +361,13 @@
 "Arrêter": "Stoppen",
 "Envoyer": "Senden",
 "Bel appel.": "Schönes Gespräch.",
-"$1 min": "$1 Min."
+"$1 min": "$1 Min.",
+"Supprimer mon compte": "Konto löschen",
+"Efface ton compte, ta progression et arrête ton offre. C'est définitif.": "Löscht dein Konto und deinen Fortschritt und beendet deinen Tarif. Das ist endgültig.",
+"Supprimer": "Löschen",
+"Supprimer définitivement ton compte et toutes tes données ?": "Dein Konto und alle deine Daten endgültig löschen?",
+"Compte supprimé": "Konto gelöscht",
+"Suppression impossible pour le moment. Réessaie plus tard.": "Löschen gerade nicht möglich. Versuch es später noch einmal.",
+"Tes minutes reviennent au prochain renouvellement de ton offre.": "Deine Minuten kommen mit der nächsten Verlängerung deines Tarifs zurück.",
+"Compris": "Verstanden"
 }

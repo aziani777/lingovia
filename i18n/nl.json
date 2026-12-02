@@ -361,5 +361,13 @@
 "Arrêter": "Stoppen",
 "Envoyer": "Versturen",
 "Bel appel.": "Mooi gesprek.",
-"$1 min": "$1 min"
+"$1 min": "$1 min",
+"Supprimer mon compte": "Mijn account verwijderen",
+"Efface ton compte, ta progression et arrête ton offre. C'est définitif.": "Verwijdert je account en je voortgang en stopt je abonnement. Dit is definitief.",
+"Supprimer": "Verwijderen",
+"Supprimer définitivement ton compte et toutes tes données ?": "Je account en al je gegevens definitief verwijderen?",
+"Compte supprimé": "Account verwijderd",
+"Suppression impossible pour le moment. Réessaie plus tard.": "Verwijderen lukt nu niet. Probeer het later opnieuw.",
+"Tes minutes reviennent au prochain renouvellement de ton offre.": "Je minuten komen terug bij de volgende verlenging van je abonnement.",
+"Compris": "Begrepen"
 }

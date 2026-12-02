@@ -4,7 +4,8 @@
 //   POST /api/account?do=call         a call started or ended            { conversationId, seconds? }
 //   POST /api/account?do=checkout     start a subscription               { plan } -> { url }
 //   POST /api/account?do=portal       manage or cancel the subscription  -> { url }
-import { accountsOn, paymentOn, userOf, profileOf, usageOf, db, stripe, PLANS } from './_lib.js';
+//   POST /api/account?do=delete       delete the account and everything stored about it
+import { accountsOn, paymentOn, userOf, profileOf, usageOf, db, stripe, PLANS, SB_URL } from './_lib.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -34,6 +35,18 @@ export default async function handler(req, res) {
       const have = await db(`calls?conversation_id=eq.${id}&select=id,user_id,verified`);
       if (!have.length) await db('calls', { method: 'POST', body: { user_id: user.id, conversation_id: id, seconds: secs } });
       else if (have[0].user_id === user.id && !have[0].verified && secs) await db(`calls?id=eq.${have[0].id}`, { method: 'PATCH', body: { seconds: secs } });
+      return res.status(200).json({ ok: true });
+    }
+    if (act === 'delete') {
+      // stop any subscription first, so nobody keeps paying for an account that no longer exists
+      if (paymentOn() && profile.stripe_customer) {
+        const subs = await stripe(`subscriptions?customer=${profile.stripe_customer}&status=all&limit=10`);
+        for (const sub of subs.data || []) if (!['canceled', 'incomplete_expired'].includes(sub.status)) await stripe(`subscriptions/${sub.id}`, undefined, 'DELETE');
+      }
+      // removing the user also removes their profile and call records (the tables reference it with "on delete cascade")
+      const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      const r = await fetch(`${SB_URL}/auth/v1/admin/users/${user.id}`, { method: 'DELETE', headers: { apikey: key, Authorization: `Bearer ${key}` } });
+      if (!r.ok) throw new Error(`delete ${r.status}: ${(await r.text()).slice(0, 200)}`);
       return res.status(200).json({ ok: true });
     }
     if (!paymentOn()) return res.status(503).json({ error: 'payment_off' });

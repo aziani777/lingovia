@@ -492,6 +492,8 @@ async function openAt(ti, li, trial) {
    Without a publishable key in config.js all of this stays off and the app works as before. */
 const CFG = window.LINGOVIA || {};
 const AUTHKEY = 'lingovia.auth';
+// Inside the Android and iOS apps, subscriptions cannot be sold outside the stores' own payment: the offers are not shown there.
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const acct = {
   on: !!(CFG.supabaseUrl && CFG.supabaseKey), s: null, info: null, t: null,
   load() { try { this.s = JSON.parse(localStorage.getItem(AUTHKEY) || 'null'); } catch { this.s = null; } },
@@ -559,6 +561,8 @@ function gate(kind, why) {
     b.innerHTML = `<h2>Nouveau mot de passe</h2><p>Choisis ton nouveau mot de passe.</p>
       <form id="authForm" data-mode="newpass"><input type="password" name="password" placeholder="Nouveau mot de passe (6 caractères min.)" autocomplete="new-password" minlength="6" required>
       <div class="err" id="authErr"></div><button class="btn block">Enregistrer</button></form>`;
+  } else if (NATIVE) {
+    b.innerHTML = `<h2>${why ? esc(why) : 'Tu as utilisé toutes tes minutes'}</h2><p>Tes minutes reviennent au prochain renouvellement de ton offre.</p><button class="btn block" id="gateOk" style="margin-top:16px">Compris</button>`;
   } else {
     const pay = acct.info && acct.info.payment;
     b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>Sans engagement. Tu peux arrêter quand tu veux, en un clic.</p>
@@ -568,6 +572,7 @@ function gate(kind, why) {
   }
 }
 $('#gateX').addEventListener('click', () => { $('#gate').hidden = true; });
+$('#gate').addEventListener('click', e => { if (e.target.closest('#gateOk')) $('#gate').hidden = true; });
 $('#gate').addEventListener('click', async e => {
   const sw = e.target.closest('[data-gate]'); if (sw) return gate(sw.dataset.gate);
   const lv = e.target.closest('[data-level]'); if (lv) { $('#gateBody').querySelectorAll('[data-level]').forEach(x => x.classList.toggle('sel', x === lv)); return; }
@@ -1704,7 +1709,8 @@ function renderSettings() {
   const s = S.set, c = C();
   const a = acct.info, acc = !acct.on ? '' : !acct.s ? `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>Connecte-toi pour garder ta progression sur tous tes appareils.</span></div><button class="btn" id="accLogin">Me connecter</button></div></div>`
     : `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>${esc(acct.s.email || '')}</span></div><button class="btn ghost" id="accOut">Déconnexion</button></div>
-    <div class="set"><div><b>Offre ${a ? PLAN_NAMES[a.plan] : '…'}</b><span>${a ? `${Math.floor(a.leftSeconds / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div></div>`;
+    <div class="set"><div><b>Offre ${a ? PLAN_NAMES[a.plan] : '…'}</b><span>${a ? `${Math.floor(a.leftSeconds / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${NATIVE ? '' : a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div>
+    <div class="set"><div><b>Supprimer mon compte</b><span>Efface ton compte, ta progression et arrête ton offre. C'est définitif.</span></div><button class="btn ghost" id="accDelete" style="color:#b42318">Supprimer</button></div></div>`;
   if (acct.on && acct.s && !a) acct.refresh().then(i => { if (i && $('#settings').classList.contains('on')) renderSettings(); });
   $('#settingsBody').innerHTML = `${acc}<div class="card">
     <div class="set"><div><b>Mon prof</b><span>${esc(AV().name)}. Touche un visage pour changer.</span>
@@ -1729,6 +1735,11 @@ $('#settingsBody').addEventListener('click', e => {
   const pk = e.target.closest('[data-av]'); if (pk) { S.set.avatar = pk.dataset.av; save(); unlockAudio(); player.src = AV().sample; player.play().catch(() => {}); return renderSettings(); }
   if (e.target.closest('#accLogin')) return gate('login');
   if (e.target.closest('#accPlans')) return gate('plans');
+  if (e.target.closest('#accDelete')) {
+    if (!confirm(UI.tr('Supprimer définitivement ton compte et toutes tes données ?'))) return;
+    return acct.api('?do=delete', { method: 'POST' }).then(r => { if (!r.ok) throw new Error('delete');
+      acct.out(); S = structuredClone(DEF); save(); R = null; UI.all(); toast('Compte supprimé'); startOnb(); }).catch(() => toast('Suppression impossible pour le moment. Réessaie plus tard.'));
+  }
   if (e.target.closest('#accOut')) { acct.push(); acct.out(); toast('Déconnecté'); return renderSettings(); }
   if (e.target.closest('#accPortal')) return acct.api('?do=portal', { method: 'POST' }).then(r => r.json()).then(j => j.url ? location.assign(j.url) : toast('Indisponible pour le moment')).catch(() => toast('Indisponible pour le moment'));
   if (e.target.closest('#editCourse')) return gate('course');
