@@ -77,7 +77,11 @@ async function settle(userId) {
   }));
 }
 
+// Accounts that always have minutes: the demo account given to the app stores' reviewers, and any other listed in LINGOVIA_GUESTS.
+const GUESTS = (process.env.LINGOVIA_GUESTS || 'demo@lingovia.ai').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
+
 export async function usageOf(user, profile) {
+  if (GUESTS.includes(String(user.email || '').toLowerCase())) return { plan: 'intensif', guest: true, usedSeconds: 0, totalSeconds: 12000, leftSeconds: 12000 };
   await settle(user.id);
   const p = await planOf(profile);
   const from = p.since ? `&started_at=gte.${encodeURIComponent(p.since)}` : '';
