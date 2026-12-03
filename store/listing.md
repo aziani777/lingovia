@@ -11,9 +11,9 @@ Limites : nom 30 caractères, sous-titre 30 (Apple), description courte 80 (Goog
 | Catégorie | Éducation |
 | Prix | Gratuit |
 | Site web | https://www.lingovia.ai |
-| Assistance | https://www.lingovia.ai/mentions-legales |
-| Confidentialité | https://www.lingovia.ai/confidentialite |
-| Suppression de compte (Google) | https://www.lingovia.ai/supprimer-mon-compte |
+| Assistance | https://www.lingovia.ai/support (fiche française : /mentions-legales) |
+| Confidentialité | https://www.lingovia.ai/privacy (fiche française : /confidentialite) |
+| Suppression de compte (Google) | https://www.lingovia.ai/delete-account |
 | Email de contact | contact@lingovia.ai |
 | Âge | 4+ chez Apple, « Tout public » chez Google. Pas de contenu sensible. Signaler : contenu généré par IA, pas de discussion entre utilisateurs. |
 | Compte pour la vérification | demo@lingovia.ai, mot de passe transmis à part |
@@ -113,8 +113,8 @@ French, English, German, Spanish, Italian and Dutch. Each one can be your own la
 
 Lingovia's tutors are characters powered by artificial intelligence. They are not real people.
 
-Privacy: https://www.lingovia.ai/confidentialite
-Terms: https://www.lingovia.ai/conditions
+Privacy: https://www.lingovia.ai/privacy
+Terms: https://www.lingovia.ai/terms
 
 ---
 
@@ -152,8 +152,8 @@ Französisch, Englisch, Deutsch, Spanisch, Italienisch und Niederländisch. Jede
 
 Die Coaches von Lingovia sind Figuren, die von künstlicher Intelligenz gesteuert werden. Es sind keine echten Menschen.
 
-Datenschutz: https://www.lingovia.ai/confidentialite
-Bedingungen: https://www.lingovia.ai/conditions
+Datenschutz: https://www.lingovia.ai/privacy
+Bedingungen: https://www.lingovia.ai/terms
 
 ---
 
@@ -191,8 +191,8 @@ Francés, inglés, alemán, español, italiano y neerlandés. Cada uno puede ser
 
 Los profes de Lingovia son personajes impulsados por inteligencia artificial. No son personas reales.
 
-Privacidad: https://www.lingovia.ai/confidentialite
-Condiciones: https://www.lingovia.ai/conditions
+Privacidad: https://www.lingovia.ai/privacy
+Condiciones: https://www.lingovia.ai/terms
 
 ---
 
@@ -230,8 +230,8 @@ Francese, inglese, tedesco, spagnolo, italiano e olandese. Ognuna può essere la
 
 Gli insegnanti di Lingovia sono personaggi animati dall'intelligenza artificiale. Non sono persone reali.
 
-Privacy: https://www.lingovia.ai/confidentialite
-Condizioni: https://www.lingovia.ai/conditions
+Privacy: https://www.lingovia.ai/privacy
+Condizioni: https://www.lingovia.ai/terms
 
 ---
 
@@ -269,5 +269,5 @@ Frans, Engels, Duits, Spaans, Italiaans en Nederlands. Elke taal kan je eigen ta
 
 De docenten van Lingovia zijn personages die door kunstmatige intelligentie worden aangestuurd. Het zijn geen echte mensen.
 
-Privacy: https://www.lingovia.ai/confidentialite
-Voorwaarden: https://www.lingovia.ai/conditions
+Privacy: https://www.lingovia.ai/privacy
+Voorwaarden: https://www.lingovia.ai/terms

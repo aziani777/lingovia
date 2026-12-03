@@ -505,6 +505,8 @@ const CFG = window.LINGOVIA || {};
 const AUTHKEY = 'lingovia.auth';
 // Inside the Android and iOS apps, subscriptions cannot be sold outside the stores' own payment: the offers are not shown there.
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  // legal pages exist in French and English: other languages get the English ones
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || S.native === 'fr') return; const m = { '/mentions-legales': '/legal', '/confidentialite': '/privacy', '/conditions': '/terms', '/supprimer-mon-compte': '/delete-account' }[a.getAttribute('href')]; if (m) a.setAttribute('href', m); }, true);
 const acct = {
   on: !!(CFG.supabaseUrl && CFG.supabaseKey), s: null, info: null, t: null,
   load() { try { this.s = JSON.parse(localStorage.getItem(AUTHKEY) || 'null'); } catch { this.s = null; } },

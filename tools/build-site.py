@@ -59,6 +59,7 @@ for lang in LANGS:
     page = page.replace('<a href="/" class="on">FR</a>', '<a href="/">FR</a>').replace(f'<a href="/{lang}">{lang.upper()}</a>', f'<a href="/{lang}" class="on">{lang.upper()}</a>')
     page = page.replace('href="/app"', f'href="/app?lang={lang}"')
     page = page.replace('google-fr.png', f'google-{lang}.png')
+    for a, e in [('mentions-legales', 'legal'), ('confidentialite', 'privacy'), ('conditions', 'terms')]: page = page.replace(f'href="/{a}"', f'href="/{e}"')
     # people who already use the app are sent to it from the French page only; the others are plain pages
     (root / f'{lang}.html').write_text(page)
 print('pages:', len(LANGS), '| problems:', bad)
