@@ -26,6 +26,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 #app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative;background:var(--bg);overflow:hidden}
+@media (min-width:700px) and (orientation:portrait){#app{zoom:1.5;height:calc(100dvh / 1.5)}}
 .view{flex:1;min-height:0;display:none;flex-direction:column}
 .view.on{display:flex}
 .scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 24px}
@@ -315,7 +316,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 #toast.on{opacity:1;transform:translateX(-50%)}
 
 /* wide screens: the tutor in the middle, the conversation beside them */
-@media (min-width:900px) and (min-height:560px){
+@media (min-width:900px) and (min-height:560px) and (orientation:landscape){
   #app:has(#lesson.on){max-width:1060px}
   #lesson.on{flex-direction:row;background:var(--bg);gap:18px;padding:18px}
   #lesson .stage,#lesson.call .stage{flex:none;height:100%;max-height:none;min-height:0;aspect-ratio:9/15;border-radius:26px}
@@ -1486,7 +1487,7 @@ function paintCall() {
   const m = $('#muteBtn'); m.innerHTML = L && L.muted ? ICON.micOff : ICON.mic; m.classList.toggle('off', !!(L && L.muted));
   const c = $('#camBtn'); c.innerHTML = cam ? ICON.cam : ICON.camOff; c.classList.toggle('on', !!cam);
   const k = $('#spkBtn'); k.innerHTML = L && L.quiet ? ICON.spkOff : ICON.spk; k.classList.toggle('off', !!(L && L.quiet));
-  const cc = $('#ccBtn'); cc.textContent = S.set.subs === 2 ? 'CC FR' : 'CC'; cc.classList.toggle('on', S.set.subs > 0);
+  const cc = $('#ccBtn'); cc.textContent = S.set.subs === 2 ? 'CC ' + S.native.toUpperCase() : 'CC'; cc.classList.toggle('on', S.set.subs > 0);
   $('#hangBtn').innerHTML = ICON.hang;
 }
 /* camera preview: local only, never sent or recorded */
