@@ -8,7 +8,7 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / 'index.html').read_text()
 LANGS = ['en', 'de', 'es', 'it', 'nl']
-SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Parle · 2:14|©|Lingovia|\d[\d,. €]*|0 €|[^\w]*)$')
+SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Parle · 2:14|©|Lingovia|\d[\d,.: €]*|0 €|[^\w]*)$')
 H1 = re.search(r'<h1>(.*?)</h1>', src, re.S).group(1)
 T0 = json.loads(re.search(r'/\*T\*/(.*?)/\*T\*/', src, re.S).group(1))
 ATTR = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=")([^"]*)(")')
