@@ -3,7 +3,20 @@ const API = 'https://api.elevenlabs.io';
 const VOICE = process.env.ELEVENLABS_VOICE_ID || 'OlBRrVAItyi00MuGMbna';
 // Tutor voices this endpoint may speak with (see avatars.js). Anything else falls back to the default.
 const VOICES = new Set(['OlBRrVAItyi00MuGMbna', '94W4cf0CMSgymY1uoRiX', 'F6nGuJbivpy6qJE45XFS', 'vzp1VWf0thhcmt2UXGOY', '4ClinlRko5CbUgYm5jsb',
-  'g7B5PNoscIXomLNUmHAb', '9kBSa5emtWArU7U0792v', 'AUNrRkV0usLe4yD7tEOW']);
+  'g7B5PNoscIXomLNUmHAb', '9kBSa5emtWArU7U0792v', 'AUNrRkV0usLe4yD7tEOW',
+  'lvQdCgwZfBuOzxyV5pxu', 'lcMyyd2HUfFzxdCaC4Ta', 'NE7AIW5DoJ7lUosXV2KR', 'gD1IexrzCvsXPHUuT0s3', 'QITiGyM4owEZrBEf0QV8',
+  'JGnWZj684pcXmK2SxYIv', 'RGymW84CSmfVugnA5tvA', 'NOWYzprzTwfZQqU76pBX', 'Jbte7ht1CqapnZvc4KpK', '0ptCJp0xgdabdcpVtCB5',
+  '8jHHF8rMqMlg8if2mOUe', 'tOuLUAIdXShmWH7PEUrU', 'XTa3iQyMA6f1qrI4F6kZ', '6FXyooAOTqUK8m2HWm32', '6fZce9LFNG3iEITDfqZZ',
+  'S87WJpstXs0Ge2ukRiXJ', '1eHrpOW5l98cxiSRjbzJ', 'uC9VI5XrTxXRNlCzGSKR', 'NkpT2jezTenCDRKHkWiX', 'GDzHdQOi6jjf8zaXhCYD',
+  'hq1SDzCP9HutY7Ea9PAW', 'YjESejviApN7SHrbfnA2', '8PfKHL4nZToWC3pbz9U9', 'O2KReOFLpoR65nz6C9Se', 's2LjOZIlsH2Yu4p6MtAK',
+  'EUojVLG1QfxaqqH4ce6s', '62qGOOI927DEYwOVyfbC', 'RILOU7YmBhvwJGDGjNmP', 'p2Wol3C7j3rHbfOrbL18', '9oWKy782oltLmeuOUdq7',
+  'V4hbKpM9VBIJ9lKaWBjM', 'MTAejQCmgXMzsj4Dgq5O', 'woJb39z6DzSDNXoKKEnJ', '6qkrzTbAj75WW5U8X5mB', '0ArNnoIAWKlT4WweaVMY',
+  'G3EZ8O36A0x9lmeOtr0f', 'ZjAPD4f11zlnEnZpKDgo', 'YxbjaPemDJV2xlfvkiIG', 'ML7jGRDg4E9hIl5qEm1Z', 'CYR0HqHoZAUmoZsLWPob',
+  '1wzJ0Fr9SDexsF2IsKU4', 'aTTiK3YzK3dXETpuDE2h', 'Nh2zY9kknu6z4pZy6FhD', 'DTGwzA4YLrWB1FAT6Uas', 'NdHRjGnnDKGnnm2c19le',
+  'GnDrTQvdzZ7wqAKfLzVQ', 'mr1ubFaLs5xVrh1EqWtc', 'g1G73EpCIdK4HUyDiLYF', 'urE3OJfJRxJuk9kAMN0Y', '5XgfKMHL4qnyg2mabE5t',
+  'UFDAUkGzdLAEJlINT3Fx', 'oUCSlKjkoFDoKamPHpAV', 'fEtpdogpDkBrq53KdupV', '0lp4RIz96WD1RUtvEu3Q', 'oae6GCCzwoEbfc5FHdEu',
+  'TZ3pgF19H1pelFonL8Zq', 'w3aQQZqtgGo2o2fsmvQ2', 'A26KfvFuSKaMzhhYkSlQ', 'rnJZLKxtlBZt77uIED10', 'GYIFzZqrrlcE48raxPZg',
+  'rQOBu7YxCDxGiFdTm28w', '8FuuqoKHuM48hIEwni5e', '5ON5Fnz24cnOozEQfGAm', 'zYD0xJl1ponKr8TwFBmJ', '75JSsQU5gqeYrT6IVFDv']);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });

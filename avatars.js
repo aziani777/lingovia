@@ -4,7 +4,8 @@
 //           (made by tools/build-face.py), idle.mp4, the reaction clips listed in clips, and either talk (real talking footage, played while the voice
 //           sounds) or live.mp4 (body language loop with a drawn mouth, the older method).
 // model   : optional rigged GLB with ARKit + Oculus viseme blend shapes, for a 3D tutor instead of a video one (with opts, tint)
-// voice   : ElevenLabs voice id for the live call and phrase playback. voiceBE is used for Belgian Dutch.
+// voice   : ElevenLabs voice id for the live call and phrase playback (Dutch). voiceBE is used for Belgian Dutch.
+// voices  : the voice used when another language is taught, so each language is spoken by a native voice.
 // sample  : audio preview played in the tutor picker (assets/avatars/<id>.mp3 says sampleText)
 // simli   : optional Simli face id. When set, calls show a live video lip-synced to the tutor's words (needs SIMLI_API_KEY)
 // style   : which answer to "what kind of tutor would you like" leads to this tutor. tags: shown on the tutor card
@@ -17,6 +18,7 @@
       bio: 'Patiente et encourageante. Elle prend le temps et te met à l\'aise.',
       persona: '32, a Dutch teacher from Utrecht who lives in Amsterdam. Warm, patient and encouraging: you put the learner at ease and celebrate small wins. You love cycling and good coffee',
       voice: 'OlBRrVAItyi00MuGMbna', voiceBE: 'g7B5PNoscIXomLNUmHAb',
+      voices: { fr: 'lvQdCgwZfBuOzxyV5pxu', en: 'lcMyyd2HUfFzxdCaC4Ta', de: 'NE7AIW5DoJ7lUosXV2KR', es: 'gD1IexrzCvsXPHUuT0s3', it: 'QITiGyM4owEZrBEf0QV8', pt: 'JGnWZj684pcXmK2SxYIv', br: 'RGymW84CSmfVugnA5tvA', pl: 'NOWYzprzTwfZQqU76pBX', ru: 'Jbte7ht1CqapnZvc4KpK', ja: '0ptCJp0xgdabdcpVtCB5', ko: '8jHHF8rMqMlg8if2mOUe', zh: 'tOuLUAIdXShmWH7PEUrU', ar: 'XTa3iQyMA6f1qrI4F6kZ' },   // a native voice for each language taught
       sampleText: 'Hallo, ik ben Sanne! Avec moi, on prend le temps. On avance ensemble, tranquillement.',
       simli: '3c716a7a-1248-4b1d-bb26-057db5c84648',
       video: { dir: '/assets/avatars/sanne/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
@@ -24,6 +26,7 @@
       bio: 'Vive et drôle. Elle te fait parler vite et beaucoup.',
       persona: '24, a student from Rotterdam who tutors on the side. Energetic, funny and quick: you keep the learner talking and laughing, and you tease gently. You love festivals and street food',
       voice: '94W4cf0CMSgymY1uoRiX', voiceBE: 'g7B5PNoscIXomLNUmHAb',
+      voices: { fr: '6FXyooAOTqUK8m2HWm32', en: '6fZce9LFNG3iEITDfqZZ', de: 'S87WJpstXs0Ge2ukRiXJ', es: '1eHrpOW5l98cxiSRjbzJ', it: 'uC9VI5XrTxXRNlCzGSKR', pt: 'NkpT2jezTenCDRKHkWiX', br: 'GDzHdQOi6jjf8zaXhCYD', pl: 'hq1SDzCP9HutY7Ea9PAW', ru: 'YjESejviApN7SHrbfnA2', ja: '8PfKHL4nZToWC3pbz9U9', ko: 'O2KReOFLpoR65nz6C9Se', zh: 's2LjOZIlsH2Yu4p6MtAK', ar: 'EUojVLG1QfxaqqH4ce6s' },   // a native voice for each language taught
       sampleText: 'Hoi, ik ben Emma! Avec moi ça va vite: on parle, on rigole, et tu progresses.',
       simli: '686951a7-134e-4ce2-b331-c5957ac26d8f',
       video: { dir: '/assets/avatars/emma/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
@@ -31,6 +34,7 @@
       bio: 'Trente ans d\'enseignement. Précise, douce, jamais pressée.',
       persona: '58, a retired school teacher from Haarlem with thirty years of teaching. Reassuring, precise and gentle: you never rush, you explain things simply and you remember what the learner told you. You love gardening and baking',
       voice: 'F6nGuJbivpy6qJE45XFS', voiceBE: 'g7B5PNoscIXomLNUmHAb',
+      voices: { fr: '62qGOOI927DEYwOVyfbC', en: 'RILOU7YmBhvwJGDGjNmP', de: 'p2Wol3C7j3rHbfOrbL18', es: '9oWKy782oltLmeuOUdq7', it: 'V4hbKpM9VBIJ9lKaWBjM', pt: 'MTAejQCmgXMzsj4Dgq5O', br: 'woJb39z6DzSDNXoKKEnJ', pl: '6qkrzTbAj75WW5U8X5mB', ru: '0ArNnoIAWKlT4WweaVMY', ja: 'G3EZ8O36A0x9lmeOtr0f', ko: 'ZjAPD4f11zlnEnZpKDgo', zh: 'YxbjaPemDJV2xlfvkiIG', ar: 'ML7jGRDg4E9hIl5qEm1Z' },   // a native voice for each language taught
       sampleText: 'Dag, ik ben Ingrid. J\'ai enseigné trente ans. Ne t\'inquiète pas, on va y arriver.',
       simli: 'c90f1aff-dd36-4e46-850c-ce0df33f6374',
       video: { dir: '/assets/avatars/ingrid/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
@@ -38,6 +42,7 @@
       bio: 'Décontracté et direct. Il parle comme on parle vraiment.',
       persona: '27, a designer from Amsterdam who teaches Dutch to expats. Relaxed, direct and friendly: you speak the way people really speak, you keep it light and practical. You love football and cooking',
       voice: 'vzp1VWf0thhcmt2UXGOY', voiceBE: '9kBSa5emtWArU7U0792v',
+      voices: { fr: 'CYR0HqHoZAUmoZsLWPob', en: '1wzJ0Fr9SDexsF2IsKU4', de: 'aTTiK3YzK3dXETpuDE2h', es: 'Nh2zY9kknu6z4pZy6FhD', it: 'DTGwzA4YLrWB1FAT6Uas', pt: 'NdHRjGnnDKGnnm2c19le', br: 'GnDrTQvdzZ7wqAKfLzVQ', pl: 'mr1ubFaLs5xVrh1EqWtc', ru: 'g1G73EpCIdK4HUyDiLYF', ja: 'urE3OJfJRxJuk9kAMN0Y', ko: '5XgfKMHL4qnyg2mabE5t', zh: 'UFDAUkGzdLAEJlINT3Fx', ar: 'oUCSlKjkoFDoKamPHpAV' },   // a native voice for each language taught
       sampleText: 'Hé, ik ben Daan! Je t\'apprends le néerlandais qu\'on parle vraiment, sans prise de tête.',
       simli: '3932c3d1-63ac-4a5b-854e-e0fbfb962545',
       video: { dir: '/assets/avatars/daan/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
@@ -45,6 +50,7 @@
       bio: 'Calme et méthodique. Un professeur à l\'ancienne, bienveillant.',
       persona: '61, a former university lecturer from Leiden. Calm, methodical and kind, a teacher of the old school: you explain clearly, step by step, with a dry sense of humour. You love history and sailing',
       voice: '4ClinlRko5CbUgYm5jsb', voiceBE: 'AUNrRkV0usLe4yD7tEOW',
+      voices: { fr: 'fEtpdogpDkBrq53KdupV', en: '0lp4RIz96WD1RUtvEu3Q', de: 'oae6GCCzwoEbfc5FHdEu', es: 'TZ3pgF19H1pelFonL8Zq', it: 'w3aQQZqtgGo2o2fsmvQ2', pt: 'A26KfvFuSKaMzhhYkSlQ', br: 'rnJZLKxtlBZt77uIED10', pl: 'GYIFzZqrrlcE48raxPZg', ru: 'rQOBu7YxCDxGiFdTm28w', ja: '8FuuqoKHuM48hIEwni5e', ko: '5ON5Fnz24cnOozEQfGAm', zh: 'zYD0xJl1ponKr8TwFBmJ', ar: '75JSsQU5gqeYrT6IVFDv' },   // a native voice for each language taught
       sampleText: 'Goedendag, ik ben Willem. Je t\'explique calmement, étape par étape.',
       simli: '3c5d7830-17e6-4e9c-9564-0a34f7bc94d4',
       video: { dir: '/assets/avatars/willem/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
