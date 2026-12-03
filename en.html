@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lingovia: learn a language by speaking with your tutor</title>
+<meta name="description" content="Call your language tutor just like a real person. They answer, correct you and help you progress at your level. Six languages, first call free.">
+<meta name="theme-color" content="#fbf7f1">
+<meta property="og:title" content="Lingovia: learn a language by speaking">
+<meta property="og:description" content="A tutor who answers out loud, on a video call. Six languages, first call free.">
+<meta property="og:image" content="/assets/avatars/sanne/base.jpg">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="fr" href="https://www.lingovia.ai/">
+<link rel="alternate" hreflang="en" href="https://www.lingovia.ai/en">
+<link rel="alternate" hreflang="de" href="https://www.lingovia.ai/de">
+<link rel="alternate" hreflang="es" href="https://www.lingovia.ai/es">
+<link rel="alternate" hreflang="it" href="https://www.lingovia.ai/it">
+<link rel="alternate" hreflang="nl" href="https://www.lingovia.ai/nl">
+<link rel="alternate" hreflang="x-default" href="https://www.lingovia.ai/en">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<!-- People who already use the app land straight in it. Add ?site to the address to see this page anyway. -->
+<script>
+try {
+  var s = JSON.parse(localStorage.getItem('lingovia.v1') || 'null');
+  var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!/[?&]site\b/.test(location.search) && (installed || (s && s.profile && s.profile.done))) location.replace('/app');
+} catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fff; --ink:#1d2733; --muted:#6b7684; --line:#ece4d8;
+  --accent:#f26b1d; --accent-dark:#d95a12; --accent-soft:#fde9dc;
+  --teal:#0f5c5c; --teal-soft:#e2f0ef; --ok:#1f9d6b;
+  --r:20px; --shadow:0 10px 40px rgba(60,40,10,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h2{font-size:clamp(28px,4.4vw,40px);margin-top:10px}
+.lead{color:var(--muted);font-size:18px;max-width:620px;margin-top:14px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;padding:16px 26px;border-radius:99px;border:0;cursor:pointer;box-shadow:0 8px 22px rgba(242,107,29,.32);transition:transform .15s,background .15s}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn.ghost:hover{background:#fff}
+.btn.small{padding:10px 18px;font-size:15px;box-shadow:none}
+.btn[disabled]{background:#e9e2d7;color:#8b8478;box-shadow:none;cursor:default;transform:none}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(251,247,241,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header.stuck{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:66px}
+.brand{font-weight:800;font-size:24px;letter-spacing:-.03em}
+.brand i{color:var(--accent);font-style:normal}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.langs{display:flex;gap:2px;font-size:12.5px;font-weight:700}
+.langs a{padding:5px 7px;border-radius:8px;color:var(--muted)}
+.langs a.on{background:var(--teal-soft);color:var(--teal)}
+.langs a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px}
+h1{font-size:clamp(38px,6.2vw,64px);margin-top:18px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{font-size:20px;color:var(--muted);margin-top:18px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;padding:0;list-style:none;color:var(--muted);font-size:15px;font-weight:600}
+.ticks li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:7px}
+
+/* phone */
+.phone{position:relative;width:min(320px,78vw);aspect-ratio:9/18.6;margin:0 auto;border-radius:44px;background:#12161c;padding:10px;box-shadow:0 30px 80px rgba(40,25,5,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:#d9cfc2}
+.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,transparent 20%,transparent 62%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.hud{position:absolute;top:18px;left:0;right:0;text-align:center;color:#fff;z-index:2}
+.hud b{display:block;font-size:19px}
+.hud span{font-size:12.5px;opacity:.95;display:inline-flex;align-items:center;gap:6px}
+.hud .live{background:#e5484d;font-weight:800;font-size:10px;padding:1px 6px;border-radius:6px;letter-spacing:.04em}
+.bubble{position:absolute;left:12px;right:12px;bottom:78px;z-index:2;background:rgba(20,22,26,.78);color:#fff;border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.35;backdrop-filter:blur(6px)}
+.bubble b{display:block;font-size:16px}
+.bubble span{opacity:.8}
+.ctl{position:absolute;left:0;right:0;bottom:16px;z-index:2;display:flex;justify-content:center;gap:12px}
+.ctl i{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center}
+.ctl i.end{background:#e5484d}
+.ctl svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* steps */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 2px 10px rgba(60,40,10,.04)}
+.num{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;display:grid;place-items:center}
+.card h3{font-size:20px;margin-top:16px}
+.card p{color:var(--muted);margin-top:8px;font-size:16px}
+
+/* tutors */
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
+.tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tutor div{padding:14px}
+.tutor b{font-size:18px}
+.tutor small{display:block;color:var(--teal);font-weight:700;font-size:13px;margin-top:2px}
+.tutor p{color:var(--muted);font-size:14px;margin-top:6px;min-height:60px}
+.tutor button{margin-top:10px;width:100%;padding:9px;border-radius:99px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.tutor button:hover{border-color:var(--accent)}
+.tutor button.on{background:var(--accent-soft);border-color:var(--accent)}
+
+/* corrections */
+.chat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);display:grid;gap:12px;max-width:440px;margin:0 auto;width:100%}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:16px}
+.msg.me{justify-self:end;background:var(--accent);color:#fff;border-bottom-right-radius:6px}
+.msg.her{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.fix{background:var(--teal-soft);border-radius:16px;padding:14px 16px;font-size:15.5px}
+.fix h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.fix s{color:#a3352f;display:block}
+.fix b{display:block;color:var(--teal)}
+.fix span{display:block;color:var(--muted);margin-top:6px;font-size:14.5px}
+.tones{display:grid;gap:10px;margin-top:24px}
+.tone{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.tone i{font-style:normal;font-size:22px}
+.tone b{display:block;font-size:16px}
+.tone span{color:var(--muted);font-size:14px}
+
+/* method */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.feats{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.feats li{display:flex;gap:14px}
+.feats li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;margin-top:2px;background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f5c5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
+.feats b{display:block}
+.feats span{color:var(--muted);font-size:16px}
+.path{display:grid;gap:10px}
+.phase{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.phase em{flex:none;font-style:normal;font-weight:800;font-size:13px;color:var(--accent-dark);background:var(--accent-soft);border-radius:99px;padding:5px 10px;min-width:92px;text-align:center}
+.phase b{display:block;font-size:16px}
+.phase span{color:var(--muted);font-size:14px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;align-items:stretch}
+.price{position:relative;display:flex;flex-direction:column;text-align:left}
+.price.best{border:2px solid var(--accent);box-shadow:var(--shadow)}
+.tag{position:absolute;top:-13px;left:24px;background:var(--accent);color:#fff;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px}
+.price h3{margin-top:0;font-size:19px}
+.amount{font-size:42px;font-weight:800;letter-spacing:-.03em;margin-top:10px;line-height:1}
+.amount small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
+.price .note{color:var(--muted);font-size:14px;margin-top:6px;min-height:21px}
+.price ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px;font-size:15.5px;flex:1}
+.price li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+.price .btn{width:100%}
+.fine{color:var(--muted);font-size:14.5px;margin-top:22px}
+
+/* faq */
+.faq{max-width:760px;margin:36px auto 0;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;padding:18px 26px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;font-weight:500;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 18px;font-size:16px}
+
+/* final */
+.final{background:var(--teal);color:#fff;border-radius:28px;padding:56px 28px;text-align:center}
+.final h2{margin:0}
+.final p{opacity:.85;margin:14px auto 26px;max-width:520px}
+footer{padding:36px 0 44px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
+
+@media (max-width:900px){
+  .hero .wrap,.two{grid-template-columns:1fr;gap:40px}
+  #corrections .chat{order:2}
+  .hero{padding-top:28px;text-align:center}
+  .hero p.sub{margin-left:auto;margin-right:auto}
+  .cta,.ticks{justify-content:center}
+  .grid3,.prices{grid-template-columns:1fr}
+  .tutors{grid-template-columns:repeat(2,1fr)}
+  .tutor p{min-height:0}
+  .nav nav{display:none}
+  .nav{gap:10px}
+  .langs{margin-left:auto}
+  .nav .btn{display:none}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Lingo<i>via</i></a>
+    <nav>
+      <a href="#comment">How it works</a>
+      <a href="#profs">The tutors</a>
+      <a href="#methode">The method</a>
+      <a href="#prix">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="langs" id="langs"><a href="/">FR</a><a href="/en" class="on">EN</a><a href="/de">DE</a><a href="/es">ES</a><a href="/it">IT</a><a href="/nl">NL</a></div>
+    <a class="btn small" href="/app?lang=en">Try it free</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇳🇱 🇫🇷 Six languages</span>
+      <h1>Learn a language <em>by speaking</em>, not by reciting.</h1>
+      <p class="sub">Call your tutor just like a real person. They listen, answer out loud, correct you gently and help you move forward every day.</p>
+      <div class="cta">
+        <a class="btn" href="/app?lang=en">Make my first free call</a>
+        <a class="btn ghost" href="#comment">See how it works</a>
+      </div>
+      <ul class="ticks">
+        <li>No bank card needed</li>
+        <li>Nothing to download</li>
+        <li>From absolute beginner</li>
+      </ul>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <video src="/assets/avatars/sanne/talk1.mp4" poster="/assets/avatars/sanne/base.jpg" autoplay muted loop playsinline></video>
+        <div class="hud"><b>Sanne</b><span>2:14 <i class="live" style="font-style:normal">LIVE</i></span></div>
+        <div class="bubble" id="bubble"><b>Hoe gaat het met je?</b><span>How are you?</span></div>
+        <div class="ctl">
+          <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></i>
+          <i class="end"><svg viewBox="0 0 24 24"><path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3.5-1.5v-3a12 12 0 0 0-6 0v3L5.500 16.5z"/></svg></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comment" class="band">
+  <div class="wrap center">
+    <span class="kicker">How it works</span>
+    <h2>Three steps, and you're speaking.</h2>
+    <div class="grid3" style="text-align:left">
+      <div class="card"><div class="num">1</div><h3>Introduce yourself</h3><p>A few questions about your goal, your level and what you enjoy. Two minutes, no more.</p></div>
+      <div class="card"><div class="num">2</div><h3>Choose your tutor</h3><p>Five tutors, five personalities. Listen to their voices and pick the one who puts you at ease.</p></div>
+      <div class="card"><div class="num">3</div><h3>Make the call</h3><p>A video call lasting a few minutes. You speak, they answer, and you leave with a clear recap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="profs">
+  <div class="wrap center">
+    <span class="kicker">The tutors</span>
+    <h2>Choose the voice that makes you want to speak.</h2>
+    <p class="lead">Each has their own personality, voice and way of explaining. You can switch whenever you like.</p>
+    <div class="tutors" id="tutors"></div>
+  </div>
+</section>
+
+<section id="corrections">
+  <div class="wrap two">
+    <div class="chat" aria-hidden="true">
+      <div class="msg her">Wat heb je gisteren gedaan?<br><small style="color:var(--muted)">What did you do yesterday?</small></div>
+      <div class="msg me">Ik heb gisteren naar de markt gegaan.</div>
+      <div class="fix"><h4>Small correction</h4><s>Ik heb gisteren naar de markt gegaan.</s><b>Ik ben gisteren naar de markt gegaan.</b><span>With “gaan”, the past tense is formed with “zijn”, not “hebben”.</span></div>
+      <div class="msg her">Leuk! Wat heb je gekocht?<br><small style="color:var(--muted)">Nice! What did you buy?</small></div>
+    </div>
+    <div>
+      <span class="kicker">Your mistakes move you forward</span>
+      <h2>Corrected without being cut off.</h2>
+      <p class="lead">Your tutor repeats your sentence correctly, explains in one line, and the conversation carries on. You decide how much they correct you.</p>
+      <div class="tones">
+        <div class="tone"><i>🎯</i><div><b>Essentials only</b><span>To keep you talking without stopping.</span></div></div>
+        <div class="tone"><i>🌊</i><div><b>As you go</b><span>They rephrase gently.</span></div></div>
+        <div class="tone"><i>🔍</i><div><b>Correct everything</b><span>Every mistake, straight away.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" class="band">
+  <div class="wrap two">
+    <div>
+      <span class="kicker">The method</span>
+      <h2>You learn to speak by speaking.</h2>
+      <p class="lead">No lists to learn by heart. You build sentences from day one, with the translation every time.</p>
+      <ul class="feats">
+        <li><div><b>A real conversation</b><span>Your tutor answers out loud, naturally, without you having to press a button.</span></div></li>
+        <li><div><b>Kind corrections</b><span>They rephrase your sentence and explain why, without breaking your flow.</span></div></li>
+        <li><div><b>Everything is translated</b><span>Every sentence appears with its translation in your language.</span></div></li>
+        <li><div><b>A recap after every call</b><span>What you've learnt, what to go over again, and flashcards for revising.</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="path">
+        <div class="phase"><em>Level A0</em><div><b>First words</b><span>Say hello, introduce yourself, be polite.</span></div></div>
+        <div class="phase"><em>Level A1</em><div><b>Everyday life</b><span>Order, shop, get around.</span></div></div>
+        <div class="phase"><em>Level A2</em><div><b>Getting by</b><span>Appointments, travel, past and future.</span></div></div>
+        <div class="phase"><em>Level B1</em><div><b>Telling stories and giving your opinion</b><span>Link your ideas, make your case.</span></div></div>
+        <div class="phase"><em>Level B2</em><div><b>Speaking with ease</b><span>Hold a real conversation without translating.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prix">
+  <div class="wrap center">
+    <span class="kicker">Pricing</span>
+    <h2>Simple, clear, no surprises.</h2>
+    <p class="lead">Start for free. Only choose a plan if you love it.</p>
+    <div class="prices">
+      <div class="card price">
+        <h3>Discovery</h3>
+        <div class="amount">0 €</div>
+        <p class="note">No bank card needed</p>
+        <ul><li>10 minutes of calls on us</li><li>All 5 tutors</li><li>Your personal plan</li><li>Recap after every call</li></ul>
+        <a class="btn ghost" href="/app?lang=en">Get started</a>
+      </div>
+      <div class="card price best">
+        <span class="tag">Most popular</span>
+        <h3>Yearly</h3>
+        <div class="amount">119,99 € <small>per year</small></div>
+        <p class="note">That's €10 a month, two months free</p>
+        <ul><li>90 minutes of calls per month</li><li>All 5 tutors, live</li><li>Six languages</li><li>Vocabulary and full recaps</li></ul>
+        <a class="btn" href="/app?lang=en">7-day free trial</a>
+      </div>
+      <div class="card price">
+        <h3>Monthly</h3>
+        <div class="amount">14,99 € <small>per month</small></div>
+        <p class="note">No commitment</p>
+        <ul><li>90 minutes of calls per month</li><li>All 5 tutors, live</li><li>Six languages</li><li>Vocabulary and full recaps</li></ul>
+        <a class="btn ghost" href="/app?lang=en">7-day free trial</a>
+      </div>
+    </div>
+    <p class="fine">Need more? The Intensive plan gives you 200 minutes a month for €24.99.</p>
+    <p class="fine">No surprise charges. Cancel in one click, whenever you like, even during the trial.</p>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap center">
+    <span class="kicker">Frequently asked questions</span>
+    <h2>You might be wondering…</h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>I'm starting from scratch. Is this for me?</summary><p>Yes. The plan starts with the very first words, and your tutor helps you in your own language for as long as you need.</p></details>
+      <details><summary>Am I talking to a real person?</summary><p>No. Your tutors are characters powered by artificial intelligence. They answer out loud, in real time, and are available at any hour.</p></details>
+      <details><summary>What do I need?</summary><p>A phone or computer with a microphone, and an internet connection. Nothing to download: it all happens in your browser. You can also add Lingovia to your home screen.</p></details>
+      <details><summary>How much time per day?</summary><p>Five to fifteen minutes is enough. What matters is speaking a little every day.</p></details>
+      <details><summary>Is my camera used?</summary><p>Only if you turn it on, and your image stays on your device. It is never sent anywhere.</p></details>
+      <details><summary>Which languages can I learn?</summary><p>English, Spanish, German, Italian, Dutch and French. The app is displayed in your language, whichever of the six it is.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Your first call is waiting.</h2>
+      <p>Two minutes to introduce yourself, and you'll say your first sentences today.</p>
+      <a class="btn" href="/app?lang=en">Call my tutor for free</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand" style="font-size:19px;color:var(--ink)">Lingo<i>via</i></span>
+    <span>© <span id="year">2026</span> Lingovia, a service by AZ Digital</span>
+    <nav><a href="/mentions-legales">Legal notice</a><a href="/confidentialite">Privacy</a><a href="/conditions">Terms</a><a href="/app?lang=en">Open the app</a></nav>
+  </div>
+</footer>
+
+<script src="/avatars.js"></script>
+<script src="/i18n-data.js"></script>
+<script>
+(function () {
+  // Texts used below. tools/build-site.py replaces this object in each language version of the page.
+  var T = /*T*/{"lang": "en", "listen": "▶ Listen", "pause": "❚❚ Pause", "said": ["Hoe gaat het met je?", "Ik heet Sanne. En jij?", "Heel goed! Nog een keer?", "Wat wil je drinken?"], "lines": ["How are you?", "My name is Sanne. And you?", "Very good! One more time?", "What would you like to drink?"]}/*T*/;
+  var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
+  // tutor cards come from the same list as the app, so the site never falls out of date
+  var box = document.getElementById('tutors'), player = new Audio(), current = null;
+  (window.AVATARS || []).forEach(function (a) {
+    var el = document.createElement('div'); el.className = 'tutor';
+    el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
+    var btn = el.querySelector('button');
+    btn.addEventListener('click', function () {
+      if (current === btn) { player.pause(); return; }
+      player.src = a.sample; player.play().catch(function () {});
+      if (current) { current.classList.remove('on'); current.textContent = T.listen; }
+      current = btn; btn.classList.add('on'); btn.textContent = T.pause;
+    });
+    box.appendChild(el);
+  });
+  var reset = function () { if (current) { current.classList.remove('on'); current.textContent = T.listen; current = null; } };
+  player.addEventListener('ended', reset); player.addEventListener('pause', reset);
+
+  // the phone shows a few lines of a lesson, one after the other
+  var said = T.said, lines = said.map(function (x, k) { return [x, T.lines[k]]; }), i = 0, b = document.getElementById('bubble');
+  setInterval(function () { i = (i + 1) % lines.length; b.innerHTML = '<b>' + lines[i][0] + '</b><span>' + lines[i][1] + '</span>'; }, 3600);
+
+  var head = document.querySelector('header');
+  addEventListener('scroll', function () { head.classList.toggle('stuck', scrollY > 8); }, { passive: true });
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

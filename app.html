@@ -1828,7 +1828,7 @@ const skipStep = st => st === 'variant' && S.target !== 'nl';   // only Dutch ha
 let ob = null;
 function startOnb(edit) {
   S.profile = S.profile || {};
-  ob = { i: edit ? 0 : Math.min(STEPS.length - 1, S.profile.step || 0), picking: false, edit: !!edit, nat: !!edit || !!(S.profile.step), tgt: !!edit || !!(S.profile.step) };
+  ob = { i: edit ? 0 : Math.min(STEPS.length - 1, S.profile.step || 0), picking: false, edit: !!edit, nat: !!edit || !!(S.profile.step) || !!S.fromSite, tgt: !!edit || !!(S.profile.step) };
   show('onb');
 }
 function obGo(d) {
@@ -1955,6 +1955,8 @@ $('#onb').addEventListener('click', e => {
 /* ---------- boot ---------- */
 if (!LANGS[S.native]) S.native = 'fr'; if (!LANGS[S.target] || S.target === S.native) S.target = S.native === 'nl' ? 'fr' : 'nl';
 S.plans = S.plans || {}; delete S.done; delete S.start; delete S.pair;
+// arriving from the site in another language: the questionnaire opens in that language
+{ const ql = new URLSearchParams(location.search).get('lang'); if (ql && LANGS[ql] && !(S.profile && S.profile.done)) { S.native = ql; if (S.target === ql) S.target = ql === 'nl' ? 'fr' : 'nl'; S.fromSite = true; save(); } }
 UI.all();
 if (!S.profile || !S.profile.done) startOnb(); else renderHome();
 // arriving from the "forgot password" email: the link carries a short session, used to set the new password

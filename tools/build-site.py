@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Builds the landing page in each language from index.html (French) and i18n/site-<lang>.json.
+  python3 tools/build-site.py --extract    writes i18n/site-fr.json, the list of texts to translate
+  python3 tools/build-site.py              writes en.html, de.html, es.html, it.html, nl.html
+A text is a piece of visible text between two tags, or one of the page's descriptions. The headline is kept whole
+(key "H1") because its emphasised words move around from one language to another."""
+import json, pathlib, re, sys
+root = pathlib.Path(__file__).resolve().parent.parent
+src = (root / 'index.html').read_text()
+LANGS = ['en', 'de', 'es', 'it', 'nl']
+SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Parle · 2:14|©|Lingovia|\d[\d,. €]*|0 €|[^\w]*)$')
+H1 = re.search(r'<h1>(.*?)</h1>', src, re.S).group(1)
+T0 = json.loads(re.search(r'/\*T\*/(.*?)/\*T\*/', src, re.S).group(1))
+ATTR = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=")([^"]*)(")')
+
+def parts(html):
+    """Yields (is_text, chunk) for the page body, leaving scripts and styles alone."""
+    for chunk in re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<h1>.*?</h1>|<[^>]+>)', html, flags=re.S):
+        yield (not chunk.startswith('<')), chunk
+
+def texts():
+    out = ['H1']
+    for is_text, c in parts(src):
+        t = re.sub(r'\s+', ' ', c).strip()
+        if is_text and t and not SKIP.match(t) and t not in out: out.append(t)
+    out += [m.group(2) for m in ATTR.finditer(src) if m.group(2) not in out]
+    t = re.search(r'<title>(.*?)</title>', src).group(1)
+    if t not in out: out.append(t)
+    out += [x for x in [T0['listen'], T0['pause'], *T0['said'], *T0['lines']] if x not in out]
+    return out
+
+if '--extract' in sys.argv:
+    keys = texts()
+    (root / 'i18n/site-fr.json').write_text(json.dumps({k: (H1 if k == 'H1' else k) for k in keys}, ensure_ascii=False, indent=0))
+    print(len(keys), 'texts'); sys.exit(0)
+
+bad = 0
+for lang in LANGS:
+    f = root / f'i18n/site-{lang}.json'
+    if not f.exists(): print('missing', f.name); bad += 1; continue
+    d = json.loads(f.read_text())
+    def tr(t):
+        global bad
+        if t in d and d[t]: return d[t]
+        print(lang, 'no translation for:', t[:70]); bad += 1; return t
+    out = []
+    for is_text, c in parts(src):
+        if c.startswith('<h1>'): out.append('<h1>' + tr('H1') + '</h1>'); continue
+        t = re.sub(r'\s+', ' ', c).strip()
+        if is_text and t and not SKIP.match(t):
+            lead, trail = c[:len(c) - len(c.lstrip())], c[len(c.rstrip()):]
+            out.append(lead + tr(t) + trail)
+        else: out.append(c)
+    page = ''.join(out)
+    page = ATTR.sub(lambda m: m.group(1) + tr(m.group(2)).replace('"', '&quot;') + m.group(3), page)
+    T = {'lang': lang, 'listen': tr(T0['listen']), 'pause': tr(T0['pause']), 'said': [tr(x) for x in T0['said']], 'lines': [tr(x) for x in T0['lines']]}
+    page = re.sub(r'/\*T\*/.*?/\*T\*/', lambda m: '/*T*/' + json.dumps(T, ensure_ascii=False) + '/*T*/', page, flags=re.S)
+    page = page.replace('<html lang="fr">', f'<html lang="{lang}">')
+    page = page.replace('<a href="/" class="on">FR</a>', '<a href="/">FR</a>').replace(f'<a href="/{lang}">{lang.upper()}</a>', f'<a href="/{lang}" class="on">{lang.upper()}</a>')
+    page = page.replace('href="/app"', f'href="/app?lang={lang}"')
+    # people who already use the app are sent to it from the French page only; the others are plain pages
+    (root / f'{lang}.html').write_text(page)
+print('pages:', len(LANGS), '| problems:', bad)
+sys.exit(1 if bad else 0)

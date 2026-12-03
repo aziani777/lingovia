@@ -10,6 +10,13 @@
 <meta property="og:description" content="Un prof qui te répond à voix haute, en appel vidéo. Six langues, premier appel gratuit.">
 <meta property="og:image" content="/assets/avatars/sanne/base.jpg">
 <meta property="og:type" content="website">
+<link rel="alternate" hreflang="fr" href="https://www.lingovia.ai/">
+<link rel="alternate" hreflang="en" href="https://www.lingovia.ai/en">
+<link rel="alternate" hreflang="de" href="https://www.lingovia.ai/de">
+<link rel="alternate" hreflang="es" href="https://www.lingovia.ai/es">
+<link rel="alternate" hreflang="it" href="https://www.lingovia.ai/it">
+<link rel="alternate" hreflang="nl" href="https://www.lingovia.ai/nl">
+<link rel="alternate" hreflang="x-default" href="https://www.lingovia.ai/en">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <!-- People who already use the app land straight in it. Add ?site to the address to see this page anyway. -->
@@ -53,8 +60,12 @@ header.stuck{border-color:var(--line)}
 .nav{display:flex;align-items:center;gap:28px;height:66px}
 .brand{font-weight:800;font-size:24px;letter-spacing:-.03em}
 .brand i{color:var(--accent);font-style:normal}
-.nav nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px;color:var(--muted)}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px;color:var(--muted)}
 .nav nav a:hover{color:var(--ink)}
+.langs{display:flex;gap:2px;font-size:12.5px;font-weight:700}
+.langs a{padding:5px 7px;border-radius:8px;color:var(--muted)}
+.langs a.on{background:var(--teal-soft);color:var(--teal)}
+.langs a:hover{color:var(--ink)}
 
 /* hero */
 .hero{padding:48px 0 64px}
@@ -174,7 +185,9 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
   .tutors{grid-template-columns:repeat(2,1fr)}
   .tutor p{min-height:0}
   .nav nav{display:none}
-  .nav .btn{margin-left:auto}
+  .nav{gap:10px}
+  .langs{margin-left:auto}
+  .nav .btn{display:none}
   section{padding:56px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
@@ -192,6 +205,7 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
       <a href="#prix">Prix</a>
       <a href="#faq">Questions</a>
     </nav>
+    <div class="langs" id="langs"><a href="/" class="on">FR</a><a href="/en">EN</a><a href="/de">DE</a><a href="/es">ES</a><a href="/it">IT</a><a href="/nl">NL</a></div>
     <a class="btn small" href="/app">Essayer gratuitement</a>
   </div>
 </header>
@@ -216,7 +230,7 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
     <div class="phone" aria-hidden="true">
       <div class="screen">
         <video src="/assets/avatars/sanne/talk1.mp4" poster="/assets/avatars/sanne/base.jpg" autoplay muted loop playsinline></video>
-        <div class="hud"><b>Sanne</b><span>Parle · 2:14 <i class="live" style="font-style:normal">LIVE</i></span></div>
+        <div class="hud"><b>Sanne</b><span>2:14 <i class="live" style="font-style:normal">LIVE</i></span></div>
         <div class="bubble" id="bubble"><b>Hoe gaat het met je?</b><span>Comment vas-tu ?</span></div>
         <div class="ctl">
           <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>
@@ -334,7 +348,7 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
     <span class="kicker">Questions fréquentes</span>
     <h2>Tu te demandes peut-être…</h2>
     <div class="faq" style="text-align:left">
-      <details><summary>Je pars de zéro, c'est pour moi ?</summary><p>Oui. Le programme commence par les tout premiers mots et ta prof t'aide en français tant que tu en as besoin.</p></details>
+      <details><summary>Je pars de zéro, c'est pour moi ?</summary><p>Oui. Le programme commence par les tout premiers mots et ta prof t'aide dans ta langue tant que tu en as besoin.</p></details>
       <details><summary>Est-ce que je parle à une vraie personne ?</summary><p>Non. Tes profs sont des personnages animés par une intelligence artificielle. Ils te répondent à voix haute, en temps réel, et sont disponibles à toute heure.</p></details>
       <details><summary>De quoi ai-je besoin ?</summary><p>D'un téléphone ou d'un ordinateur avec un micro, et d'une connexion internet. Rien à télécharger, tout se passe dans ton navigateur. Tu peux aussi ajouter Lingovia à ton écran d'accueil.</p></details>
       <details><summary>Combien de temps par jour ?</summary><p>Cinq à quinze minutes suffisent. L'important, c'est de parler un peu chaque jour.</p></details>
@@ -364,27 +378,31 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
 </footer>
 
 <script src="/avatars.js"></script>
+<script src="/i18n-data.js"></script>
 <script>
 (function () {
+  // Texts used below. tools/build-site.py replaces this object in each language version of the page.
+  var T = /*T*/{"lang":"fr","listen":"▶ Écouter","pause":"❚❚ Pause","said":["Hoe gaat het met je?","Ik heet Sanne. En jij?","Heel goed! Nog een keer?","Wat wil je drinken?"],"lines":["Comment vas-tu ?","Je m'appelle Sanne. Et toi ?","Très bien ! Encore une fois ?","Que veux-tu boire ?"]}/*T*/;
+  var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
   (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
-    el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + a.trait + '</small><p>' + a.bio + '</p><button type="button">▶ Écouter</button></div>';
+    el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');
     btn.addEventListener('click', function () {
       if (current === btn) { player.pause(); return; }
       player.src = a.sample; player.play().catch(function () {});
-      if (current) { current.classList.remove('on'); current.textContent = '▶ Écouter'; }
-      current = btn; btn.classList.add('on'); btn.textContent = '❚❚ Pause';
+      if (current) { current.classList.remove('on'); current.textContent = T.listen; }
+      current = btn; btn.classList.add('on'); btn.textContent = T.pause;
     });
     box.appendChild(el);
   });
-  var reset = function () { if (current) { current.classList.remove('on'); current.textContent = '▶ Écouter'; current = null; } };
+  var reset = function () { if (current) { current.classList.remove('on'); current.textContent = T.listen; current = null; } };
   player.addEventListener('ended', reset); player.addEventListener('pause', reset);
 
   // the phone shows a few lines of a lesson, one after the other
-  var lines = [['Hoe gaat het met je?', 'Comment vas-tu ?'], ['Ik heet Sanne. En jij?', 'Je m\'appelle Sanne. Et toi ?'], ['Heel goed! Nog een keer?', 'Très bien ! Encore une fois ?'], ['Wat wil je drinken?', 'Que veux-tu boire ?']], i = 0, b = document.getElementById('bubble');
+  var said = T.said, lines = said.map(function (x, k) { return [x, T.lines[k]]; }), i = 0, b = document.getElementById('bubble');
   setInterval(function () { i = (i + 1) % lines.length; b.innerHTML = '<b>' + lines[i][0] + '</b><span>' + lines[i][1] + '</span>'; }, 3600);
 
   var head = document.querySelector('header');

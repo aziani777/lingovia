@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lingovia: impara una lingua parlando con l'insegnante</title>
+<meta name="description" content="Chiama l'insegnante di lingua come faresti con una persona vera. Ti risponde, ti corregge e ti fa progredire al tuo livello. Sei lingue, prima chiamata gratis.">
+<meta name="theme-color" content="#fbf7f1">
+<meta property="og:title" content="Lingovia: impara una lingua parlando">
+<meta property="og:description" content="Insegnanti che ti rispondono a voce, in videochiamata. Sei lingue, prima chiamata gratis.">
+<meta property="og:image" content="/assets/avatars/sanne/base.jpg">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="fr" href="https://www.lingovia.ai/">
+<link rel="alternate" hreflang="en" href="https://www.lingovia.ai/en">
+<link rel="alternate" hreflang="de" href="https://www.lingovia.ai/de">
+<link rel="alternate" hreflang="es" href="https://www.lingovia.ai/es">
+<link rel="alternate" hreflang="it" href="https://www.lingovia.ai/it">
+<link rel="alternate" hreflang="nl" href="https://www.lingovia.ai/nl">
+<link rel="alternate" hreflang="x-default" href="https://www.lingovia.ai/en">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<!-- People who already use the app land straight in it. Add ?site to the address to see this page anyway. -->
+<script>
+try {
+  var s = JSON.parse(localStorage.getItem('lingovia.v1') || 'null');
+  var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!/[?&]site\b/.test(location.search) && (installed || (s && s.profile && s.profile.done))) location.replace('/app');
+} catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fff; --ink:#1d2733; --muted:#6b7684; --line:#ece4d8;
+  --accent:#f26b1d; --accent-dark:#d95a12; --accent-soft:#fde9dc;
+  --teal:#0f5c5c; --teal-soft:#e2f0ef; --ok:#1f9d6b;
+  --r:20px; --shadow:0 10px 40px rgba(60,40,10,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h2{font-size:clamp(28px,4.4vw,40px);margin-top:10px}
+.lead{color:var(--muted);font-size:18px;max-width:620px;margin-top:14px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;padding:16px 26px;border-radius:99px;border:0;cursor:pointer;box-shadow:0 8px 22px rgba(242,107,29,.32);transition:transform .15s,background .15s}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn.ghost:hover{background:#fff}
+.btn.small{padding:10px 18px;font-size:15px;box-shadow:none}
+.btn[disabled]{background:#e9e2d7;color:#8b8478;box-shadow:none;cursor:default;transform:none}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(251,247,241,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header.stuck{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:66px}
+.brand{font-weight:800;font-size:24px;letter-spacing:-.03em}
+.brand i{color:var(--accent);font-style:normal}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.langs{display:flex;gap:2px;font-size:12.5px;font-weight:700}
+.langs a{padding:5px 7px;border-radius:8px;color:var(--muted)}
+.langs a.on{background:var(--teal-soft);color:var(--teal)}
+.langs a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px}
+h1{font-size:clamp(38px,6.2vw,64px);margin-top:18px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{font-size:20px;color:var(--muted);margin-top:18px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;padding:0;list-style:none;color:var(--muted);font-size:15px;font-weight:600}
+.ticks li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:7px}
+
+/* phone */
+.phone{position:relative;width:min(320px,78vw);aspect-ratio:9/18.6;margin:0 auto;border-radius:44px;background:#12161c;padding:10px;box-shadow:0 30px 80px rgba(40,25,5,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:#d9cfc2}
+.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,transparent 20%,transparent 62%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.hud{position:absolute;top:18px;left:0;right:0;text-align:center;color:#fff;z-index:2}
+.hud b{display:block;font-size:19px}
+.hud span{font-size:12.5px;opacity:.95;display:inline-flex;align-items:center;gap:6px}
+.hud .live{background:#e5484d;font-weight:800;font-size:10px;padding:1px 6px;border-radius:6px;letter-spacing:.04em}
+.bubble{position:absolute;left:12px;right:12px;bottom:78px;z-index:2;background:rgba(20,22,26,.78);color:#fff;border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.35;backdrop-filter:blur(6px)}
+.bubble b{display:block;font-size:16px}
+.bubble span{opacity:.8}
+.ctl{position:absolute;left:0;right:0;bottom:16px;z-index:2;display:flex;justify-content:center;gap:12px}
+.ctl i{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:grid;place-items:center}
+.ctl i.end{background:#e5484d}
+.ctl svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* steps */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 2px 10px rgba(60,40,10,.04)}
+.num{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;display:grid;place-items:center}
+.card h3{font-size:20px;margin-top:16px}
+.card p{color:var(--muted);margin-top:8px;font-size:16px}
+
+/* tutors */
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
+.tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tutor div{padding:14px}
+.tutor b{font-size:18px}
+.tutor small{display:block;color:var(--teal);font-weight:700;font-size:13px;margin-top:2px}
+.tutor p{color:var(--muted);font-size:14px;margin-top:6px;min-height:60px}
+.tutor button{margin-top:10px;width:100%;padding:9px;border-radius:99px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.tutor button:hover{border-color:var(--accent)}
+.tutor button.on{background:var(--accent-soft);border-color:var(--accent)}
+
+/* corrections */
+.chat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);display:grid;gap:12px;max-width:440px;margin:0 auto;width:100%}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:16px}
+.msg.me{justify-self:end;background:var(--accent);color:#fff;border-bottom-right-radius:6px}
+.msg.her{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.fix{background:var(--teal-soft);border-radius:16px;padding:14px 16px;font-size:15.5px}
+.fix h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.fix s{color:#a3352f;display:block}
+.fix b{display:block;color:var(--teal)}
+.fix span{display:block;color:var(--muted);margin-top:6px;font-size:14.5px}
+.tones{display:grid;gap:10px;margin-top:24px}
+.tone{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.tone i{font-style:normal;font-size:22px}
+.tone b{display:block;font-size:16px}
+.tone span{color:var(--muted);font-size:14px}
+
+/* method */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.feats{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.feats li{display:flex;gap:14px}
+.feats li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;margin-top:2px;background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f5c5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
+.feats b{display:block}
+.feats span{color:var(--muted);font-size:16px}
+.path{display:grid;gap:10px}
+.phase{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.phase em{flex:none;font-style:normal;font-weight:800;font-size:13px;color:var(--accent-dark);background:var(--accent-soft);border-radius:99px;padding:5px 10px;min-width:92px;text-align:center}
+.phase b{display:block;font-size:16px}
+.phase span{color:var(--muted);font-size:14px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;align-items:stretch}
+.price{position:relative;display:flex;flex-direction:column;text-align:left}
+.price.best{border:2px solid var(--accent);box-shadow:var(--shadow)}
+.tag{position:absolute;top:-13px;left:24px;background:var(--accent);color:#fff;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px}
+.price h3{margin-top:0;font-size:19px}
+.amount{font-size:42px;font-weight:800;letter-spacing:-.03em;margin-top:10px;line-height:1}
+.amount small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
+.price .note{color:var(--muted);font-size:14px;margin-top:6px;min-height:21px}
+.price ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px;font-size:15.5px;flex:1}
+.price li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+.price .btn{width:100%}
+.fine{color:var(--muted);font-size:14.5px;margin-top:22px}
+
+/* faq */
+.faq{max-width:760px;margin:36px auto 0;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;padding:18px 26px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;font-weight:500;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 18px;font-size:16px}
+
+/* final */
+.final{background:var(--teal);color:#fff;border-radius:28px;padding:56px 28px;text-align:center}
+.final h2{margin:0}
+.final p{opacity:.85;margin:14px auto 26px;max-width:520px}
+footer{padding:36px 0 44px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
+
+@media (max-width:900px){
+  .hero .wrap,.two{grid-template-columns:1fr;gap:40px}
+  #corrections .chat{order:2}
+  .hero{padding-top:28px;text-align:center}
+  .hero p.sub{margin-left:auto;margin-right:auto}
+  .cta,.ticks{justify-content:center}
+  .grid3,.prices{grid-template-columns:1fr}
+  .tutors{grid-template-columns:repeat(2,1fr)}
+  .tutor p{min-height:0}
+  .nav nav{display:none}
+  .nav{gap:10px}
+  .langs{margin-left:auto}
+  .nav .btn{display:none}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Lingo<i>via</i></a>
+    <nav>
+      <a href="#comment">Come funziona</a>
+      <a href="#profs">Gli insegnanti</a>
+      <a href="#methode">Il metodo</a>
+      <a href="#prix">Prezzi</a>
+      <a href="#faq">Domande</a>
+    </nav>
+    <div class="langs" id="langs"><a href="/">FR</a><a href="/en">EN</a><a href="/de">DE</a><a href="/es">ES</a><a href="/it" class="on">IT</a><a href="/nl">NL</a></div>
+    <a class="btn small" href="/app?lang=it">Prova gratis</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">🇬🇧 🇪🇸 🇩🇪 🇮🇹 🇳🇱 🇫🇷 Sei lingue</span>
+      <h1>Impara una lingua <em>parlando</em>, non ripetendo a memoria.</h1>
+      <p class="sub">Chiama l'insegnante come faresti con una persona vera. Ti ascolta, ti risponde a voce, ti corregge con dolcezza e ti fa progredire ogni giorno.</p>
+      <div class="cta">
+        <a class="btn" href="/app?lang=it">Fai la prima chiamata gratis</a>
+        <a class="btn ghost" href="#comment">Scopri come funziona</a>
+      </div>
+      <ul class="ticks">
+        <li>Senza carta di credito</li>
+        <li>Niente da scaricare</li>
+        <li>Anche partendo da zero</li>
+      </ul>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <video src="/assets/avatars/sanne/talk1.mp4" poster="/assets/avatars/sanne/base.jpg" autoplay muted loop playsinline></video>
+        <div class="hud"><b>Sanne</b><span>2:14 <i class="live" style="font-style:normal">LIVE</i></span></div>
+        <div class="bubble" id="bubble"><b>Hoe gaat het met je?</b><span>Come stai?</span></div>
+        <div class="ctl">
+          <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></i>
+          <i class="end"><svg viewBox="0 0 24 24"><path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3.5-1.5v-3a12 12 0 0 0-6 0v3L5.500 16.5z"/></svg></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comment" class="band">
+  <div class="wrap center">
+    <span class="kicker">Come funziona</span>
+    <h2>Tre passi, e stai già parlando.</h2>
+    <div class="grid3" style="text-align:left">
+      <div class="card"><div class="num">1</div><h3>Ti presenti</h3><p>Qualche domanda sul tuo obiettivo, sul tuo livello e su quello che ti piace. Due minuti, non di più.</p></div>
+      <div class="card"><div class="num">2</div><h3>Scegli l'insegnante</h3><p>Cinque insegnanti, cinque personalità. Ascolta le loro voci e scegli chi ti mette a tuo agio.</p></div>
+      <div class="card"><div class="num">3</div><h3>Fai la chiamata</h3><p>Una videochiamata di pochi minuti. Tu parli, l'insegnante risponde, e alla fine hai un riepilogo chiaro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="profs">
+  <div class="wrap center">
+    <span class="kicker">Gli insegnanti</span>
+    <h2>Scegli la voce che ti fa venire voglia di parlare.</h2>
+    <p class="lead">Ogni insegnante ha il suo carattere, la sua voce e il suo modo di spiegare. Puoi cambiare quando vuoi.</p>
+    <div class="tutors" id="tutors"></div>
+  </div>
+</section>
+
+<section id="corrections">
+  <div class="wrap two">
+    <div class="chat" aria-hidden="true">
+      <div class="msg her">Wat heb je gisteren gedaan?<br><small style="color:var(--muted)">Cosa hai fatto ieri?</small></div>
+      <div class="msg me">Ik heb gisteren naar de markt gegaan.</div>
+      <div class="fix"><h4>Piccola correzione</h4><s>Ik heb gisteren naar de markt gegaan.</s><b>Ik ben gisteren naar de markt gegaan.</b><span>Con «gaan», il passato si forma con «zijn», non con «hebben».</span></div>
+      <div class="msg her">Leuk! Wat heb je gekocht?<br><small style="color:var(--muted)">Che bello! Cosa hai comprato?</small></div>
+    </div>
+    <div>
+      <span class="kicker">I tuoi errori ti fanno progredire</span>
+      <h2>Ti corregge senza interromperti.</h2>
+      <p class="lead">L'insegnante riprende la tua frase, te la spiega in una riga, e la conversazione continua. Decidi tu quanto vuoi che ti corregga.</p>
+      <div class="tones">
+        <div class="tone"><i>🎯</i><div><b>Solo l'essenziale</b><span>Per parlare senza fermarti.</span></div></div>
+        <div class="tone"><i>🌊</i><div><b>Man mano</b><span>Riformula con delicatezza.</span></div></div>
+        <div class="tone"><i>🔍</i><div><b>Correggi tutto</b><span>Ogni errore, subito.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" class="band">
+  <div class="wrap two">
+    <div>
+      <span class="kicker">Il metodo</span>
+      <h2>A parlare si impara parlando.</h2>
+      <p class="lead">Niente liste da imparare a memoria. Costruisci frasi fin dal primo giorno, sempre con la traduzione.</p>
+      <ul class="feats">
+        <li><div><b>Una conversazione vera</b><span>L'insegnante ti risponde a voce, con naturalezza, senza che tu debba premere alcun pulsante.</span></div></li>
+        <li><div><b>Correzioni gentili</b><span>Riformula la tua frase e ti spiega perché, senza spezzare il ritmo.</span></div></li>
+        <li><div><b>Tutto è tradotto</b><span>Ogni frase compare con la traduzione nella tua lingua.</span></div></li>
+        <li><div><b>Un riepilogo dopo ogni chiamata</b><span>Cosa hai imparato, cosa devi rivedere, e le schede per ripassare.</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="path">
+        <div class="phase"><em>Livello A0</em><div><b>Prime parole</b><span>Salutare, presentarti, usare le formule di cortesia.</span></div></div>
+        <div class="phase"><em>Livello A1</em><div><b>Vita quotidiana</b><span>Ordinare, fare acquisti, spostarti.</span></div></div>
+        <div class="phase"><em>Livello A2</em><div><b>Cavarsela</b><span>Appuntamenti, viaggi, passato e futuro.</span></div></div>
+        <div class="phase"><em>Livello B1</em><div><b>Raccontare e dire la propria opinione</b><span>Collegare le idee, argomentare.</span></div></div>
+        <div class="phase"><em>Livello B2</em><div><b>Parlare con scioltezza</b><span>Sostenere una conversazione vera senza tradurre.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prix">
+  <div class="wrap center">
+    <span class="kicker">Prezzi</span>
+    <h2>Semplice, chiaro, senza sorprese.</h2>
+    <p class="lead">Inizia gratis. Scegli un piano solo se ti piace.</p>
+    <div class="prices">
+      <div class="card price">
+        <h3>Découverte</h3>
+        <div class="amount">0 €</div>
+        <p class="note">Senza carta di credito</p>
+        <ul><li>10 minuti di chiamata in regalo</li><li>I 5 insegnanti</li><li>Il tuo percorso personale</li><li>Riepilogo dopo ogni chiamata</li></ul>
+        <a class="btn ghost" href="/app?lang=it">Inizia</a>
+      </div>
+      <div class="card price best">
+        <span class="tag">Il più scelto</span>
+        <h3>Annuale</h3>
+        <div class="amount">119,99 € <small>all'anno</small></div>
+        <p class="note">Cioè 10 € al mese, due mesi in regalo</p>
+        <ul><li>90 minuti di chiamata al mese</li><li>I 5 insegnanti, dal vivo</li><li>Sei lingue</li><li>Vocabolario e riepiloghi completi</li></ul>
+        <a class="btn" href="/app?lang=it">7 giorni di prova gratuita</a>
+      </div>
+      <div class="card price">
+        <h3>Mensile</h3>
+        <div class="amount">14,99 € <small>al mese</small></div>
+        <p class="note">Senza vincoli</p>
+        <ul><li>90 minuti di chiamata al mese</li><li>I 5 insegnanti, dal vivo</li><li>Sei lingue</li><li>Vocabolario e riepiloghi completi</li></ul>
+        <a class="btn ghost" href="/app?lang=it">7 giorni di prova gratuita</a>
+      </div>
+    </div>
+    <p class="fine">Ti serve di più? Il piano Intensif offre 200 minuti al mese a 24,99 €.</p>
+    <p class="fine">Nessun addebito a sorpresa. Disdici con un clic, quando vuoi, anche durante la prova.</p>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap center">
+    <span class="kicker">Domande frequenti</span>
+    <h2>Forse ti stai chiedendo…</h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>Parto da zero, fa per me?</summary><p>Sì. Il percorso comincia dalle primissime parole e l'insegnante ti aiuta nella tua lingua finché ne hai bisogno.</p></details>
+      <details><summary>Parlo con una persona vera?</summary><p>No. Gli insegnanti sono personaggi animati dall'intelligenza artificiale. Ti rispondono a voce, in tempo reale, e sono disponibili a qualsiasi ora.</p></details>
+      <details><summary>Di cosa ho bisogno?</summary><p>Di un telefono o un computer con microfono e di una connessione a internet. Niente da scaricare, tutto avviene nel browser. Puoi anche aggiungere Lingovia alla schermata Home.</p></details>
+      <details><summary>Quanto tempo al giorno?</summary><p>Bastano da cinque a quindici minuti. L'importante è parlare un po' ogni giorno.</p></details>
+      <details><summary>La mia fotocamera viene usata?</summary><p>Solo se la attivi, e la tua immagine resta sul tuo dispositivo. Non viene mai inviata.</p></details>
+      <details><summary>Quali lingue posso imparare?</summary><p>Inglese, spagnolo, tedesco, italiano, olandese e francese. L'app si mostra nella tua lingua, tra queste sei.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>La tua prima chiamata ti aspetta.</h2>
+      <p>Due minuti per presentarti, e dici le tue prime frasi oggi stesso.</p>
+      <a class="btn" href="/app?lang=it">Chiama l'insegnante gratis</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand" style="font-size:19px;color:var(--ink)">Lingo<i>via</i></span>
+    <span>© <span id="year">2026</span> Lingovia, un servizio di AZ Digital</span>
+    <nav><a href="/mentions-legales">Note legali</a><a href="/confidentialite">Privacy</a><a href="/conditions">Termini</a><a href="/app?lang=it">Apri l'app</a></nav>
+  </div>
+</footer>
+
+<script src="/avatars.js"></script>
+<script src="/i18n-data.js"></script>
+<script>
+(function () {
+  // Texts used below. tools/build-site.py replaces this object in each language version of the page.
+  var T = /*T*/{"lang": "it", "listen": "▶ Ascolta", "pause": "❚❚ Pausa", "said": ["Hoe gaat het met je?", "Ik heet Sanne. En jij?", "Heel goed! Nog een keer?", "Wat wil je drinken?"], "lines": ["Come stai?", "Mi chiamo Sanne. E tu?", "Molto bene! Ancora una volta?", "Cosa vuoi bere?"]}/*T*/;
+  var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
+  // tutor cards come from the same list as the app, so the site never falls out of date
+  var box = document.getElementById('tutors'), player = new Audio(), current = null;
+  (window.AVATARS || []).forEach(function (a) {
+    var el = document.createElement('div'); el.className = 'tutor';
+    el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
+    var btn = el.querySelector('button');
+    btn.addEventListener('click', function () {
+      if (current === btn) { player.pause(); return; }
+      player.src = a.sample; player.play().catch(function () {});
+      if (current) { current.classList.remove('on'); current.textContent = T.listen; }
+      current = btn; btn.classList.add('on'); btn.textContent = T.pause;
+    });
+    box.appendChild(el);
+  });
+  var reset = function () { if (current) { current.classList.remove('on'); current.textContent = T.listen; current = null; } };
+  player.addEventListener('ended', reset); player.addEventListener('pause', reset);
+
+  // the phone shows a few lines of a lesson, one after the other
+  var said = T.said, lines = said.map(function (x, k) { return [x, T.lines[k]]; }), i = 0, b = document.getElementById('bubble');
+  setInterval(function () { i = (i + 1) % lines.length; b.innerHTML = '<b>' + lines[i][0] + '</b><span>' + lines[i][1] + '</span>'; }, 3600);
+
+  var head = document.querySelector('header');
+  addEventListener('scroll', function () { head.classList.toggle('stuck', scrollY > 8); }, { passive: true });
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
