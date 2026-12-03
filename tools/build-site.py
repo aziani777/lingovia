@@ -8,7 +8,6 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / 'index.html').read_text()
 LANGS = ['en', 'de', 'es', 'it', 'nl']
-APPLE = {'en': 'en-gb', 'de': 'de-de', 'es': 'es-es', 'it': 'it-it', 'nl': 'nl-nl'}
 SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Parle · 2:14|©|Lingovia|\d[\d,.: €]*|0 €|[^\w]*)$')
 H1 = re.search(r'<h1>(.*?)</h1>', src, re.S).group(1)
 T0 = json.loads(re.search(r'/\*T\*/(.*?)/\*T\*/', src, re.S).group(1))
@@ -59,7 +58,7 @@ for lang in LANGS:
     page = page.replace('<html lang="fr">', f'<html lang="{lang}">')
     page = page.replace('<a href="/" class="on">FR</a>', '<a href="/">FR</a>').replace(f'<a href="/{lang}">{lang.upper()}</a>', f'<a href="/{lang}" class="on">{lang.upper()}</a>')
     page = page.replace('href="/app"', f'href="/app?lang={lang}"')
-    page = page.replace('google-fr.png', f'google-{lang}.png').replace('/black/fr-fr?', f'/black/{APPLE[lang]}?')
+    page = page.replace('google-fr.png', f'google-{lang}.png')
     # people who already use the app are sent to it from the French page only; the others are plain pages
     (root / f'{lang}.html').write_text(page)
 print('pages:', len(LANGS), '| problems:', bad)
