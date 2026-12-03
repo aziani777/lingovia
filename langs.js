@@ -30,7 +30,7 @@ window.LANGS = {
     names: { fr: 'coréen', en: 'Korean', de: 'Koreanisch', es: 'coreano', it: 'coreano', nl: 'Koreaans' } },
   zh: { code: 'zh', ui: false, flag: '🇨🇳', self: '中文', en: 'Mandarin Chinese (written in simplified characters, with pinyin in brackets after each phrase)', speech: 'zh-CN', hello: '你好',
     names: { fr: 'chinois', en: 'Chinese', de: 'Chinesisch', es: 'chino', it: 'cinese', nl: 'Chinees' } },
-  ar: { code: 'ar', ui: false, flag: '🇸🇦', self: 'العربية', en: 'Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters in brackets after each phrase)', speech: 'ar-SA', hello: 'مرحبا',
+  ar: { code: 'ar', ui: false, flag: '🇦🇪', self: 'العربية', en: 'Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters in brackets after each phrase)', speech: 'ar-SA', hello: 'مرحبا',
     names: { fr: 'arabe', en: 'Arabic', de: 'Arabisch', es: 'árabe', it: 'arabo', nl: 'Arabisch' } },
 };
 // Levels a learner can start from, and work towards.

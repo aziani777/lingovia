@@ -446,6 +446,11 @@ catch { S = structuredClone(DEF); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} if (typeof acct !== 'undefined') acct.queue(); };
 const LANGS = window.LANGS, LEVELS = window.LEVELS;
 // The current course: the language being learned and the learner's own language (names are given in the learner's language).
+// Languages added after the first six bring their own names for every language (i18n/extra-<code>.json).
+// A language can be chosen as the learner's own as soon as the interface exists in it.
+{ const ex = window.I18N_EXTRA || {};
+  for (const l in ex) for (const c in (ex[l].names || {})) if (LANGS[c]) LANGS[c].names[l] = ex[l].names[c];
+  for (const c in LANGS) if ((window.I18N || {})[c] && Object.values(LANGS).every(x => x.names[c])) delete LANGS[c].ui; }
 const C = () => { const t = LANGS[S.target] || LANGS.nl, n = LANGS[S.native] || LANGS.fr;
   return { target: { code: t.code, name: t.names[n.code], en: t.en, voice: [t.speech], flag: t.flag }, native: { code: n.code, name: n.names[n.code], en: n.en, voice: [n.speech], flag: n.flag }, tutor: AV().name }; };
 const AV = () => window.AVATARS.find(a => a.id === S.set.avatar) || window.AVATARS[0];
@@ -697,7 +702,7 @@ const UI = (() => {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
     while ((n = w.nextNode())) { const pe = n.parentElement; if (pe && !pe.closest('script,style,[data-raw]')) text(n); }
   }
-  const all = () => { document.documentElement.lang = S.native || 'fr'; walk(document.body); };
+  const all = () => { const h = document.documentElement; h.lang = S.native === 'br' ? 'pt-BR' : S.native || 'fr'; h.dir = S.native === 'ar' ? 'rtl' : 'ltr'; walk(document.body); };
   new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk); } })
     .observe(document.body, { childList: true, subtree: true, characterData: true });
   return { tr, all, locale: () => (LANGS[S.native] || LANGS.fr).speech };
@@ -1333,6 +1338,10 @@ const GREET = {
 };
 const GREET_T = { fr: 'Bonjour ! Ça me fait plaisir de te revoir. Comment ça va aujourd\'hui ?', en: 'Hi! Good to see you again. How are you today?', de: 'Hallo! Schön, dich wiederzusehen. Wie geht es dir heute?',
   es: '¡Hola! Qué bien verte de nuevo. ¿Cómo estás hoy?', it: 'Ciao! Che bello rivederti. Come stai oggi?', nl: 'Hoi! Leuk je weer te zien. Hoe gaat het met je vandaag?' };
+{ const ex = window.I18N_EXTRA || {}, fill = (t, v) => t.replace(/\{(\w)\}/g, (m, k) => v[k] == null ? '' : v[k]);
+  for (const l in ex) { const g = ex[l].greet; if (!g) continue;
+    if (!GREET[l]) GREET[l] = { first: (h, n, a, m, lang) => fill(m ? g.first_m : g.first_f, { h, n, a, l: lang }), back: (h, a, t) => fill(g.back, { h, a, t }), free: (h, a) => fill(g.free, { h, a }), cut: g.cut };
+    if (!GREET_T[l]) GREET_T[l] = g.again; } }
 function greeting(info, resume) {
   const g = GREET[S.native] || GREET.fr, a = AV(), h = LANGS[S.target].hello, n = S.profile && S.profile.name;
   if (resume) return g.cut;
@@ -1417,7 +1426,7 @@ async function startCall0(resume) {
       tutor_name: av.name, persona: av.persona, learner: learnerText(),
       recap: [memoryText(), resume && L.log.length ? '# Earlier in this call (the line dropped, you are picking up where you left off)\n' + L.log.slice(-8).map(m => `${m.role === 'user' ? 'Learner' : 'You'}: ${m.text}`).join('\n') : ''].filter(Boolean).join('\n\n'),
       ...(L.trial ? { lesson_title: 'Premier appel de découverte', scenario: 'A first call of about two minutes. Get to know the learner in a few words, then teach one or two useful phrases linked to their goal. When about two minutes have passed, wrap up warmly and say you look forward to the next call.' } : {}) },
-    overrides: { tts: { voiceId: tutorVoice() }, agent: { language: S.native } },   // speech recognition follows the learner's own language
+    overrides: { tts: { voiceId: tutorVoice() }, agent: { language: S.native === 'br' ? 'pt' : S.native } },   // speech recognition follows the learner's own language
     clientTools: {
       show_phrase: ({ dutch, french }) => { if (L !== mine || !dutch) return; learn({ target: dutch, native: french || '' });
         add(`${ICON.spk}<div><b>${esc(dutch)}</b><span>${esc(french)}</span></div>`, 'pc').dataset.t = dutch;

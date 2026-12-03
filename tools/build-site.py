@@ -7,8 +7,10 @@ A text is a piece of visible text between two tags, or one of the page's descrip
 import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / 'index.html').read_text()
-LANGS = ['en', 'de', 'es', 'it', 'nl']
-SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Français|English|Deutsch|Español|Italiano|Nederlands|App Store|Google Play|Premium|Ik|heb|ben|gegaan|Parle · 2:14|©|Lingovia|\d[\d,.: €]*|0 €|[^\w]*)$')
+LANGS = ['en', 'de', 'es', 'it', 'nl', 'pt', 'br', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar']
+FILE = {'br': 'pt-br'}   # page name when it differs from the language code
+HTML = {'pt': 'pt-PT', 'br': 'pt-BR', 'zh': 'zh-Hans'}
+SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Français|English|Deutsch|Español|Italiano|Nederlands|Português \(Portugal\)|Português \(Brasil\)|Polski|Русский|日本語|한국어|中文|العربية|App Store|Google Play|Premium|Ik|heb|ben|gegaan|Parle · 2:14|©|Lingovia|\d[\d,.: €]*|0 €|[^\w]*)$')
 H1 = re.search(r'<h1>(.*?)</h1>', src, re.S).group(1)
 T0 = json.loads(re.search(r'/\*T\*/(.*?)/\*T\*/', src, re.S).group(1))
 ATTR = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=")([^"]*)(")')
@@ -55,11 +57,11 @@ for lang in LANGS:
     page = ATTR.sub(lambda m: m.group(1) + tr(m.group(2)).replace('"', '&quot;') + m.group(3), page)
     T = {'lang': lang, 'listen': tr(T0['listen']), 'pause': tr(T0['pause']), 'said': [tr(x) for x in T0['said']], 'lines': [tr(x) for x in T0['lines']]}
     page = re.sub(r'/\*T\*/.*?/\*T\*/', lambda m: '/*T*/' + json.dumps(T, ensure_ascii=False) + '/*T*/', page, flags=re.S)
-    page = page.replace('<html lang="fr">', f'<html lang="{lang}">')
+    page = page.replace('<html lang="fr">', f'<html lang="{HTML.get(lang, lang)}"' + (' dir="rtl">' if lang == 'ar' else '>'))
     page = page.replace('href="/app"', f'href="/app?lang={lang}"').replace('href="/app?login"', f'href="/app?lang={lang}&login"')
     page = page.replace('/assets/shots/fr-', '/assets/shots/en-')
     for a, e in [('mentions-legales', 'legal'), ('confidentialite', 'privacy'), ('conditions', 'terms'), ('assistance', 'support'), ('supprimer-mon-compte', 'delete-account')]: page = page.replace(f'href="/{a}"', f'href="/{e}"')
     # people who already use the app are sent to it from the French page only; the others are plain pages
-    (root / f'{lang}.html').write_text(page)
+    (root / f'{FILE.get(lang, lang)}.html').write_text(page)
 print('pages:', len(LANGS), '| problems:', bad)
 sys.exit(1 if bad else 0)
