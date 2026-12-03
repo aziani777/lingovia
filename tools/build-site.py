@@ -60,7 +60,9 @@ for lang in LANGS:
     page = page.replace('<html lang="fr">', f'<html lang="{HTML.get(lang, lang)}"' + (' dir="rtl">' if lang == 'ar' else '>'))
     page = page.replace('href="/app"', f'href="/app?lang={lang}"').replace('href="/app?login"', f'href="/app?lang={lang}&login"')
     page = page.replace('/assets/shots/fr-', '/assets/shots/en-')
-    for a, e in [('mentions-legales', 'legal'), ('confidentialite', 'privacy'), ('conditions', 'terms'), ('assistance', 'support'), ('supprimer-mon-compte', 'delete-account')]: page = page.replace(f'href="/{a}"', f'href="/{e}"')
+    # legal and help pages: English keeps the plain names, the other languages have their own translated pages
+    sfx = '' if lang == 'en' else '-' + FILE.get(lang, lang)
+    for a, e in [('mentions-legales', 'legal'), ('confidentialite', 'privacy'), ('conditions', 'terms'), ('assistance', 'support'), ('supprimer-mon-compte', 'delete-account')]: page = page.replace(f'href="/{a}"', f'href="/{e}{sfx}"')
     # people who already use the app are sent to it from the French page only; the others are plain pages
     (root / f'{FILE.get(lang, lang)}.html').write_text(page)
 print('pages:', len(LANGS), '| problems:', bad)

@@ -6,7 +6,8 @@ root = pathlib.Path(__file__).resolve().parent.parent; code = sys.argv[1]; bad =
 def load(n):
     try: return json.loads((root / 'i18n' / n).read_text())
     except Exception as e: print('cannot read', n, e); return None
-app, site, extra = load(f'{code}.json'), load(f'site-{code}.json'), load(f'extra-{code}.json')
+app, site = load(f'{code}.json'), load(f'site-{code}.json')
+extra = {} if code in ('en', 'de', 'es', 'it', 'nl') else load(f'extra-{code}.json')   # the first languages keep their greetings in the app
 if app is not None:
     for k in load('fr.json'):
         v = app.get(k)
@@ -17,7 +18,7 @@ if site is not None:
         v = site.get(k)
         if not v or not isinstance(v, str): print('site: missing', k[:60]); bad += 1
     if '<em>' not in site.get('H1', ''): print('site: H1 needs <em>…</em>'); bad += 1
-if extra is not None:
+if extra:
     g = extra.get('greet', {})
     for k, need in {'first_m': '{h}{n}{a}{l}', 'first_f': '{h}{n}{a}{l}', 'back': '{h}{a}{t}', 'free': '{h}{a}', 'cut': '', 'again': ''}.items():
         v = g.get(k, '')
