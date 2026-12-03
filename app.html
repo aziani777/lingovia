@@ -260,8 +260,12 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .obhead{display:block;width:min(100%,340px);aspect-ratio:16/9;object-fit:cover;border-radius:24px;margin:0 auto 12px;background:#fbeedd}
 .opt small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:1px}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
-.obin{width:100%;max-width:380px;height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:var(--ink);outline:none;margin-bottom:18px;text-align:center}
+.obin{flex:none;width:100%;max-width:380px;height:60px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:var(--ink);outline:none;margin-bottom:18px;text-align:center}
 .obin:focus{border-color:var(--accent)}
+.mylangs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.mylangs button{font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mylangs button.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mylangs #addLang{border-style:dashed;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:400px}
 .wchip{padding:10px 15px;border-radius:99px;background:var(--card);font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(60,40,10,.05)}
 .wchip.sel{background:var(--ok);color:#fff}
@@ -276,7 +280,8 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .faces img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);margin-left:-14px;background:#e7ddcb}
 .faces img:first-child{margin-left:0}
 .tcardb{width:100%;max-width:340px;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);position:relative;flex:none}
-.tcardb img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 8%;display:block;background:#e7ddcb}
+.tcardb img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#e7ddcb}
+@media (max-height:700px){.tcardb img{aspect-ratio:5/4;object-position:center 30%}}
 .tcardb .inf{padding:14px 16px 16px}
 .tcardb h3{font-size:22px}
 .tcardb p{margin:4px 0 10px;color:var(--muted);font-size:14px}
@@ -440,6 +445,7 @@ const ICON = {
 /* ---------- state ---------- */
 const KEY = 'lingovia.v1';
 const DEF = { native: 'fr', target: 'nl', plans: {}, streak: 0, last: '', cards: [], set: { rate: 0.85, showTr: true, three: true, avatar: 'sanne', subs: 1, audioOnly: false } };
+const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch { return true; } })();   // nothing saved yet: first launch
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); S.set = Object.assign({}, DEF.set, S.set); }
 catch { S = structuredClone(DEF); }
@@ -598,6 +604,8 @@ function gate(kind, why) {
       <form id="themeForm"><input name="topic" maxlength="120" placeholder="Par exemple : louer un appartement" autocomplete="off" required>
       ${sug.length ? `<div class="chips" style="margin-top:12px;justify-content:flex-start">${sug.map(x => `<button type="button" class="wchip" data-topic="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
       <div class="err" id="authErr"></div><button class="btn block">Ajouter à mon programme</button></form>`;
+  } else if (kind === 'native') {
+    b.innerHTML = `<h2>Langue de l'appli</h2><p>Ton prof t'expliquera dans cette langue.</p><div class="mylangs" style="margin-top:14px">${Object.values(LANGS).filter(l => l.ui !== false).map(l => `<button data-native="${l.code}" class="${l.code === S.native ? 'sel' : ''}">${l.flag} ${esc(l.self)}</button>`).join('')}</div>`;
   } else if (kind === 'course') {
     b.innerHTML = `<h2>Ajuster mon programme</h2><p>Change de niveau si c'est trop facile ou trop difficile. Tes progrès restent enregistrés.</p>
       <div class="mins" style="margin-top:14px">${LEVELS.map((l, k) => `<button data-level="${k}" class="${k === levelIdx() ? 'sel' : ''}">${l}</button>`).join('')}</div>
@@ -633,6 +641,9 @@ $('#gate').addEventListener('click', async e => {
   const lv = e.target.closest('[data-level]'); if (lv) { $('#gateBody').querySelectorAll('[data-level]').forEach(x => x.classList.toggle('sel', x === lv)); return; }
   if (e.target.closest('#newPlan')) { const k = +($('#gateBody .sel[data-level]') || {}).dataset.level; $('#gate').hidden = true; levelUp(isNaN(k) ? levelIdx() : k); return show('home'); }
   if (e.target.closest('#changeLang')) { $('#gate').hidden = true; return startOnb(true); }
+  { const nv = e.target.closest('[data-native]'); if (nv) { const to = nv.dataset.native; $('#gate').hidden = true; if (to === S.native) return;
+      if (to === S.target) { const other = Object.keys(S.plans || {}).find(k => k !== to && LANGS[k]); S.target = other || (to === 'en' ? 'fr' : 'en'); }
+      S.native = to; save(); UI.all(); renderHome(); renderSettings(); return; } }
   const pl = e.target.closest('[data-plan]');
   if (pl && !pl.disabled) { pl.disabled = true;
     try { const r = await acct.api('?do=checkout', { method: 'POST', body: { plan: pl.dataset.plan } }); const j = await r.json(); if (j.url) return location.assign(j.url); throw new Error(j.error); }
@@ -809,18 +820,19 @@ const player = new Audio(), clips = new Map();
 // a few silent samples, played inside a tap so iOS lets later audio through
 const SILENCE = URL.createObjectURL(new Blob([Uint8Array.from(atob('UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQQAAAAAAAAA'), c => c.charCodeAt(0))], { type: 'audio/wav' }));
 let actx = null, analyser = null, abuf = null;
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios');
 function unlockAudio() {
   try { player.src = SILENCE; player.play().catch(() => {}); } catch {}
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC && !actx) { actx = new AC(); analyser = actx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.35; abuf = new Uint8Array(analyser.fftSize);
+    if (AC && !actx && !IOS) { actx = new AC(); analyser = actx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.35; abuf = new Uint8Array(analyser.fftSize);
       actx.createMediaElementSource(player).connect(analyser); analyser.connect(actx.destination); face.attach(analyser); }
     if (actx && actx.state !== 'running') actx.resume().catch(() => {});
   } catch {}
   if (synth) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch {} }
 }
-async function clip(text, speed) {
-  const voice = tutorVoice(), k = voice + '|' + speed + '|' + text;
+async function clip(text, speed, v) {
+  const voice = v || tutorVoice(), k = voice + '|' + speed + '|' + text;
   if (clips.has(k)) return clips.get(k);
   if (elOK === false) return null;
   try {
@@ -859,9 +871,9 @@ async function speak(items, slow) {
   if (analyser) face.attach(analyser);
   for (const it of items) {
     const speed = it.lang === 'target' ? (slow ? 0.75 : Math.min(1.2, Math.max(0.7, S.set.rate + 0.1))) : 1;
-    const url = await clip(it.text, speed);
+    const url = await clip(it.text, speed, it.voice);
     if (run !== speakRun) return;
-    setTalking(true); face.fake = !url;
+    setTalking(true); face.fake = !url || !analyser;
     await (url ? playClip(url) : synthSay(it, slow));
     face.fake = false;
     if (run !== speakRun) return;
@@ -1286,7 +1298,7 @@ const simli = {
   // Opens the Simli session. Called while the call is still connecting, so the live face is ready for the first sentence.
   async prepare(mine) {
     const id = new URLSearchParams(location.search).get('simli') || AV().simli;
-    if (!id || S.set.audioOnly || this.cl) return false;
+    if (!id || S.set.audioOnly || this.cl || (IOS && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face garbles the voice: the tutor's own clips are used
     try {
       const [ok, r] = await Promise.all([this.load(), fetch('/api/simli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faceId: id }) })]);
       if (!ok || !r.ok) { const why = ok ? ((await r.json().catch(() => ({}))).error || r.status) : 'script'; console.warn('simli unavailable', why); toast('Visage en direct indisponible : ' + String(why).slice(0, 80)); return false; }
@@ -1804,7 +1816,9 @@ function renderSettings() {
     <div class="set"><div><b>Mon prof</b><span>${esc(AV().name)}. Touche un visage pour changer.</span>
       <div class="pick" id="pickTutor">${window.AVATARS.map(a => `<button data-av="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div></div></div>
     <div class="set"><div><b>Mon profil</b><span>${S.profile && S.profile.done === true ? `${esc(S.profile.name)} · ${LEVELS[levelIdx()]} · ${S.profile.minutes || 10} min par jour` : 'Questionnaire pas encore rempli.'}</span></div><button class="btn ghost" id="editProfile">Modifier</button></div>
-    <div class="set"><div><b>Ma langue</b><span>${c.target.flag} ${esc(c.target.name)} · niveau ${esc((PLAN() || {}).level || LEVELS[levelIdx()])}</span></div><button class="btn ghost" id="editCourse">Ajuster</button></div>
+    <div class="set"><div><b>Langue de l'appli</b><span>${c.native.flag} ${esc(LANGS[S.native].self)}</span></div><button class="btn ghost" id="editNative">Changer</button></div>
+    <div class="set"><div><b>Mes langues</b><span>${c.target.flag} ${esc(c.target.name)} · niveau ${esc((PLAN() || {}).level || LEVELS[levelIdx()])}</span></div><button class="btn ghost" id="editCourse">Ajuster</button></div>
+    <div class="mylangs">${Object.keys(S.plans || {}).filter(k => LANGS[k] && k !== S.native).map(k => `<button data-course="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native])} · ${esc(S.plans[k].level || '')}</button>`).join('')}<button id="addLang">+ Apprendre une autre langue</button></div>
     <div class="set"><div><b>Vitesse de la voix</b><span>Ralentis au début, accélère ensuite.</span></div><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${s.rate}"></div>
     <div class="set"><div><b>Afficher les traductions</b><span>Désactive pour deviner avant de toucher la phrase.</span></div><button class="sw ${s.showTr ? 'on' : ''}" data-k="showTr" aria-label="Traductions"></button></div>
     <div class="set"><div><b>Cadrage en direct</b><span>Vers la gauche, on voit le prof de plus loin. S'applique au prochain appel.</span></div><input type="range" id="liveZoom" min="0.5" max="1.2" step="0.05" value="${s.liveZoom || 0.7}"></div>
@@ -1819,7 +1833,7 @@ $('#settingsBody').addEventListener('click', e => {
   const sw = e.target.closest('.sw');
   if (sw) { S.set[sw.dataset.k] = !S.set[sw.dataset.k]; save(); return renderSettings(); }
   if (e.target.closest('#testVoice')) unlockAudio();
-  if (e.target.closest('#testVoice')) return speak([{ lang: 'target', text: LANGS[S.target].hello + '!' }, { lang: 'native', text: LANGS[S.native].hello + ' !' }]);
+  if (e.target.closest('#testVoice')) return speak([{ lang: 'target', text: GREET_T[S.target] || LANGS[S.target].hello }, { lang: 'native', text: (GREET[S.native] || GREET.fr).free(LANGS[S.native].hello, AV().name) }]);
   const pk = e.target.closest('[data-av]'); if (pk) { S.set.avatar = pk.dataset.av; save(); unlockAudio(); player.src = AV().sample; player.play().catch(() => {}); return renderSettings(); }
   if (e.target.closest('#accLogin')) return gate('login');
   if (e.target.closest('#accPlans')) return gate('plans');
@@ -1831,6 +1845,9 @@ $('#settingsBody').addEventListener('click', e => {
   if (e.target.closest('#accOut')) { acct.push(); acct.out(); toast('Déconnecté'); return renderSettings(); }
   if (e.target.closest('#accPortal')) return acct.api('?do=portal', { method: 'POST' }).then(r => r.json()).then(j => j.url ? location.assign(j.url) : toast('Indisponible pour le moment')).catch(() => toast('Indisponible pour le moment'));
   if (e.target.closest('#editCourse')) return gate('course');
+  if (e.target.closest('#editNative')) return gate('native');
+  if (e.target.closest('#addLang')) return startOnb(true);
+  { const cs = e.target.closest('[data-course]'); if (cs && cs.dataset.course !== S.target) { S.target = cs.dataset.course; save(); renderHome(); renderSettings(); return toast('Langue changée'); } }
   if (e.target.closest('#editProfile')) return startOnb(true);
   if (e.target.closest('#reset') && confirm(UI.tr('Effacer toute ta progression ?'))) { S = structuredClone(DEF); save(); R = null; UI.all(); startOnb(); toast('Progression effacée'); }
 });
@@ -1938,7 +1955,9 @@ $('#onb').addEventListener('click', e => {
   if (!ob) return;
   const p = S.profile, o = OB(), step = STEPS[ob.i];
   const pl = e.target.closest('[data-play]');
-  if (pl) { e.stopPropagation(); const a = window.AVATARS.find(x => x.id === pl.dataset.play); unlockAudio(); stopSpeaking(); player.src = a.sample; return void player.play().catch(() => {}); }
+  if (pl) { e.stopPropagation(); const a = window.AVATARS.find(x => x.id === pl.dataset.play); unlockAudio();
+    const g = GREET[S.native] || GREET.fr, v = (S.target === 'nl' && p && p.variant === 'be' && a.voiceBE) || (a.voices && a.voices[S.target]) || a.voice;
+    return void speak([{ lang: 'native', voice: v, text: g.first(LANGS[S.target].hello, '', a.name, a.gender === 'M', C().target.name) }]); }
   const pk = e.target.closest('[data-pick]'); if (pk) { S.set.avatar = pk.dataset.pick; save(); return renderOnb(); }
   const it = e.target.closest('[data-int]'); if (it) { const a = new Set(p.interests || []); a.has(it.dataset.int) ? a.delete(it.dataset.int) : a.add(it.dataset.int); p.interests = [...a]; save(); return renderOnb(); }
   const mn = e.target.closest('[data-min]'); if (mn) { p.minutes = +mn.dataset.min; save(); return renderOnb(); }
@@ -1972,6 +1991,13 @@ if (!LANGS[S.native] || LANGS[S.native].ui === false) S.native = 'fr'; if (!LANG
 S.plans = S.plans || {}; delete S.done; delete S.start; delete S.pair;
 // arriving from the site in another language: the questionnaire opens in that language
 { const ql = new URLSearchParams(location.search).get('lang'); if (ql && LANGS[ql] && LANGS[ql].ui !== false && !(S.profile && S.profile.done)) { S.native = ql; if (S.target === ql) S.target = ql === 'nl' ? 'fr' : 'nl'; S.fromSite = true; save(); } }
+// First launch with no language asked for: the phone's language when the interface exists in it, English otherwise
+// (the iPhone and Android apps always start in English, as their store pages do).
+if (FRESH && !new URLSearchParams(location.search).get('lang')) {
+  const nav = (navigator.language || 'en').toLowerCase(), guess = nav === 'pt-br' ? 'br' : nav.slice(0, 2);
+  S.native = !NATIVE && LANGS[guess] && LANGS[guess].ui !== false ? guess : 'en';
+  if (S.target === S.native) S.target = S.native === 'fr' ? 'en' : 'fr';
+}
 UI.all();
 if (!S.profile || !S.profile.done) startOnb(); else renderHome();
 // arriving from the site's "Se connecter" link

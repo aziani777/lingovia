@@ -61,7 +61,7 @@ for lang in LANGS:
     T = {'lang': lang, 'listen': tr(T0['listen']), 'pause': tr(T0['pause']), 'said': [tr(x) for x in T0['said']], 'lines': [tr(x) for x in T0['lines']]}
     page = re.sub(r'/\*T\*/.*?/\*T\*/', lambda m: '/*T*/' + json.dumps(T, ensure_ascii=False) + '/*T*/', page, flags=re.S)
     page = page.replace('<html lang="fr">', f'<html lang="{HTML.get(lang, lang)}"' + (' dir="rtl">' if lang == 'ar' else '>'))
-    page = page.replace('href="/app"', f'href="/app?lang={lang}"').replace('href="/app?login"', f'href="/app?lang={lang}&login"')
+    page = page.replace('href="/app?lang=fr', f'href="/app?lang={lang}')
     page = page.replace('/assets/shots/fr-', '/assets/shots/en-')
     # legal and help pages: English keeps the plain names, the other languages have their own translated pages
     sfx = '' if lang == 'en' else '-' + FILE.get(lang, lang)
