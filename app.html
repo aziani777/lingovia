@@ -545,7 +545,7 @@ const acct = {
   left() { return this.info ? Math.floor(this.info.leftSeconds / 60) : null },
 };
 acct.load();
-const PLAN_NAMES = { free: 'Découverte', annuel: 'Annuel', mensuel: 'Mensuel', intensif: 'Intensif', essentiel: 'Essentiel' };
+const PLAN_NAMES = { free: 'Découverte', annuel: 'Annuel', mensuel: 'Mensuel', intensif: 'Intensif', intensif_an: 'Intensif annuel', essentiel: 'Essentiel' };
 const AUTH_ERR = { same_password: 'Choisis un mot de passe différent de l\'ancien.', invalid_credentials: 'Email ou mot de passe incorrect.', user_already_exists: 'Un compte existe déjà avec cet email. Connecte-toi.', weak_password: 'Mot de passe trop court : 6 caractères au minimum.',
   email_address_invalid: 'Cette adresse email ne semble pas valide.', over_email_send_rate_limit: 'Trop de tentatives. Réessaie dans quelques minutes.', confirm: 'Compte créé. Ouvre le mail de confirmation, puis connecte-toi.' };
 
@@ -613,6 +613,7 @@ function gate(kind, why) {
       <div class="plan best"><em>119,99 € / an</em><b>Annuel</b><span>90 minutes d'appel par mois. Soit 10 € par mois, deux mois offerts.</span><button class="btn block" data-plan="annuel" ${dis}>${go}</button></div>
       <div class="plan"><em>14,99 € / mois</em><b>Mensuel</b><span>90 minutes d'appel par mois, sans engagement.</span><button class="btn block ghost" data-plan="mensuel" ${dis}>${go}</button></div>
       <div class="plan"><em>24,99 € / mois</em><b>Intensif</b><span>200 minutes d'appel par mois, soit environ 7 minutes par jour.</span><button class="btn block ghost" data-plan="intensif" ${dis}>${go}</button></div>
+      <div class="plan"><em>239,99 € / an</em><b>Intensif annuel</b><span>200 minutes d'appel par mois. Soit 20 € par mois.</span><button class="btn block ghost" data-plan="intensif_an" ${dis}>${go}</button></div>
       <div class="err" id="authErr"></div>`;
   }
 }
@@ -1962,6 +1963,8 @@ S.plans = S.plans || {}; delete S.done; delete S.start; delete S.pair;
 { const ql = new URLSearchParams(location.search).get('lang'); if (ql && LANGS[ql] && !(S.profile && S.profile.done)) { S.native = ql; if (S.target === ql) S.target = ql === 'nl' ? 'fr' : 'nl'; S.fromSite = true; save(); } }
 UI.all();
 if (!S.profile || !S.profile.done) startOnb(); else renderHome();
+// arriving from the site's "Se connecter" link
+if (new URLSearchParams(location.search).has('login') && acct.on && !acct.s) gate('login');
 // arriving from the "forgot password" email: the link carries a short session, used to set the new password
 { const h = new URLSearchParams(location.hash.slice(1));
   if (acct.on && h.get('type') === 'recovery' && h.get('access_token')) { acct.keep({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600 }); history.replaceState(null, '', '/app'); gate('newpass'); }

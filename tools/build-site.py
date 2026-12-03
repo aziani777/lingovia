@@ -8,7 +8,7 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / 'index.html').read_text()
 LANGS = ['en', 'de', 'es', 'it', 'nl']
-SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Parle · 2:14|©|Lingovia|\d[\d,.: €]*|0 €|[^\w]*)$')
+SKIP = re.compile(r'^(Lingo|via|Sanne|FR|EN|DE|ES|IT|NL|LIVE|Français|English|Deutsch|Español|Italiano|Nederlands|App Store|Google Play|Premium|Ik|heb|ben|gegaan|Parle · 2:14|©|Lingovia|\d[\d,.: €]*|0 €|[^\w]*)$')
 H1 = re.search(r'<h1>(.*?)</h1>', src, re.S).group(1)
 T0 = json.loads(re.search(r'/\*T\*/(.*?)/\*T\*/', src, re.S).group(1))
 ATTR = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=")([^"]*)(")')
@@ -56,10 +56,9 @@ for lang in LANGS:
     T = {'lang': lang, 'listen': tr(T0['listen']), 'pause': tr(T0['pause']), 'said': [tr(x) for x in T0['said']], 'lines': [tr(x) for x in T0['lines']]}
     page = re.sub(r'/\*T\*/.*?/\*T\*/', lambda m: '/*T*/' + json.dumps(T, ensure_ascii=False) + '/*T*/', page, flags=re.S)
     page = page.replace('<html lang="fr">', f'<html lang="{lang}">')
-    page = page.replace('<a href="/" class="on">FR</a>', '<a href="/">FR</a>').replace(f'<a href="/{lang}">{lang.upper()}</a>', f'<a href="/{lang}" class="on">{lang.upper()}</a>')
-    page = page.replace('href="/app"', f'href="/app?lang={lang}"')
-    page = page.replace('google-fr.png', f'google-{lang}.png')
-    for a, e in [('mentions-legales', 'legal'), ('confidentialite', 'privacy'), ('conditions', 'terms')]: page = page.replace(f'href="/{a}"', f'href="/{e}"')
+    page = page.replace('href="/app"', f'href="/app?lang={lang}"').replace('href="/app?login"', f'href="/app?lang={lang}&login"')
+    page = page.replace('/assets/shots/fr-', '/assets/shots/en-')
+    for a, e in [('mentions-legales', 'legal'), ('confidentialite', 'privacy'), ('conditions', 'terms'), ('assistance', 'support'), ('supprimer-mon-compte', 'delete-account')]: page = page.replace(f'href="/{a}"', f'href="/{e}"')
     # people who already use the app are sent to it from the French page only; the others are plain pages
     (root / f'{lang}.html').write_text(page)
 print('pages:', len(LANGS), '| problems:', bad)

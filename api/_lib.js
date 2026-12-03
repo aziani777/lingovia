@@ -12,6 +12,7 @@ export const PLANS = {
   annuel: { minutes: 90, lookup: 'lingovia_annuel', name: 'Lingovia Annuel', cents: 11999, interval: 'year' },
   mensuel: { minutes: 90, lookup: 'lingovia_mensuel', name: 'Lingovia Mensuel', cents: 1499, interval: 'month' },
   intensif: { minutes: 200, lookup: 'lingovia_intensif', name: 'Lingovia Intensif', cents: 2499, interval: 'month' },
+  intensif_an: { minutes: 200, lookup: 'lingovia_intensif_annuel', name: 'Lingovia Intensif Annuel', cents: 23999, interval: 'year' },
   essentiel: { minutes: 90, lookup: 'lingovia_essentiel', name: 'Lingovia Essentiel', cents: 1299, interval: 'month' },   // earlier offer, kept for anyone who took it
 };
 // New subscribers start with a free trial: a few days, and a share of the minutes.
