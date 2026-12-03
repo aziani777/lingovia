@@ -1,6 +1,7 @@
 // Builds a learner's study plan.
 //   { do: 'outline', ... }  -> the themes of the plan and the title of each lesson (a few seconds)
 //   { do: 'lesson', ... }   -> one lesson in full: situation to play and key phrases, written when the learner opens it
+//   { do: 'theme', topic }  -> one extra theme with its lessons, on a subject the learner asked for
 // Titles and explanations are written in the learner's own language, phrases in the language they learn.
 import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
@@ -13,6 +14,7 @@ const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 const Outline = z.object({ themes: z.array(z.object({ emoji: z.string(), title: z.string(), lessons: z.array(z.object({ title: z.string(), focus: z.string() })) })) });
+const Theme = z.object({ emoji: z.string(), title: z.string(), lessons: z.array(z.object({ title: z.string(), focus: z.string() })) });
 const Lesson = z.object({ scenario: z.string(), intro: z.string(), phrases: z.array(z.object({ target: z.string(), native: z.string() })) });
 
 export default async function handler(req, res) {
@@ -38,6 +40,18 @@ Fields:
 - phrases: exactly 4 useful ${target} phrases for this lesson, suited to level ${level}, each with its natural ${native} meaning. Short for A0 and A1, fuller sentences from A2.`,
         `Theme: ${clip(b.theme, 100)}\nLesson: ${clip(b.title, 120)}\nFocus: ${clip(b.focus, 200)}`, Lesson, 1200);
       out.phrases = out.phrases.slice(0, 5);
+      return res.status(200).json(out);
+    }
+    if (b.do === 'theme') {
+      const out = await ask(`You add one theme to a learner's study plan in a language learning app where the learner talks with a tutor on a call.
+${who}
+The learner asks for a theme on a subject of their choice. Write that theme, feasible at level ${level}, with exactly 4 lessons that build on each other. Fields:
+- emoji: one emoji for the theme.
+- title: the theme, in ${native}, 2 to 4 words.
+- lessons[].title: in ${native}, 3 to 6 words, concrete.
+- lessons[].focus: in ${native}, one short phrase on what is practised.
+If the subject is not something to practise in conversation, choose the closest everyday situation.`, `Subject asked for: ${clip(b.topic, 160) || 'everyday conversation'}`, Theme, 900);
+      out.lessons = out.lessons.slice(0, 5);
       return res.status(200).json(out);
     }
     const out = await ask(`You design a personal study plan for a language learning app where the learner talks with a tutor on a call.

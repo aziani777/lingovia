@@ -66,6 +66,11 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .day.lock{opacity:.5}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tile{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 8px;text-align:center}
+.card.wod{position:relative;margin-top:14px;background:var(--teal);color:#fff;padding:16px 56px 16px 16px}.wod small{display:block;opacity:.8;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.wod b{display:block;font-size:19px;margin:4px 0 2px}.wod span{opacity:.9}
+.wod .play{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#fff}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.vrow:first-child{border-top:0}.vrow>div{flex:1;min-width:0}.vrow b{display:block;font-size:15px}.vrow span{color:var(--muted);font-size:13.5px}
+.vrow i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line)}.vrow i.lv1{background:#f5b98f}.vrow i.lv2{background:var(--accent)}.vrow i.lv3{background:var(--ok)}
+.vrow .play,.wod .play{flex:none;width:34px;height:34px;display:grid;place-items:center;color:var(--teal)}.vrow .play svg,.wod .play svg{width:19px;height:19px}.vrow .del{flex:none;color:var(--muted);font-size:13px;padding:6px}
 .tile b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--teal)}.tile span{font-size:12px;color:var(--muted);font-weight:600}
 .les{display:grid;gap:8px;margin-top:10px}
 .lrow{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line)}
@@ -73,6 +78,10 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .lrow b{display:block;font-size:15px}.lrow small{display:block;color:var(--muted);font-size:13px}
 .lrow.done i{background:var(--teal-soft);color:var(--teal);border-color:transparent}
 .lrow.cur{border-color:var(--accent);background:var(--accent-soft)}.lrow.cur i{background:var(--accent);color:#fff;border-color:var(--accent)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.modes button{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 8px;text-align:center}
+.modes img{display:block;width:46px;height:46px;margin:0 auto 6px}.modes b{display:block;font-size:14px;line-height:1.15}.modes small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.2}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.roles button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:600;font-size:14px}.roles img{width:34px;height:34px;flex:none}
 .free{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--teal);color:#fff;box-shadow:var(--shadow)}
 .free .em{font-size:26px}.free b{display:block;font-size:16px}.free small{display:block;opacity:.85;font-size:13px}.free .go{margin-left:auto;font-size:26px;opacity:.8}
 
@@ -208,7 +217,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .rowsw{display:flex;align-items:center;gap:12px;padding:12px 0 2px;border-top:1px solid var(--line);margin-top:6px}
 .rowsw div{flex:1}.rowsw b{display:block;font-size:15px}.rowsw span{font-size:13px;color:var(--muted)}
 .msg.her.tap{cursor:pointer}
-.msg .rep{float:right;margin:-2px 0 0 10px;color:var(--teal)}.msg .rep svg{width:16px;height:16px}
+.msg .rep{float:right;margin:-2px 0 0 10px;color:var(--teal);font-size:17px;line-height:1;font-weight:700}.msg .rep svg{width:16px;height:16px}
 .msg.her .tr{font-size:14px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .msg.her .hint{font-size:11px;color:var(--muted);margin-top:4px;opacity:.8}
 .pc{align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--teal-soft);border-radius:14px;padding:9px 12px;max-width:88%;animation:in .25s ease;text-align:left}
@@ -295,6 +304,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 #gateX{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--card);font-size:15px;color:var(--muted)}
 #gateBody h2{font-size:24px;margin-right:36px}
 #gateBody p{color:var(--muted);margin:8px 0 0}
+#gateBody .roles+form{margin-top:4px}
 #gateBody input{display:block;width:100%;margin-top:12px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:inherit;color:var(--ink)}
 #gateBody .err{color:#b42318;font-size:14px;min-height:20px;margin-top:8px}
 #gateBody .lnk{display:block;width:100%;text-align:center;margin-top:14px;color:var(--teal);font-weight:700}
@@ -330,7 +340,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 
   <!-- REVIEW -->
   <section class="view" id="review">
-    <div class="top"><div class="brand">Réviser</div><span class="pair" id="dueTag"></span></div>
+    <div class="top"><div class="brand">Vocabulaire</div><span class="pair" id="dueTag"></span></div>
     <div class="scroll" id="reviewBody"></div>
   </section>
 
@@ -396,7 +406,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 
   <nav class="tabs" id="tabs">
     <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13M4 19a2 2 0 0 0 2 2h14M9 8h6M9 12h6"/></svg>Parcours</button>
-    <button data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Réviser</button>
+    <button data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Vocabulaire</button>
     <button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Progrès</button>
     <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
   </nav>
@@ -536,6 +546,26 @@ const PLAN_NAMES = { free: 'Découverte', essentiel: 'Essentiel', intensif: 'Int
 const AUTH_ERR = { same_password: 'Choisis un mot de passe différent de l\'ancien.', invalid_credentials: 'Email ou mot de passe incorrect.', user_already_exists: 'Un compte existe déjà avec cet email. Connecte-toi.', weak_password: 'Mot de passe trop court : 6 caractères au minimum.',
   email_address_invalid: 'Cette adresse email ne semble pas valide.', over_email_send_rate_limit: 'Trop de tentatives. Réessaie dans quelques minutes.', confirm: 'Compte créé. Ouvre le mail de confirmation, puis connecte-toi.' };
 
+// Situations offered for a role play (the picture, then the title). The learner can also describe their own.
+const ROLES = [['hotel', 'À l\'hôtel'], ['restaurant', 'Au restaurant'], ['doctor', 'Chez le médecin'], ['interview', 'Entretien d\'embauche'], ['shops', 'Faire les courses'],
+  ['transport', 'Prendre le train'], ['directions', 'Demander son chemin'], ['friends', 'Soirée entre amis'], ['messages', 'Au téléphone'], ['housing', 'Louer un logement']];
+// A role play is a one-off lesson outside the plan: its situation and phrases are written on the spot.
+async function startRole(title) {
+  title = String(title || '').trim(); if (!title) return;
+  $('#gate').hidden = true; toast('Préparation de la leçon…');
+  let d = {};
+  try { const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'lesson', theme: 'Role play', title, focus: 'Role play chosen by the learner' }) }); if (r.ok) d = await r.json(); } catch {}
+  openLesson({ free: true, role: true, n: 0, title, focus: title, intro: d.intro || '', phrases: d.phrases || [], level: (PLAN() || {}).level || LEVELS[levelIdx()],
+    scenario: d.scenario || `Role play asked for by the learner: "${title}". Take the other role and play the scene with them.` });
+}
+// Adds a theme the learner asked for to their plan, right after the one they are on.
+async function addTheme(topic) {
+  const pl = PLAN(); if (!pl) return;
+  const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'theme', topic }) });
+  if (!r.ok) throw new Error('theme');
+  const d = await r.json(), nx = nextLesson(), at = nx ? nx.ti + (pl.themes[nx.ti].lessons.some(l => l.done) ? 1 : 0) : pl.themes.length;
+  pl.themes.splice(at, 0, { emoji: d.emoji, title: d.title, own: true, lessons: d.lessons.map(l => ({ title: l.title, focus: l.focus })) }); save();
+}
 // The sheet that asks to sign in, or to pick an offer when the minutes are used up.
 function gate(kind, why) {
   const g = $('#gate'), b = $('#gateBody'); g.hidden = false;
@@ -548,6 +578,16 @@ function gate(kind, why) {
       <div class="err" id="authErr"></div><button class="btn block">${isNew ? 'Créer mon compte' : 'Me connecter'}</button></form>${isNew ? '<p style="font-size:13px;text-align:center;margin-top:10px">En créant un compte, tu acceptes nos <a href="/conditions" target="_blank" style="color:var(--teal)">conditions</a> et notre <a href="/confidentialite" target="_blank" style="color:var(--teal)">politique de confidentialité</a>.</p>' : ''}
       <button class="lnk" data-gate="${isNew ? 'login' : 'auth'}">${isNew ? 'J\'ai déjà un compte' : 'Créer un compte'}</button>
       ${isNew ? '' : '<button class="lnk" data-gate="forgot" style="color:var(--muted);font-weight:600">Mot de passe oublié ?</button>'}`;
+  } else if (kind === 'role') {
+    b.innerHTML = `<h2>Jeu de rôle</h2><p>Choisis une situation, ton prof joue le rôle en face de toi.</p>
+      <div class="roles">${ROLES.map(r => `<button data-role="${esc(r[1])}"><img src="/assets/icons/${r[0]}.webp" alt="">${esc(r[1])}</button>`).join('')}</div>
+      <form id="roleForm"><input name="topic" maxlength="120" placeholder="Ou décris ta situation" autocomplete="off"><div class="err" id="authErr"></div><button class="btn block">Commencer</button></form>`;
+  } else if (kind === 'theme') {
+    const sug = OB().interests.filter(x => ((S.profile || {}).interests || []).includes(x[0])).map(x => x[2]).slice(0, 6);
+    b.innerHTML = `<h2>Nouveau thème</h2><p>Dis-nous de quoi tu veux parler. On ajoute un thème de quatre leçons à ton programme.</p>
+      <form id="themeForm"><input name="topic" maxlength="120" placeholder="Par exemple : louer un appartement" autocomplete="off" required>
+      ${sug.length ? `<div class="chips" style="margin-top:12px;justify-content:flex-start">${sug.map(x => `<button type="button" class="wchip" data-topic="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+      <div class="err" id="authErr"></div><button class="btn block">Ajouter à mon programme</button></form>`;
   } else if (kind === 'course') {
     b.innerHTML = `<h2>Ajuster mon programme</h2><p>Change de niveau si c'est trop facile ou trop difficile. Tes progrès restent enregistrés.</p>
       <div class="mins" style="margin-top:14px">${LEVELS.map((l, k) => `<button data-level="${k}" class="${k === levelIdx() ? 'sel' : ''}">${l}</button>`).join('')}</div>
@@ -575,6 +615,8 @@ $('#gateX').addEventListener('click', () => { $('#gate').hidden = true; });
 $('#gate').addEventListener('click', e => { if (e.target.closest('#gateOk')) $('#gate').hidden = true; });
 $('#gate').addEventListener('click', async e => {
   const sw = e.target.closest('[data-gate]'); if (sw) return gate(sw.dataset.gate);
+  const ro = e.target.closest('[data-role]'); if (ro) return startRole(ro.dataset.role);
+  const tp = e.target.closest('[data-topic]'); if (tp) { const i = $('#themeForm [name=topic]'); i.value = tp.dataset.topic; return i.focus(); }
   const lv = e.target.closest('[data-level]'); if (lv) { $('#gateBody').querySelectorAll('[data-level]').forEach(x => x.classList.toggle('sel', x === lv)); return; }
   if (e.target.closest('#newPlan')) { const k = +($('#gateBody .sel[data-level]') || {}).dataset.level; $('#gate').hidden = true; levelUp(isNaN(k) ? levelIdx() : k); return show('home'); }
   if (e.target.closest('#changeLang')) { $('#gate').hidden = true; return startOnb(true); }
@@ -584,6 +626,11 @@ $('#gate').addEventListener('click', async e => {
     catch { $('#authErr').textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; pl.disabled = false; } }
 });
 $('#gate').addEventListener('submit', async e => {
+  if (e.target.id === 'roleForm') { e.preventDefault(); return startRole(new FormData(e.target).get('topic')); }
+  if (e.target.id === 'themeForm') { e.preventDefault(); const f2 = e.target, b2 = f2.querySelector('button.btn'); b2.disabled = true; $('#authErr').textContent = '';
+    try { await addTheme(String(new FormData(f2).get('topic')).trim()); $('#gate').hidden = true; show('home'); toast('Thème ajouté à ton programme'); }
+    catch { $('#authErr').textContent = 'Impossible d\'ajouter ce thème pour le moment. Réessaie.'; b2.disabled = false; }
+    return; }
   e.preventDefault(); const f = e.target, btn = f.querySelector('button'), d = new FormData(f); btn.disabled = true; $('#authErr').textContent = '';
   try {
     if (f.dataset.mode === 'forgot') { await acct.auth('recover?redirect_to=' + encodeURIComponent(location.origin + '/app'), { email: String(d.get('email')).trim() });
@@ -681,7 +728,9 @@ function renderHome() {
     <button class="btn" data-les="${nx.ti}.${nx.li}">${n ? 'Continuer' : 'Commencer'} avec ${esc(a.name)}</button></div></div>`
     : `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}"><div style="flex:1;min-width:0"><small>Niveau ${esc(pl.level)} terminé</small><h2>Bravo, tu as fini ce niveau !</h2>
     <button class="btn" id="nextLevel">${levelIdx() < LEVELS.length - 1 ? `Passer au niveau ${LEVELS[levelIdx() + 1]}` : 'Créer un nouveau plan'}</button></div></div>`;
-  h += `<button class="free" id="freeTalk"><span class="em">💬</span><span><b>Conversation libre</b><small>Parle de ce que tu veux avec ${esc(a.name)}</small></span><span class="go">›</span></button>
+  h += `<div class="modes"><button id="freeTalk"><img src="/assets/icons/chat.webp" alt=""><b>Conversation libre</b><small>Parle de ce que tu veux</small></button>
+    <button id="rolePlay"><img src="/assets/icons/funny.webp" alt=""><b>Jeu de rôle</b><small>Choisis une situation</small></button>
+    <button id="newTheme"><img src="/assets/icons/books.webp" alt=""><b>Nouveau thème</b><small>Ajoute ton sujet</small></button></div>
     <div class="overall"><span>Niveau ${esc(pl.level)}</span><span>${n} / ${all.length} leçons</span></div><div class="bar"><b style="width:${all.length ? n / all.length * 100 : 0}%"></b></div>`;
   pl.themes.forEach((t, ti) => {
     const d = t.lessons.filter(l => l.done).length;
@@ -694,6 +743,8 @@ function renderHome() {
 $('#homeBody').addEventListener('click', e => {
   if (e.target.closest('#planRetry')) return renderHome();
   if (e.target.closest('#freeTalk')) return openLesson(freeInfo());
+  if (e.target.closest('#rolePlay')) return gate('role');
+  if (e.target.closest('#newTheme')) return gate('theme');
   if (e.target.closest('#nextLevel')) return levelUp();
   const b = e.target.closest('[data-les]'); if (!b) return;
   const [ti, li] = b.dataset.les.split('.').map(Number); openAt(ti, li);
@@ -711,7 +762,7 @@ function levelUp(to) {
 /* ---------- progress ---------- */
 function renderStats() {
   const pl = PLAN(), st = S.stats || { secs: 0, calls: 0 }, all = pl ? lessonsOf(pl) : [], done = all.filter(x => x.l.done).length + ((pl && pl.past) || 0);
-  const cards = S.cards || [], known = cards.filter(c => (c.box || 0) >= 3).length, errs = ((S.errs || {})[S.target] || []).slice(-5).reverse();
+  const cards = cardsNow(), known = cards.filter(c => (c.box || 0) >= 3).length, errs = ((S.errs || {})[S.target] || []).slice(-5).reverse();
   const sc = st.scores || [], avg = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null;
   $('#statsTag').textContent = `${C().target.flag} ${pl ? pl.level : LEVELS[levelIdx()]}`;
   const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
@@ -1177,6 +1228,10 @@ chat.addEventListener('click', e => {
   const pc = e.target.closest('.pc'); if (pc) return speak([{ lang: 'target', text: pc.dataset.t }]);
   const tu = e.target.closest('[data-tutor]');
   if (tu && L && !L.started) { S.set.avatar = tu.dataset.tutor; save(); simli.stop(); const keep = L.trial; return openLesson(L.info, keep); }
+  const kp = e.target.closest('[data-keep]');
+  if (kp) { e.stopPropagation(); const el = kp.closest('.msg'), txt = el.dataset.x; kp.remove();
+    return fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ translate: txt, targetName: C().target.en, nativeName: C().native.en }) })
+      .then(r => r.ok ? r.json() : null).then(d => toast(d && d.translation && addCard(txt, d.translation) ? 'Ajouté à ton vocabulaire' : 'Déjà dans ton vocabulaire')).catch(() => toast('Traduction indisponible')); }
   const rp = e.target.closest('[data-rep]'); if (rp) { e.stopPropagation(); if (L && L.conv) return toast('Disponible après l\'appel'); unlockAudio(); return speak([{ lang: 'target', text: rp.closest('.msg').dataset.x }]); }
   const tap = e.target.closest('.msg.her.tap'); if (tap) return translate(tap);
   if (e.target.closest('#startBtn')) { e.target.closest('#startBtn').remove(); return begin(); }
@@ -1276,7 +1331,7 @@ function greeting(info, resume) {
   if (resume) return g.cut;
   if (!S.greeted || (L && L.trial)) return g.first(h, n ? ' ' + n : '', a.name, a.gender === 'M', C().target.name);   // very first call: the tutor introduces themself
   if (levelIdx() >= 2) return GREET_T[S.target];
-  return info.free ? g.free(h, a.name) : g.back(h, a.name, info.title);
+  return info.free && !info.role ? g.free(h, a.name) : g.back(h, a.name, info.title);
 }
 // What the tutor remembers from earlier calls in this language: notes from the last reports and the mistakes worth revisiting.
 function memoryText() {
@@ -1374,7 +1429,7 @@ async function startCall0(resume) {
       L.log.push({ role: me ? 'user' : 'tutor', text: m.message });
       if (me) { L.turns++; add(esc(m.message), 'msg me'); if (S.set.subs) sub(esc(m.message), 'line me', 5000);
         if (L.state !== 'speaking') { setState('thinking'); if (Math.random() < 0.45) reactTo('nod', 2); } }
-      else { add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire <button class="rep" data-rep aria-label="Réécouter">${ICON.spk}</button></div>`, 'msg her tap').dataset.x = m.message; subTutor(m.message); }
+      else { add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire <button class="rep" data-rep aria-label="Réécouter">${ICON.spk}</button><button class="rep" data-keep aria-label="Ajouter à mon vocabulaire">＋</button></div>`, 'msg her tap').dataset.x = m.message; subTutor(m.message); }
     },
     onModeChange: ({ mode }) => {
       if (L !== mine) return;
@@ -1420,7 +1475,10 @@ async function startCall0(resume) {
   if (audio) { const orb = $('#orb'); const beat = () => { if (L !== mine || !mine.conv) return; let v = 0; try { v = mine.conv.getOutputVolume() || 0; } catch {} orb.style.setProperty('--v', Math.min(1, v * 2.2).toFixed(2)); requestAnimationFrame(beat); }; beat(); }
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
 }
-function learn(p) { if (p.target && !L.learned.some(x => x.target === p.target)) L.learned.push(p); }
+// The learner's vocabulary: phrases met in lessons and calls, each with its meaning and how well it is known. One list per language learned.
+const cardsNow = () => (S.cards || []).filter(c => (c.l || 'nl') === S.target);
+function addCard(t, n) { t = String(t || '').trim(); n = String(n || '').trim(); if (!t || !n || cardsNow().some(c => c.t === t)) return false; S.cards.push({ t, n, box: 0, due: Date.now(), l: S.target, d: today() }); save(); return true; }
+function learn(p) { if (p.target && !L.learned.some(x => x.target === p.target)) L.learned.push(p); addCard(p.target, p.native); }
 function paintCall() {
   const m = $('#muteBtn'); m.innerHTML = L && L.muted ? ICON.micOff : ICON.mic; m.classList.toggle('off', !!(L && L.muted));
   const c = $('#camBtn'); c.innerHTML = cam ? ICON.cam : ICON.camOff; c.classList.toggle('on', !!cam);
@@ -1664,7 +1722,7 @@ function finish() {
     S.streak = S.last === y ? S.streak + 1 : 1; S.last = t;
   }
   for (const p of [...L.info.phrases, ...L.learned])
-    if (p.target && p.native && !S.cards.some(c => c.t === p.target)) S.cards.push({ t: p.target, n: p.native, box: 0, due: Date.now() });
+    addCard(p.target, p.native);
   save();
   closeLesson();
   toast(i.free ? 'Conversation enregistrée' : first ? 'Leçon validée. Bravo !' : 'Révision enregistrée');
@@ -1674,22 +1732,34 @@ function finish() {
 const GAP = [0, 1, 2, 4, 8, 16, 30];
 let R = null;
 function renderReview() {
-  const due = S.cards.filter(c => c.due <= Date.now());
+  const cards = cardsNow(), due = cards.filter(c => c.due <= Date.now()), body = $('#reviewBody');
   $('#dueTag').textContent = `${due.length} à revoir`;
-  const body = $('#reviewBody');
-  if (!S.cards.length) return body.innerHTML = `<div class="empty"><p>Termine ta première leçon pour remplir tes révisions.</p></div>`;
-  if (!due.length && !R) return body.innerHTML = `<div class="empty"><p>Tout est à jour. ${S.cards.length} phrases mémorisées.</p><button class="btn ghost" id="allBtn">M'entraîner quand même</button></div>`;
-  if (!R || !R.q.length) R = { q: (due.length ? due : S.cards).slice().sort(() => Math.random() - .5).slice(0, 20), open: false };
+  if (!R) {          // the vocabulary itself: numbers, phrase of the day, and the whole list
+    if (!cards.length) return body.innerHTML = `<div class="empty"><p>Tes phrases apparaîtront ici dès ton premier appel.</p></div>`;
+    const known = cards.filter(c => (c.box || 0) >= 3).length, pick = cards[Math.floor(Date.now() / 864e5) % cards.length];
+    const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
+    body.innerHTML = `<div class="tiles">${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(due.length, 'à revoir')}</div>
+      <button class="btn block" id="revStart" style="margin-top:14px">${due.length ? 'Réviser maintenant' : 'M\'entraîner quand même'}</button>
+      <div class="card wod"><small>Phrase du jour</small><b>${esc(pick.t)}</b><span>${esc(pick.n)}</span><button class="play" data-vsay="${cards.indexOf(pick)}" aria-label="Écouter">${ICON.spk}</button></div>
+      <div class="card" style="margin-top:14px;padding:6px 14px">${cards.slice().reverse().map(c => `<div class="vrow"><i class="lv${Math.min(3, c.box || 0)}"></i><div><b>${esc(c.t)}</b><span>${esc(c.n)}</span></div><button class="play" data-vsay="${cards.indexOf(c)}" aria-label="Écouter">${ICON.spk}</button><button class="del" data-vdel="${cards.indexOf(c)}" aria-label="Retirer">✕</button></div>`).join('')}</div>`;
+    return;
+  }
+  if (!R.q.length) { R = null; return renderReview(); }
   const c = R.q[0];
   body.innerHTML = `<div class="flash"><div class="q">${esc(c.n)}</div>
     ${R.open ? `<div class="a">${esc(c.t)}</div>` : `<div style="color:var(--muted)">Dis-le en ${esc(C().target.name)}, puis vérifie.</div>`}</div>
     ${R.open ? `<div class="row"><button class="btn ghost" data-r="0">À revoir</button><button class="btn teal" data-r="1">Je sais</button></div>
       <div class="row"><button class="btn ghost" data-r="say">Réécouter</button></div>`
     : `<div class="row"><button class="btn" data-r="open">Voir la réponse</button></div>`}
-    <p class="overall" style="justify-content:center">${R.q.length} carte${R.q.length > 1 ? 's' : ''} restante${R.q.length > 1 ? 's' : ''}</p>`;
+    <p class="overall" style="justify-content:center">${R.q.length} carte${R.q.length > 1 ? 's' : ''} restante${R.q.length > 1 ? 's' : ''}</p>
+    <button class="lnk" id="revQuit" style="display:block;width:100%;text-align:center;color:var(--muted);font-weight:600;margin-top:6px">Terminer</button>`;
 }
 $('#reviewBody').addEventListener('click', e => {
-  if (e.target.closest('#allBtn')) { R = { q: S.cards.slice().sort(() => Math.random() - .5).slice(0, 20), open: false }; return renderReview(); }
+  const cards = cardsNow();
+  if (e.target.closest('#revStart')) { const due = cards.filter(c => c.due <= Date.now()); R = { q: (due.length ? due : cards).slice().sort(() => Math.random() - .5).slice(0, 20), open: false }; return renderReview(); }
+  if (e.target.closest('#revQuit')) { R = null; return renderReview(); }
+  const sy = e.target.closest('[data-vsay]'); if (sy) { unlockAudio(); return speak([{ lang: 'target', text: cards[+sy.dataset.vsay].t }]); }
+  const dl = e.target.closest('[data-vdel]'); if (dl) { const c = cards[+dl.dataset.vdel]; S.cards.splice(S.cards.indexOf(c), 1); save(); return renderReview(); }
   const b = e.target.closest('[data-r]'); if (!b || !R) return;
   const c = R.q[0], a = b.dataset.r;
   unlockAudio();
