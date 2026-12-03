@@ -1860,7 +1860,7 @@ function renderOnb() {
   foot.innerHTML = '';
   const langRow = (l, sel, label) => `<button class="opt ${sel ? 'sel' : ''}" data-o="${l.code}"><span class="em">${l.flag}</span><span>${esc(label)}</span></button>`;
   if (step === 'native') {
-    body.innerHTML = `<h1>Quelle est ta langue ?</h1><p class="lead">Ton prof t'expliquera dans cette langue.</p><div class="opts">${Object.values(LANGS).map(l => langRow(l, S.native === l.code && ob.nat, l.self)).join('')}</div>`;
+    body.innerHTML = `<h1>Quelle est ta langue ?</h1><p class="lead">Ton prof t'expliquera dans cette langue.</p><div class="opts">${Object.values(LANGS).filter(l => l.ui !== false).map(l => langRow(l, S.native === l.code && ob.nat, l.self)).join('')}</div>`;
   } else if (step === 'target') {
     body.innerHTML = `<h1>Quelle langue veux-tu apprendre ?</h1><p class="lead"></p><div class="opts">${Object.values(LANGS).filter(l => l.code !== S.native).map(l => langRow(l, S.target === l.code && ob.tgt, l.names[S.native][0].toUpperCase() + l.names[S.native].slice(1))).join('')}</div>`;
   } else if (step === 'level') {
@@ -1957,10 +1957,10 @@ $('#onb').addEventListener('click', e => {
 });
 
 /* ---------- boot ---------- */
-if (!LANGS[S.native]) S.native = 'fr'; if (!LANGS[S.target] || S.target === S.native) S.target = S.native === 'nl' ? 'fr' : 'nl';
+if (!LANGS[S.native] || LANGS[S.native].ui === false) S.native = 'fr'; if (!LANGS[S.target] || S.target === S.native) S.target = S.native === 'nl' ? 'fr' : 'nl';
 S.plans = S.plans || {}; delete S.done; delete S.start; delete S.pair;
 // arriving from the site in another language: the questionnaire opens in that language
-{ const ql = new URLSearchParams(location.search).get('lang'); if (ql && LANGS[ql] && !(S.profile && S.profile.done)) { S.native = ql; if (S.target === ql) S.target = ql === 'nl' ? 'fr' : 'nl'; S.fromSite = true; save(); } }
+{ const ql = new URLSearchParams(location.search).get('lang'); if (ql && LANGS[ql] && LANGS[ql].ui !== false && !(S.profile && S.profile.done)) { S.native = ql; if (S.target === ql) S.target = ql === 'nl' ? 'fr' : 'nl'; S.fromSite = true; save(); } }
 UI.all();
 if (!S.profile || !S.profile.done) startOnb(); else renderHome();
 // arriving from the site's "Se connecter" link
