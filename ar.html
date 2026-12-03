@@ -578,7 +578,7 @@ footer .col a:hover{color:#fff}
     var btn = el.querySelector('button');
     btn.addEventListener('click', function () {
       if (current === btn) { player.pause(); return; }
-      player.src = a.sample; player.play().catch(function () {});
+      player.src = '/assets/voices/' + T.lang + '/' + a.id + '.mp3'; player.play().catch(function () {});   // each tutor says hello in the language of the page, with a native voice
       if (current) { current.classList.remove('on'); current.textContent = T.listen; }
       current = btn; btn.classList.add('on'); btn.textContent = T.pause;
     });
