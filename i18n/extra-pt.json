@@ -1,0 +1,26 @@
+{
+ "greet": {
+  "first_m": "{h}{n}! Sou o {a}, o teu professor de {l}. Muito prazer em conhecer-te! Vamos começar?",
+  "first_f": "{h}{n}! Sou a {a}, a tua professora de {l}. Muito prazer em conhecer-te! Vamos começar?",
+  "back": "{h}! Daqui fala {a}. Hoje: {t}. Vamos a isso?",
+  "free": "{h}! Daqui fala {a}. Sobre o que te apetece conversar hoje?",
+  "cut": "Ah, aí estás tu! A chamada caiu. Continuamos de onde ficámos?",
+  "again": "Olá! Que bom ver-te de novo. Como estás hoje?"
+ },
+ "names": {
+  "fr": "francês",
+  "en": "inglês",
+  "de": "alemão",
+  "es": "espanhol",
+  "it": "italiano",
+  "nl": "neerlandês",
+  "pt": "português (Portugal)",
+  "br": "português (Brasil)",
+  "pl": "polaco",
+  "ru": "russo",
+  "ja": "japonês",
+  "ko": "coreano",
+  "zh": "chinês",
+  "ar": "árabe"
+ }
+}
