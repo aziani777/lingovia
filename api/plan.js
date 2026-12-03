@@ -9,7 +9,14 @@ import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 
 export const config = { maxDuration: 60 };
 const FAST = process.env.LINGOVIA_FAST_MODEL || 'claude-haiku-5-5';
-const LANG = { fr: 'French', en: 'English', de: 'German', es: 'Spanish', it: 'Italian', nl: 'Dutch' };
+// English names used in the instructions. For other scripts they also ask for a reading in Latin letters (same wording as langs.js).
+const LANG = { fr: 'French', en: 'English', de: 'German', es: 'Spanish', it: 'Italian', nl: 'Dutch',
+  pt: 'European Portuguese, as spoken in Portugal', br: 'Brazilian Portuguese', pl: 'Polish',
+  ru: 'Russian (written in Cyrillic, with a transliteration in Latin letters in brackets after each phrase)',
+  ja: 'Japanese (written in Japanese script, with the romaji reading in brackets after each phrase)',
+  ko: 'Korean (written in Hangul, with a romanised reading in brackets after each phrase)',
+  zh: 'Mandarin Chinese (written in simplified characters, with pinyin in brackets after each phrase)',
+  ar: 'Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters in brackets after each phrase)' };
 const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
@@ -24,7 +31,7 @@ export default async function handler(req, res) {
   if (!native || !target || native === target) return res.status(400).json({ error: 'bad_languages' });
   const who = `The learner speaks ${native} and is learning ${target}${b.variant === 'be' && b.target === 'nl' ? ' as spoken in Belgium (Flemish)' : ''}, current level ${level}.
 Goal: ${clip(b.goal, 120) || 'everyday conversation'}. Skills they want: ${clip(b.skills, 300) || 'speaking'}. Interests: ${clip(b.interests, 300) || 'not given'}.
-When you address the learner in ${native}, use the informal form ("tu" in French, "du" in German, "tú" in Spanish, "tu" in Italian, "je" in Dutch).`;
+When you address the learner in ${native}, use the informal form where the language has one ("tu" in French, "du" in German, "tú" in Spanish, "tu" in Italian, "je" in Dutch, "você" in Brazilian Portuguese), and the friendly polite form in Japanese and Korean.`;
   const client = new Anthropic();
   const ask = async (system, user, schema, max) => {
     const r = await client.messages.create({ model: FAST, max_tokens: max, system, messages: [{ role: 'user', content: user }], output_config: { format: zodOutputFormat(schema) } });

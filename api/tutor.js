@@ -71,7 +71,7 @@ export default async function handler(req, res) {
   const ctx = {
     day,
     tutor: clip(b.tutor || 'Sanne', 30),
-    targetName: clip(b.targetName, 40),
+    targetName: clip(b.targetName, 140),
     nativeName: clip(b.nativeName, 40),
     level: clip(b.level, 20),
     title: clip(b.title, 80),

@@ -1834,7 +1834,8 @@ $('#settingsBody').addEventListener('click', e => {
   if (sw) { S.set[sw.dataset.k] = !S.set[sw.dataset.k]; save(); return renderSettings(); }
   if (e.target.closest('#testVoice')) unlockAudio();
   if (e.target.closest('#testVoice')) return speak([{ lang: 'target', text: GREET_T[S.target] || LANGS[S.target].hello }, { lang: 'native', text: (GREET[S.native] || GREET.fr).free(LANGS[S.native].hello, AV().name) }]);
-  const pk = e.target.closest('[data-av]'); if (pk) { S.set.avatar = pk.dataset.av; save(); unlockAudio(); player.src = AV().sample; player.play().catch(() => {}); return renderSettings(); }
+  const pk = e.target.closest('[data-av]'); if (pk) { S.set.avatar = pk.dataset.av; save(); unlockAudio(); const av = AV();
+    speak([{ lang: 'native', text: (GREET[S.native] || GREET.fr).first(LANGS[S.target].hello, '', av.name, av.gender === 'M', C().target.name) }]); return renderSettings(); }   // the tutor says hello in the learner's own language
   if (e.target.closest('#accLogin')) return gate('login');
   if (e.target.closest('#accPlans')) return gate('plans');
   if (e.target.closest('#accDelete')) {

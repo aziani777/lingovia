@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'no_key' });
   const b = req.body || {};
-  const target = clip(b.targetName || 'Dutch', 40), native = clip(b.nativeName || 'French', 40);
+  const target = clip(b.targetName || 'Dutch', 140), native = clip(b.nativeName || 'French', 140);
   const client = new Anthropic();
   try {
     if (b.translate) {
