@@ -9,9 +9,13 @@ export const paymentOn = () => !!STRIPE;
 // Minutes included in each offer. free: once, for good. Paid: per billing month.
 export const PLANS = {
   free: { minutes: 10 },
-  essentiel: { minutes: 90, lookup: 'lingovia_essentiel', name: 'Lingovia Essentiel', cents: 1299 },
-  intensif: { minutes: 200, lookup: 'lingovia_intensif', name: 'Lingovia Intensif', cents: 2499 },
+  annuel: { minutes: 90, lookup: 'lingovia_annuel', name: 'Lingovia Annuel', cents: 11999, interval: 'year' },
+  mensuel: { minutes: 90, lookup: 'lingovia_mensuel', name: 'Lingovia Mensuel', cents: 1499, interval: 'month' },
+  intensif: { minutes: 200, lookup: 'lingovia_intensif', name: 'Lingovia Intensif', cents: 2499, interval: 'month' },
+  essentiel: { minutes: 90, lookup: 'lingovia_essentiel', name: 'Lingovia Essentiel', cents: 1299, interval: 'month' },   // earlier offer, kept for anyone who took it
 };
+// New subscribers start with a free trial: a few days, and a share of the minutes.
+export const TRIAL = { days: 7, minutes: 30 };
 export const TRIAL_SECONDS = 180;   // first call, before any account exists
 
 const sbHeaders = extra => ({ apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', ...extra });
@@ -50,14 +54,17 @@ export async function profileOf(user) {
 
 // The learner's current offer, read from Stripe each time (no webhook to keep in sync).
 export async function planOf(profile) {
-  if (!STRIPE || !profile.stripe_customer) return { plan: 'free', since: null };
+  if (!STRIPE || !profile.stripe_customer) return { plan: 'free', since: null, canTrial: true };
   const subs = await stripe(`subscriptions?customer=${profile.stripe_customer}&status=all&limit=5&expand[]=data.items.data.price`);
   const sub = (subs.data || []).find(s => s.status === 'active' || s.status === 'trialing' || s.status === 'past_due');
-  if (!sub) return { plan: 'free', since: null };
+  if (!sub) return { plan: 'free', since: null, canTrial: !(subs.data || []).length };
   const item = sub.items.data[0], key = item.price.lookup_key;
-  const plan = Object.keys(PLANS).find(p => PLANS[p].lookup === key) || 'essentiel';
+  const plan = Object.keys(PLANS).find(p => PLANS[p].lookup === key) || 'mensuel';
   const start = item.current_period_start || sub.current_period_start, end = item.current_period_end || sub.current_period_end;
-  return { plan, since: new Date(start * 1000).toISOString(), renews: new Date(end * 1000).toISOString(), ending: !!sub.cancel_at_period_end };
+  // Minutes are counted month by month, also on a yearly offer: find the month we are in since the period began.
+  const from = new Date(start * 1000), now = Date.now();
+  for (let k = 1; k < 13; k++) { const nx = new Date(start * 1000); nx.setUTCMonth(nx.getUTCMonth() + k); if (nx.getTime() > now) break; from.setTime(nx.getTime()); }
+  return { plan, trial: sub.status === 'trialing', since: from.toISOString(), renews: new Date(end * 1000).toISOString(), ending: !!sub.cancel_at_period_end, canTrial: false };
 }
 
 // Call lengths come from ElevenLabs, not from the browser: fill in the calls that have ended since last time.
@@ -87,6 +94,6 @@ export async function usageOf(user, profile) {
   const from = p.since ? `&started_at=gte.${encodeURIComponent(p.since)}` : '';
   const rows = await db(`calls?user_id=eq.${user.id}${from}&select=seconds`);
   const used = (rows || []).reduce((a, c) => a + (c.seconds || 0), 0);
-  const total = PLANS[p.plan].minutes * 60;
+  const total = (p.trial ? TRIAL.minutes : PLANS[p.plan].minutes) * 60;
   return { ...p, usedSeconds: used, totalSeconds: total, leftSeconds: Math.max(0, total - used) };
 }

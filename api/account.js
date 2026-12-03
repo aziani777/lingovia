@@ -5,7 +5,7 @@
 //   POST /api/account?do=checkout     start a subscription               { plan } -> { url }
 //   POST /api/account?do=portal       manage or cancel the subscription  -> { url }
 //   POST /api/account?do=delete       delete the account and everything stored about it
-import { accountsOn, paymentOn, userOf, profileOf, usageOf, db, stripe, PLANS, SB_URL } from './_lib.js';
+import { accountsOn, paymentOn, userOf, profileOf, usageOf, db, stripe, PLANS, TRIAL, SB_URL } from './_lib.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -61,8 +61,11 @@ export default async function handler(req, res) {
       if (!plan || !plan.lookup) return res.status(400).json({ error: 'bad_plan' });
       // The offer is created in Stripe the first time someone picks it, so there is nothing to set up by hand there.
       const prices = await stripe(`prices?lookup_keys[]=${plan.lookup}&active=true`);
-      const price = prices.data[0] || await stripe('prices', { currency: 'eur', unit_amount: String(plan.cents), 'recurring[interval]': 'month', lookup_key: plan.lookup, 'product_data[name]': plan.name });
-      const s = await stripe('checkout/sessions', { mode: 'subscription', customer, 'line_items[0][price]': price.id, 'line_items[0][quantity]': '1',
+      const price = prices.data[0] || await stripe('prices', { currency: 'eur', unit_amount: String(plan.cents), 'recurring[interval]': plan.interval || 'month', lookup_key: plan.lookup, 'product_data[name]': plan.name });
+      // first subscription for this customer: it starts with the free trial
+      const before = await stripe(`subscriptions?customer=${customer}&status=all&limit=1`);
+      const trial = (before.data || []).length ? {} : { 'subscription_data[trial_period_days]': String(TRIAL.days) };
+      const s = await stripe('checkout/sessions', { mode: 'subscription', customer, ...trial, 'line_items[0][price]': price.id, 'line_items[0][quantity]': '1',
         success_url: `${origin}/app?paid=1`, cancel_url: `${origin}/app?paid=0`, locale: 'fr', allow_promotion_codes: 'true' });
       return res.status(200).json({ url: s.url });
     }

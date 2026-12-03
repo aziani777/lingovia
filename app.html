@@ -542,7 +542,7 @@ const acct = {
   left() { return this.info ? Math.floor(this.info.leftSeconds / 60) : null },
 };
 acct.load();
-const PLAN_NAMES = { free: 'Découverte', essentiel: 'Essentiel', intensif: 'Intensif' };
+const PLAN_NAMES = { free: 'Découverte', annuel: 'Annuel', mensuel: 'Mensuel', intensif: 'Intensif', essentiel: 'Essentiel' };
 const AUTH_ERR = { same_password: 'Choisis un mot de passe différent de l\'ancien.', invalid_credentials: 'Email ou mot de passe incorrect.', user_already_exists: 'Un compte existe déjà avec cet email. Connecte-toi.', weak_password: 'Mot de passe trop court : 6 caractères au minimum.',
   email_address_invalid: 'Cette adresse email ne semble pas valide.', over_email_send_rate_limit: 'Trop de tentatives. Réessaie dans quelques minutes.', confirm: 'Compte créé. Ouvre le mail de confirmation, puis connecte-toi.' };
 
@@ -605,9 +605,11 @@ function gate(kind, why) {
     b.innerHTML = `<h2>${why ? esc(why) : 'Tu as utilisé toutes tes minutes'}</h2><p>Tes minutes reviennent au prochain renouvellement de ton offre.</p><button class="btn block" id="gateOk" style="margin-top:16px">Compris</button>`;
   } else {
     const pay = acct.info && acct.info.payment;
-    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>Sans engagement. Tu peux arrêter quand tu veux, en un clic.</p>
-      <div class="plan best"><em>12,99 € / mois</em><b>Essentiel</b><span>90 minutes d'appel par mois, soit environ 3 minutes par jour.</span><button class="btn block" data-plan="essentiel" ${pay ? '' : 'disabled'}>${pay ? 'Choisir Essentiel' : 'Bientôt disponible'}</button></div>
-      <div class="plan"><em>24,99 € / mois</em><b>Intensif</b><span>200 minutes d'appel par mois, soit environ 7 minutes par jour.</span><button class="btn block ghost" data-plan="intensif" ${pay ? '' : 'disabled'}>${pay ? 'Choisir Intensif' : 'Bientôt disponible'}</button></div>
+    const tr = !acct.info || acct.info.canTrial !== false, go = pay ? (tr ? 'Essayer gratuitement' : 'Choisir') : 'Bientôt disponible', dis = pay ? '' : 'disabled';
+    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${tr ? '7 jours d\'essai gratuit, avec 30 minutes d\'appel. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
+      <div class="plan best"><em>119,99 € / an</em><b>Annuel</b><span>90 minutes d'appel par mois. Soit 10 € par mois, deux mois offerts.</span><button class="btn block" data-plan="annuel" ${dis}>${go}</button></div>
+      <div class="plan"><em>14,99 € / mois</em><b>Mensuel</b><span>90 minutes d'appel par mois, sans engagement.</span><button class="btn block ghost" data-plan="mensuel" ${dis}>${go}</button></div>
+      <div class="plan"><em>24,99 € / mois</em><b>Intensif</b><span>200 minutes d'appel par mois, soit environ 7 minutes par jour.</span><button class="btn block ghost" data-plan="intensif" ${dis}>${go}</button></div>
       <div class="err" id="authErr"></div>`;
   }
 }
@@ -658,8 +660,9 @@ const UI = (() => {
     for (const k in d) {
       if (!/\$\d/.test(k)) { exact.set(k, d[k]); continue; }
       const parts = k.split(/(\$\d)/);
-      rx.push([new RegExp('^' + parts.map(x => /^\$\d$/.test(x) ? '(.+?)' : esc2(x)).join('') + '$'), d[k], parts.filter(x => /^\$\d$/.test(x))]);
+      rx.push([new RegExp('^' + parts.map(x => /^\$\d$/.test(x) ? '(.+?)' : esc2(x)).join('') + '$'), d[k], parts.filter(x => /^\$\d$/.test(x)), k.replace(/\$\d/g, '').length]);
     }
+    rx.sort((a, b) => b[3] - a[3]);          // the most specific template wins ("Offre $1 · essai gratuit" before "Offre $1")
     return built[lang] = { exact, rx };
   }
   function find(t, core) {
@@ -1779,7 +1782,7 @@ function renderSettings() {
   const s = S.set, c = C();
   const a = acct.info, acc = !acct.on ? '' : !acct.s ? `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>Connecte-toi pour garder ta progression sur tous tes appareils.</span></div><button class="btn" id="accLogin">Me connecter</button></div></div>`
     : `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>${esc(acct.s.email || '')}</span></div><button class="btn ghost" id="accOut">Déconnexion</button></div>
-    <div class="set"><div><b>Offre ${a ? PLAN_NAMES[a.plan] : '…'}</b><span>${a ? `${Math.floor(a.leftSeconds / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${NATIVE ? '' : a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div>
+    <div class="set"><div><b>Offre ${a ? PLAN_NAMES[a.plan] + (a.trial ? ' · essai gratuit' : '') : '…'}</b><span>${a ? `${Math.floor(a.leftSeconds / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${NATIVE ? '' : a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div>
     <div class="set"><div><b>Supprimer mon compte</b><span>Efface ton compte, ta progression et arrête ton offre. C'est définitif.</span></div><button class="btn ghost" id="accDelete" style="color:#b42318">Supprimer</button></div></div>`;
   if (acct.on && acct.s && !a) acct.refresh().then(i => { if (i && $('#settings').classList.contains('on')) renderSettings(); });
   $('#settingsBody').innerHTML = `${acc}<div class="card">
