@@ -1,0 +1,26 @@
+{
+ "greet": {
+  "first_m": "{h}{n}! Jestem {a}, twój lektor. Będziemy razem ćwiczyć {l}. Miło cię poznać! Zaczynamy?",
+  "first_f": "{h}{n}! Jestem {a}, twoja lektorka. Będziemy razem ćwiczyć {l}. Miło cię poznać! Zaczynamy?",
+  "back": "{h}! Tu {a}. Dzisiaj: {t}. Zaczynamy?",
+  "free": "{h}! Tu {a}. O czym chcesz dziś porozmawiać?",
+  "cut": "O, jesteś! Przerwało nam. Wracamy do tego, na czym skończyliśmy?",
+  "again": "Cześć! Miło cię znów widzieć. Jak się dziś masz?"
+ },
+ "names": {
+  "fr": "francuski",
+  "en": "angielski",
+  "de": "niemiecki",
+  "es": "hiszpański",
+  "it": "włoski",
+  "nl": "niderlandzki",
+  "pt": "portugalski (Portugalia)",
+  "br": "portugalski (Brazylia)",
+  "pl": "polski",
+  "ru": "rosyjski",
+  "ja": "japoński",
+  "ko": "koreański",
+  "zh": "chiński",
+  "ar": "arabski"
+ }
+}
