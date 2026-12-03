@@ -7,6 +7,9 @@ A text is a piece of visible text between two tags, or one of the page's descrip
 import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / 'index.html').read_text()
+# the company name links to its site: the sentence is translated whole, the link is put back in each page
+AZ = re.search(r'<a href="https://azdigital-agency.com/"[^>]*>(AZ Digital Ltd)</a>', src)
+src = src.replace(AZ.group(0), AZ.group(1))
 LANGS = ['en', 'de', 'es', 'it', 'nl', 'pt', 'br', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar']
 FILE = {'br': 'pt-br'}   # page name when it differs from the language code
 HTML = {'pt': 'pt-PT', 'br': 'pt-BR', 'zh': 'zh-Hans'}
@@ -61,6 +64,8 @@ for lang in LANGS:
     page = page.replace('href="/app"', f'href="/app?lang={lang}"').replace('href="/app?login"', f'href="/app?lang={lang}&login"')
     page = page.replace('/assets/shots/fr-', '/assets/shots/en-')
     for a, e in [('mentions-legales', 'legal'), ('confidentialite', 'privacy'), ('conditions', 'terms'), ('assistance', 'support'), ('supprimer-mon-compte', 'delete-account')]: page = page.replace(f'href="/{a}"', f'href="/{e}"')
+    head, foot = page.split('<div class="fbot">')
+    page = head + '<div class="fbot">' + foot.replace(AZ.group(1), AZ.group(0).replace('.com/', '.com/en/'), 1)
     # people who already use the app are sent to it from the French page only; the others are plain pages
     (root / f'{FILE.get(lang, lang)}.html').write_text(page)
 print('pages:', len(LANGS), '| problems:', bad)
