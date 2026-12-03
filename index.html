@@ -75,6 +75,12 @@ h1{font-size:clamp(38px,6.2vw,64px);margin-top:18px}
 h1 em{font-style:normal;color:var(--accent)}
 .hero p.sub{font-size:20px;color:var(--muted);margin-top:18px;max-width:520px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.stores.mid{justify-content:center;margin-top:22px}
+.stores a{display:block;line-height:0;border-radius:9px}
+.stores img{height:46px;width:auto;display:block}
+.stores .soon{font-size:13px;opacity:.7;margin-left:4px}
+.stores.live .soon{display:none}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;padding:0;list-style:none;color:var(--muted);font-size:15px;font-weight:600}
 .ticks li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:7px}
 
@@ -180,7 +186,7 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
   #corrections .chat{order:2}
   .hero{padding-top:28px;text-align:center}
   .hero p.sub{margin-left:auto;margin-right:auto}
-  .cta,.ticks{justify-content:center}
+  .cta,.ticks,.stores{justify-content:center}
   .grid3,.prices{grid-template-columns:1fr}
   .tutors{grid-template-columns:repeat(2,1fr)}
   .tutor p{min-height:0}
@@ -220,6 +226,11 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
       <div class="cta">
         <a class="btn" href="/app">Faire mon premier appel gratuit</a>
         <a class="btn ghost" href="#comment">Voir comment ça marche</a>
+      </div>
+      <div class="stores">
+        <a data-store="ios"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/fr-fr?size=250x83" alt="App Store" height="46" loading="lazy" onerror="this.parentNode.style.display='none'"></a>
+        <a data-store="android"><img src="/assets/badges/google-fr.png" alt="Google Play" height="46" loading="lazy"></a>
+        <span class="soon">Bientôt sur iPhone et Android</span>
       </div>
       <ul class="ticks">
         <li>Sans carte bancaire</li>
@@ -364,6 +375,11 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
       <h2>Ton premier appel t'attend.</h2>
       <p>Deux minutes pour te présenter, et tu dis tes premières phrases aujourd'hui.</p>
       <a class="btn" href="/app">Appeler ma prof gratuitement</a>
+      <div class="stores mid">
+        <a data-store="ios"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/fr-fr?size=250x83" alt="App Store" height="46" loading="lazy" onerror="this.parentNode.style.display='none'"></a>
+        <a data-store="android"><img src="/assets/badges/google-fr.png" alt="Google Play" height="46" loading="lazy"></a>
+        <span class="soon">Bientôt sur iPhone et Android</span>
+      </div>
     </div>
   </div>
 </section>
@@ -382,6 +398,15 @@ footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
 <script>
 (function () {
   // Texts used below. tools/build-site.py replaces this object in each language version of the page.
+  var STORES = { ios: '', android: '' };  // store page links, filled once the apps are published
+  [].forEach.call(document.querySelectorAll('.stores'), function (b) {
+    var n = 0;
+    [].forEach.call(b.querySelectorAll('[data-store]'), function (a) {
+      var u = STORES[a.getAttribute('data-store')];
+      if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; n++; }
+    });
+    if (n === 2) b.classList.add('live');
+  });
   var T = /*T*/{"lang":"fr","listen":"▶ Écouter","pause":"❚❚ Pause","said":["Hoe gaat het met je?","Ik heet Sanne. En jij?","Heel goed! Nog een keer?","Wat wil je drinken?"],"lines":["Comment vas-tu ?","Je m'appelle Sanne. Et toi ?","Très bien ! Encore une fois ?","Que veux-tu boire ?"]}/*T*/;
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
