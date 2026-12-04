@@ -466,7 +466,7 @@ const LANGS = window.LANGS, LEVELS = window.LEVELS;
   for (const l in ex) for (const c in (ex[l].names || {})) if (LANGS[c]) LANGS[c].names[l] = ex[l].names[c];
   for (const c in LANGS) if ((window.I18N || {})[c] && Object.values(LANGS).every(x => x.names[c])) delete LANGS[c].ui; }
 const C = () => { const t = LANGS[S.target] || LANGS.nl, n = LANGS[S.native] || LANGS.fr;
-  return { target: { code: t.code, name: t.names[n.code], en: t.en, voice: [t.speech], flag: t.flag }, native: { code: n.code, name: n.names[n.code], en: n.en, voice: [n.speech], flag: n.flag }, tutor: AV().name }; };
+  return { target: { code: t.code, name: t.names[n.code], en: t.en, voice: [t.speech], flag: t.flag }, native: { code: n.code, name: n.names[n.code], en: n.en.replace(/\s*\(.*\)$/, ''), voice: [n.speech], flag: n.flag }, tutor: AV().name }; };
 const AV = () => window.AVATARS.find(a => a.id === S.set.avatar) || window.AVATARS[0];
 const tutorVoice = () => (S.profile && S.profile.variant === 'be' && S.target === 'nl' && AV().voiceBE) || (AV().voices && AV().voices[S.target]) || AV().voice;
 const today = () => new Date().toISOString().slice(0, 10);
