@@ -65,7 +65,8 @@ If the subject is not something to practise in conversation, choose the closest 
     const out = await ask(`You design a personal study plan for a language learning app where the learner talks with a tutor on a call.
 ${who}
 Write 8 themes that take this learner through level ${level}, ordered from the most useful for their goal. Each theme is a real-life situation or topic (for example booking a hotel, at the café, a job interview, talking about your weekend), chosen for their goal and interests and feasible within the limits of level ${level} given above. Each lesson must be something a learner of that level can really do: at A0 and A1, naming, greeting, asking for one thing; at B1 and B2, explaining, telling, giving an opinion; at C1 and C2, debating, persuading, handling nuance, register and professional or abstract subjects.
-For A0, the first theme must be first words: greetings and introducing yourself.
+For A0, the first three themes must be, in this order: first words (hello, thank you, please, sorry, okay, yes and no, my name is), getting by when you do not understand (I don't understand, can you repeat, can you speak more slowly, how do you say, I need help), and basic needs (where is, I want to eat, I want to drink, I need).
+For A0 and A1, build everything from the most frequent words of the language before any rarer vocabulary: to be, to have, to do, to go, to want, can, to know, to say, to see, to give; I, you, he, she, we, they; and, or, but, because, also, very; yes, no, here, there.
 Each theme has exactly 4 lessons that build on each other. Fields:
 - emoji: one emoji for the theme.
 - title: the theme, in ${native}, 2 to 4 words.

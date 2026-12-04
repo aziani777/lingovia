@@ -54,15 +54,15 @@ agent = {
         'tts': {'model_id': TTS, 'voice_id': VOICE},
         'asr': {'provider': 'scribe_realtime', 'keywords': []},
         # the learner's own language is set for each call; these are the ones a call may ask for
-        'language_presets': {code: {'overrides': {}} for code in ('en', 'de', 'es', 'it', 'nl')},
+        'language_presets': {code: {'overrides': {}} for code in ('en', 'de', 'es', 'it', 'nl', 'pt', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar')},
         # normal eagerness + speculative turn: answers about as fast as a person, without cutting off a learner who hesitates
         'turn': {'turn_timeout': 12, 'turn_eagerness': 'normal', 'speculative_turn': True, 'turn_model': 'turn_v3',
                  'spelling_patience': 'off', 'silence_end_call_timeout': 120},
         'conversation': {'max_duration_seconds': 1200, 'client_events': ['audio', 'interruption', 'user_transcript', 'agent_response', 'agent_response_correction', 'client_tool_call', 'vad_score']},
     },
 }
-# each call may pick the tutor's voice
-agent['platform_settings'] = {'overrides': {'conversation_config_override': {'tts': {'voice_id': True}, 'agent': {'language': True}}}}
+# each call may pick the tutor's voice and how fast it speaks (slower for beginners)
+agent['platform_settings'] = {'overrides': {'conversation_config_override': {'tts': {'voice_id': True, 'speed': True}, 'agent': {'language': True}}}}
 agent_id = sys.argv[1] if len(sys.argv) > 1 else None
 if agent_id: call('PATCH', f'/v1/convai/agents/{agent_id}', agent)
 else: agent_id = call('POST', '/v1/convai/agents/create', agent)['agent_id']
