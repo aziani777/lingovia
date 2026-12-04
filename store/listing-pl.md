@@ -2,7 +2,7 @@
 
 **Nazwa**: Lingovia: lektor języków AI
 **Podtytuł**: Ucz się języka w rozmowie
-**Krótki opis**: Zadzwoń do lektora AI i mów od pierwszego dnia. 14 języków, na twoim poziomie.
+**Krótki opis**: Zadzwoń do lektora AI i mów od pierwszego dnia. 20 języków, na twoim poziomie.
 **Słowa kluczowe**: język,nauka,mówienie,angielski,hiszpański,niemiecki,włoski,francuski,lektor,rozmowa,konwersacje,AI
 
 **Opis**
@@ -27,8 +27,8 @@ WSKAZÓWKI, KTÓRE POMAGAJĄ
 • Przycisk „Co powiedzieć?” na chwile, gdy brakuje ci słów
 • Fiszki do powtórek i śledzenie postępów
 
-14 JĘZYKÓW
-Francuski, angielski, niemiecki, hiszpański, włoski, niderlandzki, portugalski (z Portugalii i z Brazylii), polski, rosyjski, japoński, koreański, chiński i arabski. Każdy z nich może być twoim językiem albo tym, którego się uczysz: aplikacja jest dostępna we wszystkich czternastu.
+20 JĘZYKÓW
+Francuski, angielski, niemiecki, hiszpański, włoski, niderlandzki, portugalski (z Portugalii i z Brazylii), polski, rosyjski, japoński, koreański, chiński i arabski. Każdy z nich może być twoim językiem albo tym, którego się uczysz: aplikacja jest dostępna we wszystkich czternastu. Do nauki także: szwedzki, norweski, duński, fiński, hindi i marokańska darija (beta).
 
 Lektorzy w Lingovia to postacie działające w oparciu o sztuczną inteligencję. Nie są prawdziwymi osobami.
 

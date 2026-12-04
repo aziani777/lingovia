@@ -324,7 +324,16 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 #gateBody .lnk{display:block;width:100%;text-align:center;margin-top:14px;color:var(--teal);font-weight:700}
 .plan{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
 .plan.best{border-color:var(--accent)}
-.plan b{font-size:18px}.plan em{font-style:normal;float:right;font-weight:800;font-size:18px}
+.plan{position:relative}
+.plan b{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.plan .ptag{position:absolute;top:-11px;right:14px;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--accent);border-radius:99px;padding:3px 10px}
+.plan .pmin{font-size:16px;margin-top:6px}.plan .pmin strong{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-right:4px}
+.plan .pprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 12px}
+.plan .pprice em{font-style:normal;font-weight:800;font-size:20px}.plan .pprice small{color:var(--muted);font-size:13px}
+#planBox[data-bill="year"] .m,#planBox[data-bill="month"] .y{display:none}
+.bill2{display:flex;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:4px;margin-top:14px}
+.bill2 button{flex:1;font:inherit;font-weight:700;font-size:15px;padding:9px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer}
+.bill2 button.on{background:var(--ink);color:#fff}
 .plan span{display:block;color:var(--muted);font-size:14px;margin:4px 0 12px}
 #toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -639,10 +648,17 @@ function gate(kind, why) {
     if (pay && why && acct.info.plan && acct.info.plan !== 'free') return gate('topup');
     const tr = !acct.info || acct.info.canTrial !== false, go = pay ? (tr ? 'Essayer gratuitement' : 'Choisir') : 'Bientôt disponible', dis = pay ? '' : 'disabled';
     b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${tr ? '7 jours d\'essai gratuit, avec 30 minutes d\'appel. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
-      <div class="plan best"><em>119,99 € / an</em><b>Annuel</b><span>90 minutes d'appel par mois. Soit 10 € par mois, deux mois offerts.</span><button class="btn block" data-plan="annuel" ${dis}>${go}</button></div>
-      <div class="plan"><em>14,99 € / mois</em><b>Mensuel</b><span>90 minutes d'appel par mois, sans engagement.</span><button class="btn block ghost" data-plan="mensuel" ${dis}>${go}</button></div>
-      <div class="plan"><em>24,99 € / mois</em><b>Intensif</b><span>200 minutes d'appel par mois, soit environ 7 minutes par jour.</span><button class="btn block ghost" data-plan="intensif" ${dis}>${go}</button></div>
-      <div class="plan"><em>239,99 € / an</em><b>Intensif annuel</b><span>200 minutes d'appel par mois. Soit 20 € par mois.</span><button class="btn block ghost" data-plan="intensif_an" ${dis}>${go}</button></div>
+      <div class="bill2" id="billSw"><button type="button" data-bill="month">Mensuel</button><button type="button" data-bill="year" class="on">Annuel</button></div>
+      <div id="planBox" data-bill="year">
+        <div class="plan best"><i class="ptag">Le plus choisi</i><b>Premium</b>
+          <div class="pmin"><strong>90 min</strong> d'appel par mois</div><span>Environ 3 minutes par jour, pour progresser régulièrement.</span>
+          <div class="pprice y"><em>10 € / mois</em><small>119,99 € facturés une fois par an</small></div><div class="pprice m"><em>14,99 € / mois</em><small>Sans engagement</small></div>
+          <button class="btn block y" data-plan="annuel" ${dis}>${go}</button><button class="btn block m" data-plan="mensuel" ${dis}>${go}</button></div>
+        <div class="plan"><b>Intensif</b>
+          <div class="pmin"><strong>200 min</strong> d'appel par mois</div><span>Environ 7 minutes par jour, pour avancer plus vite.</span>
+          <div class="pprice y"><em>20 € / mois</em><small>239,99 € facturés une fois par an</small></div><div class="pprice m"><em>24,99 € / mois</em><small>Sans engagement</small></div>
+          <button class="btn block ghost y" data-plan="intensif_an" ${dis}>${go}</button><button class="btn block ghost m" data-plan="intensif" ${dis}>${go}</button></div>
+      </div>
       <div class="err" id="authErr"></div>`;
   }
 }
@@ -662,6 +678,7 @@ $('#gate').addEventListener('click', async e => {
   if (pk && !pk.disabled) { pk.disabled = true;
     try { const r = await acct.api('?do=topup', { method: 'POST', body: { pack: pk.dataset.pack } }); const j = await r.json(); if (j.url) return location.assign(j.url); throw new Error(j.error); }
     catch { $('#authErr').textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; pk.disabled = false; } }
+  const bl = e.target.closest('#billSw [data-bill]'); if (bl) { $('#planBox').dataset.bill = bl.dataset.bill; $('#billSw').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === bl)); return; }
   const pl = e.target.closest('[data-plan]');
   if (pl && !pl.disabled) { pl.disabled = true;
     try { const r = await acct.api('?do=checkout', { method: 'POST', body: { plan: pl.dataset.plan } }); const j = await r.json(); if (j.url) return location.assign(j.url); throw new Error(j.error); }

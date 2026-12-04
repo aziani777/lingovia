@@ -2,7 +2,7 @@
 
 **Name**: Lingovia: Professor de Línguas
 **Subtitle**: Aprende uma língua a falar
-**Short description**: Liga ao teu professor de IA e fala desde o 1.º dia. 14 línguas, ao teu nível.
+**Short description**: Liga ao teu professor de IA e fala desde o 1.º dia. 20 línguas, ao teu nível.
 **Keywords**: línguas,aprender,falar,inglês,espanhol,alemão,francês,italiano,professor,conversação,idiomas,IA
 
 **Description**
@@ -27,8 +27,8 @@ COMENTÁRIOS QUE AJUDAM
 • Um botão «O que dizer?» para quando não sabes o que responder
 • Cartões de revisão e acompanhamento do teu progresso
 
-14 LÍNGUAS
-Inglês, espanhol, alemão, italiano, neerlandês, francês, português (de Portugal e do Brasil), polaco, russo, japonês, coreano, chinês e árabe. Cada uma pode ser a tua língua ou a que estás a aprender, e a app está disponível em todas elas.
+20 LÍNGUAS
+Inglês, espanhol, alemão, italiano, neerlandês, francês, português (de Portugal e do Brasil), polaco, russo, japonês, coreano, chinês e árabe. Cada uma pode ser a tua língua ou a que estás a aprender, e a app está disponível em todas elas. E ainda, para aprender: sueco, norueguês, dinamarquês, finlandês, hindi e darija marroquino (beta).
 
 Os professores da Lingovia são personagens animadas por inteligência artificial. Não são pessoas reais.
 

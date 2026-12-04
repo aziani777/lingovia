@@ -68,7 +68,7 @@ Enregistre l'écran de ton téléphone pendant un vrai appel (Samsung : volet ra
 ## Textes prêts pour les descriptions
 
 - "Apprends une langue en parlant, pas en récitant. Premier appel gratuit sur lingovia.ai"
-- "Une prof qui te répond à voix haute. 14 langues, 5 profs. Lien en bio."
+- "Une prof qui te répond à voix haute. 20 langues, 5 profs. Lien en bio."
 - "Les profs de Lingovia sont des personnages animés par une IA."
 
 Mots-clés à ajouter : #apprendreunelangue #anglais #espagnol #langues #apprendrelanglais #voyage #ia #polyglotte

@@ -44,7 +44,7 @@ Aucune donnée n'est utilisée pour le suivi publicitaire. Les données sont chi
 
 **Nom** : Lingovia : prof de langues IA
 **Sous-titre** : Apprends une langue en parlant
-**Description courte** : Appelle ton prof IA et parle dès le premier jour. 14 langues, à ton niveau.
+**Description courte** : Appelle ton prof IA et parle dès le premier jour. 20 langues, à ton niveau.
 **Mots-clés** : langue,apprendre,parler,anglais,espagnol,allemand,italien,néerlandais,prof,conversation,oral,IA
 
 **Description**
@@ -69,8 +69,8 @@ DES RETOURS UTILES
 • Bouton « Que dire ? » quand tu ne sais plus quoi répondre
 • Cartes de révision et suivi de ta progression
 
-14 LANGUES
-Français, anglais, allemand, espagnol, italien, néerlandais, portugais (Portugal et Brésil), polonais, russe, japonais, coréen, chinois et arabe. Chacune peut être ta langue ou celle que tu apprends.
+20 LANGUES
+Français, anglais, allemand, espagnol, italien, néerlandais, portugais (Portugal et Brésil), polonais, russe, japonais, coréen, chinois et arabe. Chacune peut être ta langue ou celle que tu apprends. Et aussi, à apprendre : suédois, norvégien, danois, finnois, hindi et darija marocain (bêta).
 
 Les profs de Lingovia sont des personnages animés par l'intelligence artificielle. Ce ne sont pas des personnes réelles.
 
@@ -83,7 +83,7 @@ Conditions : https://www.lingovia.ai/conditions
 
 **Name**: Lingovia: AI Language Tutor
 **Subtitle**: Speak a new language by voice
-**Short description**: Call your AI tutor and speak from day one. 14 languages, at your level.
+**Short description**: Call your AI tutor and speak from day one. 20 languages, at your level.
 **Keywords**: language,learn,speak,french,spanish,german,italian,dutch,tutor,conversation,speaking,AI
 
 **Description**
@@ -108,8 +108,8 @@ FEEDBACK THAT HELPS
 • A "What to say?" button for when you are stuck
 • Revision cards and progress tracking
 
-14 LANGUAGES
-French, English, German, Spanish, Italian, Dutch, Portuguese (Portugal and Brazil), Polish, Russian, Japanese, Korean, Chinese and Arabic. Each one can be your own language or the one you are learning.
+20 LANGUAGES
+French, English, German, Spanish, Italian, Dutch, Portuguese (Portugal and Brazil), Polish, Russian, Japanese, Korean, Chinese and Arabic. Each one can be your own language or the one you are learning. Also available to learn: Swedish, Norwegian, Danish, Finnish, Hindi and Moroccan Darija (beta).
 
 Lingovia's tutors are characters powered by artificial intelligence. They are not real people.
 
@@ -122,7 +122,7 @@ Terms: https://www.lingovia.ai/terms
 
 **Name**: Lingovia: KI-Sprachlehrer
 **Untertitel**: Sprachen lernen durch Sprechen
-**Kurzbeschreibung**: Ruf deinen KI-Coach an und sprich vom ersten Tag an. 14 Sprachen.
+**Kurzbeschreibung**: Ruf deinen KI-Coach an und sprich vom ersten Tag an. 20 Sprachen.
 **Keywords**: sprache,lernen,sprechen,englisch,spanisch,französisch,italienisch,niederländisch,coach,KI
 
 **Beschreibung**
@@ -147,8 +147,8 @@ HILFREICHES FEEDBACK
 • Die Taste „Was sagen?“, wenn dir die Worte fehlen
 • Lernkarten und Fortschrittsanzeige
 
-14 SPRACHEN
-Französisch, Englisch, Deutsch, Spanisch, Italienisch, Niederländisch, Portugiesisch (Portugal und Brasilien), Polnisch, Russisch, Japanisch, Koreanisch, Chinesisch und Arabisch. Jede kann deine eigene Sprache sein oder die, die du lernst.
+20 SPRACHEN
+Französisch, Englisch, Deutsch, Spanisch, Italienisch, Niederländisch, Portugiesisch (Portugal und Brasilien), Polnisch, Russisch, Japanisch, Koreanisch, Chinesisch und Arabisch. Jede kann deine eigene Sprache sein oder die, die du lernst. Außerdem zum Lernen: Schwedisch, Norwegisch, Dänisch, Finnisch, Hindi und marokkanisches Darija (Beta).
 
 Die Coaches von Lingovia sind Figuren, die von künstlicher Intelligenz gesteuert werden. Es sind keine echten Menschen.
 
@@ -161,7 +161,7 @@ Bedingungen: https://www.lingovia.ai/terms-de
 
 **Nombre**: Lingovia: profe de idiomas IA
 **Subtítulo**: Aprende idiomas hablando
-**Descripción breve**: Llama a tu profe de IA y habla desde el primer día. 14 idiomas, a tu nivel.
+**Descripción breve**: Llama a tu profe de IA y habla desde el primer día. 20 idiomas, a tu nivel.
 **Palabras clave**: idioma,aprender,hablar,inglés,francés,alemán,italiano,neerlandés,profe,conversación,IA
 
 **Descripción**
@@ -186,8 +186,8 @@ COMENTARIOS ÚTILES
 • El botón «¿Qué digo?» para cuando te quedas en blanco
 • Tarjetas de repaso y seguimiento de tu progreso
 
-14 IDIOMAS
-Francés, inglés, alemán, español, italiano, neerlandés, portugués (Portugal y Brasil), polaco, ruso, japonés, coreano, chino y árabe. Cada uno puede ser tu idioma o el que aprendes.
+20 IDIOMAS
+Francés, inglés, alemán, español, italiano, neerlandés, portugués (Portugal y Brasil), polaco, ruso, japonés, coreano, chino y árabe. Cada uno puede ser tu idioma o el que aprendes. También para aprender: sueco, noruego, danés, finés, hindi y dariya marroquí (beta).
 
 Los profes de Lingovia son personajes impulsados por inteligencia artificial. No son personas reales.
 
@@ -200,7 +200,7 @@ Condiciones: https://www.lingovia.ai/terms-es
 
 **Nome**: Lingovia: tutor di lingue IA
 **Sottotitolo**: Impara le lingue parlando
-**Descrizione breve**: Chiama il tuo insegnante IA e parla dal primo giorno. 14 lingue.
+**Descrizione breve**: Chiama il tuo insegnante IA e parla dal primo giorno. 20 lingue.
 **Parole chiave**: lingua,imparare,parlare,inglese,francese,spagnolo,tedesco,olandese,insegnante,IA
 
 **Descrizione**
@@ -225,8 +225,8 @@ RISCONTRI UTILI
 • Il pulsante «Cosa dire?» per quando non trovi le parole
 • Schede di ripasso e andamento dei tuoi progressi
 
-14 LINGUE
-Francese, inglese, tedesco, spagnolo, italiano, olandese, portoghese (Portogallo e Brasile), polacco, russo, giapponese, coreano, cinese e arabo. Ognuna può essere la tua lingua o quella che impari.
+20 LINGUE
+Francese, inglese, tedesco, spagnolo, italiano, olandese, portoghese (Portogallo e Brasile), polacco, russo, giapponese, coreano, cinese e arabo. Ognuna può essere la tua lingua o quella che impari. E inoltre, da imparare: svedese, norvegese, danese, finlandese, hindi e darija marocchino (beta).
 
 Gli insegnanti di Lingovia sono personaggi animati dall'intelligenza artificiale. Non sono persone reali.
 
@@ -239,7 +239,7 @@ Condizioni: https://www.lingovia.ai/terms-it
 
 **Naam**: Lingovia: AI-taaldocent
 **Ondertitel**: Leer een taal door te praten
-**Korte beschrijving**: Bel je AI-docent en praat vanaf dag één. 14 talen, op jouw niveau.
+**Korte beschrijving**: Bel je AI-docent en praat vanaf dag één. 20 talen, op jouw niveau.
 **Trefwoorden**: taal,leren,spreken,engels,frans,spaans,duits,italiaans,docent,gesprek,AI
 
 **Beschrijving**
@@ -264,8 +264,8 @@ FEEDBACK DIE HELPT
 • De knop "Wat zeg ik?" voor als je even vastzit
 • Herhaalkaarten en je voortgang in beeld
 
-14 TALEN
-Frans, Engels, Duits, Spaans, Italiaans, Nederlands, Portugees (Portugal en Brazilië), Pools, Russisch, Japans, Koreaans, Chinees en Arabisch. Elke taal kan je eigen taal zijn of de taal die je leert.
+20 TALEN
+Frans, Engels, Duits, Spaans, Italiaans, Nederlands, Portugees (Portugal en Brazilië), Pools, Russisch, Japans, Koreaans, Chinees en Arabisch. Elke taal kan je eigen taal zijn of de taal die je leert. Ook te leren: Zweeds, Noors, Deens, Fins, Hindi en Marokkaans Darija (bèta).
 
 De docenten van Lingovia zijn personages die door kunstmatige intelligentie worden aangestuurd. Het zijn geen echte mensen.
 
