@@ -435,5 +435,10 @@
 "Le plus choisi": "一番人気",
 "Sans engagement": "契約の縛りなし",
 "119,99 € facturés une fois par an": "年1回 €119.99 のお支払い",
-"239,99 € facturés une fois par an": "年1回 €239.99 のお支払い"
+"239,99 € facturés une fois par an": "年1回 €239.99 のお支払い",
+"$1 facturés une fois par an": "年1回 $1 のお支払い",
+"L'abonnement se renouvelle automatiquement. Tu peux l'arrêter quand tu veux depuis ton compte App Store ou Google Play.": "サブスクリプションは自動更新されます。App Store または Google Play のアカウントからいつでも解約できます。",
+"Restaurer mes achats": "購入を復元",
+"Achats restaurés": "購入を復元しました",
+"Aucun achat à restaurer": "復元できる購入はありません"
 }

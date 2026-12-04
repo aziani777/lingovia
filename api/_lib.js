@@ -58,19 +58,51 @@ export async function profileOf(user) {
   return made[0];
 }
 
-// The learner's current offer, read from Stripe each time (no webhook to keep in sync).
-export async function planOf(profile) {
-  if (!STRIPE || !profile.stripe_customer) return { plan: 'free', since: null, canTrial: true };
-  const subs = await stripe(`subscriptions?customer=${profile.stripe_customer}&status=all&limit=5&expand[]=data.items.data.price`);
-  const sub = (subs.data || []).find(s => s.status === 'active' || s.status === 'trialing' || s.status === 'past_due');
-  if (!sub) return { plan: 'free', since: null, canTrial: !(subs.data || []).length };
-  const item = sub.items.data[0], key = item.price.lookup_key;
-  const plan = Object.keys(PLANS).find(p => PLANS[p].lookup === key) || 'mensuel';
-  const start = item.current_period_start || sub.current_period_start, end = item.current_period_end || sub.current_period_end;
-  // Minutes are counted month by month, also on a yearly offer: find the month we are in since the period began.
-  const from = new Date(start * 1000), now = Date.now();
-  for (let k = 1; k < 13; k++) { const nx = new Date(start * 1000); nx.setUTCMonth(nx.getUTCMonth() + k); if (nx.getTime() > now) break; from.setTime(nx.getTime()); }
-  return { plan, trial: sub.status === 'trialing', since: from.toISOString(), renews: new Date(end * 1000).toISOString(), ending: !!sub.cancel_at_period_end, canTrial: false };
+// Purchases made inside the iPhone and Android apps go through the stores, and are read from RevenueCat.
+// Store product ids: the subscriptions use the same names as the Stripe lookup keys; packs are lingovia_minutes_<minutes>.
+const RC = process.env.REVENUECAT_SECRET_KEY;
+export const storeOn = () => !!RC;
+export async function rcOf(userId) {
+  if (!RC) return null;
+  try {
+    const r = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(userId)}`, { headers: { Authorization: `Bearer ${RC}` } });
+    if (!r.ok) throw new Error(`revenuecat ${r.status}`);
+    return (await r.json()).subscriber || null;
+  } catch (e) { console.error('rc', e); return null; }
+}
+// Minutes are counted month by month, also on a yearly offer: find the month we are in since the period began.
+function monthOf(startMs) {
+  const from = new Date(startMs), now = Date.now();
+  for (let k = 1; k < 13; k++) { const nx = new Date(startMs); nx.setUTCMonth(nx.getUTCMonth() + k); if (nx.getTime() > now) break; from.setTime(nx.getTime()); }
+  return from.toISOString();
+}
+function storePlan(sub) {
+  let best = null;
+  for (const [id, x] of Object.entries((sub && sub.subscriptions) || {})) {
+    const key = id.split(':')[0], plan = Object.keys(PLANS).find(p => PLANS[p].lookup === key), end = Date.parse(x.expires_date);
+    if (!plan || !(end > Date.now()) || x.refunded_at) continue;
+    if (!best || PLANS[plan].minutes > PLANS[best.plan].minutes) best = { plan, trial: x.period_type === 'trial', since: monthOf(Date.parse(x.purchase_date)), renews: new Date(end).toISOString(), ending: !!x.unsubscribe_detected_at, canTrial: false, store: x.store || 'store' };
+  }
+  return best;
+}
+const storeBought = sub => Object.entries((sub && sub.non_subscriptions) || {}).reduce((a, [id, list]) => { const m = /^lingovia_minutes_(\d+)$/.exec(id); return a + (m ? +m[1] * 60 * (list || []).length : 0); }, 0);
+
+// The learner's current offer, read from Stripe (and the stores) each time: no webhook to keep in sync.
+export async function planOf(profile, rc) {
+  const free = { plan: 'free', since: null, canTrial: true };
+  let web = free;
+  if (STRIPE && profile.stripe_customer) {
+    const subs = await stripe(`subscriptions?customer=${profile.stripe_customer}&status=all&limit=5&expand[]=data.items.data.price`);
+    const sub = (subs.data || []).find(s => s.status === 'active' || s.status === 'trialing' || s.status === 'past_due');
+    if (!sub) web = { plan: 'free', since: null, canTrial: !(subs.data || []).length };
+    else {
+      const item = sub.items.data[0], key = item.price.lookup_key;
+      const plan = Object.keys(PLANS).find(p => PLANS[p].lookup === key) || 'mensuel';
+      const start = item.current_period_start || sub.current_period_start, end = item.current_period_end || sub.current_period_end;
+      return { plan, trial: sub.status === 'trialing', since: monthOf(start * 1000), renews: new Date(end * 1000).toISOString(), ending: !!sub.cancel_at_period_end, canTrial: false };
+    }
+  }
+  return storePlan(rc) || web;
 }
 
 // Call lengths come from ElevenLabs, not from the browser: fill in the calls that have ended since last time.
@@ -96,23 +128,30 @@ const GUESTS = (process.env.LINGOVIA_GUESTS || 'demo@lingovia.ai').toLowerCase()
 export async function usageOf(user, profile) {
   if (GUESTS.includes(String(user.email || '').toLowerCase())) return { plan: 'intensif', guest: true, usedSeconds: 0, totalSeconds: 12000, leftSeconds: 12000 };
   await settle(user.id);
-  const p = await planOf(profile);
+  const rc = await rcOf(user.id);
+  const p = await planOf(profile, rc);
   const from = p.since ? `&started_at=gte.${encodeURIComponent(p.since)}` : '';
   const rows = await db(`calls?user_id=eq.${user.id}${from}&select=seconds`);
   const used = (rows || []).reduce((a, c) => a + (c.seconds || 0), 0);
   const total = (p.trial ? TRIAL.minutes : PLANS[p.plan].minutes) * 60;
-  const b = await bonusOf(profile, Math.max(0, used - total), p.since || 'free');
+  const b = await bonusOf(profile, Math.max(0, used - total), p.since || 'free', storeBought(rc), user);
   // bought minutes already spent in this period count as part of what the period allowed
   return { ...p, usedSeconds: used, totalSeconds: total, bonusSeconds: b.left, leftSeconds: Math.max(0, total + b.spentNow - used) + b.left };
 }
-// Bought minutes. What was bought is read from Stripe (paid one-off checkouts); what was spent is kept on the Stripe
+// Bought minutes. What was bought is read from Stripe (paid one-off checkouts) and from the stores (extra); what was spent is kept on the Stripe
 // customer, so no extra table is needed. over: seconds used beyond the offer in the current period (period: its key).
-export async function bonusOf(profile, over, period) {
-  if (!STRIPE || !profile.stripe_customer) return { left: 0, spentNow: 0 };
+export async function bonusOf(profile, over, period, extra = 0, user) {
+  if (!STRIPE) return { left: 0, spentNow: 0 };
   try {
-    const id = profile.stripe_customer;
+    let id = profile.stripe_customer;
+    if (!id) {
+      if (!extra || !user) return { left: 0, spentNow: 0 };
+      // minutes bought in a store, by someone who never paid on the site: they still need a place to keep the count
+      id = (await stripe('customers', { email: user.email, 'metadata[user_id]': user.id })).id;
+      await db(`profiles?id=eq.${user.id}`, { method: 'PATCH', body: { stripe_customer: id } }); profile.stripe_customer = id;
+    }
     const [cus, ses] = await Promise.all([stripe(`customers/${id}`), stripe(`checkout/sessions?customer=${id}&status=complete&limit=100`)]);
-    const bought = (ses.data || []).filter(s => s.mode === 'payment' && s.payment_status === 'paid' && s.metadata && s.metadata.kind === 'topup').reduce((a, s) => a + (+s.metadata.seconds || 0), 0);
+    const bought = extra + (ses.data || []).filter(s => s.mode === 'payment' && s.payment_status === 'paid' && s.metadata && s.metadata.kind === 'topup').reduce((a, s) => a + (+s.metadata.seconds || 0), 0);
     const m = cus.metadata || {}; let spent = +m.bonus_used || 0, now = m.bonus_period === period ? +m.bonus_period_used || 0 : 0;
     const charge = Math.min(Math.max(0, over - now), Math.max(0, bought - spent));
     if (charge > 0 || (bought && m.bonus_period !== period)) { spent += charge; now += charge;

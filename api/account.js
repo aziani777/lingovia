@@ -5,7 +5,7 @@
 //   POST /api/account?do=checkout     start a subscription               { plan } -> { url }
 //   POST /api/account?do=portal       manage or cancel the subscription  -> { url }
 //   POST /api/account?do=delete       delete the account and everything stored about it
-import { accountsOn, paymentOn, userOf, profileOf, usageOf, db, stripe, PLANS, TRIAL, SB_URL, PACKS } from './_lib.js';
+import { accountsOn, paymentOn, storeOn, userOf, profileOf, usageOf, db, stripe, PLANS, TRIAL, SB_URL, PACKS } from './_lib.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
       const u = await usageOf(user, profile);
-      return res.status(200).json({ email: user.email, ...u, payment: paymentOn(), state: profile.state || null, stateAt: profile.updated_at });
+      return res.status(200).json({ id: user.id, email: user.email, ...u, payment: paymentOn(), storePay: storeOn(), state: profile.state || null, stateAt: profile.updated_at });
     }
     if (req.method === 'PUT') {
       const state = req.body && req.body.state;

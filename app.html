@@ -534,6 +534,38 @@ const CFG = window.LINGOVIA || {};
 const AUTHKEY = 'lingovia.auth';
 // Inside the Android and iOS apps, subscriptions cannot be sold outside the stores' own payment: the offers are not shown there.
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+// Purchases inside the iPhone and Android apps go through the stores (RevenueCat). Public SDK keys: empty = no purchase in the apps.
+const IAP_KEYS = { ios: '', android: '' };
+const SUBS = { annuel: 'lingovia_annuel', mensuel: 'lingovia_mensuel', intensif: 'lingovia_intensif', intensif_an: 'lingovia_intensif_annuel' };
+const PACKMIN = { p5: 25, p10: 55, p20: 120, p50: 320, p100: 700 };
+const shop = {
+  uid: null, prods: {},
+  key() { try { return IAP_KEYS[Capacitor.getPlatform()] || ''; } catch { return ''; } },
+  can() { return !!(NATIVE && this.key() && Capacitor.isPluginAvailable && Capacitor.isPluginAvailable('Purchases') && acct.info && acct.info.storePay && acct.info.id); },
+  get P() { return Capacitor.Plugins.Purchases; },
+  async ready() { const id = acct.info.id; if (this.uid === id) return;
+    if (this.uid) await this.P.logIn({ appUserID: id }); else await this.P.configure({ apiKey: this.key(), appUserID: id });
+    this.uid = id; },
+  async load(ids, type) { await this.ready(); const miss = ids.filter(i => !this.prods[i]);
+    if (miss.length) { const r = await this.P.getProducts({ productIdentifiers: miss, type }); for (const p of r.products || []) { const k = String(p.identifier).split(':')[0]; if (!this.prods[k]) this.prods[k] = p; } }
+    return this.prods; },
+  async buy(id) { await this.ready(); if (!this.prods[id]) throw new Error('no_product'); await this.P.purchaseStoreProduct({ product: this.prods[id] }); },
+  async restore() { await this.ready(); await this.P.restorePurchases(); },
+  manage() { window.open(Capacitor.getPlatform() === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions', '_blank'); },
+  // show the store's own prices (currency and amount differ by country)
+  async prices(kind) { const b = $('#gateBody');
+    try {
+      if (kind === 'topup') { const pr = await this.load(Object.values(PACKMIN).map(m => 'lingovia_minutes_' + m), 'NON_SUBSCRIPTION');
+        b.querySelectorAll('[data-pack]').forEach(x => { const p = pr['lingovia_minutes_' + PACKMIN[x.dataset.pack]]; if (p) { x.querySelector('span').textContent = p.priceString; x.disabled = false; } else x.hidden = true; }); }
+      else { const pr = await this.load(Object.values(SUBS), 'SUBSCRIPTION');
+        b.querySelectorAll('[data-plan]').forEach(x => { const p = pr[SUBS[x.dataset.plan]], box = b.querySelector(`.pprice[data-for="${x.dataset.plan}"]`); if (!p) return; x.disabled = false;
+          const year = /an/.test(x.dataset.plan);
+          box.querySelector('em').textContent = (year && p.pricePerMonthString ? p.pricePerMonthString : p.priceString) + ' / mois';
+          box.querySelector('small').textContent = year ? p.priceString + ' facturés une fois par an' : 'Sans engagement'; }); }
+      UI.all();
+    } catch (e) { console.warn('shop', e); const er = $('#authErr'); if (er) er.textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; UI.all(); }
+  },
+};
   // legal pages: French ones are the source, English ones have plain names, every other language has its own (privacy-de...)
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || S.native === 'fr') return;
     const m = { '/mentions-legales': '/legal', '/confidentialite': '/privacy', '/conditions': '/terms', '/supprimer-mon-compte': '/delete-account', '/assistance': '/support' }[a.getAttribute('href')];
@@ -637,29 +669,32 @@ function gate(kind, why) {
     b.innerHTML = `<h2>Nouveau mot de passe</h2><p>Choisis ton nouveau mot de passe.</p>
       <form id="authForm" data-mode="newpass"><input type="password" name="password" placeholder="Nouveau mot de passe (6 caractères min.)" autocomplete="new-password" minlength="6" required>
       <div class="err" id="authErr"></div><button class="btn block">Enregistrer</button></form>`;
-  } else if (kind === 'topup' && !NATIVE) {
+  } else if (kind === 'topup' && (!NATIVE || shop.can())) {
     b.innerHTML = `<h2>Acheter des minutes</h2><p>Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.</p>
-      <div class="packs">${[['p5', 5, 25], ['p10', 10, 55], ['p20', 20, 120], ['p50', 50, 320], ['p100', 100, 700]].map(x => `<button data-pack="${x[0]}"><b>${x[2]} min</b><span>${x[1]} €</span></button>`).join('')}</div>
+      <div class="packs">${[['p5', 5, 25], ['p10', 10, 55], ['p20', 20, 120], ['p50', 50, 320], ['p100', 100, 700]].map(x => `<button data-pack="${x[0]}" ${NATIVE ? 'disabled' : ''}><b>${x[2]} min</b><span>${NATIVE ? '…' : x[1] + ' €'}</span></button>`).join('')}</div>
       <div class="err" id="authErr"></div>`;
-  } else if (NATIVE) {
+    if (NATIVE) shop.prices('topup');
+  } else if (NATIVE && !shop.can()) {
     b.innerHTML = `<h2>${why ? esc(why) : 'Tu as utilisé toutes tes minutes'}</h2><p>Tes minutes reviennent au prochain renouvellement de ton offre.</p><button class="btn block" id="gateOk" style="margin-top:16px">Compris</button>`;
   } else {
-    const pay = acct.info && acct.info.payment;
+    const pay = NATIVE || (acct.info && acct.info.payment);
     if (pay && why && acct.info.plan && acct.info.plan !== 'free') return gate('topup');
-    const tr = !acct.info || acct.info.canTrial !== false, go = pay ? (tr ? 'Essayer gratuitement' : 'Choisir') : 'Bientôt disponible', dis = pay ? '' : 'disabled';
-    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${tr ? '7 jours d\'essai gratuit, avec 30 minutes d\'appel. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
+    // in the apps the store decides who gets a trial, so nothing is promised here; buttons wake up once the store's prices are in
+    const tr = !NATIVE && (!acct.info || acct.info.canTrial !== false), go = pay ? (tr ? 'Essayer gratuitement' : 'Choisir') : 'Bientôt disponible', dis = pay && !NATIVE ? '' : 'disabled';
+    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${NATIVE ? 'L\'abonnement se renouvelle automatiquement. Tu peux l\'arrêter quand tu veux depuis ton compte App Store ou Google Play.' : tr ? '7 jours d\'essai gratuit, avec 30 minutes d\'appel. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
       <div class="bill2" id="billSw"><button type="button" data-bill="month">Mensuel</button><button type="button" data-bill="year" class="on">Annuel</button></div>
       <div id="planBox" data-bill="year">
         <div class="plan best"><i class="ptag">Le plus choisi</i><b>Premium</b>
           <div class="pmin"><strong>90 min</strong> d'appel par mois</div><span>Environ 3 minutes par jour, pour progresser régulièrement.</span>
-          <div class="pprice y"><em>10 € / mois</em><small>119,99 € facturés une fois par an</small></div><div class="pprice m"><em>14,99 € / mois</em><small>Sans engagement</small></div>
+          <div class="pprice y" data-for="annuel"><em>10 € / mois</em><small>119,99 € facturés une fois par an</small></div><div class="pprice m" data-for="mensuel"><em>14,99 € / mois</em><small>Sans engagement</small></div>
           <button class="btn block y" data-plan="annuel" ${dis}>${go}</button><button class="btn block m" data-plan="mensuel" ${dis}>${go}</button></div>
         <div class="plan"><b>Intensif</b>
           <div class="pmin"><strong>200 min</strong> d'appel par mois</div><span>Environ 7 minutes par jour, pour avancer plus vite.</span>
-          <div class="pprice y"><em>20 € / mois</em><small>239,99 € facturés une fois par an</small></div><div class="pprice m"><em>24,99 € / mois</em><small>Sans engagement</small></div>
+          <div class="pprice y" data-for="intensif_an"><em>20 € / mois</em><small>239,99 € facturés une fois par an</small></div><div class="pprice m" data-for="intensif"><em>24,99 € / mois</em><small>Sans engagement</small></div>
           <button class="btn block ghost y" data-plan="intensif_an" ${dis}>${go}</button><button class="btn block ghost m" data-plan="intensif" ${dis}>${go}</button></div>
       </div>
-      <div class="err" id="authErr"></div>`;
+      <div class="err" id="authErr"></div>${NATIVE ? '<button class="lnk" id="shopRestore">Restaurer mes achats</button><p style="text-align:center;font-size:12px;margin:8px 0 0"><a href="/confidentialite" target="_blank" style="color:var(--muted)">Confidentialité</a> · <a href="/conditions" target="_blank" style="color:var(--muted)">Conditions</a></p>' : ''}`;
+    if (NATIVE) { b.querySelectorAll('.pprice em').forEach(x => x.textContent = '…'); b.querySelectorAll('.pprice small').forEach(x => x.textContent = ''); shop.prices('plans'); }
   }
 }
 $('#gateX').addEventListener('click', () => { $('#gate').hidden = true; });
@@ -675,15 +710,23 @@ $('#gate').addEventListener('click', async e => {
       if (to === S.target) { const other = Object.keys(S.plans || {}).find(k => k !== to && LANGS[k]); S.target = other || (to === 'en' ? 'fr' : 'en'); }
       S.native = to; save(); UI.all(); renderHome(); renderSettings(); return; } }
   const pk = e.target.closest('[data-pack]');
+  if (e.target.closest('#shopRestore')) { try { await shop.restore(); await acct.refresh(); $('#gate').hidden = true; renderSettings(); toast(acct.info && acct.info.plan !== 'free' ? 'Achats restaurés' : 'Aucun achat à restaurer'); } catch { $('#authErr').textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; } return; }
+  if (NATIVE && pk && !pk.disabled) return shopBuy(pk, 'lingovia_minutes_' + PACKMIN[pk.dataset.pack], 'Merci ! Tes minutes ont été ajoutées.');
   if (pk && !pk.disabled) { pk.disabled = true;
     try { const r = await acct.api('?do=topup', { method: 'POST', body: { pack: pk.dataset.pack } }); const j = await r.json(); if (j.url) return location.assign(j.url); throw new Error(j.error); }
     catch { $('#authErr').textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; pk.disabled = false; } }
   const bl = e.target.closest('#billSw [data-bill]'); if (bl) { $('#planBox').dataset.bill = bl.dataset.bill; $('#billSw').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === bl)); return; }
   const pl = e.target.closest('[data-plan]');
+  if (NATIVE && pl && !pl.disabled) return shopBuy(pl, SUBS[pl.dataset.plan], 'Merci ! Ton offre est active.');
   if (pl && !pl.disabled) { pl.disabled = true;
     try { const r = await acct.api('?do=checkout', { method: 'POST', body: { plan: pl.dataset.plan } }); const j = await r.json(); if (j.url) return location.assign(j.url); throw new Error(j.error); }
     catch { $('#authErr').textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; pl.disabled = false; } }
 });
+async function shopBuy(btn, id, thanks) {
+  btn.disabled = true; $('#authErr').textContent = '';
+  try { await shop.buy(id); await acct.refresh(); $('#gate').hidden = true; if ($('#settings').classList.contains('on')) renderSettings(); toast(thanks); }
+  catch (e) { if (!(e && (e.userCancelled || /cancel/i.test(String(e.message || e.code))))) $('#authErr').textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; btn.disabled = false; }
+}
 $('#gate').addEventListener('submit', async e => {
   if (e.target.id === 'roleForm') { e.preventDefault(); return startRole(new FormData(e.target).get('topic')); }
   if (e.target.id === 'themeForm') { e.preventDefault(); const f2 = e.target, b2 = f2.querySelector('button.btn'); b2.disabled = true; $('#authErr').textContent = '';
@@ -1899,8 +1942,8 @@ function renderSettings() {
   const s = S.set, c = C();
   const a = acct.info, acc = !acct.on ? '' : !acct.s ? `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>Connecte-toi pour garder ta progression sur tous tes appareils.</span></div><button class="btn" id="accLogin">Me connecter</button></div></div>`
     : `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>${esc(acct.s.email || '')}</span></div><button class="btn ghost" id="accOut">Déconnexion</button></div>
-    <div class="set"><div><b>Offre ${a ? UI.tr(PLAN_NAMES[a.plan]) + (a.trial ? ' · essai gratuit' : '') : '…'}</b><span>${a ? `${Math.floor((a.leftSeconds - (a.bonusSeconds || 0)) / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${NATIVE ? '' : a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div>
-    ${NATIVE || !a || !a.payment ? '' : `<div class="set"><div><b>Minutes en plus</b><span>${a.bonusSeconds ? `${Math.floor(a.bonusSeconds / 60)} min achetées restantes` : 'Pour continuer quand tes minutes du mois sont finies.'}</span></div><button class="btn ghost" id="accTopup">Acheter des minutes</button></div>`}
+    <div class="set"><div><b>Offre ${a ? UI.tr(PLAN_NAMES[a.plan]) + (a.trial ? ' · essai gratuit' : '') : '…'}</b><span>${a ? `${Math.floor((a.leftSeconds - (a.bonusSeconds || 0)) / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${NATIVE && !(shop.can() && (!a || a.plan === 'free' || a.store)) ? '' : a && a.plan !== 'free' ? (a.store && !NATIVE ? '' : '<button class="btn ghost" id="accPortal">Gérer</button>') : '<button class="btn" id="accPlans">Voir les offres</button>'}</div>
+    ${(NATIVE ? !shop.can() : !a || !a.payment) ? '' : `<div class="set"><div><b>Minutes en plus</b><span>${a.bonusSeconds ? `${Math.floor(a.bonusSeconds / 60)} min achetées restantes` : 'Pour continuer quand tes minutes du mois sont finies.'}</span></div><button class="btn ghost" id="accTopup">Acheter des minutes</button></div>`}
     <div class="set"><div><b>Supprimer mon compte</b><span>Efface ton compte, ta progression et arrête ton offre. C'est définitif.</span></div><button class="btn ghost" id="accDelete" style="color:#b42318">Supprimer</button></div></div>`;
   if (acct.on && acct.s && !a) acct.refresh().then(i => { if (i && $('#settings').classList.contains('on')) renderSettings(); });
   $('#settingsBody').innerHTML = `${acc}<div class="card">
@@ -1937,6 +1980,7 @@ $('#settingsBody').addEventListener('click', e => {
   }
   if (e.target.closest('#accOut')) { acct.push(); acct.out(); toast('Déconnecté'); return renderSettings(); }
   if (e.target.closest('#accTopup')) return gate('topup');
+  if (NATIVE && e.target.closest('#accPortal')) return shop.manage();
   if (e.target.closest('#accPortal')) return acct.api('?do=portal', { method: 'POST' }).then(r => r.json()).then(j => j.url ? location.assign(j.url) : toast('Indisponible pour le moment')).catch(() => toast('Indisponible pour le moment'));
   if (e.target.closest('#editCourse')) return gate('course');
   if (e.target.closest('#editNative')) return gate('native');
