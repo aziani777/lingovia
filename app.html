@@ -1336,11 +1336,16 @@ const simli = {
   },
 };
 const releaseWake = () => { if (wake) { wake.release().catch(() => {}); wake = null; } };
-const balance = () => { const n = C().native.en, t = C().target.en, lv = levelIdx();
-  return lv <= 1 ? `Speak mostly ${n}, like a friend who happens to be a teacher. Every turn contains one or two short ${t} phrases for the learner to hear and say. Go slowly.`
+const balance = () => { const n = C().native.en, t = C().target.en, lv = levelIdx(), L = LEVELS[lv];
+  const mix = lv === 0 ? `Speak almost only ${n}, like a friend who happens to be a teacher. Teach one short ${t} phrase at a time, taken from today's key phrases: say it slowly, give its meaning in ${n}, have the learner repeat it, praise, then use it once more before the next one. Never ask an open question in ${t}. Apart from hello, thank you and today's phrases, say nothing in ${t}.`
+  : lv === 1 ? `Speak mostly ${n}. Every turn contains one or two short ${t} phrases for the learner to hear and say, and simple ${t} questions they can answer with today's phrases. Go slowly.`
   : lv === 2 ? `About half ${n}, half ${t}. Small talk and questions in simple ${t}, explanations and help in ${n}.`
   : lv === 3 ? `Mostly ${t}, in short clear sentences. Use ${n} only for a quick explanation or when the learner is stuck.`
-  : `${t} only, at natural speed, with natural everyday phrasing. ${n} only if the learner explicitly asks for it.`; };
+  : lv === 4 ? `${t} only, at natural speed, with natural everyday phrasing. ${n} only if the learner explicitly asks for it.`
+  : lv === 5 ? `${t} only, at natural speed, the way educated native speakers talk to each other: precise words, idioms, changes of register. Push the learner to justify, nuance and rephrase. Never switch to ${n} unless they ask.`
+  : `${t} only, exactly as you would talk to a native speaker: fast, idiomatic, with humour and cultural references. Debate, play devil's advocate, and point out only the finest slips of nuance or style. Never switch to ${n}.`;
+  // what this level allows in vocabulary and grammar, so a beginner never hears advanced sentences
+  return `${mix}\nLevel ${L} means, and you must stay strictly inside it in everything you say and teach in ${t}: ${(window.LEVEL_GUIDE || {})[L] || ''}`; };
 // The tutor's first sentence. Beginners are greeted in their own language, with a hello in the language they learn; later on, in that language.
 const GREET = {
   fr: { first: (h, n, a, m, l) => `${h}${n} ! Moi c'est ${a}, ${m ? 'ton' : 'ta'} prof ${/^[aeiouh]/i.test(l) ? "d'" : 'de '}${l}. ${m ? 'Ravi' : 'Ravie'} de te rencontrer ! On commence ?`, back: (h, a, t) => `${h} ! C'est ${a}. Aujourd'hui : ${t}. On y va ?`, free: (h, a) => `${h} ! C'est ${a}. De quoi as-tu envie de parler aujourd'hui ?`, cut: 'Ah, te revoilà ! On a été coupés. On reprend où on en était ?' },

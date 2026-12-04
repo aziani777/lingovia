@@ -35,8 +35,8 @@ window.ONBOARDING = {
     interests: [['food', '🍳', 'Cuisine', 'cooking and food'], ['sport', '⚽', 'Sport', 'sport'], ['travel', '🌍', 'Voyages', 'travel'], ['music', '🎵', 'Musique', 'music'],
       ['film', '🎬', 'Films et séries', 'films and series'], ['family', '👨‍👩‍👧', 'Famille', 'family life'], ['tech', '💻', 'Technologie', 'technology'], ['nature', '🌿', 'Nature et jardin', 'nature and gardening'],
       ['culture', '🏛️', 'Histoire et culture', 'history and culture'], ['business', '📈', 'Économie et business', 'business'], ['books', '📚', 'Lecture', 'books'], ['news', '📰', 'Actualité', 'current affairs']],
-    // one line per level, A0 to B2
-    levels: ['Je débute complètement', 'Je connais quelques mots et phrases simples', 'Je peux tenir une courte conversation sur un sujet familier', 'Je peux parler en détail des sujets du quotidien', 'Je peux parler couramment avec des natifs'],
-    levelsEn: ['A0, complete beginner', 'A1, knows a few words and simple phrases', 'A2, can hold a short conversation on familiar topics', 'B1, can talk in detail about everyday topics', 'B2, can speak fluently with native speakers'],
+    // one line per level, A0 to C2
+    levels: ['Je débute complètement', 'Je connais quelques mots et phrases simples', 'Je peux tenir une courte conversation sur un sujet familier', 'Je peux parler en détail des sujets du quotidien', 'Je peux parler couramment avec des natifs', 'Je m\'exprime avec aisance, au travail comme ailleurs', 'Je parle presque comme un natif'],
+    levelsEn: ['A0, complete beginner', 'A1, knows a few words and simple phrases', 'A2, can hold a short conversation on familiar topics', 'B1, can talk in detail about everyday topics', 'B2, can speak fluently with native speakers', 'C1, expresses themself with ease and precision, at work too', 'C2, speaks almost like a native speaker'],
   },
 };

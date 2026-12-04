@@ -19,7 +19,7 @@ UM PROFESSOR QUE RESPONDE
 UM PROGRAMA FEITO PARA VOCÊ
 • Conte qual é o seu idioma, o idioma que você quer aprender, seu nível e seus objetivos
 • Receba um programa personalizado com temas práticos: viagens, trabalho, dia a dia
-• Do iniciante total (A0) ao avançado (B2), sem data para acabar
+• Do iniciante total (A0) ao avançado (C2), sem data para acabar
 
 UM RETORNO QUE AJUDA
 • Correções explicadas no seu idioma, sem interromper a conversa

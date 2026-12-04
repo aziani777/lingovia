@@ -5,6 +5,7 @@
 // Titles and explanations are written in the learner's own language, phrases in the language they learn.
 import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
+import { LEVELS, levelGuide } from './_lib.js';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 
 export const config = { maxDuration: 60 };
@@ -17,7 +18,6 @@ const LANG = { fr: 'French', en: 'English', de: 'German', es: 'Spanish', it: 'It
   ko: 'Korean (written in Hangul, with a romanised reading in brackets after each phrase)',
   zh: 'Mandarin Chinese (written in simplified characters, with pinyin in brackets after each phrase)',
   ar: 'Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters in brackets after each phrase)' };
-const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 const Outline = z.object({ themes: z.array(z.object({ emoji: z.string(), title: z.string(), lessons: z.array(z.object({ title: z.string(), focus: z.string() })) })) });
@@ -30,6 +30,7 @@ export default async function handler(req, res) {
   const b = (req.method === 'GET' ? req.query : req.body) || {}, native = LANG[b.native], target = LANG[b.target], level = LEVELS.includes(b.level) ? b.level : 'A0';
   if (!native || !target || native === target) return res.status(400).json({ error: 'bad_languages' });
   const who = `The learner speaks ${native} and is learning ${target}${b.variant === 'be' && b.target === 'nl' ? ' as spoken in Belgium (Flemish)' : ''}, current level ${level}.
+What level ${level} means, to respect strictly: ${levelGuide(level)}
 Goal: ${clip(b.goal, 120) || 'everyday conversation'}. Skills they want: ${clip(b.skills, 300) || 'speaking'}. Interests: ${clip(b.interests, 300) || 'not given'}.
 When you address the learner in ${native}, use the informal form where the language has one ("tu" in French, "du" in German, "tú" in Spanish, "tu" in Italian, "je" in Dutch, "você" in Brazilian Portuguese), and the friendly polite form in Japanese and Korean.`;
   const client = new Anthropic();
@@ -44,7 +45,7 @@ ${who}
 Fields:
 - scenario: in English, two sentences telling the tutor which real-life scene to play with the learner and which role the tutor takes.
 - intro: in ${native}, one short sentence telling the learner what they will be able to do after this lesson.
-- phrases: exactly 4 useful ${target} phrases for this lesson, suited to level ${level}, each with its natural ${native} meaning. Short for A0 and A1, fuller sentences from A2.`,
+- phrases: exactly 4 useful ${target} phrases for this lesson, each with its natural ${native} meaning. They must stay strictly inside the limits of level ${level} given above: its vocabulary, its sentence length and its grammar. At A0 a phrase is 1 to 4 words. At A1, 4 to 7 words in the present tense. Never give a beginner a sentence a higher level would say. At C1 and C2, choose precise, idiomatic expressions worth learning.`,
         `Theme: ${clip(b.theme, 100)}\nLesson: ${clip(b.title, 120)}\nFocus: ${clip(b.focus, 200)}`, Lesson, 1200);
       out.phrases = out.phrases.slice(0, 5);
       return res.status(200).json(out);
@@ -52,7 +53,7 @@ Fields:
     if (b.do === 'theme') {
       const out = await ask(`You add one theme to a learner's study plan in a language learning app where the learner talks with a tutor on a call.
 ${who}
-The learner asks for a theme on a subject of their choice. Write that theme, feasible at level ${level}, with exactly 4 lessons that build on each other. Fields:
+The learner asks for a theme on a subject of their choice. Write that theme, feasible within the limits of level ${level} given above, with exactly 4 lessons that build on each other. Fields:
 - emoji: one emoji for the theme.
 - title: the theme, in ${native}, 2 to 4 words.
 - lessons[].title: in ${native}, 3 to 6 words, concrete.
@@ -63,7 +64,7 @@ If the subject is not something to practise in conversation, choose the closest 
     }
     const out = await ask(`You design a personal study plan for a language learning app where the learner talks with a tutor on a call.
 ${who}
-Write 8 themes that take this learner through level ${level}, ordered from the most useful for their goal. Each theme is a real-life situation or topic (for example booking a hotel, at the café, a job interview, talking about your weekend), chosen for their goal and interests and feasible at level ${level}.
+Write 8 themes that take this learner through level ${level}, ordered from the most useful for their goal. Each theme is a real-life situation or topic (for example booking a hotel, at the café, a job interview, talking about your weekend), chosen for their goal and interests and feasible within the limits of level ${level} given above. Each lesson must be something a learner of that level can really do: at A0 and A1, naming, greeting, asking for one thing; at B1 and B2, explaining, telling, giving an opinion; at C1 and C2, debating, persuading, handling nuance, register and professional or abstract subjects.
 For A0, the first theme must be first words: greetings and introducing yourself.
 Each theme has exactly 4 lessons that build on each other. Fields:
 - emoji: one emoji for the theme.

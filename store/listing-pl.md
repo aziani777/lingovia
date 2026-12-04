@@ -19,7 +19,7 @@ LEKTOR, KTÓRY ODPOWIADA
 PROGRAM STWORZONY DLA CIEBIE
 • Podaj swój język, język, którego chcesz się uczyć, swój poziom i cele
 • Otrzymaj osobisty program z praktycznymi tematami: podróże, praca, życie codzienne
-• Od zupełnych podstaw (A0) do poziomu zaawansowanego (B2), bez daty końcowej
+• Od zupełnych podstaw (A0) do poziomu zaawansowanego (C2), bez daty końcowej
 
 WSKAZÓWKI, KTÓRE POMAGAJĄ
 • Poprawki wyjaśniane w twoim języku, bez przerywania rozmowy

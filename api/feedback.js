@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { levelGuide } from './_lib.js';
 import { z } from 'zod';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 
@@ -43,7 +44,7 @@ export default async function handler(req, res) {
       const r = await client.messages.create({
         model: FAST, max_tokens: 600,
         system: `A ${native} speaker at level ${clip(b.level, 20) || 'A1'} is on a ${target} speaking call with a tutor and does not know what to say next. Lesson: ${clip(b.title, 80)}.
-Give exactly 2 things they could say now in ${target}, natural, short and suited to their level, that answer the tutor's last line. For each, give its ${native} meaning.`,
+Give exactly 2 things they could say now in ${target}, natural, short and strictly within their level (${levelGuide(b.level)}), that answer the tutor's last line. For each, give its ${native} meaning.`,
         messages: [{ role: 'user', content: last || 'The call is just starting: suggest a greeting and a first sentence.' }],
         output_config: { format: zodOutputFormat(Suggest) },
       });

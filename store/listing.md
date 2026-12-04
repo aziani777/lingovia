@@ -61,7 +61,7 @@ UN PROF QUI TE RÉPOND
 UN PROGRAMME FAIT POUR TOI
 • Dis-nous ta langue, la langue à apprendre, ton niveau et tes objectifs
 • Reçois un plan personnel de thèmes concrets : voyage, travail, vie quotidienne
-• Du niveau débutant (A0) au niveau avancé (B2), sans date de fin
+• Du niveau débutant (A0) au niveau avancé (C2), sans date de fin
 
 DES RETOURS UTILES
 • Corrections expliquées dans ta langue, sans casser la conversation
@@ -100,7 +100,7 @@ A TUTOR WHO ANSWERS
 A PLAN MADE FOR YOU
 • Tell us your language, the language you want to learn, your level and your goals
 • Get a personal plan of practical themes: travel, work, everyday life
-• From complete beginner (A0) to advanced (B2), with no end date
+• From complete beginner (A0) to advanced (C2), with no end date
 
 FEEDBACK THAT HELPS
 • Corrections explained in your own language, without breaking the conversation
@@ -139,7 +139,7 @@ EIN COACH, DER ANTWORTET
 EIN PLAN FÜR DICH
 • Nenne deine Sprache, die Sprache, die du lernen willst, dein Niveau und deine Ziele
 • Erhalte einen persönlichen Plan mit praktischen Themen: Reisen, Arbeit, Alltag
-• Vom Anfänger (A0) bis zum fortgeschrittenen Niveau (B2), ohne Enddatum
+• Vom Anfänger (A0) bis zum fortgeschrittenen Niveau (C2), ohne Enddatum
 
 HILFREICHES FEEDBACK
 • Korrekturen in deiner Sprache erklärt, ohne das Gespräch zu unterbrechen
@@ -178,7 +178,7 @@ UN PROFE QUE TE RESPONDE
 UN PLAN HECHO PARA TI
 • Dinos tu idioma, el idioma que quieres aprender, tu nivel y tus objetivos
 • Recibe un plan personal de temas prácticos: viajes, trabajo, vida diaria
-• Desde principiante (A0) hasta avanzado (B2), sin fecha de fin
+• Desde principiante (A0) hasta avanzado (C2), sin fecha de fin
 
 COMENTARIOS ÚTILES
 • Correcciones explicadas en tu idioma, sin cortar la conversación
@@ -217,7 +217,7 @@ UN INSEGNANTE CHE RISPONDE
 UN PROGRAMMA SU MISURA
 • Dicci la tua lingua, la lingua che vuoi imparare, il tuo livello e i tuoi obiettivi
 • Ricevi un piano personale di temi pratici: viaggi, lavoro, vita quotidiana
-• Dal livello principiante (A0) all'avanzato (B2), senza scadenza
+• Dal livello principiante (A0) all'avanzato (C2), senza scadenza
 
 RISCONTRI UTILI
 • Correzioni spiegate nella tua lingua, senza interrompere la conversazione
@@ -256,7 +256,7 @@ EEN DOCENT DIE ANTWOORDT
 EEN PLAN VOOR JOU
 • Vertel ons je taal, de taal die je wilt leren, je niveau en je doelen
 • Krijg een persoonlijk plan met praktische thema's: reizen, werk, dagelijks leven
-• Van beginner (A0) tot gevorderd (B2), zonder einddatum
+• Van beginner (A0) tot gevorderd (C2), zonder einddatum
 
 FEEDBACK DIE HELPT
 • Verbeteringen uitgelegd in je eigen taal, zonder het gesprek te onderbreken

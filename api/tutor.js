@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { levelGuide } from './_lib.js';
 import { z } from 'zod';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 
@@ -42,6 +43,7 @@ TARGET language (the one being learned): ${c.targetName}.
 NATIVE language (the learner's own): ${c.nativeName}.
 
 The learner follows a personal plan made of themes and lessons. Their level is ${c.level} (European scale, A0 is a complete beginner).
+What that level means, to respect strictly in everything you say in TARGET: ${levelGuide(c.level)}
 Lesson: ${c.title}. Focus: ${c.focus}. Situation to play out: ${c.scenario}
 Key phrases for today:
 ${phrases}

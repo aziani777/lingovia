@@ -19,7 +19,7 @@ UM PROFESSOR QUE TE RESPONDE
 UM PROGRAMA FEITO PARA TI
 • Diz-nos a tua língua, a língua que queres aprender, o teu nível e os teus objetivos
 • Recebe um programa pessoal de temas práticos: viagens, trabalho, vida do dia a dia
-• Do nível de iniciação (A0) ao nível avançado (B2), sem data de fim
+• Do nível de iniciação (A0) ao nível avançado (C2), sem data de fim
 
 COMENTÁRIOS QUE AJUDAM
 • Correções explicadas na tua língua, sem interromper a conversa

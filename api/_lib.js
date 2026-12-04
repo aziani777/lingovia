@@ -98,3 +98,16 @@ export async function usageOf(user, profile) {
   const total = (p.trial ? TRIAL.minutes : PLANS[p.plan].minutes) * 60;
   return { ...p, usedSeconds: used, totalSeconds: total, leftSeconds: Math.max(0, total - used) };
 }
+
+// What each level allows: vocabulary, sentence length and grammar. Same text as window.LEVEL_GUIDE in langs.js.
+export const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+export const LEVEL_GUIDE = {
+  "A0": "Complete beginner: knows nothing yet. Vocabulary: only greetings, yes/no, please/thank you, their name, and the few words of today's lesson. Sentences: single words and fixed chunks of 2 to 4 words (\"Hello\", \"My name is...\", \"A coffee, please\"). Present tense only, no past, no future, no subordinate clauses, no idioms. One new phrase at a time, repeated often.",
+  "A1": "Beginner. Vocabulary: about 500 very common words (family, food, numbers, time, places, everyday objects). Sentences: 4 to 7 words, one clause, present tense, simple questions and negation, \"I would like\", \"there is\". Past and future only as a few fixed phrases. No idioms, no complex connectors.",
+  "A2": "Elementary. Vocabulary: about 1,000 to 1,500 common words. Sentences: up to about 10 words, two simple clauses joined by and, but, because. Simple past, near future, modal verbs (can, must, want), comparisons, frequency. Concrete everyday topics only. Very few idioms.",
+  "B1": "Intermediate. Vocabulary: about 2,500 words. Connected sentences: all the main tenses, relative clauses, simple conditional (if), giving an opinion with a reason, telling a story in order. Familiar topics, work, travel, plans. Common everyday expressions are fine.",
+  "B2": "Upper intermediate. Vocabulary: about 4,000 to 5,000 words, including abstract ones. Longer, well linked sentences: hypotheticals, passive, reported speech, contrast and concession. Arguing for and against, nuance, natural speed, common idioms.",
+  "C1": "Advanced. Wide vocabulary (8,000 words and more), precise and idiomatic. Complex sentences, shifts of register, implicit meaning, professional and academic subjects, abstract discussion. Corrections focus on precision: collocations, register, small unnatural turns.",
+  "C2": "Mastery, close to an educated native speaker. Any subject, at natural speed, with humour, cultural references, rare idioms, rhetorical style. Corrections only on the finest points: nuance, style, the most natural choice among correct ones."
+};
+export const levelGuide = lv => LEVEL_GUIDE[String(lv || '').slice(0, 2)] || LEVEL_GUIDE.A1;
