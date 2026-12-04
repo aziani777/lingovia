@@ -1379,6 +1379,8 @@ const GREET = {
 };
 const GREET_T = { fr: 'Bonjour ! Ça me fait plaisir de te revoir. Comment ça va aujourd\'hui ?', en: 'Hi! Good to see you again. How are you today?', de: 'Hallo! Schön, dich wiederzusehen. Wie geht es dir heute?',
   es: '¡Hola! Qué bien verte de nuevo. ¿Cómo estás hoy?', it: 'Ciao! Che bello rivederti. Come stai oggi?', nl: 'Hoi! Leuk je weer te zien. Hoe gaat het met je vandaag?' };
+Object.assign(GREET_T, { sv: 'Hej! Kul att se dig igen. Hur mår du idag?', no: 'Hei! Hyggelig å se deg igjen. Hvordan har du det i dag?', da: 'Hej! Dejligt at se dig igen. Hvordan har du det i dag?',
+  fi: 'Hei! Mukava nähdä taas. Mitä sinulle kuuluu tänään?', hi: 'नमस्ते! आपसे फिर मिलकर अच्छा लगा। आज आप कैसे हैं?', ma: 'السلام عليكم! مرحبا بيك مرة أخرى. كيف الحال اليوم؟' });   // languages that can only be learned: the hello for learners who already know some
 { const ex = window.I18N_EXTRA || {}, fill = (t, v) => t.replace(/\{(\w)\}/g, (m, k) => v[k] == null ? '' : v[k]);
   for (const l in ex) { const g = ex[l].greet; if (!g) continue;
     if (!GREET[l]) GREET[l] = { first: (h, n, a, m, lang) => fill(m ? g.first_m : g.first_f, { h, n, a, l: lang }), back: (h, a, t) => fill(g.back, { h, a, t }), free: (h, a) => fill(g.free, { h, a }), cut: g.cut };
@@ -1388,7 +1390,7 @@ function greeting(info, resume) {
   if (resume) return g.cut;
   if (levelIdx() >= 5 && (!S.greeted || (L && L.trial))) return g.free(h + (n ? ' ' + n : ''), a.name);   // a fluent speaker gets no "nice to meet you, shall we start": straight to the conversation
   if (!S.greeted || (L && L.trial)) return g.first(h, n ? ' ' + n : '', a.name, a.gender === 'M', adv ? LANGS[S.target].names[S.target] || C().target.name : C().target.name);   // very first call: the tutor introduces themself
-  if (levelIdx() >= 2) return GREET_T[S.target];
+  if (levelIdx() >= 2 && GREET_T[S.target]) return GREET_T[S.target];
   return info.free && !info.role ? g.free(h, a.name) : g.back(h, a.name, info.title);
 }
 // What the tutor remembers from earlier calls in this language: notes from the last reports and the mistakes worth revisiting.

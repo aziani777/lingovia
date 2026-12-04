@@ -32,6 +32,19 @@ window.LANGS = {
     names: { fr: 'chinois', en: 'Chinese', de: 'Chinesisch', es: 'chino', it: 'cinese', nl: 'Chinees' } },
   ar: { code: 'ar', ui: false, flag: '🇦🇪', self: 'العربية', en: 'Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters in brackets after each phrase)', speech: 'ar-SA', hello: 'مرحبا',
     names: { fr: 'arabe', en: 'Arabic', de: 'Arabisch', es: 'árabe', it: 'arabo', nl: 'Arabisch' } },
+  // Languages that can only be learned for now: the interface is not written in them (ui: false stays).
+  sv: { code: 'sv', ui: false, flag: '🇸🇪', self: "Svenska", en: "Swedish", speech: 'sv-SE', hello: "Hej",
+    names: { fr: "suédois", en: "Swedish", de: "Schwedisch", es: "sueco", it: "svedese", nl: "Zweeds" } },
+  no: { code: 'no', ui: false, flag: '🇳🇴', self: "Norsk", en: "Norwegian (Bokmål)", speech: 'nb-NO', hello: "Hei",
+    names: { fr: "norvégien", en: "Norwegian", de: "Norwegisch", es: "noruego", it: "norvegese", nl: "Noors" } },
+  da: { code: 'da', ui: false, flag: '🇩🇰', self: "Dansk", en: "Danish", speech: 'da-DK', hello: "Hej",
+    names: { fr: "danois", en: "Danish", de: "Dänisch", es: "danés", it: "danese", nl: "Deens" } },
+  fi: { code: 'fi', ui: false, flag: '🇫🇮', self: "Suomi", en: "Finnish", speech: 'fi-FI', hello: "Hei",
+    names: { fr: "finnois", en: "Finnish", de: "Finnisch", es: "finés", it: "finlandese", nl: "Fins" } },
+  hi: { code: 'hi', ui: false, flag: '🇮🇳', self: "हिन्दी", en: "Hindi (written in Devanagari, with a transliteration in Latin letters in brackets after each phrase)", speech: 'hi-IN', hello: "नमस्ते",
+    names: { fr: "hindi", en: "Hindi", de: "Hindi", es: "hindi", it: "hindi", nl: "Hindi" } },
+  ma: { code: 'ma', ui: false, flag: '🇲🇦', self: "الدارجة المغربية", en: "Moroccan Arabic (Darija), the everyday spoken language of Morocco, not Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters the way Moroccans write it in text messages, using 3, 7 and 9 for the sounds Latin letters lack, in brackets after each phrase)", speech: 'ar-MA', hello: "السلام",
+    names: { fr: "darija marocain (bêta)", en: "Moroccan Arabic (Darija, beta)", de: "Marokkanisches Arabisch (Darija, Beta)", es: "árabe marroquí (dariya, beta)", it: "arabo marocchino (darija, beta)", nl: "Marokkaans Arabisch (Darija, bèta)" } },
 };
 // Levels a learner can start from, and work towards (European scale, with A0 for people who start from nothing).
 window.LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
