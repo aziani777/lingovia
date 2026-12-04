@@ -549,7 +549,7 @@ const acct = {
   async sync(isNew) {
     const i = await this.refresh(); if (!i) return;
     const far = st => st && st.profile && st.profile.done ? 1 + Object.values(st.plans || {}).reduce((a, pl) => a + (pl.past || 0) + pl.themes.reduce((b, t) => b + t.lessons.filter(l => l.done).length, 0), 0) : 0;
-    if (!isNew && far(i.state) > far(S)) { S = Object.assign({}, DEF, i.state); S.set = Object.assign({}, DEF.set, S.set); UI.all(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+    if (!isNew && far(i.state) > far(S)) { S = Object.assign({}, DEF, i.state); S.set = Object.assign({}, DEF.set, S.set); dedupeCards(); UI.all(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
     else this.push();
   },
   queue() { if (!this.on || !this.s) return; clearTimeout(this.t); this.t = setTimeout(() => this.push(), 4000); },
@@ -1515,8 +1515,15 @@ async function startCall0(resume) {
 }
 // The learner's vocabulary: phrases met in lessons and calls, each with its meaning and how well it is known. One list per language learned.
 const cardsNow = () => (S.cards || []).filter(c => (c.l || 'nl') === S.target);
-function addCard(t, n) { t = String(t || '').trim(); n = String(n || '').trim(); if (!t || !n || cardsNow().some(c => c.t === t)) return false; S.cards.push({ t, n, box: 0, due: Date.now(), l: S.target, d: today() }); save(); return true; }
-function learn(p) { if (p.target && !L.learned.some(x => x.target === p.target)) L.learned.push(p); addCard(p.target, p.native); }
+// Two cards are the same phrase when only capitals, punctuation, spacing or the reading in brackets differ ("Hello." and "hello", "こんにちは (konnichiwa)" and "こんにちは").
+const cardKey = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[(（\[][^)）\]]*[)）\]]/g, ' ').replace(/[\p{P}\p{S}\s]+/gu, ' ').trim();
+function addCard(t, n) { t = String(t || '').trim(); n = String(n || '').trim(); const k = cardKey(t); if (!t || !n || !k || cardsNow().some(c => cardKey(c.t) === k)) return false; S.cards.push({ t, n, box: 0, due: Date.now(), l: S.target, d: today() }); save(); return true; }
+// Removes doubles already saved, keeping for each phrase the card the learner knows best.
+function dedupeCards() { const seen = new Map(), out = [];
+  for (const c of S.cards || []) { const k = (c.l || 'nl') + '|' + cardKey(c.t), o = seen.get(k);
+    if (!o) { seen.set(k, c); out.push(c); } else if ((c.box || 0) > (o.box || 0)) { out[out.indexOf(o)] = c; seen.set(k, c); } }
+  const changed = out.length !== (S.cards || []).length; S.cards = out; return changed; }
+function learn(p) { if (p.target && !L.learned.some(x => cardKey(x.target) === cardKey(p.target))) L.learned.push(p); addCard(p.target, p.native); }
 function paintCall() {
   const m = $('#muteBtn'); m.innerHTML = L && L.muted ? ICON.micOff : ICON.mic; m.classList.toggle('off', !!(L && L.muted));
   const c = $('#camBtn'); c.innerHTML = cam ? ICON.cam : ICON.camOff; c.classList.toggle('on', !!cam);
@@ -2007,6 +2014,7 @@ if (FRESH && !new URLSearchParams(location.search).get('lang')) {
   S.native = !NATIVE && LANGS[guess] && LANGS[guess].ui !== false ? guess : 'en';
   if (S.target === S.native) S.target = S.native === 'fr' ? 'en' : 'fr';
 }
+if (dedupeCards()) save();
 UI.all();
 if (!S.profile || !S.profile.done) startOnb(); else renderHome();
 // arriving from the site's "Se connecter" link
