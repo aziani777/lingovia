@@ -35,8 +35,13 @@ Goal: ${clip(b.goal, 120) || 'everyday conversation'}. Skills they want: ${clip(
 When you address the learner in ${native}, use the informal form where the language has one ("tu" in French, "du" in German, "tú" in Spanish, "tu" in Italian, "je" in Dutch, "você" in Brazilian Portuguese), and the friendly polite form in Japanese and Korean.`;
   const client = new Anthropic();
   const ask = async (system, user, schema, max) => {
-    const r = await client.messages.create({ model: FAST, max_tokens: max, system, messages: [{ role: 'user', content: user }], output_config: { format: zodOutputFormat(schema) } });
-    return schema.parse(JSON.parse(r.content.find(c => c.type === 'text')?.text || '{}'));
+    // Some languages take far more room than others (Arabic, Japanese, Russian, readings in brackets): leave plenty of
+    // space, and if the answer is still cut short, ask once more with twice as much rather than fail.
+    for (let n = 0, room = max; ; n++, room *= 2) {
+      const r = await client.messages.create({ model: FAST, max_tokens: room, system, messages: [{ role: 'user', content: user }], output_config: { format: zodOutputFormat(schema) } });
+      try { if (r.stop_reason === 'max_tokens') throw new Error('cut short'); return schema.parse(JSON.parse(r.content.find(c => c.type === 'text')?.text || '{}')); }
+      catch (e) { if (n >= 1) throw e; }
+    }
   };
   try {
     if (b.do === 'lesson') {
@@ -46,7 +51,7 @@ Fields:
 - scenario: in English, two sentences telling the tutor which real-life scene to play with the learner and which role the tutor takes.
 - intro: in ${native}, one short sentence telling the learner what they will be able to do after this lesson.
 - phrases: exactly 4 useful ${target} phrases for this lesson, each with its natural ${native} meaning. They must stay strictly inside the limits of level ${level} given above: its vocabulary, its sentence length and its grammar. At A0 a phrase is 1 to 4 words. At A1, 4 to 7 words in the present tense. Never give a beginner a sentence a higher level would say. At C1 and C2, choose precise, idiomatic expressions worth learning.`,
-        `Theme: ${clip(b.theme, 100)}\nLesson: ${clip(b.title, 120)}\nFocus: ${clip(b.focus, 200)}`, Lesson, 1200);
+        `Theme: ${clip(b.theme, 100)}\nLesson: ${clip(b.title, 120)}\nFocus: ${clip(b.focus, 200)}`, Lesson, 3000);
       out.phrases = out.phrases.slice(0, 5);
       return res.status(200).json(out);
     }
@@ -58,7 +63,7 @@ The learner asks for a theme on a subject of their choice. Write that theme, fea
 - title: the theme, in ${native}, 2 to 4 words.
 - lessons[].title: in ${native}, 3 to 6 words, concrete.
 - lessons[].focus: in ${native}, one short phrase on what is practised.
-If the subject is not something to practise in conversation, choose the closest everyday situation.`, `Subject asked for: ${clip(b.topic, 160) || 'everyday conversation'}`, Theme, 900);
+If the subject is not something to practise in conversation, choose the closest everyday situation.`, `Subject asked for: ${clip(b.topic, 160) || 'everyday conversation'}`, Theme, 2500);
       out.lessons = out.lessons.slice(0, 5);
       return res.status(200).json(out);
     }
@@ -71,8 +76,9 @@ Each theme has exactly 4 lessons that build on each other. Fields:
 - emoji: one emoji for the theme.
 - title: the theme, in ${native}, 2 to 4 words.
 - lessons[].title: in ${native}, 3 to 6 words, concrete ("Commander un café", not "Leçon 1").
-- lessons[].focus: in ${native}, one short phrase on what is practised.`,
-      clip(b.avoid, 600) ? `Themes already done, do not repeat them: ${clip(b.avoid, 600)}` : 'Write the plan.', Outline, 3500);
+- lessons[].focus: in ${native}, one short phrase on what is practised, 8 words at most.
+Titles and focus are written in ${native} only: no ${target} words and no readings in brackets in the plan.`,
+      clip(b.avoid, 600) ? `Themes already done, do not repeat them: ${clip(b.avoid, 600)}` : 'Write the plan.', Outline, 8000);
     out.themes = out.themes.slice(0, 10).map(t => ({ ...t, lessons: t.lessons.slice(0, 5) }));
     if (!out.themes.length) return res.status(502).json({ error: 'empty_plan' });
     return res.status(200).json(out);

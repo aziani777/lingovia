@@ -493,8 +493,9 @@ let planBusy = null;
 function makePlan(avoid, past) {
   return planBusy || (planBusy = (async () => {
     try {
-      const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'outline', avoid: avoid || '' }) });
-      if (!r.ok) throw new Error('plan');
+      let r = null;   // the plan is written on demand and can fail once in a while: try a second time before giving up
+      for (let n = 0; n < 2 && !(r && r.ok); n++) { if (n) await new Promise(w => setTimeout(w, 1500)); r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'outline', avoid: avoid || '' }) }).catch(() => null); }
+      if (!r || !r.ok) throw new Error('plan');
       const d = await r.json();
       S.plans = S.plans || {};
       S.plans[S.target] = { level: LEVELS[levelIdx()], made: Date.now(), past: past || 0,
@@ -1926,7 +1927,7 @@ function renderOnb() {
   foot.innerHTML = '';
   const langRow = (l, sel, label) => `<button class="opt ${sel ? 'sel' : ''}" data-o="${l.code}"><span class="em">${l.flag}</span><span>${esc(label)}</span></button>`;
   if (step === 'native') {
-    body.innerHTML = `<h1>Quelle est ta langue ?</h1><p class="lead">Ton prof t'expliquera dans cette langue.</p><div class="opts">${Object.values(LANGS).filter(l => l.ui !== false).map(l => langRow(l, S.native === l.code && ob.nat, l.self)).join('')}</div>`;
+    body.innerHTML = `<h1>Quelle est ta langue ?</h1><p class="lead">Ton prof t'expliquera dans cette langue.</p>${S.native === 'en' ? '' : '<p class="lead" dir="ltr" style="margin-top:-12px;font-weight:700;color:var(--ink)">Which language do you speak?</p>'}<div class="opts">${Object.values(LANGS).filter(l => l.ui !== false).map(l => langRow(l, S.native === l.code && ob.nat, l.self)).join('')}</div>`;
   } else if (step === 'target') {
     body.innerHTML = `<h1>Quelle langue veux-tu apprendre ?</h1><p class="lead"></p><div class="opts">${Object.values(LANGS).filter(l => l.code !== S.native).map(l => langRow(l, S.target === l.code && ob.tgt, l.names[S.native][0].toUpperCase() + l.names[S.native].slice(1))).join('')}</div>`;
   } else if (step === 'level') {
