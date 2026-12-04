@@ -889,7 +889,9 @@ async function speak(items, slow) {
   if (analyser) face.attach(analyser);
   for (const it of items) {
     const speed = it.lang === 'target' ? (slow ? 0.75 : Math.min(1.2, Math.max(0.7, S.set.rate + 0.1))) : 1;
-    const url = await clip(it.text, speed, it.voice);
+    // a phrase in another script comes with its reading in brackets, "شكرا (shukran)": the voice says the phrase only
+    const say = /[^\u0000-\u024F\u1E00-\u1EFF\s\p{P}]/u.test(it.text) ? it.text.replace(/[(（\[][^)）\]]*[)）\]]/g, ' ').replace(/\s+/g, ' ').trim() || it.text : it.text;
+    const url = await clip(say, speed, it.voice);
     if (run !== speakRun) return;
     setTalking(true); face.fake = !url || !analyser;
     await (url ? playClip(url) : synthSay(it, slow));
