@@ -27,7 +27,7 @@ const Lesson = z.object({ scenario: z.string(), intro: z.string(), phrases: z.ar
 export default async function handler(req, res) {
   if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'no_key' });
-  const b = (req.method === 'GET' ? req.query : req.body) || {}, native = (LANG[b.native] || '').replace(/\s*\(.*\)$/, ''), target = LANG[b.target]   // the reading in Latin letters is for the language being learned only, level = LEVELS.includes(b.level) ? b.level : 'A0';
+  const b = (req.method === 'GET' ? req.query : req.body) || {}, native = (LANG[b.native] || '').replace(/\s*\(.*\)$/, ''), target = LANG[b.target], level = LEVELS.includes(b.level) ? b.level : 'A0';   // the reading in Latin letters is asked for the language being learned only
   if (!native || !target || native === target) return res.status(400).json({ error: 'bad_languages' });
   const who = `The learner speaks ${native} and is learning ${target}${b.variant === 'be' && b.target === 'nl' ? ' as spoken in Belgium (Flemish)' : ''}, current level ${level}.
 What level ${level} means, to respect strictly: ${levelGuide(level)}
