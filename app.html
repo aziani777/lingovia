@@ -560,8 +560,9 @@ const shop = {
       else { const pr = await this.load(Object.values(SUBS), 'SUBSCRIPTION');
         b.querySelectorAll('[data-plan]').forEach(x => { const p = pr[SUBS[x.dataset.plan]], box = b.querySelector(`.pprice[data-for="${x.dataset.plan}"]`); if (!p) return; x.disabled = false;
           const year = /an/.test(x.dataset.plan);
-          box.querySelector('em').textContent = (year && p.pricePerMonthString ? p.pricePerMonthString : p.priceString) + ' / mois';
-          box.querySelector('small').textContent = year ? p.priceString + ' facturés une fois par an' : 'Sans engagement'; }); }
+          // the amount really charged is the big one (a store rule); the monthly equivalent comes second
+          box.querySelector('em').textContent = p.priceString + (year ? ' / an' : ' / mois');
+          box.querySelector('small').textContent = year ? (p.pricePerMonthString ? 'soit ' + p.pricePerMonthString + ' / mois' : '') : 'Sans engagement'; }); }
       UI.all();
     } catch (e) { console.warn('shop', e); const er = $('#authErr'); if (er) er.textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; UI.all(); }
   },
