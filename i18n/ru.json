@@ -425,5 +425,8 @@
 "Pour continuer quand tes minutes du mois sont finies.": "Чтобы продолжать, когда минуты за месяц закончатся.",
 "$1 min achetées restantes": "Осталось купленных минут: $1",
 "Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Дополнительные минуты сверх тарифа. Они не сгорают и расходуются только когда закончатся минуты за месяц.",
-"Merci ! Tes minutes ont été ajoutées.": "Спасибо! Минуты добавлены."
+"Merci ! Tes minutes ont été ajoutées.": "Спасибо! Минуты добавлены.",
+"Visage en direct (bêta)": "Живое лицо (бета)",
+"Les lèvres suivent chaque mot. Désactive si le son se dégrade.": "Губы следуют за каждым словом. Отключи, если звук ухудшится.",
+"Visage en direct": "Живое лицо"
 }

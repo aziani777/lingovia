@@ -425,5 +425,8 @@
 "Pour continuer quand tes minutes du mois sont finies.": "当月分钟数用完后可以继续学习。",
 "$1 min achetées restantes": "已购剩余 $1 分钟",
 "Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "在套餐之外额外购买的分钟数。永不过期，只有当月分钟数用完后才会使用。",
-"Merci ! Tes minutes ont été ajoutées.": "谢谢！分钟数已到账。"
+"Merci ! Tes minutes ont été ajoutées.": "谢谢！分钟数已到账。",
+"Visage en direct (bêta)": "实时面部（测试版）",
+"Les lèvres suivent chaque mot. Désactive si le son se dégrade.": "口型跟随每个词。如果声音变差，请关闭。",
+"Visage en direct": "实时面部"
 }

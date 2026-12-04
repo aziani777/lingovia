@@ -425,5 +425,8 @@
 "Pour continuer quand tes minutes du mois sont finies.": "이번 달 시간을 다 써도 계속할 수 있어요.",
 "$1 min achetées restantes": "구매한 시간 $1분 남음",
 "Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "요금제에 더해지는 추가 시간이에요. 만료되지 않고, 이번 달 시간을 다 썼을 때만 사용돼요.",
-"Merci ! Tes minutes ont été ajoutées.": "감사합니다! 시간이 추가됐어요."
+"Merci ! Tes minutes ont été ajoutées.": "감사합니다! 시간이 추가됐어요.",
+"Visage en direct (bêta)": "라이브 얼굴(베타)",
+"Les lèvres suivent chaque mot. Désactive si le son se dégrade.": "입 모양이 말에 맞춰 움직여요. 소리가 나빠지면 꺼 주세요.",
+"Visage en direct": "라이브 얼굴"
 }

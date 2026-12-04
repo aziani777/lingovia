@@ -425,5 +425,8 @@
 "Pour continuer quand tes minutes du mois sont finies.": "Żeby kontynuować, gdy skończą się minuty na ten miesiąc.",
 "$1 min achetées restantes": "Pozostało kupionych minut: $1",
 "Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Dodatkowe minuty oprócz twojego planu. Nie wygasają i są używane dopiero, gdy skończą się minuty na dany miesiąc.",
-"Merci ! Tes minutes ont été ajoutées.": "Dziękujemy! Minuty zostały dodane."
+"Merci ! Tes minutes ont été ajoutées.": "Dziękujemy! Minuty zostały dodane.",
+"Visage en direct (bêta)": "Twarz na żywo (beta)",
+"Les lèvres suivent chaque mot. Désactive si le son se dégrade.": "Usta podążają za każdym słowem. Wyłącz, jeśli dźwięk się pogorszy.",
+"Visage en direct": "Twarz na żywo"
 }

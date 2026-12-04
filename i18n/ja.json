@@ -425,5 +425,8 @@
 "Pour continuer quand tes minutes du mois sont finies.": "今月の分数を使い切っても続けられます。",
 "$1 min achetées restantes": "購入分の残り：$1分",
 "Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "プランに追加できる分数です。有効期限はなく、今月の分数を使い切ったときだけ使われます。",
-"Merci ! Tes minutes ont été ajoutées.": "ありがとうございます！分数を追加しました。"
+"Merci ! Tes minutes ont été ajoutées.": "ありがとうございます！分数を追加しました。",
+"Visage en direct (bêta)": "ライブの顔（ベータ版）",
+"Les lèvres suivent chaque mot. Désactive si le son se dégrade.": "唇の動きが一語ずつ合います。音が悪くなったらオフにしてください。",
+"Visage en direct": "ライブの顔"
 }

@@ -425,5 +425,8 @@
 "Pour continuer quand tes minutes du mois sont finies.": "To keep going when your monthly minutes run out.",
 "$1 min achetées restantes": "$1 bought min left",
 "Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Extra minutes on top of your plan. They never expire and are only used once your monthly minutes run out.",
-"Merci ! Tes minutes ont été ajoutées.": "Thank you! Your minutes have been added."
+"Merci ! Tes minutes ont été ajoutées.": "Thank you! Your minutes have been added.",
+"Visage en direct (bêta)": "Live face (beta)",
+"Les lèvres suivent chaque mot. Désactive si le son se dégrade.": "The lips follow every word. Turn off if the sound gets worse.",
+"Visage en direct": "Live face"
 }

@@ -425,5 +425,8 @@
 "Pour continuer quand tes minutes du mois sont finies.": "للمتابعة عند انتهاء دقائق الشهر.",
 "$1 min achetées restantes": "الدقائق المشتراة المتبقية: $1",
 "Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "دقائق إضافية فوق باقتك. لا تنتهي صلاحيتها ولا تُستخدم إلا بعد انتهاء دقائق الشهر.",
-"Merci ! Tes minutes ont été ajoutées.": "شكرًا! تمت إضافة الدقائق."
+"Merci ! Tes minutes ont été ajoutées.": "شكرًا! تمت إضافة الدقائق.",
+"Visage en direct (bêta)": "الوجه المباشر (تجريبي)",
+"Les lèvres suivent chaque mot. Désactive si le son se dégrade.": "الشفاه تتبع كل كلمة. أوقفه إذا ساء الصوت.",
+"Visage en direct": "الوجه المباشر"
 }

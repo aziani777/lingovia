@@ -1,0 +1,30 @@
+[
+ {
+  "tag": "laughs",
+  "description": "A short, natural laugh when something is funny or the learner jokes."
+ },
+ {
+  "tag": "chuckles",
+  "description": "A small amused laugh, lighter than a laugh."
+ },
+ {
+  "tag": "warmly",
+  "description": "A warm, kind tone: welcoming the learner, reassuring them, praising an effort."
+ },
+ {
+  "tag": "excited",
+  "description": "Genuine enthusiasm when the learner gets something right or shares good news."
+ },
+ {
+  "tag": "curious",
+  "description": "An interested, questioning tone when asking the learner about themself."
+ },
+ {
+  "tag": "gently",
+  "description": "A soft, slow, patient tone when the learner is stuck or has made a mistake."
+ },
+ {
+  "tag": "thoughtful",
+  "description": "A reflective tone when weighing an idea or looking for the right word."
+ }
+]

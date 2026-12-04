@@ -1005,6 +1005,7 @@ const face = (() => {
   // sprite sheet: 3 rows (rounded, neutral, wide lips) x 6 columns (closed to open)
   let track = null, fps = 24, vfTime = -1, live = null, liveTime = -1, wasTalking = false;
   let talkClips = [], talkAt = 0, lastVoice = 0, voiced = false;
+  let talkT = 0, levelT = 0;
   let M = null, B = null, CW = 540, CH = 960, base = null, mouth = null, blink = null, loaded = '', clips = {}, pending = null, reactEnd = 0;
   const cv = $('#face'), g = cv.getContext('2d');
   const tmp = document.createElement('canvas'), tg = tmp.getContext('2d');
@@ -1134,10 +1135,13 @@ const face = (() => {
       const tk = stage0.classList.contains('talking'), lvl = tk || (!player.paused && !(L && L.conv)) ? rms() : 0, lv2 = $('#vLive');
       peak = Math.max(lvl, peak * 0.9992, 0.02);
       if (lvl > peak * 0.08) lastVoice = t;
-      const on = t - lastVoice < 260 && lastVoice > 0 && !stage0.classList.contains('reacting');
+      if (!tk) talkT = 0; else if (!talkT) talkT = t;
+      if (lvl > 0.002) levelT = t;
+      const blind = tk && talkT && t - talkT > 500 && (!levelT || t - levelT > 3000);   // no level reaches us on this device
+      const on = (blind || (t - lastVoice < 200 && lastVoice > 0)) && !stage0.classList.contains('reacting');
       if (on !== voiced) {
         voiced = on; stage0.classList.toggle('voiced', on);
-        if (on) { lv2.playbackRate = 0.6 + 0.4 * (S.set.lipSpeed || 0.6); lv2.play().catch(() => {}); } else setTimeout(() => { if (!voiced) lv2.pause(); }, 220);
+        if (on) { lv2.playbackRate = 0.6 + 0.4 * (S.set.lipSpeed || 0.6); lv2.play().catch(() => {}); } else setTimeout(() => { if (!voiced) lv2.pause(); }, 140);
       }
       // a new sentence after a real silence starts on the next clip, for variety
       if (!on && lastVoice && t - lastVoice > 1500 && talkClips.length > 1 && !lv2._swapped) { lv2._swapped = true; talkAt = (talkAt + 1) % talkClips.length; lv2.src = talkClips[talkAt]; lv2.load(); }
@@ -1318,7 +1322,7 @@ const simli = {
   // Opens the Simli session. Called while the call is still connecting, so the live face is ready for the first sentence.
   async prepare(mine) {
     const id = new URLSearchParams(location.search).get('simli') || AV().simli;
-    if (!id || S.set.audioOnly || this.cl || (IOS && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face garbles the voice: the tutor's own clips are used
+    if (!id || S.set.audioOnly || this.cl || (IOS && !S.set.liveIOS && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face is switched on in the settings
     try {
       const [ok, r] = await Promise.all([this.load(), fetch('/api/simli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faceId: id }) })]);
       if (!ok || !r.ok) { const why = ok ? ((await r.json().catch(() => ({}))).error || r.status) : 'script'; console.warn('simli unavailable', why); toast('Visage en direct indisponible : ' + String(why).slice(0, 80)); return false; }
@@ -1341,17 +1345,40 @@ const simli = {
       const cl = this.cl;
       for (let n = 0; wait && n < 150 && L === mine && L.conv === conv && L.state === 'speaking'; n++) await new Promise(r => setTimeout(r, 120));
       if (L !== mine || L.conv !== conv || this.cl !== cl || !cl) return;
-      this.dest = an.context.createMediaStreamDestination(); this.an = an; an.connect(this.dest);
-      cl.listenToMediastreamTrack(this.dest.stream.getAudioTracks()[0]);
+      this.an = an;
+      // iPhone and iPad garble sound that crosses from one audio graph into another at a different rate, which is what the
+      // library does. There the samples are taken straight from the tutor's own audio graph and resampled here.
+      if (IOS || new URLSearchParams(location.search).get('feed')) await this.feed(an, cl);
+      else { this.dest = an.context.createMediaStreamDestination(); an.connect(this.dest); cl.listenToMediastreamTrack(this.dest.stream.getAudioTracks()[0]); }
+      if (L !== mine || L.conv !== conv || this.cl !== cl) return this.unfeed();
       directVoice(conv, false); $('#aSimli').muted = !!L.quiet; $('#aSimli').play().catch(() => {});
       this.on = true; $('#stage').classList.add('simli'); $('#liveTag').hidden = false;
     } catch (e) { console.warn('simli', e); this.stop(conv); }
   },
+  // Sends the tutor's voice to the live face as 16 kHz PCM, in 100 ms pieces, from the audio graph the voice already plays in.
+  async feed(an, cl) {
+    const ctx = an.context, code = `class LvPcm extends AudioWorkletProcessor {
+      constructor() { super(); this.step = sampleRate / 16000; this.acc = 0; this.sum = 0; this.n = 0; this.buf = new Int16Array(1600); this.i = 0; }
+      process(inputs) { const ch = inputs[0] && inputs[0][0]; if (!ch) return true;
+        for (let k = 0; k < ch.length; k++) { this.sum += ch[k]; this.n++; this.acc += 1;
+          if (this.acc >= this.step) { this.acc -= this.step; const v = this.sum / this.n; this.sum = 0; this.n = 0;
+            this.buf[this.i++] = Math.max(-32768, Math.min(32767, Math.round(v * 32767)));
+            if (this.i === this.buf.length) { this.port.postMessage(this.buf.slice(0)); this.i = 0; } } }
+        return true; } }
+      registerProcessor('lv-pcm', LvPcm);`;
+    if (ctx.state !== 'running') await ctx.resume().catch(() => {});
+    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'application/javascript' })));
+    const node = new AudioWorkletNode(ctx, 'lv-pcm', { numberOfInputs: 1, numberOfOutputs: 1 }), sink = ctx.createGain();
+    sink.gain.value = 0; an.connect(node); node.connect(sink); sink.connect(ctx.destination);   // a silent path to the output keeps the node running
+    node.port.onmessage = e => { try { if (this.cl === cl) cl.sendAudioData(new Uint8Array(e.data.buffer)); } catch {} };
+    this.node = node; this.sink = sink;
+  },
+  unfeed() { try { if (this.an && this.node) this.an.disconnect(this.node); if (this.node) this.node.disconnect(); if (this.sink) this.sink.disconnect(); } catch {} this.node = this.sink = null; },
   stop(conv) {
     const cl = this.cl; this.cl = null; this.pending = null;
     if (this.on && conv && L && L.conv === conv) directVoice(conv, !L.quiet);
     this.on = this.ready = false; $('#stage').classList.remove('simli'); $('#liveTag').hidden = true;
-    try { if (this.an && this.dest) this.an.disconnect(this.dest); } catch {} this.an = this.dest = null;
+    this.unfeed(); try { if (this.an && this.dest) this.an.disconnect(this.dest); } catch {} this.an = this.dest = null;
     if (cl) { try { Promise.resolve(cl.stop()).catch(() => {}); } catch {} }
   },
 };
@@ -1870,6 +1897,7 @@ function renderSettings() {
     <div class="set"><div><b>Afficher les traductions</b><span>Désactive pour deviner avant de toucher la phrase.</span></div><button class="sw ${s.showTr ? 'on' : ''}" data-k="showTr" aria-label="Traductions"></button></div>
     <div class="set"><div><b>Cadrage en direct</b><span>Vers la gauche, on voit le prof de plus loin. S'applique au prochain appel.</span></div><input type="range" id="liveZoom" min="0.5" max="1.2" step="0.05" value="${s.liveZoom || 0.7}"></div>
 <div class="set"><div><b>Vitesse des lèvres</b><span>Vers la gauche, le prof parle avec des gestes plus lents.</span></div><input type="range" id="lipSpeed" min="0.3" max="1" step="0.05" value="${s.lipSpeed || 0.6}"></div>
+    ${IOS ? `<div class="set"><div><b>Visage en direct (bêta)</b><span>Les lèvres suivent chaque mot. Désactive si le son se dégrade.</span></div><button class="sw ${s.liveIOS ? 'on' : ''}" data-k="liveIOS" aria-label="Visage en direct"></button></div>` : ''}
     <div class="set"><div><b>Retard des lèvres</b><span>Si la bouche bouge avant le son sur ton téléphone, augmente un peu. Actuel : ${s.lipDelay || 0} ms.</span></div><input type="range" id="lipDelay" min="0" max="300" step="20" value="${s.lipDelay || 0}"></div>
     <div class="set"><div><b>Tester la voix</b><span>La voix de ${esc(c.tutor)}, en ${esc(c.target.name)} puis en ${esc(c.native.name)}.</span></div><button class="btn ghost" id="testVoice">Écouter</button></div>
   </div>
