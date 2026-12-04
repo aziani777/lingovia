@@ -48,7 +48,7 @@ When you address the learner in ${native}, use the informal form where the langu
       const out = await ask(`You write one spoken lesson for a language learning app where the learner talks with a tutor on a call.
 ${who}
 Fields:
-- scenario: in English, two sentences telling the tutor which real-life scene to play with the learner and which role the tutor takes.
+- scenario: in English, two sentences telling the tutor which real-life scene to play with the learner and which role the tutor takes. Up to A2 it is a simple everyday exchange. At B1 and B2 it is a conversation where the learner tells, explains or defends an opinion. At C1 and C2 it is a demanding discussion between equals: a debate, a negotiation, a professional or cultural subject with a real point of tension, never a service exchange and never introductions.
 - intro: in ${native}, one short sentence telling the learner what they will be able to do after this lesson.
 - phrases: exactly 4 useful ${target} phrases for this lesson, each with its natural ${native} meaning. They must stay strictly inside the limits of level ${level} given above: its vocabulary, its sentence length and its grammar. At A0 a phrase is 1 to 4 words. At A1, 4 to 7 words in the present tense. Never give a beginner a sentence a higher level would say. At C1 and C2, choose precise, idiomatic expressions worth learning.`,
         `Theme: ${clip(b.theme, 100)}\nLesson: ${clip(b.title, 120)}\nFocus: ${clip(b.focus, 200)}`, Lesson, 3000);
@@ -70,6 +70,7 @@ If the subject is not something to practise in conversation, choose the closest 
     const out = await ask(`You design a personal study plan for a language learning app where the learner talks with a tutor on a call.
 ${who}
 Write 8 themes that take this learner through level ${level}, ordered from the most useful for their goal. Each theme is a real-life situation or topic (for example booking a hotel, at the café, a job interview, talking about your weekend), chosen for their goal and interests and feasible within the limits of level ${level} given above. Each lesson must be something a learner of that level can really do: at A0 and A1, naming, greeting, asking for one thing; at B1 and B2, explaining, telling, giving an opinion; at C1 and C2, debating, persuading, handling nuance, register and professional or abstract subjects.
+From B1 up, do not include any theme about greetings, introducing yourself or other first-contact basics: that is acquired. From B2 up, do not include survival situations (ordering, asking the way, booking) either: choose opinion, work, society, culture, storytelling, negotiation, humour, register.
 For A0, the first three themes must be, in this order: first words (hello, thank you, please, sorry, okay, yes and no, my name is), getting by when you do not understand (I don't understand, can you repeat, can you speak more slowly, how do you say, I need help), and basic needs (where is, I want to eat, I want to drink, I need).
 For A0 and A1, build everything from the most frequent words of the language before any rarer vocabulary: to be, to have, to do, to go, to want, can, to know, to say, to see, to give; I, you, he, she, we, they; and, or, but, because, also, very; yes, no, here, there.
 Each theme has exactly 4 lessons that build on each other. Fields:
