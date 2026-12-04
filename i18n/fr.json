@@ -92,7 +92,7 @@
 "Entretiens d'embauche",
 "Examens oraux",
 "Faire des phrases correctes",
-"Faire mon premier appel (2 min)",
+"Faire mon premier appel (3 min)",
 "Faire travailler ma tête",
 "Famille, couple ou amis",
 "Femme",
@@ -419,5 +419,11 @@
 "+ Apprendre une autre langue",
 "Langue changée",
 "Je m'exprime avec aisance, au travail comme ailleurs",
-"Je parle presque comme un natif"
+"Je parle presque comme un natif",
+"Minutes en plus",
+"Acheter des minutes",
+"Pour continuer quand tes minutes du mois sont finies.",
+"$1 min achetées restantes",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.",
+"Merci ! Tes minutes ont été ajoutées."
 ]

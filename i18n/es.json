@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "Entrevistas de trabajo",
 "Examens oraux": "Exámenes orales",
 "Faire des phrases correctes": "Hacer frases correctas",
-"Faire mon premier appel (2 min)": "Hacer mi primera llamada (2 min)",
 "Faire travailler ma tête": "Ejercitar la mente",
 "Famille, couple ou amis": "Familia, pareja o amigos",
 "Femme": "Mujer",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ Aprender otro idioma",
 "Langue changée": "Idioma cambiado",
 "Je m'exprime avec aisance, au travail comme ailleurs": "Me expreso con soltura, en el trabajo y fuera de él",
-"Je parle presque comme un natif": "Hablo casi como un nativo"
+"Je parle presque comme un natif": "Hablo casi como un nativo",
+"Faire mon premier appel (3 min)": "Hacer mi primera llamada (3 min)",
+"Minutes en plus": "Minutos extra",
+"Acheter des minutes": "Comprar minutos",
+"Pour continuer quand tes minutes du mois sont finies.": "Para seguir cuando se acaben tus minutos del mes.",
+"$1 min achetées restantes": "$1 min comprados restantes",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Minutos extra además de tu plan. No caducan y solo se usan cuando se acaban tus minutos del mes.",
+"Merci ! Tes minutes ont été ajoutées.": "¡Gracias! Tus minutos se han añadido."
 }

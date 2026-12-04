@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "Sollicitatiegesprekken",
 "Examens oraux": "Mondelinge examens",
 "Faire des phrases correctes": "Correcte zinnen maken",
-"Faire mon premier appel (2 min)": "Mijn eerste gesprek voeren (2 min)",
 "Faire travailler ma tête": "Mijn brein trainen",
 "Famille, couple ou amis": "Familie, partner of vrienden",
 "Femme": "Vrouw",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ Nog een taal leren",
 "Langue changée": "Taal gewijzigd",
 "Je m'exprime avec aisance, au travail comme ailleurs": "Ik druk me vlot uit, op het werk en daarbuiten",
-"Je parle presque comme un natif": "Ik spreek bijna als een moedertaalspreker"
+"Je parle presque comme un natif": "Ik spreek bijna als een moedertaalspreker",
+"Faire mon premier appel (3 min)": "Mijn eerste gesprek voeren (3 min)",
+"Minutes en plus": "Extra minuten",
+"Acheter des minutes": "Minuten kopen",
+"Pour continuer quand tes minutes du mois sont finies.": "Om door te gaan als je maandminuten op zijn.",
+"$1 min achetées restantes": "$1 gekochte min over",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Extra minuten boven op je abonnement. Ze vervallen niet en worden pas gebruikt als je maandminuten op zijn.",
+"Merci ! Tes minutes ont été ajoutées.": "Bedankt! Je minuten zijn toegevoegd."
 }

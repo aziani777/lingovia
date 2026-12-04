@@ -5,7 +5,7 @@
 //   POST /api/account?do=checkout     start a subscription               { plan } -> { url }
 //   POST /api/account?do=portal       manage or cancel the subscription  -> { url }
 //   POST /api/account?do=delete       delete the account and everything stored about it
-import { accountsOn, paymentOn, userOf, profileOf, usageOf, db, stripe, PLANS, TRIAL, SB_URL } from './_lib.js';
+import { accountsOn, paymentOn, userOf, profileOf, usageOf, db, stripe, PLANS, TRIAL, SB_URL, PACKS } from './_lib.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -67,6 +67,17 @@ export default async function handler(req, res) {
       const trial = (before.data || []).length ? {} : { 'subscription_data[trial_period_days]': String(TRIAL.days) };
       const s = await stripe('checkout/sessions', { mode: 'subscription', customer, ...trial, 'line_items[0][price]': price.id, 'line_items[0][quantity]': '1',
         success_url: `${origin}/app?paid=1`, cancel_url: `${origin}/app?paid=0`, locale: 'fr', allow_promotion_codes: 'true' });
+      return res.status(200).json({ url: s.url });
+    }
+    if (act === 'topup') {
+      const pack = PACKS[req.body && req.body.pack];
+      if (!pack) return res.status(400).json({ error: 'bad_pack' });
+      // a one-off payment: the minutes are read back from Stripe (see bonusOf), so there is nothing to record here
+      const s = await stripe('checkout/sessions', { mode: 'payment', customer, 'line_items[0][quantity]': '1',
+        'line_items[0][price_data][currency]': 'eur', 'line_items[0][price_data][unit_amount]': String(pack.cents),
+        'line_items[0][price_data][product_data][name]': `Lingovia · ${pack.minutes} minutes`,
+        'metadata[kind]': 'topup', 'metadata[seconds]': String(pack.minutes * 60), 'metadata[user_id]': user.id,
+        success_url: `${origin}/app?paid=2`, cancel_url: `${origin}/app?paid=0`, locale: 'fr' });
       return res.status(200).json({ url: s.url });
     }
     if (act === 'portal') {

@@ -16,6 +16,11 @@ export const PLANS = {
   essentiel: { minutes: 90, lookup: 'lingovia_essentiel', name: 'Lingovia Essentiel', cents: 1299, interval: 'month' },   // earlier offer, kept for anyone who took it
 };
 // New subscribers start with a free trial: a few days, and a share of the minutes.
+// Extra minutes bought once, on top of any offer. They do not expire and are used only when the month's minutes are gone.
+export const PACKS = {
+  p5: { cents: 500, minutes: 25 }, p10: { cents: 1000, minutes: 55 }, p20: { cents: 2000, minutes: 120 },
+  p50: { cents: 5000, minutes: 320 }, p100: { cents: 10000, minutes: 700 },
+};
 export const TRIAL = { days: 7, minutes: 30 };
 export const TRIAL_SECONDS = 180;   // first call, before any account exists
 
@@ -96,7 +101,24 @@ export async function usageOf(user, profile) {
   const rows = await db(`calls?user_id=eq.${user.id}${from}&select=seconds`);
   const used = (rows || []).reduce((a, c) => a + (c.seconds || 0), 0);
   const total = (p.trial ? TRIAL.minutes : PLANS[p.plan].minutes) * 60;
-  return { ...p, usedSeconds: used, totalSeconds: total, leftSeconds: Math.max(0, total - used) };
+  const b = await bonusOf(profile, Math.max(0, used - total), p.since || 'free');
+  // bought minutes already spent in this period count as part of what the period allowed
+  return { ...p, usedSeconds: used, totalSeconds: total, bonusSeconds: b.left, leftSeconds: Math.max(0, total + b.spentNow - used) + b.left };
+}
+// Bought minutes. What was bought is read from Stripe (paid one-off checkouts); what was spent is kept on the Stripe
+// customer, so no extra table is needed. over: seconds used beyond the offer in the current period (period: its key).
+export async function bonusOf(profile, over, period) {
+  if (!STRIPE || !profile.stripe_customer) return { left: 0, spentNow: 0 };
+  try {
+    const id = profile.stripe_customer;
+    const [cus, ses] = await Promise.all([stripe(`customers/${id}`), stripe(`checkout/sessions?customer=${id}&status=complete&limit=100`)]);
+    const bought = (ses.data || []).filter(s => s.mode === 'payment' && s.payment_status === 'paid' && s.metadata && s.metadata.kind === 'topup').reduce((a, s) => a + (+s.metadata.seconds || 0), 0);
+    const m = cus.metadata || {}; let spent = +m.bonus_used || 0, now = m.bonus_period === period ? +m.bonus_period_used || 0 : 0;
+    const charge = Math.min(Math.max(0, over - now), Math.max(0, bought - spent));
+    if (charge > 0 || (bought && m.bonus_period !== period)) { spent += charge; now += charge;
+      await stripe(`customers/${id}`, { 'metadata[bonus_used]': String(spent), 'metadata[bonus_period]': String(period), 'metadata[bonus_period_used]': String(now) }); }
+    return { left: Math.max(0, bought - spent), spentNow: now };
+  } catch (e) { console.error('bonus', e); return { left: 0, spentNow: 0 }; }
 }
 
 // What each level allows: vocabulary, sentence length and grammar. Same text as window.LEVEL_GUIDE in langs.js.

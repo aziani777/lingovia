@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "취업 면접",
 "Examens oraux": "말하기 시험",
 "Faire des phrases correctes": "정확한 문장 만들기",
-"Faire mon premier appel (2 min)": "첫 통화 해 보기 (2분)",
 "Faire travailler ma tête": "두뇌 운동",
 "Famille, couple ou amis": "가족, 연인, 친구",
 "Femme": "여성",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ 다른 언어 배우기",
 "Langue changée": "언어를 변경했어요",
 "Je m'exprime avec aisance, au travail comme ailleurs": "업무에서도 일상에서도 막힘없이 표현해요",
-"Je parle presque comme un natif": "거의 원어민처럼 말해요"
+"Je parle presque comme un natif": "거의 원어민처럼 말해요",
+"Faire mon premier appel (3 min)": "첫 통화 해 보기 (3분)",
+"Minutes en plus": "추가 시간",
+"Acheter des minutes": "시간 구매",
+"Pour continuer quand tes minutes du mois sont finies.": "이번 달 시간을 다 써도 계속할 수 있어요.",
+"$1 min achetées restantes": "구매한 시간 $1분 남음",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "요금제에 더해지는 추가 시간이에요. 만료되지 않고, 이번 달 시간을 다 썼을 때만 사용돼요.",
+"Merci ! Tes minutes ont été ajoutées.": "감사합니다! 시간이 추가됐어요."
 }

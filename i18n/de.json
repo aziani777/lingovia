@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "Vorstellungsgespräche",
 "Examens oraux": "Mündliche Prüfungen",
 "Faire des phrases correctes": "Richtige Sätze bilden",
-"Faire mon premier appel (2 min)": "Ersten Anruf starten (2 Min.)",
 "Faire travailler ma tête": "Meinen Kopf fit halten",
 "Famille, couple ou amis": "Familie, Partner oder Freunde",
 "Femme": "Frau",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ Weitere Sprache lernen",
 "Langue changée": "Sprache geändert",
 "Je m'exprime avec aisance, au travail comme ailleurs": "Ich drücke mich mühelos aus, im Beruf wie im Alltag",
-"Je parle presque comme un natif": "Ich spreche fast wie ein Muttersprachler"
+"Je parle presque comme un natif": "Ich spreche fast wie ein Muttersprachler",
+"Faire mon premier appel (3 min)": "Ersten Anruf starten (3 Min.)",
+"Minutes en plus": "Zusätzliche Minuten",
+"Acheter des minutes": "Minuten kaufen",
+"Pour continuer quand tes minutes du mois sont finies.": "Damit du weitermachen kannst, wenn deine Monatsminuten aufgebraucht sind.",
+"$1 min achetées restantes": "$1 gekaufte Min. übrig",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Zusätzliche Minuten zu deinem Tarif. Sie verfallen nicht und werden erst genutzt, wenn deine Monatsminuten aufgebraucht sind.",
+"Merci ! Tes minutes ont été ajoutées.": "Danke! Deine Minuten wurden hinzugefügt."
 }

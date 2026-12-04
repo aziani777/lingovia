@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "Job interviews",
 "Examens oraux": "Oral exams",
 "Faire des phrases correctes": "Make correct sentences",
-"Faire mon premier appel (2 min)": "Make my first call (2 min)",
 "Faire travailler ma tête": "Exercise my brain",
 "Famille, couple ou amis": "Family, partner or friends",
 "Femme": "Woman",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ Learn another language",
 "Langue changée": "Language changed",
 "Je m'exprime avec aisance, au travail comme ailleurs": "I express myself with ease, at work and elsewhere",
-"Je parle presque comme un natif": "I speak almost like a native"
+"Je parle presque comme un natif": "I speak almost like a native",
+"Faire mon premier appel (3 min)": "Make my first call (3 min)",
+"Minutes en plus": "Extra minutes",
+"Acheter des minutes": "Buy minutes",
+"Pour continuer quand tes minutes du mois sont finies.": "To keep going when your monthly minutes run out.",
+"$1 min achetées restantes": "$1 bought min left",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Extra minutes on top of your plan. They never expire and are only used once your monthly minutes run out.",
+"Merci ! Tes minutes ont été ajoutées.": "Thank you! Your minutes have been added."
 }

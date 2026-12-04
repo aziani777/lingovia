@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "求职面试",
 "Examens oraux": "口语考试",
 "Faire des phrases correctes": "说出正确的句子",
-"Faire mon premier appel (2 min)": "开始我的第一次通话（2 分钟）",
 "Faire travailler ma tête": "锻炼大脑",
 "Famille, couple ou amis": "家人、伴侣或朋友",
 "Femme": "女",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ 再学一门语言",
 "Langue changée": "语言已切换",
 "Je m'exprime avec aisance, au travail comme ailleurs": "无论工作还是生活，我都能自如表达",
-"Je parle presque comme un natif": "我说得几乎和母语者一样"
+"Je parle presque comme un natif": "我说得几乎和母语者一样",
+"Faire mon premier appel (3 min)": "开始我的第一次通话（3 分钟）",
+"Minutes en plus": "额外分钟数",
+"Acheter des minutes": "购买分钟数",
+"Pour continuer quand tes minutes du mois sont finies.": "当月分钟数用完后可以继续学习。",
+"$1 min achetées restantes": "已购剩余 $1 分钟",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "在套餐之外额外购买的分钟数。永不过期，只有当月分钟数用完后才会使用。",
+"Merci ! Tes minutes ont été ajoutées.": "谢谢！分钟数已到账。"
 }

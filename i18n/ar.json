@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "مقابلات العمل",
 "Examens oraux": "الامتحانات الشفوية",
 "Faire des phrases correctes": "تكوين جمل صحيحة",
-"Faire mon premier appel (2 min)": "إجراء مكالمتي الأولى (دقيقتان)",
 "Faire travailler ma tête": "تنشيط ذهني",
 "Famille, couple ou amis": "العائلة أو شريك الحياة أو الأصدقاء",
 "Femme": "امرأة",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ تعلّم لغة أخرى",
 "Langue changée": "تم تغيير اللغة",
 "Je m'exprime avec aisance, au travail comme ailleurs": "أعبّر بطلاقة، في العمل وخارجه",
-"Je parle presque comme un natif": "أتحدث تقريبًا كأهل اللغة"
+"Je parle presque comme un natif": "أتحدث تقريبًا كأهل اللغة",
+"Faire mon premier appel (3 min)": "إجراء مكالمتي الأولى (3 دقائق)",
+"Minutes en plus": "دقائق إضافية",
+"Acheter des minutes": "شراء دقائق",
+"Pour continuer quand tes minutes du mois sont finies.": "للمتابعة عند انتهاء دقائق الشهر.",
+"$1 min achetées restantes": "الدقائق المشتراة المتبقية: $1",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "دقائق إضافية فوق باقتك. لا تنتهي صلاحيتها ولا تُستخدم إلا بعد انتهاء دقائق الشهر.",
+"Merci ! Tes minutes ont été ajoutées.": "شكرًا! تمت إضافة الدقائق."
 }

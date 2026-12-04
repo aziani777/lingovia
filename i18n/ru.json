@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "Собеседования",
 "Examens oraux": "Устные экзамены",
 "Faire des phrases correctes": "Строить правильные фразы",
-"Faire mon premier appel (2 min)": "Сделать первый звонок (2 мин)",
 "Faire travailler ma tête": "Тренировать мозг",
 "Famille, couple ou amis": "Семья, пара или друзья",
 "Femme": "Женщина",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ Учить ещё один язык",
 "Langue changée": "Язык изменён",
 "Je m'exprime avec aisance, au travail comme ailleurs": "Свободно выражаю мысли, на работе и не только",
-"Je parle presque comme un natif": "Говорю почти как носитель"
+"Je parle presque comme un natif": "Говорю почти как носитель",
+"Faire mon premier appel (3 min)": "Сделать первый звонок (3 мин)",
+"Minutes en plus": "Дополнительные минуты",
+"Acheter des minutes": "Купить минуты",
+"Pour continuer quand tes minutes du mois sont finies.": "Чтобы продолжать, когда минуты за месяц закончатся.",
+"$1 min achetées restantes": "Осталось купленных минут: $1",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "Дополнительные минуты сверх тарифа. Они не сгорают и расходуются только когда закончатся минуты за месяц.",
+"Merci ! Tes minutes ont été ajoutées.": "Спасибо! Минуты добавлены."
 }

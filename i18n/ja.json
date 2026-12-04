@@ -92,7 +92,6 @@
 "Entretiens d'embauche": "就職面接",
 "Examens oraux": "口頭試験",
 "Faire des phrases correctes": "正しい文を作る",
-"Faire mon premier appel (2 min)": "最初の通話をする（2分）",
 "Faire travailler ma tête": "頭の体操",
 "Famille, couple ou amis": "家族、パートナー、友人",
 "Femme": "女性",
@@ -419,5 +418,12 @@
 "+ Apprendre une autre langue": "+ 別の言語を学ぶ",
 "Langue changée": "言語を変更しました",
 "Je m'exprime avec aisance, au travail comme ailleurs": "仕事でも日常でも、自在に表現できます",
-"Je parle presque comme un natif": "ほぼネイティブのように話せます"
+"Je parle presque comme un natif": "ほぼネイティブのように話せます",
+"Faire mon premier appel (3 min)": "最初の通話をする（3分）",
+"Minutes en plus": "追加の分数",
+"Acheter des minutes": "分数を購入",
+"Pour continuer quand tes minutes du mois sont finies.": "今月の分数を使い切っても続けられます。",
+"$1 min achetées restantes": "購入分の残り：$1分",
+"Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.": "プランに追加できる分数です。有効期限はなく、今月の分数を使い切ったときだけ使われます。",
+"Merci ! Tes minutes ont été ajoutées.": "ありがとうございます！分数を追加しました。"
 }

@@ -262,6 +262,11 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
 .obin{flex:none;width:100%;max-width:380px;height:60px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:var(--ink);outline:none;margin-bottom:18px;text-align:center}
 .obin:focus{border-color:var(--accent)}
+.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.packs button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.packs button:hover{border-color:var(--accent)}
+.packs b{font-size:19px}.packs span{color:var(--muted);font-weight:700}
+.packs button:last-child{grid-column:1/-1}
 .mylangs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
 .mylangs button{font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .mylangs button.sel{border-color:var(--accent);background:var(--accent-soft)}
@@ -280,7 +285,10 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .faces img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);margin-left:-14px;background:#e7ddcb}
 .faces img:first-child{margin-left:0}
 .tcardb{width:100%;max-width:340px;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);position:relative;flex:none}
-.tcardb img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#e7ddcb}
+.tcardb img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center top;display:block;background:#e7ddcb}
+.prep{width:100%;max-width:300px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:-6px 0 20px;flex:none}
+.prep i{display:block;height:100%;width:40%;border-radius:99px;background:var(--accent);animation:prep 1.3s ease-in-out infinite}
+@keyframes prep{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media (max-height:700px){.tcardb img{aspect-ratio:5/4;object-position:center 30%}}
 .tcardb .inf{padding:14px 16px 16px}
 .tcardb h3{font-size:22px}
@@ -619,10 +627,15 @@ function gate(kind, why) {
     b.innerHTML = `<h2>Nouveau mot de passe</h2><p>Choisis ton nouveau mot de passe.</p>
       <form id="authForm" data-mode="newpass"><input type="password" name="password" placeholder="Nouveau mot de passe (6 caractères min.)" autocomplete="new-password" minlength="6" required>
       <div class="err" id="authErr"></div><button class="btn block">Enregistrer</button></form>`;
+  } else if (kind === 'topup' && !NATIVE) {
+    b.innerHTML = `<h2>Acheter des minutes</h2><p>Des minutes en plus de ton offre. Elles n'expirent pas et ne sont utilisées que lorsque tes minutes du mois sont finies.</p>
+      <div class="packs">${[['p5', 5, 25], ['p10', 10, 55], ['p20', 20, 120], ['p50', 50, 320], ['p100', 100, 700]].map(x => `<button data-pack="${x[0]}"><b>${x[2]} min</b><span>${x[1]} €</span></button>`).join('')}</div>
+      <div class="err" id="authErr"></div>`;
   } else if (NATIVE) {
     b.innerHTML = `<h2>${why ? esc(why) : 'Tu as utilisé toutes tes minutes'}</h2><p>Tes minutes reviennent au prochain renouvellement de ton offre.</p><button class="btn block" id="gateOk" style="margin-top:16px">Compris</button>`;
   } else {
     const pay = acct.info && acct.info.payment;
+    if (pay && why && acct.info.plan && acct.info.plan !== 'free') return gate('topup');
     const tr = !acct.info || acct.info.canTrial !== false, go = pay ? (tr ? 'Essayer gratuitement' : 'Choisir') : 'Bientôt disponible', dis = pay ? '' : 'disabled';
     b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${tr ? '7 jours d\'essai gratuit, avec 30 minutes d\'appel. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
       <div class="plan best"><em>119,99 € / an</em><b>Annuel</b><span>90 minutes d'appel par mois. Soit 10 € par mois, deux mois offerts.</span><button class="btn block" data-plan="annuel" ${dis}>${go}</button></div>
@@ -644,6 +657,10 @@ $('#gate').addEventListener('click', async e => {
   { const nv = e.target.closest('[data-native]'); if (nv) { const to = nv.dataset.native; $('#gate').hidden = true; if (to === S.native) return;
       if (to === S.target) { const other = Object.keys(S.plans || {}).find(k => k !== to && LANGS[k]); S.target = other || (to === 'en' ? 'fr' : 'en'); }
       S.native = to; save(); UI.all(); renderHome(); renderSettings(); return; } }
+  const pk = e.target.closest('[data-pack]');
+  if (pk && !pk.disabled) { pk.disabled = true;
+    try { const r = await acct.api('?do=topup', { method: 'POST', body: { pack: pk.dataset.pack } }); const j = await r.json(); if (j.url) return location.assign(j.url); throw new Error(j.error); }
+    catch { $('#authErr').textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; pk.disabled = false; } }
   const pl = e.target.closest('[data-plan]');
   if (pl && !pl.disabled) { pl.disabled = true;
     try { const r = await acct.api('?do=checkout', { method: 'POST', body: { plan: pl.dataset.plan } }); const j = await r.json(); if (j.url) return location.assign(j.url); throw new Error(j.error); }
@@ -1339,7 +1356,7 @@ const releaseWake = () => { if (wake) { wake.release().catch(() => {}); wake = n
 // How fast the tutor's voice speaks on a call: slower for beginners, natural from B1, and the learner's own "voice speed" setting moves it either way.
 const callSpeed = () => Math.round(Math.min(1.2, Math.max(0.7, [0.85, 0.9, 0.95, 1, 1, 1.05, 1.1][levelIdx()] + ((S.set.rate || 0.85) - 0.85))) * 100) / 100;
 const balance = () => { const n = C().native.en, t = C().target.en, lv = levelIdx(), L = LEVELS[lv];
-  const mix = lv === 0 ? `Speak almost only ${n}, like a friend who happens to be a teacher. Teach one short ${t} phrase at a time, taken from today's key phrases: say it slowly, give its meaning in ${n}, have the learner repeat it, praise, then use it once more before the next one. Never ask an open question in ${t}. Apart from hello, thank you and today's phrases, say nothing in ${t}.`
+  const mix = lv === 0 ? `Speak almost only ${n}, like a friend who happens to be a teacher. Teach one short ${t} phrase at a time, taken from today's key phrases, always in this order: say in ${n} what you are going to teach, say the ${t} phrase slowly, give its meaning, have the learner repeat it, praise, then use it once more before the next one. Never ask the learner to say something in ${t} that you have not said yourself first in this call. Never ask an open question in ${t}. Apart from hello, thank you and today's phrases, say nothing in ${t}.`
   : lv === 1 ? `Speak mostly ${n}. Every turn contains one or two short ${t} phrases for the learner to hear and say, and simple ${t} questions they can answer with today's phrases. Go slowly.`
   : lv === 2 ? `About half ${n}, half ${t}. Small talk and questions in simple ${t}, explanations and help in ${n}.`
   : lv === 3 ? `Mostly ${t}, in short clear sentences. Use ${n} only for a quick explanation or when the learner is stuck.`
@@ -1446,7 +1463,7 @@ async function startCall0(resume) {
       greeting: greeting(i, resume),
       tutor_name: av.name, persona: av.persona, learner: learnerText(),
       recap: [memoryText(), resume && L.log.length ? '# Earlier in this call (the line dropped, you are picking up where you left off)\n' + L.log.slice(-8).map(m => `${m.role === 'user' ? 'Learner' : 'You'}: ${m.text}`).join('\n') : ''].filter(Boolean).join('\n\n'),
-      ...(L.trial ? { lesson_title: 'Premier appel de découverte', scenario: 'A first call of about two minutes. Get to know the learner in a few words, then teach one or two useful phrases linked to their goal. When about two minutes have passed, wrap up warmly and say you look forward to the next call.' } : {}) },
+      ...(L.trial ? { lesson_title: 'Premier appel de découverte', scenario: 'A first call of about three minutes. Get to know the learner in a few words, then teach two or three useful phrases linked to their goal, one at a time. After about two minutes, wrap up: remind them of the phrases learned, say one thing they did well, and say you look forward to the next call.' } : {}) },
     overrides: { tts: { voiceId: tutorVoice(), ...(S.set.noSpeed ? {} : { speed: callSpeed() }) }, agent: { language: S.native === 'br' ? 'pt' : S.native } },   // speech recognition follows the learner's own language
     clientTools: {
       show_phrase: ({ dutch, french }) => { if (L !== mine || !dutch) return; learn({ target: dutch, native: french || '' });
@@ -1472,7 +1489,8 @@ async function startCall0(resume) {
       if (L !== mine) return;
       const talking = mode === 'speaking';
       if (talking) setState('speaking'); else if (L.state !== 'thinking') { setState('listening'); av3d.look(); }
-      if (!talking && L.complete) setTimeout(() => { if (L === mine && L.conv) endCall(); }, 1500);
+      // lesson over: hang up only once the tutor has really finished, that is after a few seconds of silence (a pause between two sentences is not the end)
+      clearTimeout(L.endT); if (!talking && L.complete) L.endT = setTimeout(() => { if (L === mine && L.conv && L.state !== 'speaking') endCall(); }, 4000);
     },
     onDisconnect: d => {
       if (L !== mine || !L.conv) return;         // we hung up ourselves
@@ -1498,6 +1516,8 @@ async function startCall0(resume) {
   if (acct.on && tk && L.cid) acct.api('?do=call', { method: 'POST', body: { conversationId: L.cid } }).catch(() => {});
   if (acct.on && !tk) S.trialDone = true;
   S.greeted = true; save();
+  // half a minute before the time runs out, the tutor is told to wrap up, so the call never stops in mid-sentence
+  if (maxSeconds > 45) { clearTimeout(L.warn); L.warn = setTimeout(() => { try { if (L === mine && L.conv === conv && conv.sendContextualUpdate) conv.sendContextualUpdate('The time for this call is almost over. In your very next turn, wrap up: remind the learner of the two or three phrases learned today, say one thing they did well, and say goodbye warmly. Keep it short.'); } catch {} }, (maxSeconds - 30) * 1000); }
   if (maxSeconds) { clearTimeout(L.cap); L.cap = setTimeout(() => { if (L === mine && L.conv === conv) { L.capped = true; toast('Ton temps d\'appel est écoulé'); endCall(); } }, maxSeconds * 1000); }
   try { face.attach(conv.output && conv.output.getAnalyser && conv.output.getAnalyser()); } catch {}
   if (simli.ready) simli.attach(conv, mine); else live.then(ok => { if (ok) simli.attach(conv, mine, true); });
@@ -1824,7 +1844,8 @@ function renderSettings() {
   const s = S.set, c = C();
   const a = acct.info, acc = !acct.on ? '' : !acct.s ? `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>Connecte-toi pour garder ta progression sur tous tes appareils.</span></div><button class="btn" id="accLogin">Me connecter</button></div></div>`
     : `<div class="card" style="margin-bottom:16px"><div class="set"><div><b>Mon compte</b><span>${esc(acct.s.email || '')}</span></div><button class="btn ghost" id="accOut">Déconnexion</button></div>
-    <div class="set"><div><b>Offre ${a ? UI.tr(PLAN_NAMES[a.plan]) + (a.trial ? ' · essai gratuit' : '') : '…'}</b><span>${a ? `${Math.floor(a.leftSeconds / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${NATIVE ? '' : a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div>
+    <div class="set"><div><b>Offre ${a ? UI.tr(PLAN_NAMES[a.plan]) + (a.trial ? ' · essai gratuit' : '') : '…'}</b><span>${a ? `${Math.floor((a.leftSeconds - (a.bonusSeconds || 0)) / 60)} min restantes sur ${Math.round(a.totalSeconds / 60)}${a.renews ? (a.ending ? ' · se termine le ' : ' · renouvelée le ') + new Date(a.renews).toLocaleDateString(UI.locale()) : ''}` : 'Chargement…'}</span></div>${NATIVE ? '' : a && a.plan !== 'free' ? '<button class="btn ghost" id="accPortal">Gérer</button>' : '<button class="btn" id="accPlans">Voir les offres</button>'}</div>
+    ${NATIVE || !a || !a.payment ? '' : `<div class="set"><div><b>Minutes en plus</b><span>${a.bonusSeconds ? `${Math.floor(a.bonusSeconds / 60)} min achetées restantes` : 'Pour continuer quand tes minutes du mois sont finies.'}</span></div><button class="btn ghost" id="accTopup">Acheter des minutes</button></div>`}
     <div class="set"><div><b>Supprimer mon compte</b><span>Efface ton compte, ta progression et arrête ton offre. C'est définitif.</span></div><button class="btn ghost" id="accDelete" style="color:#b42318">Supprimer</button></div></div>`;
   if (acct.on && acct.s && !a) acct.refresh().then(i => { if (i && $('#settings').classList.contains('on')) renderSettings(); });
   $('#settingsBody').innerHTML = `${acc}<div class="card">
@@ -1859,6 +1880,7 @@ $('#settingsBody').addEventListener('click', e => {
       acct.out(); S = structuredClone(DEF); save(); R = null; UI.all(); toast('Compte supprimé'); startOnb(); }).catch(() => toast('Suppression impossible pour le moment. Réessaie plus tard.'));
   }
   if (e.target.closest('#accOut')) { acct.push(); acct.out(); toast('Déconnecté'); return renderSettings(); }
+  if (e.target.closest('#accTopup')) return gate('topup');
   if (e.target.closest('#accPortal')) return acct.api('?do=portal', { method: 'POST' }).then(r => r.json()).then(j => j.url ? location.assign(j.url) : toast('Indisponible pour le moment')).catch(() => toast('Indisponible pour le moment'));
   if (e.target.closest('#editCourse')) return gate('course');
   if (e.target.closest('#editNative')) return gate('native');
@@ -1940,22 +1962,22 @@ function renderOnb() {
     } else {
       const a = AV();
       body.innerHTML = `<h1>On a trouvé ton prof</h1><p class="lead">D'après tes réponses, ${esc(a.name)} te correspond le mieux.</p>
-        <div class="tcardb"><img src="${a.thumb}" alt="${esc(a.name)}"><div class="inf"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${esc(a.name)}</h3><button class="play" data-play="${a.id}">${ICON.spk} Écouter</button></div><p>${esc(a.bio)}</p>${tagsOf(a)}</div></div>`;
+        <div class="tcardb"><img src="${a.video && a.video.dir ? a.video.dir + 'base.jpg' : a.thumb}" alt="${esc(a.name)}"><div class="inf"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${esc(a.name)}</h3><button class="play" data-play="${a.id}">${ICON.spk} Écouter</button></div><p>${esc(a.bio)}</p>${tagsOf(a)}</div></div>`;
       foot.innerHTML = next(`Continuer avec ${esc(a.name)}`) + `<button class="btn ghost" id="obOther">Choisir un autre prof</button>`;
     }
   } else if (step === 'ready') {
     const goal = o.goals.find(g => g.id === p.goal), a = AV(), pl = PLAN(); p.minutes = p.minutes || 10;
     if (!pl && !ob.making && !ob.failed) { ob.making = true; makePlan().then(() => { if (ob) { ob.making = false; renderOnb(); } }).catch(() => { if (ob) { ob.making = false; ob.failed = true; renderOnb(); } }); }
-    body.innerHTML = `<h1>${pl ? 'Ton programme est prêt' : 'On prépare ton programme'}${p.name ? ', ' + esc(p.name) : ''}</h1><p class="lead">${pl ? 'Voici ce qu\'on a préparé pour toi.' : 'Des thèmes choisis pour ton niveau et tes objectifs. Quelques secondes…'}</p>
+    body.innerHTML = `<h1>${pl ? 'Ton programme est prêt' : 'On prépare ton programme'}${p.name ? ', ' + esc(p.name) : ''}</h1><p class="lead">${pl ? 'Voici ce qu\'on a préparé pour toi.' : 'Des thèmes choisis pour ton niveau et tes objectifs. Quelques secondes…'}</p>${pl || ob.failed ? '' : '<div class="prep"><i></i></div>'}
       <div class="sum"><div><span>Langue</span><b>${C().target.flag} ${esc(C().target.name)}</b></div><div><span>Niveau de départ</span><b>${LEVELS[levelIdx()]}</b></div>
         <div><span>Objectif</span><b>${esc(goal ? goal.t : '')}</b></div><div><span>Corrections</span><b>${{ key: 'Fautes importantes', all: 'Tout corriger' }[p.correct] || 'Au fur et à mesure'}</b></div>
         <div><span>Ton prof</span><b>${esc(a.name)}</b></div></div>
       ${pl ? `<p class="lead" style="margin:18px 0 8px">Tes premiers thèmes</p><div class="chips">${pl.themes.slice(0, 6).map(t => `<span class="wchip" style="cursor:default">${esc(t.emoji || '')} ${esc(t.title)}</span>`).join('')}</div>`
-        : ob.failed ? '<p class="lead" style="margin-top:18px">Le programme n\'a pas pu être préparé. Vérifie ta connexion.</p>' : '<div class="typing" style="margin-top:22px"><i></i><i></i><i></i></div>'}
+        : ob.failed ? '<p class="lead" style="margin-top:18px">Le programme n\'a pas pu être préparé. Vérifie ta connexion.</p>' : ''}
       <p class="lead" style="margin:18px 0 0">Combien de temps par jour ?</p>
       <div class="mins">${[5, 10, 15, 20].map(m => `<button data-min="${m}" class="${p.minutes === m ? 'sel' : ''}">${m} min</button>`).join('')}</div>`;
     foot.innerHTML = ob.failed ? `<button class="btn" id="obRetry">Réessayer</button><button class="btn ghost" id="obLater">Plus tard</button>`
-      : `<button class="btn" id="obTrial" ${pl ? '' : 'disabled'}>Faire mon premier appel (2 min)</button><button class="btn ghost" id="obLater">Plus tard</button>`;
+      : `<button class="btn" id="obTrial" ${pl ? '' : 'disabled'}>Faire mon premier appel (3 min)</button><button class="btn ghost" id="obLater">Plus tard</button>`;
   }
   if (OB_HEADS.has(step)) body.insertAdjacentHTML('afterbegin', `<img class="obhead" src="/assets/onb/${step}.webp" alt="">`);
 }
@@ -2023,7 +2045,7 @@ if (new URLSearchParams(location.search).has('login') && acct.on && !acct.s) gat
 { const h = new URLSearchParams(location.hash.slice(1));
   if (acct.on && h.get('type') === 'recovery' && h.get('access_token')) { acct.keep({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600 }); history.replaceState(null, '', '/app'); gate('newpass'); }
   else if (acct.on && h.get('error_description')) { history.replaceState(null, '', '/app'); gate('forgot'); setTimeout(() => { const e = $('#authErr'); if (e) e.textContent = 'Ce lien a expiré. Demande-en un nouveau.'; }, 0); } }
-if (acct.on && acct.s) acct.refresh().then(() => { const q = new URLSearchParams(location.search).get('paid'); if (q === '1') toast('Merci ! Ton offre est active.'); if (q) history.replaceState(null, '', '/app'); });
+if (acct.on && acct.s) acct.refresh().then(() => { const q = new URLSearchParams(location.search).get('paid'); if (q === '1') toast('Merci ! Ton offre est active.'); if (q === '2') toast('Merci ! Tes minutes ont été ajoutées.'); if (q) history.replaceState(null, '', '/app'); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 window.__lingovia = { get S() { return S; }, get L() { return L; }, face, av3d };
 })();
