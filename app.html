@@ -1616,7 +1616,7 @@ async function startCall0(resume) {
   if (acct.on && !tk) S.trialDone = true;
   S.greeted = true; save();
   // half a minute before the time runs out, the tutor is told to wrap up, so the call never stops in mid-sentence
-  if (maxSeconds > 45) { clearTimeout(L.warn); L.warn = setTimeout(() => { try { if (L === mine && L.conv === conv && conv.sendContextualUpdate) conv.sendContextualUpdate('The time for this call is almost over. In your very next turn, wrap up: remind the learner of the two or three phrases learned today, say one thing they did well, and say goodbye warmly. Keep it short.'); } catch {} }, (maxSeconds - 30) * 1000); }
+  if (maxSeconds > 45) { clearTimeout(L.warn); L.warn = setTimeout(() => { try { if (L === mine && L.conv === conv && conv.sendContextualUpdate) conv.sendContextualUpdate('The time for this call is almost over. In your very next turn, wrap up: remind the learner of the two or three phrases learned today, say one thing they did well, and say goodbye warmly. Keep it short. Speak in the same language you have been using to explain things in this call (' + LANGS[S.native].en.replace(/\s*\(.*$/, '') + ' unless the level brief says otherwise), never in English unless that is it.'); } catch {} }, (maxSeconds - 30) * 1000); }
   if (maxSeconds) { clearTimeout(L.cap); L.cap = setTimeout(() => { if (L === mine && L.conv === conv) { L.capped = true; toast('Ton temps d\'appel est écoulé'); endCall(); } }, maxSeconds * 1000); }
   try { face.attach(conv.output && conv.output.getAnalyser && conv.output.getAnalyser()); } catch {}
   if (simli.ready) simli.attach(conv, mine); else live.then(ok => { if (ok) simli.attach(conv, mine, true); });

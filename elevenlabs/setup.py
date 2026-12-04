@@ -55,8 +55,8 @@ agent = {
         'asr': {'provider': 'scribe_realtime', 'keywords': []},
         # the learner's own language is set for each call; these are the ones a call may ask for
         'language_presets': {code: {'overrides': {}} for code in ('en', 'de', 'es', 'it', 'nl', 'pt', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar')},
-        # normal eagerness + speculative turn: answers about as fast as a person, without cutting off a learner who hesitates
-        'turn': {'turn_timeout': 12, 'turn_eagerness': 'normal', 'speculative_turn': True, 'turn_model': 'turn_v3',
+        # patient eagerness (waits for a learner who is looking for their words) + speculative turn: answers about as fast as a person, without cutting off a learner who hesitates
+        'turn': {'turn_timeout': 12, 'turn_eagerness': 'patient', 'speculative_turn': True, 'turn_model': 'turn_v3',
                  'spelling_patience': 'off', 'silence_end_call_timeout': 120},
         'conversation': {'max_duration_seconds': 1200, 'client_events': ['audio', 'interruption', 'user_transcript', 'agent_response', 'agent_response_correction', 'client_tool_call', 'vad_score']},
     },
