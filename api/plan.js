@@ -19,6 +19,7 @@ const LANG = { fr: 'French', en: 'English', de: 'German', es: 'Spanish', it: 'It
   zh: 'Mandarin Chinese (written in simplified characters, with pinyin in brackets after each phrase)',
   ar: 'Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters in brackets after each phrase)',
   sv: 'Swedish', no: 'Norwegian (Bokmål)', da: 'Danish', fi: 'Finnish',
+  he: "Hebrew (written in Hebrew script without vowel points, with a transliteration in Latin letters in brackets after each phrase)",
   hi: "Hindi (written in Devanagari, with a transliteration in Latin letters in brackets after each phrase)",
   ma: "Moroccan Arabic (Darija), the everyday spoken language of Morocco, not Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters the way Moroccans write it in text messages, using 3, 7 and 9 for the sounds Latin letters lack, in brackets after each phrase)" };
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);

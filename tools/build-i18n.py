@@ -6,7 +6,7 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 keys = json.loads((root / 'i18n/fr.json').read_text())
 out, extra, bad = {}, {}, 0
-for lang in ('en', 'de', 'es', 'it', 'nl', 'pt', 'br', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar', 'sv', 'no', 'da', 'fi', 'hi'):
+for lang in ('en', 'de', 'es', 'it', 'nl', 'pt', 'br', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar', 'sv', 'no', 'da', 'fi', 'hi', 'he'):
     f = root / f'i18n/{lang}.json'
     if not f.exists(): print('missing', f.name); bad += 1; continue
     d = json.loads(f.read_text())

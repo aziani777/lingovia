@@ -24,7 +24,7 @@ if extra:
     for k, need in {'first_m': '{h}{n}{a}{l}', 'first_f': '{h}{n}{a}{l}', 'back': '{h}{a}{t}', 'free': '{h}{a}', 'cut': '', 'again': ''}.items():
         v = g.get(k, '')
         if not v or any('{' + c + '}' not in v for c in re.findall(r'\{(\w)\}', need)): print('extra: greet.' + k, 'missing or lacks a placeholder'); bad += 1
-    for c in ['fr', 'en', 'de', 'es', 'it', 'nl', 'pt', 'br', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar', 'sv', 'no', 'da', 'fi', 'hi', 'ma']:
+    for c in ['fr', 'en', 'de', 'es', 'it', 'nl', 'pt', 'br', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar', 'sv', 'no', 'da', 'fi', 'hi', 'ma', 'he']:
         if not extra.get('names', {}).get(c): print('extra: names.' + c, 'missing'); bad += 1
 if None in (app, site, extra): bad += 1
 print(code, 'problems:', bad); sys.exit(1 if bad else 0)

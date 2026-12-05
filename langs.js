@@ -43,6 +43,8 @@ window.LANGS = {
     names: { fr: "finnois", en: "Finnish", de: "Finnisch", es: "finés", it: "finlandese", nl: "Fins" } },
   hi: { code: 'hi', ui: false, flag: '🇮🇳', self: "हिन्दी", en: "Hindi (written in Devanagari, with a transliteration in Latin letters in brackets after each phrase)", speech: 'hi-IN', hello: "नमस्ते",
     names: { fr: "hindi", en: "Hindi", de: "Hindi", es: "hindi", it: "hindi", nl: "Hindi" } },
+  he: { code: 'he', ui: false, flag: '🇮🇱', self: "עברית", en: "Hebrew (written in Hebrew script, with a transliteration in Latin letters in brackets after each phrase)", speech: 'he-IL', hello: "שלום",
+    names: { fr: "hébreu", en: "Hebrew", de: "Hebräisch", es: "hebreo", it: "ebraico", nl: "Hebreeuws" } },
   ma: { code: 'ma', ui: false, flag: '🇲🇦', self: "الدارجة المغربية", en: "Moroccan Arabic (Darija), the everyday spoken language of Morocco, not Modern Standard Arabic (written in Arabic script, with a transliteration in Latin letters the way Moroccans write it in text messages, using 3, 7 and 9 for the sounds Latin letters lack, in brackets after each phrase)", speech: 'ar-MA', hello: "السلام",
     names: { fr: "darija marocain (bêta)", en: "Moroccan Arabic (Darija, beta)", de: "Marokkanisches Arabisch (Darija, Beta)", es: "árabe marroquí (dariya, beta)", it: "arabo marocchino (darija, beta)", nl: "Marokkaans Arabisch (Darija, bèta)" } },
 };

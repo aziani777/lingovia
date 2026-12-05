@@ -17,6 +17,7 @@ const VOICES = new Set(['OlBRrVAItyi00MuGMbna', '94W4cf0CMSgymY1uoRiX', 'F6nGuJb
   'UFDAUkGzdLAEJlINT3Fx', 'oUCSlKjkoFDoKamPHpAV', 'fEtpdogpDkBrq53KdupV', '0lp4RIz96WD1RUtvEu3Q', 'oae6GCCzwoEbfc5FHdEu',
   'TZ3pgF19H1pelFonL8Zq', 'w3aQQZqtgGo2o2fsmvQ2', 'A26KfvFuSKaMzhhYkSlQ', 'rnJZLKxtlBZt77uIED10', 'GYIFzZqrrlcE48raxPZg',
   'rQOBu7YxCDxGiFdTm28w', '8FuuqoKHuM48hIEwni5e', '5ON5Fnz24cnOozEQfGAm', 'zYD0xJl1ponKr8TwFBmJ', '75JSsQU5gqeYrT6IVFDv',
+  'MEuFCMd6dNJqQaLoEa8r', 'MaM4vxmqWxP0xmLoyjXl', 'nuuc5IxOF8nXjwigOQWK', 'PBHwEnXdzx0yfhIO2UCH', 'AZzja2JCoYeMe9vDQBll',   // Hebrew
   'ycdKCM2Fj0Us7dTwCGoM', 'uNsWM1StCcpydKYOjKyu', 'gIfqD5jrnhkFu8ENVbXC', 'YSabzCJMvEHDduIDMdwV', 'gHu9GtaHOXcSqFTK06ux', 'C5sH6vPhsC46AKaQmXXJ', '4Ct5uMEndw4cJ7q0Jx0l', 'pSuPcYPRhKrCEH0xQhRU', '6YKajEZO7fjiakslxwff', '2Yg0KQ858zsEJOsoPmT2', 'jUjRbhZWoMK4aDciW36V', 'ugVysa6SU3kBjf7zmeSV', '4xkUqaR9MYOJHoaC1Nak', 'BRY5wALXFkJsxVM6sEOH', '4RklGmuxoAskAbGXplXN', '8X97zFR9k9pK2xyFI7Nr', 'xoV6iGVuOGYHLWjXhVC7', 'OfGMGmhShO8iL9jCkXy8', 'ISDDl0xPNLMD73L5PQj4', 'Nx71NdDPCA3mcaxfmnWj', 'JLMqv5lKEDYQ41t8jcST', 'dlbXHgJnwobU5JdZ8F5M', '7qBNUtXRGP0jPi0H4r8k', 'hIvt4L9VXpeewKZtybZ7', 'SrEXuatZsaPiMUKtNYnc', 'vUmLiNBm6MDcy1NUHaVr', '5K3IO0HfV3wfSKco8b31', 'ESapivUCtGNuYKDCwzcI', 'xZp4zaaBzoWhWxxrcAij', 'PmGnwGtnBs40iau7JfoF']);
 
 export default async function handler(req, res) {
