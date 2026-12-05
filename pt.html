@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).forEach(function (a) {
+  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');

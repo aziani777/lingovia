@@ -477,7 +477,11 @@ if (window.I18N && window.I18N.ar && !window.I18N.ma) window.I18N.ma = window.I1
   for (const c in LANGS) if ((window.I18N || {})[c] && Object.values(LANGS).every(x => x.names[c])) delete LANGS[c].ui; }
 const C = () => { const t = LANGS[S.target] || LANGS.nl, n = LANGS[S.native] || LANGS.fr;
   return { target: { code: t.code, name: t.names[n.code], en: t.en, voice: [t.speech], flag: t.flag }, native: { code: n.code, name: n.names[n.code], en: n.en.replace(/\s*\(.*\)$/, ''), voice: [n.speech], flag: n.flag }, tutor: AV().name }; };
-const AV = () => window.AVATARS.find(a => a.id === S.set.avatar) || window.AVATARS[0];
+// The tutor of the call: the one chosen for this language, else the tutor who lives where the language is spoken, else the learner's usual one.
+const AV = () => { const A = window.AVATARS, by = (S.set.avatarBy || {})[S.target]; return A.find(a => a.id === by) || A.find(a => (a.home || []).includes(S.target)) || A.find(a => a.id === S.set.avatar) || A[0]; };
+const setAV = id => { S.set.avatar = id; (S.set.avatarBy = S.set.avatarBy || {})[S.target] = id; };
+// Tutors in the order they are offered for the language being learned: at home in it, close to it, the general ones, then the others.
+const TUTORS = () => { const l = S.target, w = a => (a.home || []).includes(l) ? 0 : (a.near || []).includes(l) ? 1 : a.home ? 3 : 2; return window.AVATARS.map((a, i) => [a, i]).sort((x, y) => w(x[0]) - w(y[0]) || x[1] - y[1]).map(x => x[0]); };
 const tutorVoice = () => (S.profile && S.profile.variant === 'be' && S.target === 'nl' && AV().voiceBE) || (AV().voices && AV().voices[S.target]) || AV().voice;
 const today = () => new Date().toISOString().slice(0, 10);
 /* ---------- study plan ----------
@@ -1321,7 +1325,7 @@ function openLesson(info, trial) {
   face.use(AV()); face.start(); av3d.show();
   add(`<h3>${esc(info.title)}</h3><p class="sub">${esc(info.intro || info.focus)}</p>
     ${info.phrases.map((p, i) => `<button class="ph" data-say="${i}"><div><b>${esc(p.target)}</b><span>${esc(p.native)}</span></div>${ICON.spk}</button>`).join('')}
-    <div class="pick" id="lessonTutor" style="margin-top:12px">${window.AVATARS.map(a => `<button data-tutor="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div>
+    <div class="pick" id="lessonTutor" style="margin-top:12px">${TUTORS().map(a => `<button data-tutor="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div>
     <button class="btn block" id="startBtn" style="margin-top:10px">Appeler ${esc(AV().name)}</button>
     <div class="rowsw"><div><b>Mode audio seul</b><span>Sans avatar, pour pratiquer en marchant.</span></div><button class="sw ${S.set.audioOnly ? 'on' : ''}" id="audioSw" aria-label="Mode audio seul"></button></div>`, 'card');
   paintMic();
@@ -1339,7 +1343,7 @@ chat.addEventListener('click', e => {
   const sw = e.target.closest('#audioSw'); if (sw) { S.set.audioOnly = !S.set.audioOnly; save(); return sw.classList.toggle('on', S.set.audioOnly); }
   const pc = e.target.closest('.pc'); if (pc) return speak([{ lang: 'target', text: pc.dataset.t }]);
   const tu = e.target.closest('[data-tutor]');
-  if (tu && L && !L.started) { S.set.avatar = tu.dataset.tutor; save(); simli.stop(); const keep = L.trial; return openLesson(L.info, keep); }
+  if (tu && L && !L.started) { setAV(tu.dataset.tutor); save(); simli.stop(); const keep = L.trial; return openLesson(L.info, keep); }
   const kp = e.target.closest('[data-keep]');
   if (kp) { e.stopPropagation(); const el = kp.closest('.msg'), txt = el.dataset.x; kp.remove();
     return fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ translate: txt, targetName: C().target.en, nativeName: C().native.en }) })
@@ -1950,7 +1954,7 @@ function renderSettings() {
   if (acct.on && acct.s && !a) acct.refresh().then(i => { if (i && $('#settings').classList.contains('on')) renderSettings(); });
   $('#settingsBody').innerHTML = `${acc}<div class="card">
     <div class="set"><div><b>Mon prof</b><span>${esc(AV().name)}. Touche un visage pour changer.</span>
-      <div class="pick" id="pickTutor">${window.AVATARS.map(a => `<button data-av="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div></div></div>
+      <div class="pick" id="pickTutor">${TUTORS().map(a => `<button data-av="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div></div></div>
     <div class="set"><div><b>Mon profil</b><span>${S.profile && S.profile.done === true ? `${esc(S.profile.name)} · ${LEVELS[levelIdx()]} · ${S.profile.minutes || 10} min par jour` : 'Questionnaire pas encore rempli.'}</span></div><button class="btn ghost" id="editProfile">Modifier</button></div>
     <div class="set"><div><b>Langue de l'appli</b><span>${c.native.flag} ${esc(LANGS[S.native].self)}</span></div><button class="btn ghost" id="editNative">Changer</button></div>
     <div class="set"><div><b>Mes langues</b><span>${c.target.flag} ${esc(c.target.name)} · niveau ${esc((PLAN() || {}).level || LEVELS[levelIdx()])}</span></div><button class="btn ghost" id="editCourse">Ajuster</button></div>
@@ -1971,7 +1975,7 @@ $('#settingsBody').addEventListener('click', e => {
   if (sw) { S.set[sw.dataset.k] = !S.set[sw.dataset.k]; save(); return renderSettings(); }
   if (e.target.closest('#testVoice')) unlockAudio();
   if (e.target.closest('#testVoice')) return speak([{ lang: 'target', text: GREET_T[S.target] || LANGS[S.target].hello }, { lang: 'native', text: (GREET[S.native] || GREET.fr).free(LANGS[S.native].hello, AV().name) }]);
-  const pk = e.target.closest('[data-av]'); if (pk) { S.set.avatar = pk.dataset.av; save(); unlockAudio(); const av = AV();
+  const pk = e.target.closest('[data-av]'); if (pk) { setAV(pk.dataset.av); save(); unlockAudio(); const av = AV();
     speak([{ lang: 'native', text: (GREET[S.native] || GREET.fr).first(LANGS[S.target].hello, '', av.name, av.gender === 'M', C().target.name) }]); return renderSettings(); }   // the tutor says hello in the learner's own language
   if (e.target.closest('#accLogin')) return gate('login');
   if (e.target.closest('#accPlans')) return gate('plans');
@@ -2059,7 +2063,7 @@ function renderOnb() {
     body.innerHTML = `<h1>Quel style de prof te plairait le plus ?</h1><p class="lead"></p><div class="opts">${st.map(x => optRow(x[0], ic('style.' + x[0], x[1]), x[2], '', p.style === x[0])).join('')}</div>`;
   } else if (step === 'match') {
     if (ob.picking) {
-      body.innerHTML = `<h1>Choisis ton prof</h1><p class="lead">Tu pourras en changer à tout moment.</p><div class="opts" style="max-width:400px">${window.AVATARS.map(a => `<div class="trow ${a.id === AV().id ? 'sel' : ''}" data-pick="${a.id}"><img src="${a.thumb}" alt=""><div style="flex:1;min-width:0"><b>${esc(a.name)}</b><small>${esc(a.bio)}</small>${tagsOf(a)}</div><button class="play" data-play="${a.id}">${ICON.spk}</button></div>`).join('')}</div>`;
+      body.innerHTML = `<h1>Choisis ton prof</h1><p class="lead">Tu pourras en changer à tout moment.</p><div class="opts" style="max-width:400px">${TUTORS().map(a => `<div class="trow ${a.id === AV().id ? 'sel' : ''}" data-pick="${a.id}"><img src="${a.thumb}" alt=""><div style="flex:1;min-width:0"><b>${esc(a.name)}</b><small>${esc(a.bio)}</small>${tagsOf(a)}</div><button class="play" data-play="${a.id}">${ICON.spk}</button></div>`).join('')}</div>`;
       foot.innerHTML = next(`Continuer avec ${esc(AV().name)}`);
     } else {
       const a = AV();
@@ -2098,7 +2102,7 @@ $('#onb').addEventListener('click', e => {
   if (pl) { e.stopPropagation(); const a = window.AVATARS.find(x => x.id === pl.dataset.play); unlockAudio();
     const g = GREET[S.native] || GREET.fr, v = (S.target === 'nl' && p && p.variant === 'be' && a.voiceBE) || (a.voices && a.voices[S.target]) || a.voice;
     return void speak([{ lang: 'native', voice: v, text: g.first(LANGS[S.target].hello, '', a.name, a.gender === 'M', C().target.name) }]); }
-  const pk = e.target.closest('[data-pick]'); if (pk) { S.set.avatar = pk.dataset.pick; save(); return renderOnb(); }
+  const pk = e.target.closest('[data-pick]'); if (pk) { setAV(pk.dataset.pick); save(); return renderOnb(); }
   const it = e.target.closest('[data-int]'); if (it) { const a = new Set(p.interests || []); a.has(it.dataset.int) ? a.delete(it.dataset.int) : a.add(it.dataset.int); p.interests = [...a]; save(); return renderOnb(); }
   const mn = e.target.closest('[data-min]'); if (mn) { p.minutes = +mn.dataset.min; save(); return renderOnb(); }
   if (e.target.closest('#obOther')) { ob.picking = true; return renderOnb(); }
