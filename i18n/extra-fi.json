@@ -1,0 +1,32 @@
+{
+ "greet": {
+  "first_m": "{h}{n}! Olen {a}, opettajasi. Harjoittelemme yhdessä kieltä {l}. Hauska tutustua! Aloitetaanko?",
+  "first_f": "{h}{n}! Olen {a}, opettajasi. Harjoittelemme yhdessä kieltä {l}. Hauska tutustua! Aloitetaanko?",
+  "back": "{h}! {a} täällä. Tänään aiheena: {t}. Aloitetaanko?",
+  "free": "{h}! {a} täällä. Mistä haluaisit jutella tänään?",
+  "cut": "Ai, siinähän sinä olet! Yhteys katkesi. Jatketaanko siitä, mihin jäimme?",
+  "again": "Hei! Kiva nähdä taas. Mitä sinulle kuuluu tänään?"
+ },
+ "names": {
+  "fr": "ranska",
+  "en": "englanti",
+  "de": "saksa",
+  "es": "espanja",
+  "it": "italia",
+  "nl": "hollanti",
+  "pt": "portugali (Portugali)",
+  "br": "portugali (Brasilia)",
+  "pl": "puola",
+  "ru": "venäjä",
+  "ja": "japani",
+  "ko": "korea",
+  "zh": "kiina",
+  "ar": "arabia",
+  "sv": "ruotsi",
+  "no": "norja",
+  "da": "tanska",
+  "fi": "suomi",
+  "hi": "hindi",
+  "ma": "marokonarabia (darija, beta)"
+ }
+}
