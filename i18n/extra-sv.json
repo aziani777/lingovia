@@ -1,0 +1,32 @@
+{
+ "greet": {
+  "first_m": "{h}{n}! Jag heter {a} och är din lärare. Vi ska öva {l} tillsammans. Kul att träffa dig! Ska vi börja?",
+  "first_f": "{h}{n}! Jag heter {a} och är din lärare. Vi ska öva {l} tillsammans. Kul att träffa dig! Ska vi börja?",
+  "back": "{h}! Det är {a}. I dag: {t}. Ska vi börja?",
+  "free": "{h}! Det är {a}. Vad vill du prata om i dag?",
+  "cut": "Där är du ju! Samtalet bröts. Ska vi fortsätta där vi var?",
+  "again": "Hej! Kul att se dig igen. Hur mår du i dag?"
+ },
+ "names": {
+  "fr": "franska",
+  "en": "engelska",
+  "de": "tyska",
+  "es": "spanska",
+  "it": "italienska",
+  "nl": "nederländska",
+  "pt": "portugisiska (Portugal)",
+  "br": "portugisiska (Brasilien)",
+  "pl": "polska",
+  "ru": "ryska",
+  "ja": "japanska",
+  "ko": "koreanska",
+  "zh": "kinesiska",
+  "ar": "arabiska",
+  "sv": "svenska",
+  "no": "norska",
+  "da": "danska",
+  "fi": "finska",
+  "hi": "hindi",
+  "ma": "marockansk arabiska (darija, beta)"
+ }
+}
