@@ -471,6 +471,7 @@ const LANGS = window.LANGS, LEVELS = window.LEVELS;
 // The current course: the language being learned and the learner's own language (names are given in the learner's language).
 // Languages added after the first six bring their own names for every language (i18n/extra-<code>.json).
 // A language can be chosen as the learner's own as soon as the interface exists in it.
+if (window.I18N && window.I18N.ar && !window.I18N.ma) window.I18N.ma = window.I18N.ar;   // Darija has no settled spelling: its speakers get the interface in Arabic, and a tutor who explains in Darija
 { const ex = window.I18N_EXTRA || {};
   for (const l in ex) for (const c in (ex[l].names || {})) if (LANGS[c]) LANGS[c].names[l] = ex[l].names[c];
   for (const c in LANGS) if ((window.I18N || {})[c] && Object.values(LANGS).every(x => x.names[c])) delete LANGS[c].ui; }
@@ -570,7 +571,7 @@ const shop = {
   // legal pages: French ones are the source, English ones have plain names, every other language has its own (privacy-de...)
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || S.native === 'fr') return;
     const m = { '/mentions-legales': '/legal', '/confidentialite': '/privacy', '/conditions': '/terms', '/supprimer-mon-compte': '/delete-account', '/assistance': '/support' }[a.getAttribute('href')];
-    if (m) a.setAttribute('href', m + (S.native === 'en' ? '' : '-' + (S.native === 'br' ? 'pt-br' : S.native))); }, true);
+    if (m) a.setAttribute('href', m + ({ en: '', br: '-pt-br', ma: '-ar', sv: '', no: '', da: '', fi: '', hi: '' }[S.native] ?? '-' + S.native)); }, true);   // no legal pages in the last five yet: English
 const acct = {
   on: !!(CFG.supabaseUrl && CFG.supabaseKey), s: null, info: null, t: null,
   load() { try { this.s = JSON.parse(localStorage.getItem(AUTHKEY) || 'null'); } catch { this.s = null; } },
@@ -794,7 +795,7 @@ const UI = (() => {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
     while ((n = w.nextNode())) { const pe = n.parentElement; if (pe && !pe.closest('script,style,[data-raw]')) text(n); }
   }
-  const all = () => { const h = document.documentElement; h.lang = S.native === 'br' ? 'pt-BR' : S.native || 'fr'; h.dir = S.native === 'ar' ? 'rtl' : 'ltr'; walk(document.body); };
+  const all = () => { const h = document.documentElement; h.lang = { br: 'pt-BR', ma: 'ar-MA' }[S.native] || S.native || 'fr'; h.dir = S.native === 'ar' || S.native === 'ma' ? 'rtl' : 'ltr'; walk(document.body); };
   new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk); } })
     .observe(document.body, { childList: true, subtree: true, characterData: true });
   return { tr, all, locale: () => (LANGS[S.native] || LANGS.fr).speech };
@@ -1563,7 +1564,7 @@ async function startCall0(resume) {
           ? 'A first call of about three minutes. Get to know the learner in a few words, then teach two or three useful phrases linked to their goal, one at a time. After about two minutes, wrap up: remind them of the phrases learned, say one thing they did well, and say you look forward to the next call.'
           : levelIdx() <= 4 ? 'A first call of about three minutes. After one sentence of hello, start a real conversation about something linked to their goal or interests: ask for an experience or an opinion and follow up on what they say. After about two minutes, wrap up: give them one or two more natural ways to say something they said, and say you look forward to the next call.'
           : 'A first call of about three minutes with a fluent speaker. After one sentence of hello, go straight into a substantial subject linked to their goal or interests and ask for their view; challenge it once. No getting-to-know-you questions. After about two minutes, wrap up with one expression or nuance worth keeping, and say you look forward to the next call.' } : {}) },
-    overrides: { tts: { voiceId: tutorVoice(), ...(S.set.noSpeed ? {} : { speed: callSpeed() }) }, agent: { language: S.native === 'br' ? 'pt' : S.native } },   // speech recognition follows the learner's own language
+    overrides: { tts: { voiceId: tutorVoice(), ...(S.set.noSpeed ? {} : { speed: callSpeed() }) }, agent: { language: { br: 'pt', ma: 'ar' }[S.native] || S.native } },   // speech recognition follows the learner's own language
     clientTools: {
       show_phrase: ({ dutch, french }) => { if (L !== mine || !dutch) return; learn({ target: dutch, native: french || '' });
         add(`${ICON.spk}<div><b>${esc(dutch)}</b><span>${esc(french)}</span></div>`, 'pc').dataset.t = dutch;
