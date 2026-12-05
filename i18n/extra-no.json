@@ -1,0 +1,32 @@
+{
+ "greet": {
+  "first_m": "{h}{n}! Jeg heter {a} og er læreren din. Vi skal øve på {l} sammen. Hyggelig å møte deg! Skal vi sette i gang?",
+  "first_f": "{h}{n}! Jeg heter {a} og er læreren din. Vi skal øve på {l} sammen. Hyggelig å møte deg! Skal vi sette i gang?",
+  "back": "{h}! Det er {a}. I dag: {t}. Skal vi sette i gang?",
+  "free": "{h}! Det er {a}. Hva har du lyst til å snakke om i dag?",
+  "cut": "Å, der er du! Vi ble brutt. Skal vi fortsette der vi slapp?",
+  "again": "Hei! Så hyggelig å se deg igjen. Hvordan har du det i dag?"
+ },
+ "names": {
+  "fr": "fransk",
+  "en": "engelsk",
+  "de": "tysk",
+  "es": "spansk",
+  "it": "italiensk",
+  "nl": "nederlandsk",
+  "pt": "portugisisk (Portugal)",
+  "br": "portugisisk (Brasil)",
+  "pl": "polsk",
+  "ru": "russisk",
+  "ja": "japansk",
+  "ko": "koreansk",
+  "zh": "kinesisk",
+  "ar": "arabisk",
+  "sv": "svensk",
+  "no": "norsk",
+  "da": "dansk",
+  "fi": "finsk",
+  "hi": "hindi",
+  "ma": "marokkansk arabisk (darija, beta)"
+ }
+}
