@@ -1388,7 +1388,7 @@ const simli = {
   // Opens the Simli session. Called while the call is still connecting, so the live face is ready for the first sentence.
   async prepare(mine) {
     const id = new URLSearchParams(location.search).get('simli') || AV().simli;
-    if (!id || S.set.audioOnly || this.cl || (IOS && !S.set.liveIOS && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face is switched on in the settings
+    if (!id || S.set.audioOnly || this.cl || (IOS && S.set.liveIOS === false && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face can be switched off in the settings
     try {
       const [ok, r] = await Promise.all([this.load(), fetch('/api/simli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faceId: id }) })]);
       if (!ok || !r.ok) { const why = ok ? ((await r.json().catch(() => ({}))).error || r.status) : 'script'; console.warn('simli unavailable', why); toast('Visage en direct indisponible : ' + String(why).slice(0, 80)); return false; }
@@ -1981,7 +1981,7 @@ function renderSettings() {
     <div class="set"><div><b>Afficher les traductions</b><span>Désactive pour deviner avant de toucher la phrase.</span></div><button class="sw ${s.showTr ? 'on' : ''}" data-k="showTr" aria-label="Traductions"></button></div>
     <div class="set"><div><b>Cadrage en direct</b><span>Vers la gauche, on voit le prof de plus loin. S'applique au prochain appel.</span></div><input type="range" id="liveZoom" min="0.5" max="1.2" step="0.05" value="${s.liveZoom || 0.7}"></div>
 <div class="set"><div><b>Vitesse des lèvres</b><span>Vers la gauche, le prof parle avec des gestes plus lents.</span></div><input type="range" id="lipSpeed" min="0.3" max="1" step="0.05" value="${s.lipSpeed || 0.6}"></div>
-    ${IOS ? `<div class="set"><div><b>Visage en direct (bêta)</b><span>Les lèvres suivent chaque mot. Désactive si le son se dégrade.</span></div><button class="sw ${s.liveIOS ? 'on' : ''}" data-k="liveIOS" aria-label="Visage en direct"></button></div>` : ''}
+    ${IOS ? `<div class="set"><div><b>Visage en direct</b><span>Les lèvres suivent chaque mot. Désactive si le son se dégrade.</span></div><button class="sw ${s.liveIOS !== false ? 'on' : ''}" data-k="liveIOS" aria-label="Visage en direct"></button></div>` : ''}
     <div class="set"><div><b>Retard des lèvres</b><span>Si la bouche bouge avant le son sur ton téléphone, augmente un peu. Actuel : ${s.lipDelay || 0} ms.</span></div><input type="range" id="lipDelay" min="0" max="300" step="20" value="${s.lipDelay || 0}"></div>
     <div class="set"><div><b>Tester la voix</b><span>La voix de ${esc(c.tutor)}, en ${esc(c.target.name)} puis en ${esc(c.native.name)}.</span></div><button class="btn ghost" id="testVoice">Écouter</button></div>
   </div>
@@ -1990,7 +1990,7 @@ function renderSettings() {
 }
 $('#settingsBody').addEventListener('click', e => {
   const sw = e.target.closest('.sw');
-  if (sw) { S.set[sw.dataset.k] = !S.set[sw.dataset.k]; save(); return renderSettings(); }
+  if (sw) { const k = sw.dataset.k; S.set[k] = k === 'liveIOS' ? S.set[k] === false : !S.set[k]; save(); return renderSettings(); }   // liveIOS is on unless switched off
   if (e.target.closest('#testVoice')) unlockAudio();
   if (e.target.closest('#testVoice')) return speak([{ lang: 'target', text: GREET_T[S.target] || LANGS[S.target].hello }, { lang: 'native', text: (GREET[S.native] || GREET.fr).free(LANGS[S.native].hello, AV().name) }]);
   const pk = e.target.closest('[data-av]'); if (pk) { setAV(pk.dataset.av); save(); unlockAudio(); const av = AV();
