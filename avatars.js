@@ -62,42 +62,49 @@
       persona: '29, a language teacher from Jaipur, India. Warm, patient and encouraging: you put the learner at ease and celebrate small wins. You love chai, Bollywood songs and cooking for friends',
       voice: 'OlBRrVAItyi00MuGMbna', voiceBE: 'g7B5PNoscIXomLNUmHAb',
       voices: { fr: 'lvQdCgwZfBuOzxyV5pxu', en: 'lcMyyd2HUfFzxdCaC4Ta', de: 'NE7AIW5DoJ7lUosXV2KR', es: 'gD1IexrzCvsXPHUuT0s3', it: 'QITiGyM4owEZrBEf0QV8', pt: 'JGnWZj684pcXmK2SxYIv', br: 'RGymW84CSmfVugnA5tvA', pl: 'NOWYzprzTwfZQqU76pBX', ru: 'Jbte7ht1CqapnZvc4KpK', ja: '0ptCJp0xgdabdcpVtCB5', ko: '8jHHF8rMqMlg8if2mOUe', zh: 'tOuLUAIdXShmWH7PEUrU', ar: 'XTa3iQyMA6f1qrI4F6kZ', sv: 'ycdKCM2Fj0Us7dTwCGoM', no: 'uNsWM1StCcpydKYOjKyu', da: 'gIfqD5jrnhkFu8ENVbXC', fi: 'YSabzCJMvEHDduIDMdwV', hi: 'gHu9GtaHOXcSqFTK06ux', he: 'MEuFCMd6dNJqQaLoEa8r', ma: 'C5sH6vPhsC46AKaQmXXJ' },   // same native voices as Sanne for now
+      simli: '69cb197b-a83e-4ac2-9af5-2d87c6d44024',
       video: { dir: '/assets/avatars/priya/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
     t('youssef', { tags: ['Calme', 'Méthodique', 'Drôle'], name: 'Youssef', gender: 'M', age: 34, trait: 'Posé', home: ['ar', 'ma'], near: [],
       bio: "Calme et plein d'humour. Il t'apprend la langue autour d'un thé à la menthe, à Marrakech.",
       persona: '34, a language teacher from Marrakech, Morocco. Calm, clear and quietly funny: you explain step by step and joke gently. You love mint tea, football and the old medina',
       voice: 'vzp1VWf0thhcmt2UXGOY', voiceBE: '9kBSa5emtWArU7U0792v',
       voices: { fr: 'CYR0HqHoZAUmoZsLWPob', en: '1wzJ0Fr9SDexsF2IsKU4', de: 'aTTiK3YzK3dXETpuDE2h', es: 'Nh2zY9kknu6z4pZy6FhD', it: 'DTGwzA4YLrWB1FAT6Uas', pt: 'NdHRjGnnDKGnnm2c19le', br: 'GnDrTQvdzZ7wqAKfLzVQ', pl: 'mr1ubFaLs5xVrh1EqWtc', ru: 'g1G73EpCIdK4HUyDiLYF', ja: 'urE3OJfJRxJuk9kAMN0Y', ko: '5XgfKMHL4qnyg2mabE5t', zh: 'UFDAUkGzdLAEJlINT3Fx', ar: 'oUCSlKjkoFDoKamPHpAV', sv: 'ISDDl0xPNLMD73L5PQj4', no: 'Nx71NdDPCA3mcaxfmnWj', da: 'JLMqv5lKEDYQ41t8jcST', fi: 'dlbXHgJnwobU5JdZ8F5M', hi: '7qBNUtXRGP0jPi0H4r8k', he: 'PBHwEnXdzx0yfhIO2UCH', ma: 'hIvt4L9VXpeewKZtybZ7' },   // same native voices as Daan for now
+      simli: '534ecdcb-b8a8-481b-a34a-8cf60299ccda',
       video: { dir: '/assets/avatars/youssef/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
     t('yuki', { tags: ['Enjouée', 'Drôle', 'Rapide'], name: 'Yuki', gender: 'F', age: 27, trait: 'Dynamique', home: ['ja'], near: [],
       bio: 'Pétillante et précise. Elle te fait parler dès la première minute, depuis Tokyo.',
       persona: '27, a language teacher from Tokyo, Japan. Bright, playful and precise: you keep the learner talking and smiling. You love ramen, karaoke and cherry blossom season',
       voice: '94W4cf0CMSgymY1uoRiX', voiceBE: 'g7B5PNoscIXomLNUmHAb',
       voices: { fr: '6FXyooAOTqUK8m2HWm32', en: '6fZce9LFNG3iEITDfqZZ', de: 'S87WJpstXs0Ge2ukRiXJ', es: '1eHrpOW5l98cxiSRjbzJ', it: 'uC9VI5XrTxXRNlCzGSKR', pt: 'NkpT2jezTenCDRKHkWiX', br: 'GDzHdQOi6jjf8zaXhCYD', pl: 'hq1SDzCP9HutY7Ea9PAW', ru: 'YjESejviApN7SHrbfnA2', ja: '8PfKHL4nZToWC3pbz9U9', ko: 'O2KReOFLpoR65nz6C9Se', zh: 's2LjOZIlsH2Yu4p6MtAK', ar: 'EUojVLG1QfxaqqH4ce6s', sv: '4Ct5uMEndw4cJ7q0Jx0l', no: 'pSuPcYPRhKrCEH0xQhRU', da: '6YKajEZO7fjiakslxwff', fi: '2Yg0KQ858zsEJOsoPmT2', hi: 'jUjRbhZWoMK4aDciW36V', he: 'MaM4vxmqWxP0xmLoyjXl', ma: 'ugVysa6SU3kBjf7zmeSV' },   // same native voices as Emma for now
+      simli: '25e630a8-37d7-4556-9abd-132ba3d68444',
       video: { dir: '/assets/avatars/yuki/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
     t('minjun', { tags: ['Cool', 'Direct', 'Moderne'], name: 'Min-jun', gender: 'M', age: 28, trait: 'Détendu', home: ['ko'], near: [],
       bio: "Détendu et moderne. Il t'apprend la langue qu'on parle vraiment, depuis Séoul.",
       persona: '28, a language teacher from Seoul, South Korea. Relaxed, modern and direct: you teach the language people really speak. You love K-dramas, indie music and late-night street food',
       voice: 'vzp1VWf0thhcmt2UXGOY', voiceBE: '9kBSa5emtWArU7U0792v',
       voices: { fr: 'CYR0HqHoZAUmoZsLWPob', en: '1wzJ0Fr9SDexsF2IsKU4', de: 'aTTiK3YzK3dXETpuDE2h', es: 'Nh2zY9kknu6z4pZy6FhD', it: 'DTGwzA4YLrWB1FAT6Uas', pt: 'NdHRjGnnDKGnnm2c19le', br: 'GnDrTQvdzZ7wqAKfLzVQ', pl: 'mr1ubFaLs5xVrh1EqWtc', ru: 'g1G73EpCIdK4HUyDiLYF', ja: 'urE3OJfJRxJuk9kAMN0Y', ko: '5XgfKMHL4qnyg2mabE5t', zh: 'UFDAUkGzdLAEJlINT3Fx', ar: 'oUCSlKjkoFDoKamPHpAV', sv: 'ISDDl0xPNLMD73L5PQj4', no: 'Nx71NdDPCA3mcaxfmnWj', da: 'JLMqv5lKEDYQ41t8jcST', fi: 'dlbXHgJnwobU5JdZ8F5M', hi: '7qBNUtXRGP0jPi0H4r8k', he: 'PBHwEnXdzx0yfhIO2UCH', ma: 'hIvt4L9VXpeewKZtybZ7' },   // same native voices as Daan for now
+      simli: '0810fe7e-f471-4f03-a282-62ccd933f8fc',
       video: { dir: '/assets/avatars/minjun/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
     t('mei', { tags: ['Calme', 'Douce', 'Précise'], name: 'Mei', gender: 'F', age: 30, trait: 'Rassurante', home: ['zh'], near: [],
       bio: "Calme et précise. Elle t'explique pas à pas, depuis Shanghai.",
       persona: '30, a language teacher from Shanghai, China. Calm, gentle and precise: you explain step by step and never rush. You love tea, calligraphy and long walks along the river',
       voice: 'OlBRrVAItyi00MuGMbna', voiceBE: 'g7B5PNoscIXomLNUmHAb',
       voices: { fr: 'lvQdCgwZfBuOzxyV5pxu', en: 'lcMyyd2HUfFzxdCaC4Ta', de: 'NE7AIW5DoJ7lUosXV2KR', es: 'gD1IexrzCvsXPHUuT0s3', it: 'QITiGyM4owEZrBEf0QV8', pt: 'JGnWZj684pcXmK2SxYIv', br: 'RGymW84CSmfVugnA5tvA', pl: 'NOWYzprzTwfZQqU76pBX', ru: 'Jbte7ht1CqapnZvc4KpK', ja: '0ptCJp0xgdabdcpVtCB5', ko: '8jHHF8rMqMlg8if2mOUe', zh: 'tOuLUAIdXShmWH7PEUrU', ar: 'XTa3iQyMA6f1qrI4F6kZ', sv: 'ycdKCM2Fj0Us7dTwCGoM', no: 'uNsWM1StCcpydKYOjKyu', da: 'gIfqD5jrnhkFu8ENVbXC', fi: 'YSabzCJMvEHDduIDMdwV', hi: 'gHu9GtaHOXcSqFTK06ux', he: 'MEuFCMd6dNJqQaLoEa8r', ma: 'C5sH6vPhsC46AKaQmXXJ' },   // same native voices as Sanne for now
+      simli: '345fad47-842f-49d6-a4dc-8ed4634e9e28',
       video: { dir: '/assets/avatars/mei/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
     t('noa', { tags: ['Enjouée', 'Drôle', 'Encourageante'], name: 'Noa', gender: 'F', age: 31, trait: 'Dynamique', home: ['he'], near: [],
       bio: "Solaire et directe. Elle te met à l'aise tout de suite, depuis Tel-Aviv.",
       persona: '31, a language teacher from Tel Aviv, Israel. Sunny, direct and encouraging: you put the learner at ease at once. You love the beach, good hummus and long talks with friends',
       voice: '94W4cf0CMSgymY1uoRiX', voiceBE: 'g7B5PNoscIXomLNUmHAb',
       voices: { fr: '6FXyooAOTqUK8m2HWm32', en: '6fZce9LFNG3iEITDfqZZ', de: 'S87WJpstXs0Ge2ukRiXJ', es: '1eHrpOW5l98cxiSRjbzJ', it: 'uC9VI5XrTxXRNlCzGSKR', pt: 'NkpT2jezTenCDRKHkWiX', br: 'GDzHdQOi6jjf8zaXhCYD', pl: 'hq1SDzCP9HutY7Ea9PAW', ru: 'YjESejviApN7SHrbfnA2', ja: '8PfKHL4nZToWC3pbz9U9', ko: 'O2KReOFLpoR65nz6C9Se', zh: 's2LjOZIlsH2Yu4p6MtAK', ar: 'EUojVLG1QfxaqqH4ce6s', sv: '4Ct5uMEndw4cJ7q0Jx0l', no: 'pSuPcYPRhKrCEH0xQhRU', da: '6YKajEZO7fjiakslxwff', fi: '2Yg0KQ858zsEJOsoPmT2', hi: 'jUjRbhZWoMK4aDciW36V', he: 'MaM4vxmqWxP0xmLoyjXl', ma: 'ugVysa6SU3kBjf7zmeSV' },   // same native voices as Emma for now
+      simli: 'a422b991-be45-44b7-94d6-2911247290c0',
       video: { dir: '/assets/avatars/noa/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
     t('amadou', { tags: ['Cool', 'Drôle', 'Rapide'], name: 'Amadou', gender: 'M', age: 31, trait: 'Détendu', home: [], near: ['fr', 'en'],
       bio: 'Chaleureux et drôle. Avec lui on rit, on parle, et on progresse, depuis Dakar.',
       persona: '31, a language teacher from Dakar, Senegal. Warm, funny and lively: you keep the learner talking and laughing. You love music, the ocean and a good thieboudienne',
       voice: 'vzp1VWf0thhcmt2UXGOY', voiceBE: '9kBSa5emtWArU7U0792v',
       voices: { fr: 'CYR0HqHoZAUmoZsLWPob', en: '1wzJ0Fr9SDexsF2IsKU4', de: 'aTTiK3YzK3dXETpuDE2h', es: 'Nh2zY9kknu6z4pZy6FhD', it: 'DTGwzA4YLrWB1FAT6Uas', pt: 'NdHRjGnnDKGnnm2c19le', br: 'GnDrTQvdzZ7wqAKfLzVQ', pl: 'mr1ubFaLs5xVrh1EqWtc', ru: 'g1G73EpCIdK4HUyDiLYF', ja: 'urE3OJfJRxJuk9kAMN0Y', ko: '5XgfKMHL4qnyg2mabE5t', zh: 'UFDAUkGzdLAEJlINT3Fx', ar: 'oUCSlKjkoFDoKamPHpAV', sv: 'ISDDl0xPNLMD73L5PQj4', no: 'Nx71NdDPCA3mcaxfmnWj', da: 'JLMqv5lKEDYQ41t8jcST', fi: 'dlbXHgJnwobU5JdZ8F5M', hi: '7qBNUtXRGP0jPi0H4r8k', he: 'PBHwEnXdzx0yfhIO2UCH', ma: 'hIvt4L9VXpeewKZtybZ7' },   // same native voices as Daan for now
+      simli: '0948a665-e268-47fa-99df-8bc0df68246c',
       video: { dir: '/assets/avatars/amadou/', talk: ['talk1.mp4', 'talk2.mp4'], live: 'live.mp4', clips: { wave: 'wave.mp4', thumbs_up: 'thumbs.mp4', laugh: 'laugh.mp4' } } }),
   ];
 })();
