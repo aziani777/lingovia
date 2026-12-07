@@ -466,7 +466,7 @@ const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch { return
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); S.set = Object.assign({}, DEF.set, S.set); }
 catch { S = structuredClone(DEF); }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} if (typeof acct !== 'undefined') acct.queue(); };
+const save = () => { S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} if (typeof acct !== 'undefined') acct.queue(); };
 const LANGS = window.LANGS, LEVELS = window.LEVELS;
 // The current course: the language being learned and the learner's own language (names are given in the learner's language).
 // Languages added after the first six bring their own names for every language (i18n/extra-<code>.json).
@@ -601,12 +601,51 @@ const acct = {
     return fetch('/api/account' + q, { method: opt.method || 'GET', headers: { 'Content-Type': 'application/json', ...(t ? { Authorization: 'Bearer ' + t } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
   },
   async refresh() { if (!this.on || !this.s) return null; try { const r = await this.api(); if (r.ok) this.info = await r.json(); else if (r.status === 401) this.out(); } catch {} return this.info; },
-  // After signing in: take the progress saved on the account if it is further along than this device's, otherwise save this device's.
+  // The account and this device each hold a copy of the progress. They are joined, never swapped: every language learned on either
+  // side is kept (the copy that is further along wins for a given language), and so are the phrases, the minutes and the settings.
+  join(loc, srv) {
+    const has = st => !!(st && (Object.keys(st.plans || {}).length || (st.cards || []).length || (st.profile && st.profile.done)));
+    if (!has(srv)) return loc;
+    if (loc.wiped && loc.wiped > (srv.at || 0)) return loc;                                  // progress erased here since the account's copy was saved
+    if (!has(loc) || (srv.wiped && srv.wiped > (loc.at || 0))) return Object.assign({}, DEF, srv, { set: Object.assign({}, DEF.set, srv.set) });
+    const score = pl => (pl.past || 0) * 1000 + (pl.themes || []).reduce((n, t) => n + (t.lessons || []).filter(l => l.done).length, 0);
+    const own = srv.profile && srv.profile.done, here = loc.profile && loc.profile.done;     // the account's choices come first, unless it has none yet
+    const out = own ? Object.assign({}, loc, srv) : Object.assign({}, srv, loc);
+    out.plans = {};
+    for (const k of new Set([...Object.keys(srv.plans || {}), ...Object.keys(loc.plans || {})])) { const a = (srv.plans || {})[k], b = (loc.plans || {})[k];
+      out.plans[k] = !a ? b : !b ? a : score(b) > score(a) || (score(b) === score(a) && (b.made || 0) > (a.made || 0)) ? b : a; }
+    out.cards = [...(srv.cards || []), ...(loc.cards || [])];
+    const sa = srv.stats, sb = loc.stats; if (sa || sb) out.stats = !sa ? sb : !sb ? sa : (sb.secs || 0) > (sa.secs || 0) ? sb : sa;
+    if ((loc.last || '') > (srv.last || '')) { out.last = loc.last; out.streak = loc.streak; } else { out.last = srv.last || ''; out.streak = srv.streak || 0; }
+    const dev = {}; for (const k of ['liveIOS', 'liveZoom', 'lipDelay', 'noSpeed']) if (loc.set && k in loc.set) dev[k] = loc.set[k];   // settings that belong to the device
+    out.set = Object.assign({}, DEF.set, own ? srv.set : loc.set, dev, { avatarBy: Object.assign({}, (loc.set || {}).avatarBy, (srv.set || {}).avatarBy) });
+    if (here) { out.native = loc.native; if (loc.target && out.plans[loc.target]) out.target = loc.target; }   // what was just chosen on this device stays on screen
+    if (!out.plans[out.target]) out.target = Object.keys(out.plans)[0] || out.target;
+    out.greeted = !!(loc.greeted || srv.greeted); out.trialDone = !!(loc.trialDone || srv.trialDone); delete out.wiped;
+    return out;
+  },
+  // Brings the account's copy in. Returns true when something on screen may have changed.
+  take(state) {
+    const before = JSON.stringify([S.plans, (S.cards || []).length, S.stats, S.target, S.native]);
+    S = Object.assign({}, DEF, this.join(S, state)); S.set = Object.assign({}, DEF.set, S.set); dedupeCards();
+    S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+    return before !== JSON.stringify([S.plans, (S.cards || []).length, S.stats, S.target, S.native]);
+  },
+  // After signing in: a new account receives this device's progress; an existing one is joined with it.
   async sync(isNew) {
     const i = await this.refresh(); if (!i) return;
-    const far = st => st && st.profile && st.profile.done ? 1 + Object.values(st.plans || {}).reduce((a, pl) => a + (pl.past || 0) + pl.themes.reduce((b, t) => b + t.lessons.filter(l => l.done).length, 0), 0) : 0;
-    if (!isNew && far(i.state) > far(S)) { S = Object.assign({}, DEF, i.state); S.set = Object.assign({}, DEF.set, S.set); dedupeCards(); UI.all(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
-    else this.push();
+    if (!isNew && i.state) { this.take(i.state); UI.all(); }
+    this.push();
+  },
+  // When the app opens or comes back to the front: pick up what was done on another device since.
+  async pull() {
+    this.pulled = Date.now(); const i = await this.refresh();
+    if (!i || (typeof L !== 'undefined' && L && (L.conv || L.started))) return i;
+    if (!i.state) { this.push(); return i; }             // nothing saved on the account yet
+    const sig = st => JSON.stringify([st.plans || {}, (st.cards || []).length, st.stats || null]);
+    if (this.take(i.state)) { UI.all(); try { show($('.view.on').id); } catch {} }
+    if (sig(S) !== sig(i.state)) this.push();          // this device knows more than the account: save it there
+    return i;
   },
   queue() { if (!this.on || !this.s) return; clearTimeout(this.t); this.t = setTimeout(() => this.push(), 4000); },
   push() { clearTimeout(this.t); if (this.on && this.s) this.api('', { method: 'PUT', body: { state: S } }).catch(() => {}); },
@@ -2011,7 +2050,7 @@ $('#settingsBody').addEventListener('click', e => {
   if (e.target.closest('#addLang')) return startOnb(true);
   { const cs = e.target.closest('[data-course]'); if (cs && cs.dataset.course !== S.target) { S.target = cs.dataset.course; save(); renderHome(); renderSettings(); return toast('Langue changée'); } }
   if (e.target.closest('#editProfile')) return startOnb(true);
-  if (e.target.closest('#reset') && confirm(UI.tr('Effacer toute ta progression ?'))) { S = structuredClone(DEF); save(); R = null; UI.all(); startOnb(); toast('Progression effacée'); }
+  if (e.target.closest('#reset') && confirm(UI.tr('Effacer toute ta progression ?'))) { S = structuredClone(DEF); S.wiped = Date.now(); save(); R = null; UI.all(); startOnb(); toast('Progression effacée'); }
 });
 $('#settingsBody').addEventListener('change', e => { if (e.target.id === 'rate') { S.set.rate = +e.target.value; save(); } if (e.target.id === 'lipSpeed') { S.set.lipSpeed = +e.target.value; save(); } if (e.target.id === 'liveZoom') { S.set.liveZoom = +e.target.value; save(); } if (e.target.id === 'lipDelay') { S.set.lipDelay = +e.target.value; save(); renderSettings(); } });
 
@@ -2169,7 +2208,8 @@ if (new URLSearchParams(location.search).has('login') && acct.on && !acct.s) gat
 { const h = new URLSearchParams(location.hash.slice(1));
   if (acct.on && h.get('type') === 'recovery' && h.get('access_token')) { acct.keep({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600 }); history.replaceState(null, '', '/app'); gate('newpass'); }
   else if (acct.on && h.get('error_description')) { history.replaceState(null, '', '/app'); gate('forgot'); setTimeout(() => { const e = $('#authErr'); if (e) e.textContent = 'Ce lien a expiré. Demande-en un nouveau.'; }, 0); } }
-if (acct.on && acct.s) acct.refresh().then(() => { const q = new URLSearchParams(location.search).get('paid'); if (q === '1') toast('Merci ! Ton offre est active.'); if (q === '2') toast('Merci ! Tes minutes ont été ajoutées.'); if (q) history.replaceState(null, '', '/app'); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && acct.on && acct.s && Date.now() - (acct.pulled || 0) > 60000) acct.pull(); });
+if (acct.on && acct.s) acct.pull().then(() => { const q = new URLSearchParams(location.search).get('paid'); if (q === '1') toast('Merci ! Ton offre est active.'); if (q === '2') toast('Merci ! Tes minutes ont été ajoutées.'); if (q) history.replaceState(null, '', '/app'); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 window.__lingovia = { get S() { return S; }, get L() { return L; }, face, av3d };
 })();
