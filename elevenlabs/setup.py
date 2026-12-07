@@ -24,8 +24,10 @@ TOOLS = [
      {'dutch': s('The phrase in the language being learned, exactly as said.'), 'french': s('Its meaning in the learner\'s own language.')}),
     ('show_correction', 'Show a correction card on the learner\'s screen after they make a real mistake in the language they are learning.',
      {'said': s('What the learner said.'), 'correct': s('The correct sentence in the language being learned.'), 'why': s('One short sentence in the learner\'s own language explaining the mistake.')}),
-    ('lesson_done', 'Mark today\'s lesson as completed. Call once, when the learner has managed the key phrases and the scene has been played.',
+    ('lesson_done', 'Record that the goal of today\'s lesson is reached. Call once, when the learner has managed the key phrases and the scene has been played. It does not end the call.',
      {'praise': s('One short sentence in the learner\'s own language about what the learner did well.')}),
+    ('hang_up', 'End the call. Call it only when the learner wants to stop, says goodbye or has to go, in the same turn as your short goodbye.',
+     {'reason': s('Why the call ends, in a few words.')}),
     ('react', 'Make your on-screen body react: a facial expression or a hand gesture. Call it often, the way a person reacts while talking.',
      {'reaction': s('The reaction to show.', REACTIONS)}),
 ]

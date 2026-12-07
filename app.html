@@ -271,6 +271,9 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .mylangs button{font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .mylangs button.sel{border-color:var(--accent);background:var(--accent-soft)}
 .mylangs #addLang{border-style:dashed;color:var(--muted)}
+.langbar{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;flex:none}.langbar:empty{display:none}
+.langbar button{flex:none;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.langbar button.sel{border-color:var(--accent);background:var(--accent-soft)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:400px}
 .wchip{padding:10px 15px;border-radius:99px;background:var(--card);font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(60,40,10,.05)}
 .wchip.sel{background:var(--ok);color:#fff}
@@ -307,9 +310,10 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .mins{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
 .mins button{width:62px;height:48px;border-radius:14px;background:var(--card);font-weight:700;border:2px solid transparent;box-shadow:0 2px 8px rgba(60,40,10,.05)}
 .mins button.sel{border-color:var(--accent);background:var(--accent-soft)}
-.pick{display:flex;flex-wrap:wrap;gap:10px 12px;padding:4px 0}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;padding:4px 0}
+@media (min-width:700px){.pick{grid-template-columns:repeat(6,1fr)}}
 .pick button{flex:none;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
-.pick img{width:58px;height:58px;border-radius:50%;object-fit:cover;display:block;border:3px solid transparent;margin-bottom:3px;background:#e7ddcb}
+.pick img{width:100%;max-width:72px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin-left:auto;margin-right:auto;border:3px solid transparent;margin-bottom:3px;background:#e7ddcb}
 .pick button.sel{color:var(--accent)}.pick button.sel img{border-color:var(--accent)}
 .empty{text-align:center;color:var(--muted);padding:40px 20px}
 #toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:88%;text-align:center}
@@ -358,18 +362,21 @@ input[type=range]{width:120px;accent-color:var(--accent)}
       <span class="pair" id="pairTag">NL · FR</span>
       <span class="streak" id="streakTag">0 jour</span>
     </div>
+    <div class="langbar" data-lb></div>
     <div class="scroll" id="homeBody"></div>
   </section>
 
   <!-- REVIEW -->
   <section class="view" id="review">
     <div class="top"><div class="brand">Vocabulaire</div><span class="pair" id="dueTag"></span></div>
+    <div class="langbar" data-lb></div>
     <div class="scroll" id="reviewBody"></div>
   </section>
 
   <!-- PROGRESS -->
   <section class="view" id="stats">
     <div class="top"><div class="brand">Progrès</div><span class="pair" id="statsTag"></span></div>
+    <div class="langbar" data-lb></div>
     <div class="scroll" id="statsBody"></div>
   </section>
 
@@ -428,7 +435,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
   </section>
 
   <nav class="tabs" id="tabs">
-    <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13M4 19a2 2 0 0 0 2 2h14M9 8h6M9 12h6"/></svg>Parcours</button>
+    <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Accueil</button>
     <button data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Vocabulaire</button>
     <button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Progrès</button>
     <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
@@ -615,6 +622,8 @@ const acct = {
     for (const k of new Set([...Object.keys(srv.plans || {}), ...Object.keys(loc.plans || {})])) { const a = (srv.plans || {})[k], b = (loc.plans || {})[k];
       out.plans[k] = !a ? b : !b ? a : score(b) > score(a) || (score(b) === score(a) && (b.made || 0) > (a.made || 0)) ? b : a; }
     out.cards = [...(srv.cards || []), ...(loc.cards || [])];
+    out.gone = Object.assign({}, srv.gone); for (const k in (loc.gone || {})) out.gone[k] = Math.max(out.gone[k] || 0, loc.gone[k]);
+    for (const k in out.gone) if (out.plans[k] && (out.plans[k].made || 0) < out.gone[k]) { delete out.plans[k]; out.cards = out.cards.filter(c => (c.l || 'nl') !== k); }   // removed after it was made: stays removed
     const sa = srv.stats, sb = loc.stats; if (sa || sb) out.stats = !sa ? sb : !sb ? sa : (sb.secs || 0) > (sa.secs || 0) ? sb : sa;
     if ((loc.last || '') > (srv.last || '')) { out.last = loc.last; out.streak = loc.streak; } else { out.last = srv.last || ''; out.streak = srv.streak || 0; }
     const dev = {}; for (const k of ['liveIOS', 'liveZoom', 'lipDelay', 'noSpeed']) if (loc.set && k in loc.set) dev[k] = loc.set[k];   // settings that belong to the device
@@ -705,7 +714,7 @@ function gate(kind, why) {
     b.innerHTML = `<h2>Ajuster mon programme</h2><p>Change de niveau si c'est trop facile ou trop difficile. Tes progrès restent enregistrés.</p>
       <div class="mins" style="margin-top:14px">${LEVELS.map((l, k) => `<button data-level="${k}" class="${k === levelIdx() ? 'sel' : ''}">${l}</button>`).join('')}</div>
       <button class="btn block" id="newPlan" style="margin-top:16px">Créer un nouveau plan</button>
-      <button class="lnk" id="changeLang">Apprendre une autre langue</button>`;
+      <button class="lnk" id="changeLang">Apprendre une autre langue</button>${myLangs().length > 1 ? '<button class="lnk" id="dropLang" style="color:#b42318">Supprimer cette langue</button>' : ''}`;
   } else if (kind === 'forgot') {
     b.innerHTML = `<h2>Mot de passe oublié</h2><p>Indique ton email. Tu recevras un lien pour choisir un nouveau mot de passe.</p>
       <form id="authForm" data-mode="forgot"><input type="email" name="email" placeholder="Ton email" autocomplete="email" required>
@@ -751,6 +760,9 @@ $('#gate').addEventListener('click', async e => {
   const lv = e.target.closest('[data-level]'); if (lv) { $('#gateBody').querySelectorAll('[data-level]').forEach(x => x.classList.toggle('sel', x === lv)); return; }
   if (e.target.closest('#newPlan')) { const k = +($('#gateBody .sel[data-level]') || {}).dataset.level; $('#gate').hidden = true; levelUp(isNaN(k) ? levelIdx() : k); return show('home'); }
   if (e.target.closest('#changeLang')) { $('#gate').hidden = true; return startOnb(true); }
+  if (e.target.closest('#dropLang')) { const k = S.target; if (!confirm(UI.tr(`Supprimer ${C().target.name} et tout ton parcours dans cette langue ?`))) return;
+    delete S.plans[k]; S.cards = (S.cards || []).filter(c => (c.l || 'nl') !== k); (S.gone = S.gone || {})[k] = Date.now();   // remembered, so that another device does not bring it back
+    S.target = myLangs()[0] || S.target; save(); $('#gate').hidden = true; show('home'); return toast('Langue supprimée'); }
   { const nv = e.target.closest('[data-native]'); if (nv) { const to = nv.dataset.native; $('#gate').hidden = true; if (to === S.native) return;
       if (to === S.target) { const other = Object.keys(S.plans || {}).find(k => k !== to && LANGS[k]); S.target = other || (to === 'en' ? 'fr' : 'en'); }
       S.native = to; save(); UI.all(); renderHome(); renderSettings(); return; } }
@@ -853,15 +865,22 @@ function show(v) {
   $('#tabs').style.display = v === 'lesson' || v === 'onb' ? 'none' : 'flex';
   if (v === 'onb') renderOnb();
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  paintLangs();
   if (v === 'home') renderHome();
   if (v === 'review') renderReview();
   if (v === 'settings') renderSettings();
   if (v === 'stats') renderStats();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
+// Someone learning several languages switches between them from the top of the home, vocabulary and progress screens.
+const myLangs = () => Object.keys(S.plans || {}).filter(k => LANGS[k] && k !== S.native);
+function paintLangs() { const ks = myLangs(), h = ks.length > 1 ? ks.map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native] || LANGS[k].self)}</button>`).join('') : '';
+  document.querySelectorAll('[data-lb]').forEach(e => { e.innerHTML = h; }); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sw]'); if (!b || b.dataset.sw === S.target) return; S.target = b.dataset.sw; save(); show(($('.view.on') || {}).id || 'home'); });
 
 /* ---------- home ---------- */
 function renderHome() {
+  paintLangs();
   const c = C(), pl = PLAN(), a = AV();
   $('#pairTag').textContent = `${c.target.flag} ${pl ? pl.level : LEVELS[levelIdx()]}`;
   $('#streakTag').textContent = `${S.streak} jour${S.streak > 1 ? 's' : ''} de suite`;
@@ -909,6 +928,7 @@ function levelUp(to) {
 
 /* ---------- progress ---------- */
 function renderStats() {
+  paintLangs();
   const pl = PLAN(), st = S.stats || { secs: 0, calls: 0 }, all = pl ? lessonsOf(pl) : [], done = all.filter(x => x.l.done).length + ((pl && pl.past) || 0);
   const cards = cardsNow(), known = cards.filter(c => (c.box || 0) >= 3).length, errs = ((S.errs || {})[S.target] || []).slice(-5).reverse();
   const sc = st.scores || [], avg = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null;
@@ -1625,7 +1645,9 @@ async function startCall0(resume) {
       show_correction: ({ said, correct, why }) => { if (L !== mine || !correct) return; L.fixes.push({ said, correct, why });
         add(`<h4>Petite correction</h4><s>${esc(said)}</s><div class="good">${esc(correct)}</div><p>${esc(why)}</p>`, 'fix');
         sub(`<h4>Petite correction</h4><s>${esc(said)}</s><b>${esc(correct)}</b><span>${esc(why)}</span>`, 'tcard fixc', 11000); reactTo('thinking', 2); },
-      lesson_done: ({ praise }) => { if (L === mine) { L.complete = true; L.praise = praise || ''; reactTo('thumbs_up', 3); } },
+      // the goal of the lesson is reached: it is recorded, and the call goes on for as long as the learner likes
+      lesson_done: ({ praise }) => { if (L === mine && !L.complete) { L.complete = true; L.praise = praise || ''; reactTo('thumbs_up', 3); toast('Leçon terminée ! Tu peux continuer à parler, ou raccrocher.'); } },
+      hang_up: () => { if (L === mine) L.bye = true; },
       react: ({ reaction }) => { if (L === mine) reactTo(reaction); },
     },
     onMessage: m => {
@@ -1634,7 +1656,7 @@ async function startCall0(resume) {
       if (!m.message || /^[.\s…]+$/.test(m.message)) return;
       const me = m.source === 'user' || m.role === 'user';
       L.log.push({ role: me ? 'user' : 'tutor', text: m.message });
-      if (me) { L.turns++; add(esc(m.message), 'msg me'); if (S.set.subs) sub(esc(m.message), 'line me', 5000);
+      if (me) { L.turns++; if (!L.bye) clearTimeout(L.endT); add(esc(m.message), 'msg me'); if (S.set.subs) sub(esc(m.message), 'line me', 5000);
         if (L.state !== 'speaking') { setState('thinking'); if (Math.random() < 0.45) reactTo('nod', 2); } }
       else { add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire <button class="rep" data-rep aria-label="Réécouter">${ICON.spk}</button><button class="rep" data-keep aria-label="Ajouter à mon vocabulaire">＋</button></div>`, 'msg her tap').dataset.x = m.message; subTutor(m.message); }
     },
@@ -1643,7 +1665,8 @@ async function startCall0(resume) {
       const talking = mode === 'speaking';
       if (talking) setState('speaking'); else if (L.state !== 'thinking') { setState('listening'); av3d.look(); }
       // lesson over: hang up only once the tutor has really finished, that is after a few seconds of silence (a pause between two sentences is not the end)
-      clearTimeout(L.endT); if (!talking && L.complete) L.endT = setTimeout(() => { if (L === mine && L.conv && L.state !== 'speaking') endCall(); }, 4000);
+      // the tutor has said goodbye: hang up once they have finished. Goal reached and nobody says anything any more: hang up too, so no minutes are lost.
+      clearTimeout(L.endT); if (!talking && (L.bye || L.complete)) L.endT = setTimeout(() => { if (L === mine && L.conv && L.state !== 'speaking') endCall(); }, L.bye ? 2500 : 45000);
     },
     onDisconnect: d => {
       if (L !== mine || !L.conv) return;         // we hung up ourselves
@@ -1678,7 +1701,7 @@ async function startCall0(resume) {
   if (acct.on && !tk) S.trialDone = true;
   S.greeted = true; save();
   // half a minute before the time runs out, the tutor is told to wrap up, so the call never stops in mid-sentence
-  if (maxSeconds > 45) { clearTimeout(L.warn); L.warn = setTimeout(() => { try { if (L === mine && L.conv === conv && conv.sendContextualUpdate) conv.sendContextualUpdate('The time for this call is almost over. In your very next turn, wrap up: remind the learner of the two or three phrases learned today, say one thing they did well, and say goodbye warmly. Keep it short. Speak in the same language you have been using to explain things in this call (' + LANGS[S.native].en.replace(/\s*\(.*$/, '') + ' unless the level brief says otherwise), never in English unless that is it.'); } catch {} }, (maxSeconds - 30) * 1000); }
+  if (maxSeconds > 45) { clearTimeout(L.warn); L.warn = setTimeout(() => { try { if (L === mine && L.conv === conv && conv.sendContextualUpdate) conv.sendContextualUpdate('The time for this call is almost over. In your very next turn, wrap up: remind the learner of the two or three phrases learned today, say one thing they did well, say goodbye warmly, and call hang_up. Keep it short. Speak in the same language you have been using to explain things in this call (' + LANGS[S.native].en.replace(/\s*\(.*$/, '') + ' unless the level brief says otherwise), never in English unless that is it.'); } catch {} }, (maxSeconds - 30) * 1000); }
   if (maxSeconds) { clearTimeout(L.cap); L.cap = setTimeout(() => { if (L === mine && L.conv === conv) { L.capped = true; toast('Ton temps d\'appel est écoulé'); endCall(); } }, maxSeconds * 1000); }
   try { face.attach(conv.output && conv.output.getAnalyser && conv.output.getAnalyser()); } catch {}
   if (simli.ready) simli.attach(conv, mine); else live.then(ok => { if (ok) simli.attach(conv, mine, true); });
@@ -1958,6 +1981,7 @@ function finish() {
 const GAP = [0, 1, 2, 4, 8, 16, 30];
 let R = null;
 function renderReview() {
+  paintLangs();
   const cards = cardsNow(), due = cards.filter(c => c.due <= Date.now()), body = $('#reviewBody');
   $('#dueTag').textContent = `${due.length} à revoir`;
   if (!R) {          // the vocabulary itself: numbers, phrase of the day, and the whole list
