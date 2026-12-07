@@ -84,8 +84,8 @@ header.stuck{border-color:var(--line)}
 .lang .menu a.on::after{content:"✓";margin-left:auto;font-weight:800}
 
 /* hero */
-.hero{padding:18px 0 40px}
-.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;border-radius:40px;padding:64px 64px 0;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.hero{padding:0;margin-bottom:40px;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:64px 0 0}
 .panel>div:first-child{padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;padding:7px 14px 7px 9px;border-radius:99px}
 .pill span{display:flex}.pill .fl{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 2px #17696a}.pill .fl:first-child{margin-left:0}
@@ -151,7 +151,7 @@ a.sb[href]:hover{transform:translateY(-1px)}
 
 /* tutors */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
 .tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .tutor div{padding:14px}
@@ -257,10 +257,10 @@ footer .col a:hover{color:#fff}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:14px}
 
 @media (min-width:1800px){body{zoom:1.15}}
-@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 40px 0}}
+@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 0 0}}
 @media (max-width:900px){
   .two{grid-template-columns:1fr;gap:40px}
-  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 22px 0;border-radius:30px}
+  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 0 0}
   .panel>div:first-child{padding-bottom:0}
   #corrections .chat{order:2}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -354,7 +354,7 @@ footer .col a:hover{color:#fff}
     <h2>Trois étapes, et tu parles.</h2>
     <div class="grid3" style="text-align:left">
       <div class="card"><div class="step"><span class="num">Étape 1</span><img src="/assets/icons/chat.webp" alt="" loading="lazy"></div><h3>Tu te présentes</h3><p>Quelques questions sur ton objectif, ton niveau et ce que tu aimes. Deux minutes, pas plus.</p></div>
-      <div class="card"><div class="step"><span class="num">Étape 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Tu choisis ta prof</h3><p>Cinq profs, cinq caractères. Écoute leur voix et prends celle ou celui qui te met à l'aise.</p></div>
+      <div class="card"><div class="step"><span class="num">Étape 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Tu choisis ta prof</h3><p>Douze profs, douze caractères. Écoute leur voix et prends celle ou celui qui te met à l'aise.</p></div>
       <div class="card"><div class="step"><span class="num">Étape 3</span><img src="/assets/icons/speak.webp" alt="" loading="lazy"></div><h3>Tu l'appelles</h3><p>Un appel vidéo de quelques minutes. Tu parles, elle répond, et tu repars avec un bilan clair.</p></div>
     </div>
   </div>
@@ -438,11 +438,11 @@ footer .col a:hover{color:#fff}
     <div class="vs">
       <div class="vsc us">
         <h3>Lingovia</h3>
-        <div class="amount">10 € <small>par mois</small></div>
+        <div class="amount">9,99 € <small>par mois</small></div>
         <ul>
           <li><div><b>Quand tu veux</b><span>Ta prof est disponible à toute heure, sans rendez-vous.</span></div></li>
           <li><div><b>Une correction à chaque phrase</b><span>Claire, immédiate, expliquée dans ta langue.</span></div></li>
-          <li><div><b>Cinq profs au choix</b><span>Change de prof quand tu veux, sans rien demander.</span></div></li>
+          <li><div><b>Douze profs au choix</b><span>Change de prof quand tu veux, sans rien demander.</span></div></li>
           <li><div><b>Zéro pression</b><span>Trompe-toi autant que tu veux, personne ne te juge.</span></div></li>
         </ul>
         <a class="btn" href="/app?lang=fr">Faire mon premier appel gratuit</a>
@@ -476,22 +476,22 @@ footer .col a:hover{color:#fff}
         <h3>Découverte</h3>
         <div class="amount">0 €</div>
         <p class="note">Sans carte bancaire</p>
-        <ul><li>10 minutes d'appel offertes</li><li>Les 5 profs</li><li>Ton programme personnel</li><li>Bilan après chaque appel</li></ul>
+        <ul><li>10 minutes d'appel offertes</li><li>Les 12 profs</li><li>Ton programme personnel</li><li>Bilan après chaque appel</li></ul>
         <a class="btn ghost" href="/app?lang=fr">Commencer</a>
       </div>
       <div class="card price best">
         <span class="tag">Le plus choisi</span>
         <h3>Premium</h3>
-        <div class="amount"><span class="y">10 € <small>par mois</small></span><span class="m">14,99 € <small>par mois</small></span></div>
+        <div class="amount"><span class="y">9,99 € <small>par mois</small></span><span class="m">14,99 € <small>par mois</small></span></div>
         <p class="note"><span class="y">119,99 € facturés une fois par an</span><span class="m">Sans engagement</span></p>
-        <ul><li>90 minutes d'appel par mois</li><li>Les 5 profs, en direct</li><li>21 langues à apprendre</li><li>Vocabulaire et bilans complets</li></ul>
+        <ul><li>90 minutes d'appel par mois</li><li>Les 12 profs, en direct</li><li>21 langues à apprendre</li><li>Vocabulaire et bilans complets</li></ul>
         <a class="btn" href="/app?lang=fr">7 jours d'essai gratuit</a>
       </div>
       <div class="card price">
         <h3>Intensif</h3>
-        <div class="amount"><span class="y">20 € <small>par mois</small></span><span class="m">24,99 € <small>par mois</small></span></div>
+        <div class="amount"><span class="y">19,99 € <small>par mois</small></span><span class="m">24,99 € <small>par mois</small></span></div>
         <p class="note"><span class="y">239,99 € facturés une fois par an</span><span class="m">Sans engagement</span></p>
-        <ul><li>200 minutes d'appel par mois</li><li>Les 5 profs, en direct</li><li>21 langues à apprendre</li><li>Vocabulaire et bilans complets</li></ul>
+        <ul><li>200 minutes d'appel par mois</li><li>Les 12 profs, en direct</li><li>21 langues à apprendre</li><li>Vocabulaire et bilans complets</li></ul>
         <a class="btn ghost" href="/app?lang=fr">7 jours d'essai gratuit</a>
       </div>
     </div>
@@ -509,7 +509,7 @@ footer .col a:hover{color:#fff}
       <details><summary>De quoi ai-je besoin ?</summary><p>D'un téléphone ou d'un ordinateur avec un micro, et d'une connexion internet. Tout se passe dans ton navigateur, et tu peux ajouter Lingovia à ton écran d'accueil.</p></details>
       <details><summary>Combien de temps par jour ?</summary><p>Cinq à quinze minutes suffisent. L'important, c'est de parler un peu chaque jour.</p></details>
       <details><summary>Est-ce que ma caméra est utilisée ?</summary><p>Seulement si tu l'actives, et ton image reste sur ton appareil. Elle n'est jamais envoyée.</p></details>
-      <details><summary>Combien ça coûte ?</summary><p>Le premier appel est gratuit, sans carte bancaire. Ensuite, l'offre Premium coûte 14,99 € par mois, ou 10 € par mois avec l'offre annuelle. Chaque abonnement commence par 7 jours d'essai gratuit.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>Le premier appel est gratuit, sans carte bancaire. Ensuite, l'offre Premium coûte 14,99 € par mois, ou 9,99 € par mois avec l'offre annuelle. Chaque abonnement commence par 7 jours d'essai gratuit.</p></details>
       <details><summary>Puis-je annuler quand je veux ?</summary><p>Oui, en un clic depuis les réglages de l'appli, y compris pendant l'essai gratuit. Tu gardes tes minutes jusqu'à la fin de la période déjà payée.</p></details>
       <details><summary>Y a-t-il une appli pour iPhone et Android ?</summary><p>Elle arrive très bientôt sur l'App Store et Google Play. En attendant, Lingovia fonctionne dans le navigateur de ton téléphone, sans rien installer.</p></details>
       <details><summary>En quoi est-ce différent des autres applis de langues ?</summary><p>Ici, tu ne coches pas des cases : tu parles. Chaque leçon est une vraie conversation à voix haute, avec une prof qui te répond, te corrige et se souvient de tes progrès.</p></details>
@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
+  (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');

@@ -84,8 +84,8 @@ header.stuck{border-color:var(--line)}
 .lang .menu a.on::after{content:"✓";margin-left:auto;font-weight:800}
 
 /* hero */
-.hero{padding:18px 0 40px}
-.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;border-radius:40px;padding:64px 64px 0;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.hero{padding:0;margin-bottom:40px;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:64px 0 0}
 .panel>div:first-child{padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;padding:7px 14px 7px 9px;border-radius:99px}
 .pill span{display:flex}.pill .fl{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 2px #17696a}.pill .fl:first-child{margin-left:0}
@@ -151,7 +151,7 @@ a.sb[href]:hover{transform:translateY(-1px)}
 
 /* tutors */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
 .tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .tutor div{padding:14px}
@@ -257,10 +257,10 @@ footer .col a:hover{color:#fff}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:14px}
 
 @media (min-width:1800px){body{zoom:1.15}}
-@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 40px 0}}
+@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 0 0}}
 @media (max-width:900px){
   .two{grid-template-columns:1fr;gap:40px}
-  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 22px 0;border-radius:30px}
+  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 0 0}
   .panel>div:first-child{padding-bottom:0}
   #corrections .chat{order:2}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -354,7 +354,7 @@ footer .col a:hover{color:#fff}
     <h2>Три шага — и ты говоришь.</h2>
     <div class="grid3" style="text-align:left">
       <div class="card"><div class="step"><span class="num">Шаг 1</span><img src="/assets/icons/chat.webp" alt="" loading="lazy"></div><h3>Рассказываешь о себе</h3><p>Несколько вопросов о твоей цели, уровне и интересах. Две минуты, не больше.</p></div>
-      <div class="card"><div class="step"><span class="num">Шаг 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Выбираешь репетитора</h3><p>Пять репетиторов, пять характеров. Послушай их голоса и выбери того, с кем тебе комфортно.</p></div>
+      <div class="card"><div class="step"><span class="num">Шаг 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Выбираешь репетитора</h3><p>Двенадцать репетиторов, двенадцать характеров. Послушай их голоса и выбери того, с кем тебе комфортно.</p></div>
       <div class="card"><div class="step"><span class="num">Шаг 3</span><img src="/assets/icons/speak.webp" alt="" loading="lazy"></div><h3>Звонишь</h3><p>Видеозвонок на несколько минут. Ты говоришь, репетитор отвечает, а в конце ты получаешь понятные итоги.</p></div>
     </div>
   </div>
@@ -438,11 +438,11 @@ footer .col a:hover{color:#fff}
     <div class="vs">
       <div class="vsc us">
         <h3>Lingovia</h3>
-        <div class="amount">10 € <small>в месяц</small></div>
+        <div class="amount">9,99 € <small>в месяц</small></div>
         <ul>
           <li><div><b>Когда захочешь</b><span>Репетитор доступен в любое время, без записи.</span></div></li>
           <li><div><b>Поправки к каждой фразе</b><span>Понятные, мгновенные, с объяснением на твоём языке.</span></div></li>
-          <li><div><b>Пять репетиторов на выбор</b><span>Меняй репетитора когда угодно, ничего не объясняя.</span></div></li>
+          <li><div><b>Двенадцать репетиторов на выбор</b><span>Меняй репетитора когда угодно, ничего не объясняя.</span></div></li>
           <li><div><b>Никакого давления</b><span>Ошибайся сколько угодно — никто тебя не осудит.</span></div></li>
         </ul>
         <a class="btn" href="/app?lang=ru">Сделать первый бесплатный звонок</a>
@@ -476,22 +476,22 @@ footer .col a:hover{color:#fff}
         <h3>Знакомство</h3>
         <div class="amount">0 €</div>
         <p class="note">Без банковской карты</p>
-        <ul><li>10 минут звонков в подарок</li><li>Все 5 репетиторов</li><li>Твоя личная программа</li><li>Итоги после каждого звонка</li></ul>
+        <ul><li>10 минут звонков в подарок</li><li>Все 12 репетиторов</li><li>Твоя личная программа</li><li>Итоги после каждого звонка</li></ul>
         <a class="btn ghost" href="/app?lang=ru">Начать</a>
       </div>
       <div class="card price best">
         <span class="tag">Самый популярный</span>
         <h3>Premium</h3>
-        <div class="amount"><span class="y">10 € <small>в месяц</small></span><span class="m">14,99 € <small>в месяц</small></span></div>
+        <div class="amount"><span class="y">9,99 € <small>в месяц</small></span><span class="m">14,99 € <small>в месяц</small></span></div>
         <p class="note"><span class="y">119,99 € одним платежом раз в год</span><span class="m">Без обязательств</span></p>
-        <ul><li>90 минут звонков в месяц</li><li>Все 5 репетиторов, вживую</li><li>21 языков для изучения</li><li>Словарь и полные итоги</li></ul>
+        <ul><li>90 минут звонков в месяц</li><li>Все 12 репетиторов, вживую</li><li>21 языков для изучения</li><li>Словарь и полные итоги</li></ul>
         <a class="btn" href="/app?lang=ru">7 дней бесплатно</a>
       </div>
       <div class="card price">
         <h3>Intensif</h3>
-        <div class="amount"><span class="y">20 € <small>в месяц</small></span><span class="m">24,99 € <small>в месяц</small></span></div>
+        <div class="amount"><span class="y">19,99 € <small>в месяц</small></span><span class="m">24,99 € <small>в месяц</small></span></div>
         <p class="note"><span class="y">239,99 € одним платежом раз в год</span><span class="m">Без обязательств</span></p>
-        <ul><li>200 минут звонков в месяц</li><li>Все 5 репетиторов, вживую</li><li>21 языков для изучения</li><li>Словарь и полные итоги</li></ul>
+        <ul><li>200 минут звонков в месяц</li><li>Все 12 репетиторов, вживую</li><li>21 языков для изучения</li><li>Словарь и полные итоги</li></ul>
         <a class="btn ghost" href="/app?lang=ru">7 дней бесплатно</a>
       </div>
     </div>
@@ -509,7 +509,7 @@ footer .col a:hover{color:#fff}
       <details><summary>Что мне нужно?</summary><p>Телефон или компьютер с микрофоном и подключение к интернету. Всё работает в браузере, а Lingovia можно добавить на главный экран.</p></details>
       <details><summary>Сколько времени в день?</summary><p>Достаточно пяти–пятнадцати минут. Главное — говорить понемногу каждый день.</p></details>
       <details><summary>Используется ли моя камера?</summary><p>Только если ты её включишь, и изображение остаётся на твоём устройстве. Оно никуда не отправляется.</p></details>
-      <details><summary>Сколько это стоит?</summary><p>Первый звонок бесплатный, без банковской карты. Дальше тариф Premium стоит 14,99 € в месяц или 10 € в месяц при годовой оплате. Каждая подписка начинается с 7 дней бесплатного пробного периода.</p></details>
+      <details><summary>Сколько это стоит?</summary><p>Первый звонок бесплатный, без банковской карты. Дальше тариф Premium стоит 14,99 € в месяц или 9,99 € в месяц при годовой оплате. Каждая подписка начинается с 7 дней бесплатного пробного периода.</p></details>
       <details><summary>Можно ли отменить в любой момент?</summary><p>Да, в один клик в настройках приложения, в том числе во время бесплатного пробного периода. Минуты остаются у тебя до конца уже оплаченного периода.</p></details>
       <details><summary>Есть ли приложение для iPhone и Android?</summary><p>Оно совсем скоро появится в App Store и Google Play. А пока Lingovia работает в браузере телефона — ничего устанавливать не нужно.</p></details>
       <details><summary>Чем это отличается от других приложений для изучения языков?</summary><p>Здесь ты не ставишь галочки, а говоришь. Каждый урок — настоящий разговор вслух с репетитором, который отвечает, исправляет и помнит твои успехи.</p></details>
@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
+  (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');

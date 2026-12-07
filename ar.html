@@ -84,8 +84,8 @@ header.stuck{border-color:var(--line)}
 .lang .menu a.on::after{content:"✓";margin-left:auto;font-weight:800}
 
 /* hero */
-.hero{padding:18px 0 40px}
-.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;border-radius:40px;padding:64px 64px 0;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.hero{padding:0;margin-bottom:40px;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:64px 0 0}
 .panel>div:first-child{padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;padding:7px 14px 7px 9px;border-radius:99px}
 .pill span{display:flex}.pill .fl{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 2px #17696a}.pill .fl:first-child{margin-left:0}
@@ -151,7 +151,7 @@ a.sb[href]:hover{transform:translateY(-1px)}
 
 /* tutors */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
 .tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .tutor div{padding:14px}
@@ -257,10 +257,10 @@ footer .col a:hover{color:#fff}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:14px}
 
 @media (min-width:1800px){body{zoom:1.15}}
-@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 40px 0}}
+@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 0 0}}
 @media (max-width:900px){
   .two{grid-template-columns:1fr;gap:40px}
-  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 22px 0;border-radius:30px}
+  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 0 0}
   .panel>div:first-child{padding-bottom:0}
   #corrections .chat{order:2}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -354,7 +354,7 @@ footer .col a:hover{color:#fff}
     <h2>ثلاث خطوات، وتبدأ بالتحدث.</h2>
     <div class="grid3" style="text-align:left">
       <div class="card"><div class="step"><span class="num">الخطوة 1</span><img src="/assets/icons/chat.webp" alt="" loading="lazy"></div><h3>تُعرّف بنفسك</h3><p>بضعة أسئلة عن هدفك ومستواك وما تحب. دقيقتان لا أكثر.</p></div>
-      <div class="card"><div class="step"><span class="num">الخطوة 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>تختار معلمك</h3><p>خمسة معلمين، خمس شخصيات. استمع إلى أصواتهم واختر من يشعرك بالراحة.</p></div>
+      <div class="card"><div class="step"><span class="num">الخطوة 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>تختار معلمك</h3><p>اثنا عشر معلمًا، اثنتا عشرة شخصية. استمع إلى أصواتهم واختر من يشعرك بالراحة.</p></div>
       <div class="card"><div class="step"><span class="num">الخطوة 3</span><img src="/assets/icons/speak.webp" alt="" loading="lazy"></div><h3>تتصل به</h3><p>مكالمة فيديو لبضع دقائق. تتحدث فيجيبك معلمك، ثم تحصل على ملخص واضح.</p></div>
     </div>
   </div>
@@ -438,11 +438,11 @@ footer .col a:hover{color:#fff}
     <div class="vs">
       <div class="vsc us">
         <h3>Lingovia</h3>
-        <div class="amount">10 € <small>شهريًا</small></div>
+        <div class="amount">9,99 € <small>شهريًا</small></div>
         <ul>
           <li><div><b>متى شئت</b><span>معلمك متاح في أي ساعة، دون موعد.</span></div></li>
           <li><div><b>تصحيح مع كل جملة</b><span>واضح، فوري، ومشروح بلغتك.</span></div></li>
-          <li><div><b>خمسة معلمين تختار بينهم</b><span>غيّر معلمك متى شئت، دون طلب إذن من أحد.</span></div></li>
+          <li><div><b>اثنا عشر معلمًا تختار بينهم</b><span>غيّر معلمك متى شئت، دون طلب إذن من أحد.</span></div></li>
           <li><div><b>بلا أي ضغط</b><span>أخطئ قدر ما تشاء، فلا أحد يحكم عليك.</span></div></li>
         </ul>
         <a class="btn" href="/app?lang=ar">إجراء مكالمتي الأولى مجانًا</a>
@@ -476,22 +476,22 @@ footer .col a:hover{color:#fff}
         <h3>الاستكشاف</h3>
         <div class="amount">0 €</div>
         <p class="note">بدون بطاقة مصرفية</p>
-        <ul><li>10 دقائق من المكالمات هدية</li><li>المعلمون الخمسة</li><li>برنامجك الشخصي</li><li>ملخص بعد كل مكالمة</li></ul>
+        <ul><li>10 دقائق من المكالمات هدية</li><li>المعلمون الاثنا عشر</li><li>برنامجك الشخصي</li><li>ملخص بعد كل مكالمة</li></ul>
         <a class="btn ghost" href="/app?lang=ar">ابدأ</a>
       </div>
       <div class="card price best">
         <span class="tag">الأكثر اختيارًا</span>
         <h3>Premium</h3>
-        <div class="amount"><span class="y">10 € <small>شهريًا</small></span><span class="m">14,99 € <small>شهريًا</small></span></div>
+        <div class="amount"><span class="y">9,99 € <small>شهريًا</small></span><span class="m">14,99 € <small>شهريًا</small></span></div>
         <p class="note"><span class="y">119,99 € تُدفع مرة واحدة في السنة</span><span class="m">بلا التزام</span></p>
-        <ul><li>90 دقيقة من المكالمات شهريًا</li><li>المعلمون الخمسة، مباشرةً</li><li>21 لغة يمكنك تعلمها</li><li>مفردات وملخصات كاملة</li></ul>
+        <ul><li>90 دقيقة من المكالمات شهريًا</li><li>المعلمون الاثنا عشر، مباشرةً</li><li>21 لغة يمكنك تعلمها</li><li>مفردات وملخصات كاملة</li></ul>
         <a class="btn" href="/app?lang=ar">تجربة مجانية لمدة 7 أيام</a>
       </div>
       <div class="card price">
         <h3>Intensif</h3>
-        <div class="amount"><span class="y">20 € <small>شهريًا</small></span><span class="m">24,99 € <small>شهريًا</small></span></div>
+        <div class="amount"><span class="y">19,99 € <small>شهريًا</small></span><span class="m">24,99 € <small>شهريًا</small></span></div>
         <p class="note"><span class="y">239,99 € تُدفع مرة واحدة في السنة</span><span class="m">بلا التزام</span></p>
-        <ul><li>200 دقيقة من المكالمات شهريًا</li><li>المعلمون الخمسة، مباشرةً</li><li>21 لغة يمكنك تعلمها</li><li>مفردات وملخصات كاملة</li></ul>
+        <ul><li>200 دقيقة من المكالمات شهريًا</li><li>المعلمون الاثنا عشر، مباشرةً</li><li>21 لغة يمكنك تعلمها</li><li>مفردات وملخصات كاملة</li></ul>
         <a class="btn ghost" href="/app?lang=ar">تجربة مجانية لمدة 7 أيام</a>
       </div>
     </div>
@@ -509,7 +509,7 @@ footer .col a:hover{color:#fff}
       <details><summary>ما الذي أحتاج إليه؟</summary><p>هاتف أو حاسوب مزود بميكروفون، واتصال بالإنترنت. كل شيء يجري في متصفحك، ويمكنك إضافة Lingovia إلى شاشتك الرئيسية.</p></details>
       <details><summary>كم من الوقت يوميًا؟</summary><p>من خمس دقائق إلى خمس عشرة دقيقة تكفي. المهم هو التحدث قليلًا كل يوم.</p></details>
       <details><summary>هل تُستخدم الكاميرا؟</summary><p>فقط إذا فعّلتها، وصورتك تبقى على جهازك. لا تُرسل أبدًا.</p></details>
-      <details><summary>كم التكلفة؟</summary><p>المكالمة الأولى مجانية، بدون بطاقة مصرفية. بعد ذلك، تكلف باقة Premium 14,99 € شهريًا، أو 10 € شهريًا مع الباقة السنوية. كل اشتراك يبدأ بتجربة مجانية لمدة 7 أيام.</p></details>
+      <details><summary>كم التكلفة؟</summary><p>المكالمة الأولى مجانية، بدون بطاقة مصرفية. بعد ذلك، تكلف باقة Premium 14,99 € شهريًا، أو 9,99 € شهريًا مع الباقة السنوية. كل اشتراك يبدأ بتجربة مجانية لمدة 7 أيام.</p></details>
       <details><summary>هل يمكنني الإلغاء متى شئت؟</summary><p>نعم، بنقرة واحدة من إعدادات التطبيق، حتى أثناء التجربة المجانية. وتحتفظ بدقائقك حتى نهاية الفترة المدفوعة.</p></details>
       <details><summary>هل يوجد تطبيق لـ iPhone و Android؟</summary><p>سيتوفر قريبًا جدًا على App Store و Google Play. وحتى ذلك الحين، يعمل Lingovia في متصفح هاتفك دون تثبيت أي شيء.</p></details>
       <details><summary>بماذا يختلف عن تطبيقات اللغات الأخرى؟</summary><p>هنا لا تكتفي بالنقر على الخيارات، بل تتحدث. كل درس محادثة حقيقية بصوت مسموع، مع معلم يجيبك ويصحح لك ويتذكر تقدمك.</p></details>
@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
+  (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');

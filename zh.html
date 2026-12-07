@@ -84,8 +84,8 @@ header.stuck{border-color:var(--line)}
 .lang .menu a.on::after{content:"✓";margin-left:auto;font-weight:800}
 
 /* hero */
-.hero{padding:18px 0 40px}
-.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;border-radius:40px;padding:64px 64px 0;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.hero{padding:0;margin-bottom:40px;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:64px 0 0}
 .panel>div:first-child{padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;padding:7px 14px 7px 9px;border-radius:99px}
 .pill span{display:flex}.pill .fl{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 2px #17696a}.pill .fl:first-child{margin-left:0}
@@ -151,7 +151,7 @@ a.sb[href]:hover{transform:translateY(-1px)}
 
 /* tutors */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
 .tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .tutor div{padding:14px}
@@ -257,10 +257,10 @@ footer .col a:hover{color:#fff}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:14px}
 
 @media (min-width:1800px){body{zoom:1.15}}
-@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 40px 0}}
+@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 0 0}}
 @media (max-width:900px){
   .two{grid-template-columns:1fr;gap:40px}
-  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 22px 0;border-radius:30px}
+  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 0 0}
   .panel>div:first-child{padding-bottom:0}
   #corrections .chat{order:2}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -354,7 +354,7 @@ footer .col a:hover{color:#fff}
     <h2>三步，就能开口说。</h2>
     <div class="grid3" style="text-align:left">
       <div class="card"><div class="step"><span class="num">第 1 步</span><img src="/assets/icons/chat.webp" alt="" loading="lazy"></div><h3>先介绍自己</h3><p>回答几个关于目标、水平和兴趣的问题。只要两分钟。</p></div>
-      <div class="card"><div class="step"><span class="num">第 2 步</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>选择你的老师</h3><p>五位老师，五种性格。听听他们的声音，选一位让你放松的。</p></div>
+      <div class="card"><div class="step"><span class="num">第 2 步</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>选择你的老师</h3><p>十二位老师，十二种性格。听听他们的声音，选一位让你放松的。</p></div>
       <div class="card"><div class="step"><span class="num">第 3 步</span><img src="/assets/icons/speak.webp" alt="" loading="lazy"></div><h3>打给老师</h3><p>几分钟的视频通话。你说，老师答，结束后还有一份清晰的总结。</p></div>
     </div>
   </div>
@@ -438,11 +438,11 @@ footer .col a:hover{color:#fff}
     <div class="vs">
       <div class="vsc us">
         <h3>Lingovia</h3>
-        <div class="amount">10 € <small>每月</small></div>
+        <div class="amount">9,99 € <small>每月</small></div>
         <ul>
           <li><div><b>随时都行</b><span>老师随时都在，无需预约。</span></div></li>
           <li><div><b>每句话都有纠正</b><span>清楚、即时，用你的语言讲解。</span></div></li>
-          <li><div><b>五位老师任你选</b><span>想换老师随时换，不用跟谁打招呼。</span></div></li>
+          <li><div><b>十二位老师任你选</b><span>想换老师随时换，不用跟谁打招呼。</span></div></li>
           <li><div><b>零压力</b><span>尽管说错，没人会笑话你。</span></div></li>
         </ul>
         <a class="btn" href="/app?lang=zh">开始我的第一次免费通话</a>
@@ -476,22 +476,22 @@ footer .col a:hover{color:#fff}
         <h3>体验版</h3>
         <div class="amount">0 €</div>
         <p class="note">无需绑卡</p>
-        <ul><li>赠送 10 分钟通话</li><li>全部 5 位老师</li><li>你的专属计划</li><li>每次通话后的总结</li></ul>
+        <ul><li>赠送 10 分钟通话</li><li>全部 12 位老师</li><li>你的专属计划</li><li>每次通话后的总结</li></ul>
         <a class="btn ghost" href="/app?lang=zh">开始</a>
       </div>
       <div class="card price best">
         <span class="tag">最受欢迎</span>
         <h3>Premium</h3>
-        <div class="amount"><span class="y">10 € <small>每月</small></span><span class="m">14,99 € <small>每月</small></span></div>
+        <div class="amount"><span class="y">9,99 € <small>每月</small></span><span class="m">14,99 € <small>每月</small></span></div>
         <p class="note"><span class="y">每年一次性收取 119.99 欧元</span><span class="m">随时可取消</span></p>
-        <ul><li>每月 90 分钟通话</li><li>全部 5 位老师，实时通话</li><li>21 种语言可学</li><li>词汇和完整总结</li></ul>
+        <ul><li>每月 90 分钟通话</li><li>全部 12 位老师，实时通话</li><li>21 种语言可学</li><li>词汇和完整总结</li></ul>
         <a class="btn" href="/app?lang=zh">7 天免费试用</a>
       </div>
       <div class="card price">
         <h3>强化版</h3>
-        <div class="amount"><span class="y">20 € <small>每月</small></span><span class="m">24,99 € <small>每月</small></span></div>
+        <div class="amount"><span class="y">19,99 € <small>每月</small></span><span class="m">24,99 € <small>每月</small></span></div>
         <p class="note"><span class="y">每年一次性收取 239.99 欧元</span><span class="m">随时可取消</span></p>
-        <ul><li>每月 200 分钟通话</li><li>全部 5 位老师，实时通话</li><li>21 种语言可学</li><li>词汇和完整总结</li></ul>
+        <ul><li>每月 200 分钟通话</li><li>全部 12 位老师，实时通话</li><li>21 种语言可学</li><li>词汇和完整总结</li></ul>
         <a class="btn ghost" href="/app?lang=zh">7 天免费试用</a>
       </div>
     </div>
@@ -509,7 +509,7 @@ footer .col a:hover{color:#fff}
       <details><summary>我需要准备什么？</summary><p>一部带麦克风的手机或电脑，再加上网络连接。一切都在浏览器里完成，你还可以把 Lingovia 添加到主屏幕。</p></details>
       <details><summary>每天要学多久？</summary><p>五到十五分钟就够了。重要的是每天都说一点。</p></details>
       <details><summary>会用到我的摄像头吗？</summary><p>只有你开启时才会用到，而且你的画面只留在你的设备上，绝不会被发送出去。</p></details>
-      <details><summary>要多少钱？</summary><p>首次通话免费，无需绑卡。之后，Premium 套餐每月 14.99 欧元，选年付则相当于每月 10 欧元。每个套餐都从 7 天免费试用开始。</p></details>
+      <details><summary>要多少钱？</summary><p>首次通话免费，无需绑卡。之后，Premium 套餐每月 14.99 欧元，选年付则相当于每月 9.99 欧元。每个套餐都从 7 天免费试用开始。</p></details>
       <details><summary>可以随时取消吗？</summary><p>可以，在应用设置里一键取消，免费试用期内也行。你的分钟数会保留到已付费周期结束。</p></details>
       <details><summary>有 iPhone 和 Android 应用吗？</summary><p>很快就会登陆 App Store 和 Google Play。在那之前，Lingovia 可以直接在手机浏览器里使用，无需安装。</p></details>
       <details><summary>和其他语言学习应用有什么不同？</summary><p>在这里，你不是做选择题，而是开口说。每节课都是一次真正的口语对话，老师会回答你、纠正你，还记得你的进步。</p></details>
@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
+  (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');

@@ -84,8 +84,8 @@ header.stuck{border-color:var(--line)}
 .lang .menu a.on::after{content:"✓";margin-left:auto;font-weight:800}
 
 /* hero */
-.hero{padding:18px 0 40px}
-.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;border-radius:40px;padding:64px 64px 0;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.hero{padding:0;margin-bottom:40px;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:64px 0 0}
 .panel>div:first-child{padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;padding:7px 14px 7px 9px;border-radius:99px}
 .pill span{display:flex}.pill .fl{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 2px #17696a}.pill .fl:first-child{margin-left:0}
@@ -151,7 +151,7 @@ a.sb[href]:hover{transform:translateY(-1px)}
 
 /* tutors */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
 .tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .tutor div{padding:14px}
@@ -257,10 +257,10 @@ footer .col a:hover{color:#fff}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:14px}
 
 @media (min-width:1800px){body{zoom:1.15}}
-@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 40px 0}}
+@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 0 0}}
 @media (max-width:900px){
   .two{grid-template-columns:1fr;gap:40px}
-  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 22px 0;border-radius:30px}
+  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 0 0}
   .panel>div:first-child{padding-bottom:0}
   #corrections .chat{order:2}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -354,7 +354,7 @@ footer .col a:hover{color:#fff}
     <h2>세 단계면 말하기 시작해요.</h2>
     <div class="grid3" style="text-align:left">
       <div class="card"><div class="step"><span class="num">1단계</span><img src="/assets/icons/chat.webp" alt="" loading="lazy"></div><h3>나를 소개해요</h3><p>목표, 레벨, 좋아하는 것에 대한 질문 몇 가지에 답해요. 2분이면 충분해요.</p></div>
-      <div class="card"><div class="step"><span class="num">2단계</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>튜터를 골라요</h3><p>다섯 명의 튜터, 다섯 가지 성격. 목소리를 들어 보고 마음이 편한 튜터를 고르세요.</p></div>
+      <div class="card"><div class="step"><span class="num">2단계</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>튜터를 골라요</h3><p>열두 명의 튜터, 열두 가지 성격. 목소리를 들어 보고 마음이 편한 튜터를 고르세요.</p></div>
       <div class="card"><div class="step"><span class="num">3단계</span><img src="/assets/icons/speak.webp" alt="" loading="lazy"></div><h3>전화를 걸어요</h3><p>몇 분짜리 영상 통화예요. 내가 말하면 튜터가 대답하고, 끝나면 알기 쉬운 리포트를 받아요.</p></div>
     </div>
   </div>
@@ -438,11 +438,11 @@ footer .col a:hover{color:#fff}
     <div class="vs">
       <div class="vsc us">
         <h3>Lingovia</h3>
-        <div class="amount">10 € <small>/월</small></div>
+        <div class="amount">9,99 € <small>/월</small></div>
         <ul>
           <li><div><b>원할 때 언제든</b><span>튜터는 예약 없이 언제든 만날 수 있어요.</span></div></li>
           <li><div><b>문장마다 교정</b><span>알기 쉽게, 바로바로, 내 언어로 설명해 줘요.</span></div></li>
-          <li><div><b>골라 만나는 튜터 5명</b><span>원할 때 언제든 자유롭게 튜터를 바꿀 수 있어요.</span></div></li>
+          <li><div><b>골라 만나는 튜터 12명</b><span>원할 때 언제든 자유롭게 튜터를 바꿀 수 있어요.</span></div></li>
           <li><div><b>부담 제로</b><span>마음껏 틀려도 괜찮아요. 아무도 평가하지 않아요.</span></div></li>
         </ul>
         <a class="btn" href="/app?lang=ko">무료로 첫 통화 하기</a>
@@ -476,22 +476,22 @@ footer .col a:hover{color:#fff}
         <h3>체험</h3>
         <div class="amount">0 €</div>
         <p class="note">카드 등록 없이</p>
-        <ul><li>통화 10분 무료</li><li>튜터 5명 모두</li><li>나만의 프로그램</li><li>통화마다 리포트</li></ul>
+        <ul><li>통화 10분 무료</li><li>튜터 12명 모두</li><li>나만의 프로그램</li><li>통화마다 리포트</li></ul>
         <a class="btn ghost" href="/app?lang=ko">시작하기</a>
       </div>
       <div class="card price best">
         <span class="tag">가장 인기</span>
         <h3>Premium</h3>
-        <div class="amount"><span class="y">10 € <small>/월</small></span><span class="m">14,99 € <small>/월</small></span></div>
+        <div class="amount"><span class="y">9,99 € <small>/월</small></span><span class="m">14,99 € <small>/월</small></span></div>
         <p class="note"><span class="y">연 1회 €119.99 결제</span><span class="m">약정 없음</span></p>
-        <ul><li>매달 통화 90분</li><li>튜터 5명과 실시간 통화</li><li>배울 수 있는 언어 21개</li><li>어휘와 상세 리포트</li></ul>
+        <ul><li>매달 통화 90분</li><li>튜터 12명과 실시간 통화</li><li>배울 수 있는 언어 21개</li><li>어휘와 상세 리포트</li></ul>
         <a class="btn" href="/app?lang=ko">7일 무료 체험</a>
       </div>
       <div class="card price">
         <h3>인텐시브</h3>
-        <div class="amount"><span class="y">20 € <small>/월</small></span><span class="m">24,99 € <small>/월</small></span></div>
+        <div class="amount"><span class="y">19,99 € <small>/월</small></span><span class="m">24,99 € <small>/월</small></span></div>
         <p class="note"><span class="y">연 1회 €239.99 결제</span><span class="m">약정 없음</span></p>
-        <ul><li>매달 통화 200분</li><li>튜터 5명과 실시간 통화</li><li>배울 수 있는 언어 21개</li><li>어휘와 상세 리포트</li></ul>
+        <ul><li>매달 통화 200분</li><li>튜터 12명과 실시간 통화</li><li>배울 수 있는 언어 21개</li><li>어휘와 상세 리포트</li></ul>
         <a class="btn ghost" href="/app?lang=ko">7일 무료 체험</a>
       </div>
     </div>
@@ -509,7 +509,7 @@ footer .col a:hover{color:#fff}
       <details><summary>무엇이 필요한가요?</summary><p>마이크가 있는 휴대폰이나 컴퓨터, 그리고 인터넷 연결만 있으면 돼요. 모든 것이 브라우저에서 이루어지고, Lingovia를 홈 화면에 추가할 수도 있어요.</p></details>
       <details><summary>하루에 얼마나 해야 하나요?</summary><p>5분에서 15분이면 충분해요. 중요한 건 매일 조금씩 말하는 거예요.</p></details>
       <details><summary>카메라를 사용하나요?</summary><p>직접 켰을 때만 사용하고, 영상은 내 기기에만 남아요. 어디로도 전송되지 않아요.</p></details>
-      <details><summary>요금은 얼마인가요?</summary><p>첫 통화는 카드 등록 없이 무료예요. 그다음 프리미엄 요금제는 월 €14.99, 연간 요금제로는 월 €10꼴이에요. 모든 구독은 7일 무료 체험으로 시작해요.</p></details>
+      <details><summary>요금은 얼마인가요?</summary><p>첫 통화는 카드 등록 없이 무료예요. 그다음 프리미엄 요금제는 월 €14.99, 연간 요금제로는 월 €9.99꼴이에요. 모든 구독은 7일 무료 체험으로 시작해요.</p></details>
       <details><summary>언제든 해지할 수 있나요?</summary><p>네, 무료 체험 중에도 앱 설정에서 클릭 한 번으로 해지할 수 있어요. 이미 결제한 기간이 끝날 때까지 통화 시간은 그대로 쓸 수 있어요.</p></details>
       <details><summary>iPhone과 Android 앱이 있나요?</summary><p>곧 App Store와 Google Play에 나와요. 그때까지는 아무것도 설치하지 않고 휴대폰 브라우저에서 Lingovia를 쓸 수 있어요.</p></details>
       <details><summary>다른 언어 학습 앱과 무엇이 다른가요?</summary><p>여기서는 보기를 고르는 대신 직접 말해요. 모든 레슨이 소리 내어 하는 진짜 대화이고, 튜터가 대답하고 고쳐 주며 내 학습 기록을 기억해요.</p></details>
@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
+  (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');

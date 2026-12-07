@@ -84,8 +84,8 @@ header.stuck{border-color:var(--line)}
 .lang .menu a.on::after{content:"✓";margin-left:auto;font-weight:800}
 
 /* hero */
-.hero{padding:18px 0 40px}
-.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;border-radius:40px;padding:64px 64px 0;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.hero{padding:0;margin-bottom:40px;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:64px 0 0}
 .panel>div:first-child{padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;padding:7px 14px 7px 9px;border-radius:99px}
 .pill span{display:flex}.pill .fl{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 2px #17696a}.pill .fl:first-child{margin-left:0}
@@ -151,7 +151,7 @@ a.sb[href]:hover{transform:translateY(-1px)}
 
 /* tutors */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
 .tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .tutor div{padding:14px}
@@ -257,10 +257,10 @@ footer .col a:hover{color:#fff}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:14px}
 
 @media (min-width:1800px){body{zoom:1.15}}
-@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 40px 0}}
+@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 0 0}}
 @media (max-width:900px){
   .two{grid-template-columns:1fr;gap:40px}
-  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 22px 0;border-radius:30px}
+  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 0 0}
   .panel>div:first-child{padding-bottom:0}
   #corrections .chat{order:2}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -354,7 +354,7 @@ footer .col a:hover{color:#fff}
     <h2>Drei Schritte, und du sprichst.</h2>
     <div class="grid3" style="text-align:left">
       <div class="card"><div class="step"><span class="num">Schritt 1</span><img src="/assets/icons/chat.webp" alt="" loading="lazy"></div><h3>Du stellst dich vor</h3><p>Ein paar Fragen zu deinem Ziel, deinem Niveau und dem, was du magst. Zwei Minuten, mehr nicht.</p></div>
-      <div class="card"><div class="step"><span class="num">Schritt 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Du wählst deinen Coach</h3><p>Fünf Coaches, fünf Charaktere. Hör dir ihre Stimmen an und nimm den Coach, bei dem du dich wohlfühlst.</p></div>
+      <div class="card"><div class="step"><span class="num">Schritt 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Du wählst deinen Coach</h3><p>Zwölf Coaches, zwölf Charaktere. Hör dir ihre Stimmen an und nimm den Coach, bei dem du dich wohlfühlst.</p></div>
       <div class="card"><div class="step"><span class="num">Schritt 3</span><img src="/assets/icons/speak.webp" alt="" loading="lazy"></div><h3>Du rufst an</h3><p>Ein Videoanruf von wenigen Minuten. Du sprichst, dein Coach antwortet, und du bekommst eine klare Auswertung mit.</p></div>
     </div>
   </div>
@@ -438,11 +438,11 @@ footer .col a:hover{color:#fff}
     <div class="vs">
       <div class="vsc us">
         <h3>Lingovia</h3>
-        <div class="amount">10 € <small>pro Monat</small></div>
+        <div class="amount">9,99 € <small>pro Monat</small></div>
         <ul>
           <li><div><b>Wann du willst</b><span>Dein Coach ist jederzeit da, ohne Termin.</span></div></li>
           <li><div><b>Eine Korrektur zu jedem Satz</b><span>Klar, sofort und in deiner Sprache erklärt.</span></div></li>
-          <li><div><b>Fünf Coaches zur Auswahl</b><span>Wechsle den Coach, wann du willst, ohne jemanden zu fragen.</span></div></li>
+          <li><div><b>Zwölf Coaches zur Auswahl</b><span>Wechsle den Coach, wann du willst, ohne jemanden zu fragen.</span></div></li>
           <li><div><b>Kein Druck</b><span>Mach so viele Fehler, wie du willst, niemand bewertet dich.</span></div></li>
         </ul>
         <a class="btn" href="/app?lang=de">Ersten Anruf gratis starten</a>
@@ -476,22 +476,22 @@ footer .col a:hover{color:#fff}
         <h3>Entdecken</h3>
         <div class="amount">0 €</div>
         <p class="note">Ohne Kreditkarte</p>
-        <ul><li>10 Gesprächsminuten geschenkt</li><li>Alle 5 Coaches</li><li>Dein persönliches Programm</li><li>Auswertung nach jedem Anruf</li></ul>
+        <ul><li>10 Gesprächsminuten geschenkt</li><li>Alle 12 Coaches</li><li>Dein persönliches Programm</li><li>Auswertung nach jedem Anruf</li></ul>
         <a class="btn ghost" href="/app?lang=de">Loslegen</a>
       </div>
       <div class="card price best">
         <span class="tag">Am beliebtesten</span>
         <h3>Premium</h3>
-        <div class="amount"><span class="y">10 € <small>pro Monat</small></span><span class="m">14,99 € <small>pro Monat</small></span></div>
+        <div class="amount"><span class="y">9,99 € <small>pro Monat</small></span><span class="m">14,99 € <small>pro Monat</small></span></div>
         <p class="note"><span class="y">119,99 € jährlich abgerechnet</span><span class="m">Jederzeit kündbar</span></p>
-        <ul><li>90 Gesprächsminuten pro Monat</li><li>Alle 5 Coaches, live</li><li>21 Sprachen zur Auswahl</li><li>Wortschatz und vollständige Auswertungen</li></ul>
+        <ul><li>90 Gesprächsminuten pro Monat</li><li>Alle 12 Coaches, live</li><li>21 Sprachen zur Auswahl</li><li>Wortschatz und vollständige Auswertungen</li></ul>
         <a class="btn" href="/app?lang=de">7 Tage kostenlos testen</a>
       </div>
       <div class="card price">
         <h3>Intensiv</h3>
-        <div class="amount"><span class="y">20 € <small>pro Monat</small></span><span class="m">24,99 € <small>pro Monat</small></span></div>
+        <div class="amount"><span class="y">19,99 € <small>pro Monat</small></span><span class="m">24,99 € <small>pro Monat</small></span></div>
         <p class="note"><span class="y">239,99 € jährlich abgerechnet</span><span class="m">Jederzeit kündbar</span></p>
-        <ul><li>200 Gesprächsminuten pro Monat</li><li>Alle 5 Coaches, live</li><li>21 Sprachen zur Auswahl</li><li>Wortschatz und vollständige Auswertungen</li></ul>
+        <ul><li>200 Gesprächsminuten pro Monat</li><li>Alle 12 Coaches, live</li><li>21 Sprachen zur Auswahl</li><li>Wortschatz und vollständige Auswertungen</li></ul>
         <a class="btn ghost" href="/app?lang=de">7 Tage kostenlos testen</a>
       </div>
     </div>
@@ -509,7 +509,7 @@ footer .col a:hover{color:#fff}
       <details><summary>Was brauche ich?</summary><p>Ein Handy oder einen Computer mit Mikrofon und eine Internetverbindung. Alles läuft in deinem Browser, und du kannst Lingovia zu deinem Startbildschirm hinzufügen.</p></details>
       <details><summary>Wie viel Zeit pro Tag?</summary><p>Fünf bis fünfzehn Minuten reichen. Wichtig ist, jeden Tag ein bisschen zu sprechen.</p></details>
       <details><summary>Wird meine Kamera genutzt?</summary><p>Nur wenn du sie einschaltest, und dein Bild bleibt auf deinem Gerät. Es wird nie übertragen.</p></details>
-      <details><summary>Was kostet es?</summary><p>Der erste Anruf ist gratis, ohne Kreditkarte. Danach kostet Premium 14,99 € pro Monat oder 10 € pro Monat im Jahrestarif. Jedes Abo beginnt mit einer 7-tägigen kostenlosen Testphase.</p></details>
+      <details><summary>Was kostet es?</summary><p>Der erste Anruf ist gratis, ohne Kreditkarte. Danach kostet Premium 14,99 € pro Monat oder 9,99 € pro Monat im Jahrestarif. Jedes Abo beginnt mit einer 7-tägigen kostenlosen Testphase.</p></details>
       <details><summary>Kann ich jederzeit kündigen?</summary><p>Ja, mit einem Klick in den Einstellungen der App, auch während der Testphase. Deine Minuten behältst du bis zum Ende des bereits bezahlten Zeitraums.</p></details>
       <details><summary>Gibt es eine App für iPhone und Android?</summary><p>Sie kommt sehr bald in den App Store und zu Google Play. Bis dahin läuft Lingovia im Browser deines Handys, ohne Installation.</p></details>
       <details><summary>Was ist anders als bei anderen Sprach-Apps?</summary><p>Hier kreuzt du keine Kästchen an – du sprichst. Jede Lektion ist ein echtes, gesprochenes Gespräch mit einem Coach, der dir antwortet, dich korrigiert und sich an deine Fortschritte erinnert.</p></details>
@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
+  (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');

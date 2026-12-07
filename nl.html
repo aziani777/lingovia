@@ -84,8 +84,8 @@ header.stuck{border-color:var(--line)}
 .lang .menu a.on::after{content:"✓";margin-left:auto;font-weight:800}
 
 /* hero */
-.hero{padding:18px 0 40px}
-.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;border-radius:40px;padding:64px 64px 0;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.hero{padding:0;margin-bottom:40px;color:#fff;overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,rgba(242,107,29,.55),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(31,157,107,.35),transparent 60%),linear-gradient(150deg,#17696a,#0a3a3d)}
+.panel{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:64px 0 0}
 .panel>div:first-child{padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;padding:7px 14px 7px 9px;border-radius:99px}
 .pill span{display:flex}.pill .fl{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 2px #17696a}.pill .fl:first-child{margin-left:0}
@@ -151,7 +151,7 @@ a.sb[href]:hover{transform:translateY(-1px)}
 
 /* tutors */
 .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tutors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.tutors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .tutor{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
 .tutor img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .tutor div{padding:14px}
@@ -257,10 +257,10 @@ footer .col a:hover{color:#fff}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:14px}
 
 @media (min-width:1800px){body{zoom:1.15}}
-@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 40px 0}}
+@media (max-width:1100px){.nav nav{display:none}.lang{margin-left:auto}.panel{padding:48px 0 0}}
 @media (max-width:900px){
   .two{grid-template-columns:1fr;gap:40px}
-  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 22px 0;border-radius:30px}
+  .panel{grid-template-columns:1fr;gap:28px;text-align:center;padding:40px 0 0}
   .panel>div:first-child{padding-bottom:0}
   #corrections .chat{order:2}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -354,7 +354,7 @@ footer .col a:hover{color:#fff}
     <h2>Drie stappen en je praat.</h2>
     <div class="grid3" style="text-align:left">
       <div class="card"><div class="step"><span class="num">Stap 1</span><img src="/assets/icons/chat.webp" alt="" loading="lazy"></div><h3>Je stelt je voor</h3><p>Een paar vragen over je doel, je niveau en wat je leuk vindt. Twee minuten, meer niet.</p></div>
-      <div class="card"><div class="step"><span class="num">Stap 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Je kiest je docent</h3><p>Vijf docenten, vijf karakters. Luister naar hun stem en kies de docent bij wie je je op je gemak voelt.</p></div>
+      <div class="card"><div class="step"><span class="num">Stap 2</span><img src="/assets/icons/woman.webp" alt="" loading="lazy"></div><h3>Je kiest je docent</h3><p>Twaalf docenten, twaalf karakters. Luister naar hun stem en kies de docent bij wie je je op je gemak voelt.</p></div>
       <div class="card"><div class="step"><span class="num">Stap 3</span><img src="/assets/icons/speak.webp" alt="" loading="lazy"></div><h3>Je belt je docent</h3><p>Een videogesprek van een paar minuten. Jij praat, je docent antwoordt, en je sluit af met een heldere terugblik.</p></div>
     </div>
   </div>
@@ -438,11 +438,11 @@ footer .col a:hover{color:#fff}
     <div class="vs">
       <div class="vsc us">
         <h3>Lingovia</h3>
-        <div class="amount">10 € <small>per maand</small></div>
+        <div class="amount">9,99 € <small>per maand</small></div>
         <ul>
           <li><div><b>Wanneer je wilt</b><span>Je docent is altijd beschikbaar, zonder afspraak.</span></div></li>
           <li><div><b>Een correctie bij elke zin</b><span>Duidelijk, direct en uitgelegd in jouw taal.</span></div></li>
-          <li><div><b>Vijf docenten om uit te kiezen</b><span>Wissel van docent wanneer je wilt, zonder iets te hoeven vragen.</span></div></li>
+          <li><div><b>Twaalf docenten om uit te kiezen</b><span>Wissel van docent wanneer je wilt, zonder iets te hoeven vragen.</span></div></li>
           <li><div><b>Geen druk</b><span>Maak zoveel fouten als je wilt, niemand die over je oordeelt.</span></div></li>
         </ul>
         <a class="btn" href="/app?lang=nl">Mijn eerste gratis gesprek starten</a>
@@ -476,22 +476,22 @@ footer .col a:hover{color:#fff}
         <h3>Kennismaking</h3>
         <div class="amount">0 €</div>
         <p class="note">Geen betaalkaart nodig</p>
-        <ul><li>10 gratis belminuten</li><li>De 5 docenten</li><li>Je persoonlijke programma</li><li>Terugblik na elk gesprek</li></ul>
+        <ul><li>10 gratis belminuten</li><li>De 12 docenten</li><li>Je persoonlijke programma</li><li>Terugblik na elk gesprek</li></ul>
         <a class="btn ghost" href="/app?lang=nl">Beginnen</a>
       </div>
       <div class="card price best">
         <span class="tag">Meest gekozen</span>
         <h3>Premium</h3>
-        <div class="amount"><span class="y">10 € <small>per maand</small></span><span class="m">14,99 € <small>per maand</small></span></div>
+        <div class="amount"><span class="y">9,99 € <small>per maand</small></span><span class="m">14,99 € <small>per maand</small></span></div>
         <p class="note"><span class="y">€ 119,99, één keer per jaar afgerekend</span><span class="m">Zonder verplichtingen</span></p>
-        <ul><li>90 belminuten per maand</li><li>De 5 docenten, live</li><li>21 talen om te leren</li><li>Woordenschat en volledige terugblikken</li></ul>
+        <ul><li>90 belminuten per maand</li><li>De 12 docenten, live</li><li>21 talen om te leren</li><li>Woordenschat en volledige terugblikken</li></ul>
         <a class="btn" href="/app?lang=nl">7 dagen gratis proberen</a>
       </div>
       <div class="card price">
         <h3>Intensief</h3>
-        <div class="amount"><span class="y">20 € <small>per maand</small></span><span class="m">24,99 € <small>per maand</small></span></div>
+        <div class="amount"><span class="y">19,99 € <small>per maand</small></span><span class="m">24,99 € <small>per maand</small></span></div>
         <p class="note"><span class="y">€ 239,99, één keer per jaar afgerekend</span><span class="m">Zonder verplichtingen</span></p>
-        <ul><li>200 belminuten per maand</li><li>De 5 docenten, live</li><li>21 talen om te leren</li><li>Woordenschat en volledige terugblikken</li></ul>
+        <ul><li>200 belminuten per maand</li><li>De 12 docenten, live</li><li>21 talen om te leren</li><li>Woordenschat en volledige terugblikken</li></ul>
         <a class="btn ghost" href="/app?lang=nl">7 dagen gratis proberen</a>
       </div>
     </div>
@@ -509,7 +509,7 @@ footer .col a:hover{color:#fff}
       <details><summary>Wat heb ik nodig?</summary><p>Een telefoon of computer met microfoon en een internetverbinding. Alles gebeurt in je browser, en je kunt Lingovia aan je beginscherm toevoegen.</p></details>
       <details><summary>Hoeveel tijd per dag?</summary><p>Vijf tot vijftien minuten is genoeg. Het belangrijkste is dat je elke dag een beetje praat.</p></details>
       <details><summary>Wordt mijn camera gebruikt?</summary><p>Alleen als je die aanzet, en je beeld blijft op je apparaat. Het wordt nooit verstuurd.</p></details>
-      <details><summary>Wat kost het?</summary><p>Het eerste gesprek is gratis, zonder betaalkaart. Daarna kost Premium € 14,99 per maand, of € 10 per maand met het jaarabonnement. Elk abonnement begint met 7 dagen gratis proberen.</p></details>
+      <details><summary>Wat kost het?</summary><p>Het eerste gesprek is gratis, zonder betaalkaart. Daarna kost Premium € 14,99 per maand, of € 9,99 per maand met het jaarabonnement. Elk abonnement begint met 7 dagen gratis proberen.</p></details>
       <details><summary>Kan ik opzeggen wanneer ik wil?</summary><p>Ja, met één klik in de instellingen van de app, ook tijdens de proefperiode. Je behoudt je minuten tot het einde van de al betaalde periode.</p></details>
       <details><summary>Is er een app voor iPhone en Android?</summary><p>Die komt er heel binnenkort aan, in de App Store en op Google Play. Tot die tijd werkt Lingovia in de browser van je telefoon, zonder iets te installeren.</p></details>
       <details><summary>Wat is het verschil met andere taalapps?</summary><p>Hier vink je geen vakjes aan: je praat. Elke les is een echt, hardop gevoerd gesprek met een docent die antwoordt, je verbetert en je voortgang onthoudt.</p></details>
@@ -574,7 +574,7 @@ footer .col a:hover{color:#fff}
   var dict = (window.I18N || {})[T.lang] || {}, tr = function (x) { return dict[x] || x; };
   // tutor cards come from the same list as the app, so the site never falls out of date
   var box = document.getElementById('tutors'), player = new Audio(), current = null;
-  (window.AVATARS || []).filter(function (a) { return !a.home; }).forEach(function (a) {   // the tutors added later have no voice samples for this page yet
+  (window.AVATARS || []).forEach(function (a) {
     var el = document.createElement('div'); el.className = 'tutor';
     el.innerHTML = '<img loading="lazy" alt="' + a.name + '" src="' + a.thumb + '"><div><b>' + a.name + '</b><small>' + tr(a.trait) + '</small><p>' + tr(a.bio) + '</p><button type="button">' + T.listen + '</button></div>';
     var btn = el.querySelector('button');
