@@ -307,7 +307,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .mins{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
 .mins button{width:62px;height:48px;border-radius:14px;background:var(--card);font-weight:700;border:2px solid transparent;box-shadow:0 2px 8px rgba(60,40,10,.05)}
 .mins button.sel{border-color:var(--accent);background:var(--accent-soft)}
-.pick{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
+.pick{display:flex;flex-wrap:wrap;gap:10px 12px;padding:4px 0}
 .pick button{flex:none;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
 .pick img{width:58px;height:58px;border-radius:50%;object-fit:cover;display:block;border:3px solid transparent;margin-bottom:3px;background:#e7ddcb}
 .pick button.sel{color:var(--accent)}.pick button.sel img{border-color:var(--accent)}
@@ -731,11 +731,11 @@ function gate(kind, why) {
       <div id="planBox" data-bill="year">
         <div class="plan best"><i class="ptag">Le plus choisi</i><b>Premium</b>
           <div class="pmin"><strong>90 min</strong> d'appel par mois</div><span>Environ 3 minutes par jour, pour progresser régulièrement.</span>
-          <div class="pprice y" data-for="annuel"><em>10 € / mois</em><small>119,99 € facturés une fois par an</small></div><div class="pprice m" data-for="mensuel"><em>14,99 € / mois</em><small>Sans engagement</small></div>
+          <div class="pprice y" data-for="annuel"><em>9,99 € / mois</em><small>119,99 € facturés une fois par an</small></div><div class="pprice m" data-for="mensuel"><em>14,99 € / mois</em><small>Sans engagement</small></div>
           <button class="btn block y" data-plan="annuel" ${dis}>${go}</button><button class="btn block m" data-plan="mensuel" ${dis}>${go}</button></div>
         <div class="plan"><b>Intensif</b>
           <div class="pmin"><strong>200 min</strong> d'appel par mois</div><span>Environ 7 minutes par jour, pour avancer plus vite.</span>
-          <div class="pprice y" data-for="intensif_an"><em>20 € / mois</em><small>239,99 € facturés une fois par an</small></div><div class="pprice m" data-for="intensif"><em>24,99 € / mois</em><small>Sans engagement</small></div>
+          <div class="pprice y" data-for="intensif_an"><em>19,99 € / mois</em><small>239,99 € facturés une fois par an</small></div><div class="pprice m" data-for="intensif"><em>24,99 € / mois</em><small>Sans engagement</small></div>
           <button class="btn block ghost y" data-plan="intensif_an" ${dis}>${go}</button><button class="btn block ghost m" data-plan="intensif" ${dis}>${go}</button></div>
       </div>
       <div class="err" id="authErr"></div>${NATIVE ? '<button class="lnk" id="shopRestore">Restaurer mes achats</button><p style="text-align:center;font-size:12px;margin:8px 0 0"><a href="/confidentialite" target="_blank" style="color:var(--muted)">Confidentialité</a> · <a href="/conditions" target="_blank" style="color:var(--muted)">Conditions</a></p>' : ''}`;
