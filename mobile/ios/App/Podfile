@@ -19,7 +19,24 @@ target 'App' do
   # Add your Pods here
 end
 
+# The RevenueCat version this plugin pins (5.51.1) does not compile with recent Xcode: a memberwise initializer is now
+# synthesized next to the one declared in an extension. RevenueCat fixed it later by declaring that initializer inside
+# the struct; this applies the same change to the installed source. It does nothing once the file already has it.
+def patch_revenuecat_paywall_color(installer)
+  path = File.join(installer.sandbox.root.to_s, 'RevenueCat', 'Sources', 'Paywalls', 'PaywallColor.swift')
+  return unless File.exist?(path)
+  src = File.read(path)
+  init = "    /// \"Designated\" initializer\n    private init(stringRepresentation: String, underlyingColor: (any Sendable)?) {\n        self.stringRepresentation = stringRepresentation\n        self._underlyingColor = underlyingColor\n    }\n"
+  field = "    fileprivate var _underlyingColor: (any Sendable)?\n"
+  return unless src.include?("\n" + init + "\n}") && src.include?(field + "\n}")
+  src = src.sub("\n" + init + "\n}", "\n}").sub(field + "\n}", field + "\n" + init + "}")
+  File.chmod(0644, path)
+  File.write(path, src)
+  puts 'Patched RevenueCat PaywallColor.swift for recent Xcode'
+end
+
 post_install do |installer|
   assertDeploymentTarget(installer)
+  patch_revenuecat_paywall_color(installer)
   installer.pods_project.targets.each { |t| t.build_configurations.each { |c| c.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0" } }
 end
