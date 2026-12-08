@@ -40,7 +40,7 @@ export default async function handler(req, res) {
   }
   // { iwtts, text, voice, nat }: one sentence with the tutor's Inworld voice. nat is the learner's language when the sentence is in it, so that it is said like a native.
   if (req.body?.iwtts) {
-    const ik = process.env.INWORLD_API_KEY; if (!ik) return res.status(503).json({ error: 'no_key' });
+    const ik = process.env.INWORLD_TTS_KEY || process.env.INWORLD_API_KEY;   // a key allowed to make speech alone, when the main one is for live calls only if (!ik) return res.status(503).json({ error: 'no_key' });
     const raw = String(req.body.text || '').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600); if (!raw) return res.status(400).json({ error: 'no_text' });
     const nat = /^[a-z]{2}-[A-Z]{2}$/.test(req.body.nat || '') ? req.body.nat : '', voiceId = /^[\w-]{3,80}$/.test(req.body.voice || '') ? req.body.voice : '';
     if (!voiceId) return res.status(400).json({ error: 'no_voice' });
