@@ -1897,11 +1897,12 @@ async function iwStart(cfg, opts) {
   const mode = on => { if (on === speaking || closed) return; speaking = on; try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   // Test of another voice (?tts=kokoro): the line gives text only, and each sentence is spoken here by Kokoro, one voice per language
-  const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw' }[TTSV()] || '', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
-  let kq = Promise.resolve(), kgen = 0, kleft = 0, kcur = null, kpend = '', klang = null, kgain = null, kFirst = 0; const klat = [];
+  const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw', rt: '', flash: '', steer: '' }[TTSV() || 'iw'] ?? 'iw', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
+  let kq = Promise.resolve(), kgen = 0, kleft = 0, kcur = null, kpend = '', klang = null, kgain = null, kFirst = 0; const klat = [], kmem = new Map();
   const kSay = (text, lang) => { text = String(text).replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(); if (!/[\p{L}\p{N}]/u.test(text)) return;
-    const g = kgen, t0 = Date.now(), au = fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(kprov === 'el' ? { text, lang, voice: cfg.elVoice, speed: cfg.speed || 1, live: 1 } : kprov === 'iw' ? { iwtts: 1, text, voice: cfg.voice, nat: lang === kNat ? cfg.nat : '', speed: cfg.speed || 1 } : { kokoro: 1, text, lang, speed: cfg.speed || 1 }) })
+    const key = lang + '|' + text, g = kgen, t0 = Date.now(), au = kmem.get(key) || fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(kprov === 'el' ? { text, lang, voice: cfg.elVoice, speed: cfg.speed || 1, live: 1 } : kprov === 'iw' ? { iwtts: 1, text, voice: cfg.voice, nat: lang === kNat ? cfg.nat : '', speed: cfg.speed || 1 } : { kokoro: 1, text, lang, speed: cfg.speed || 1 }) })
       .then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? ctx.decodeAudioData(b) : null).then(b => { if (klat.length < 40) klat.push(Date.now() - t0); return b; }).catch(() => null);
+    if (text.length < 60 && kmem.size < 80) kmem.set(key, au);
     kleft++; mode(true);
     kq = kq.then(() => au).then(b => new Promise(done => { if (!b || g !== kgen || closed) return done();
       if (kFirst) { if (lat.length < 40) lat.push(Date.now() - kFirst); kFirst = 0; }
