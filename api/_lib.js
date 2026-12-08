@@ -21,7 +21,7 @@ export const PACKS = {
   p5: { cents: 500, minutes: 25 }, p10: { cents: 1000, minutes: 55 }, p20: { cents: 2000, minutes: 120 },
   p50: { cents: 5000, minutes: 320 }, p100: { cents: 10000, minutes: 700 },
 };
-export const TRIAL = { days: 7, dailySeconds: 600 };   // the free week of a first subscription: a few minutes each day, to try
+export const TRIAL = { days: 7 };   // a first subscription starts with a free week, with the full minutes of the offer
 export const TRIAL_SECONDS = 180;   // first call, before any account exists
 
 const sbHeaders = extra => ({ apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', ...extra });
@@ -130,15 +130,13 @@ export async function usageOf(user, profile) {
   await settle(user.id);
   const rc = await rcOf(user.id);
   const p = await planOf(profile, rc);
-  // During the free week the allowance is per day (counted from midnight UTC); afterwards per month of the offer.
-  const day = new Date().toISOString().slice(0, 10), since = p.trial ? [p.since, day + 'T00:00:00.000Z'].sort().pop() : p.since;
-  const from = since ? `&started_at=gte.${encodeURIComponent(since)}` : '';
+  const from = p.since ? `&started_at=gte.${encodeURIComponent(p.since)}` : '';
   const rows = await db(`calls?user_id=eq.${user.id}${from}&select=seconds`);
   const used = (rows || []).reduce((a, c) => a + (c.seconds || 0), 0);
-  const total = p.trial ? TRIAL.dailySeconds : PLANS[p.plan].minutes * 60;
-  const b = await bonusOf(profile, Math.max(0, used - total), p.trial ? 'trial:' + day : p.since || 'free', storeBought(rc), user);
+  const total = PLANS[p.plan].minutes * 60;          // the free week has the same minutes as the offer itself
+  const b = await bonusOf(profile, Math.max(0, used - total), p.since || 'free', storeBought(rc), user);
   // bought minutes already spent in this period count as part of what the period allowed
-  return { ...p, daily: !!p.trial, usedSeconds: used, totalSeconds: total, bonusSeconds: b.left, leftSeconds: Math.max(0, total + b.spentNow - used) + b.left };
+  return { ...p, usedSeconds: used, totalSeconds: total, bonusSeconds: b.left, leftSeconds: Math.max(0, total + b.spentNow - used) + b.left };
 }
 // Bought minutes. What was bought is read from Stripe (paid one-off checkouts) and from the stores (extra); what was spent is kept on the Stripe
 // customer, so no extra table is needed. over: seconds used beyond the offer in the current period (period: its key).
