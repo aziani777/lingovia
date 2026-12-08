@@ -1651,7 +1651,7 @@ async function subTutor(text) {
    already uses for a call, so nothing else has to know which engine is behind it. */
 const ENGINE = () => { const q = new URLSearchParams(location.search).get('engine'); if (q) { try { sessionStorage.setItem('lv.engine', q); } catch {} }
   let s = ''; try { s = sessionStorage.getItem('lv.engine') || ''; } catch {}
-  const want = (q || s || (S.set.lab && S.set.engine ? 'inworld' : '')) === 'inworld'; return want && (window.IW_VOICES || {})[S.target] ? 'inworld' : ''; };
+  const want = (q || s || (S.set.lab && S.set.engine ? 'inworld' : '')) === 'inworld'; return want && (window.IW_VOICES || {})[S.target] && S.target === 'en' && AV().id === 'youssef' ? 'inworld' : ''; };   // first test: Youssef teaching English only
 // the tutor's voice on that engine: a native voice of the language taught, of the tutor's gender, each tutor taking the next one
 const iwVoice = () => { const av = AV(), g = av.gender === 'M' ? 'm' : 'f', list = ((window.IW_VOICES || {})[S.target] || {})[g] || [];
   const same = window.AVATARS.filter(a => (a.gender === 'M') === (av.gender === 'M')); return list.length ? list[same.indexOf(av) % list.length] : ''; };
