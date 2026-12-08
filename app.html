@@ -1891,7 +1891,7 @@ async function iwStart(cfg, opts) {
   const audio = document.createElement('audio'); audio.autoplay = true; audio.style.display = 'none'; document.body.appendChild(audio);
   const send = o => { try { if (dc.readyState === 'open') dc.send(JSON.stringify(o)); } catch {} };
   let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
-  const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, open = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
+  const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, mid = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
   // what happened on the line, for us: counts of each kind of event and any error, never what was said
   const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: flash ? 'flash' : '2', ios: IOS, lat, wait, toolOnly, think, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
   const mode = on => { if (on === speaking || closed) return; speaking = on; try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
@@ -1905,8 +1905,8 @@ async function iwStart(cfg, opts) {
       quietT = setTimeout(tick, 120); }; tick(); };
   dc.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch { return; }
     const ty = m.type; seen[ty] = (seen[ty] || 0) + 1;
-    if (ty === 'input_audio_buffer.speech_started') { if (open) lost++; open = true; if (busy || speaking) over++; }
-    if (ty === 'input_audio_buffer.speech_stopped') { open = false; tStop = Date.now(); }
+    if (ty === 'input_audio_buffer.speech_started') { if (mid) lost++; mid = true; if (busy || speaking) over++; }
+    if (ty === 'input_audio_buffer.speech_stopped') { mid = false; tStop = Date.now(); }
     else if (ty === 'input_audio_buffer.committed') { clearTimeout(cutT); tCommit = Date.now(); if (tStop && wait.length < 40) wait.push(tCommit - tStop); }
     if (ty === 'response.created') busy = true; else if (ty === 'response.done') busy = false;
     if (ty === 'response.created') { clearTimeout(cutT); clearTimeout(quietT); said = ''; mode(true); }
