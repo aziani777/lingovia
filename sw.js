@@ -1,4 +1,4 @@
-const CACHE = 'lingovia-v85';
+const CACHE = 'lingovia-v86';
 const SHELL = ['/app', '/langs.js', '/i18n-data.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png',
   '/assets/avatar.jpg', '/assets/idle.mp4', '/assets/base.jpg', '/assets/mouth.jpg', '/assets/blink.jpg'];
 

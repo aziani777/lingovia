@@ -393,6 +393,36 @@ input[type=range]{width:120px;accent-color:var(--accent)}
   #lesson.call .subs{display:none}
   #lesson #chat{padding:20px 18px 10px}
 }
+
+/* wide screens: menu on the left, the pages use the whole width */
+@media (min-width:900px) and (min-height:560px) and (orientation:landscape){
+  #app{max-width:none;flex-direction:row}
+  #app:has(#lesson.on){max-width:none}
+  #lesson.on{max-width:1360px;margin:0 auto}
+  .tabs{order:-1;flex:none;width:228px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:22px 14px}
+  .tabs::before{content:"Lingovia";font-weight:800;font-size:24px;letter-spacing:-.02em;padding:4px 12px 22px}
+  .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px}
+  .tabs button.on{background:var(--accent-soft)}
+  .tabs button:hover{background:var(--bg)}
+  .view{min-width:0}
+  .view>.top,.view>.langbar,.view>.scroll{padding-left:max(32px,calc((100% - 1560px)/2));padding-right:max(32px,calc((100% - 1560px)/2))}
+  .view>.top{padding-top:24px}
+  #home>.top .brand{display:none}
+  #home>.top .pair{margin-left:0}
+  .langbar{flex-wrap:wrap;overflow:visible}
+  #review>.top,#review>.langbar,#review>.scroll,#stats>.top,#stats>.langbar,#stats>.scroll,#settings>.top,#settings>.scroll{padding-left:max(32px,calc((100% - 860px)/2));padding-right:max(32px,calc((100% - 860px)/2))}
+  #onb>*{padding-left:0;padding-right:0}
+  #homeBody{display:grid;grid-template-columns:minmax(340px,400px) 1fr;gap:26px;align-items:start;padding-top:8px}
+  .hside{position:sticky;top:0}
+  .hmain{column-count:2;column-gap:18px}
+  .hmain .phase{margin:0 0 18px;break-inside:avoid}
+  .hero h2{font-size:22px}
+  .tiles{grid-template-columns:repeat(6,1fr)}
+  #gate{align-items:center;justify-content:center}
+  .gatebox{max-width:520px;border-radius:24px;max-height:88%}
+  #toast{bottom:40px}
+}
+@media (min-width:1700px) and (min-height:560px) and (orientation:landscape){.hmain{column-count:3}}
 </style>
 </head>
 <body>
@@ -1049,23 +1079,23 @@ function renderHome() {
     return;
   }
   const all = lessonsOf(pl), n = all.filter(x => x.l.done).length, nx = nextLesson();
-  let h = nx ? `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}" data-gate="tutor" style="cursor:pointer"><div style="flex:1;min-width:0">
+  let h = '<div class="hside">' + (nx ? `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}" data-gate="tutor" style="cursor:pointer"><div style="flex:1;min-width:0">
     <small>${esc(nx.t.title)} · ${esc(pl.level)}</small><h2>${esc(nx.l.title)}</h2>
     <button class="btn" data-les="${nx.ti}.${nx.li}">${n ? 'Continuer' : 'Commencer'} avec ${esc(a.name)}</button><button class="lnk" data-gate="tutor" style="display:block;margin:8px 0 0;padding:0;text-align:left">Changer de prof</button></div></div>`
     : `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}"><div style="flex:1;min-width:0"><small>Niveau ${esc(pl.level)} terminé</small><h2>Bravo, tu as fini ce niveau !</h2>
-    <button class="btn" id="nextLevel">${levelIdx() < LEVELS.length - 1 ? `Passer au niveau ${LEVELS[levelIdx() + 1]}` : 'Créer un nouveau plan'}</button></div></div>`;
+    <button class="btn" id="nextLevel">${levelIdx() < LEVELS.length - 1 ? `Passer au niveau ${LEVELS[levelIdx() + 1]}` : 'Créer un nouveau plan'}</button></div></div>`);
   h += wodCard();
   h += `<div class="modes"><button id="freeTalk"><img src="/assets/icons/chat.webp" alt=""><b>Conversation libre</b><small>Parle de ce que tu veux</small></button>
     <button id="rolePlay"><img src="/assets/icons/funny.webp" alt=""><b>Jeu de rôle</b><small>Choisis une situation</small></button>
     <button id="newTheme"><img src="/assets/icons/books.webp" alt=""><b>Nouveau thème</b><small>Ajoute ton sujet</small></button></div>
-    <div class="overall"><span>Niveau ${esc(pl.level)}</span><span>${n} / ${all.length} leçons</span></div><div class="bar"><b style="width:${all.length ? n / all.length * 100 : 0}%"></b></div>`;
+    <div class="overall"><span>Niveau ${esc(pl.level)}</span><span>${n} / ${all.length} leçons</span></div><div class="bar"><b style="width:${all.length ? n / all.length * 100 : 0}%"></b></div></div><div class="hmain">`;
   pl.themes.forEach((t, ti) => {
     const d = t.lessons.filter(l => l.done).length;
     h += `<div class="phase"><header><h3>${esc(t.emoji || '')} ${esc(t.title)}</h3><span class="lvl">${d} / ${t.lessons.length}</span></header><div class="les">`;
     t.lessons.forEach((l, li) => { h += `<button class="lrow ${l.done ? 'done' : nx && nx.ti === ti && nx.li === li ? 'cur' : ''}" data-les="${ti}.${li}"><i>${l.done ? '✓' : li + 1}</i><span><b>${esc(l.title)}</b><small>${esc(l.focus)}</small></span></button>`; });
     h += `</div></div>`;
   });
-  $('#homeBody').innerHTML = h;
+  $('#homeBody').innerHTML = h + '</div>';
 }
 $('#homeBody').addEventListener('click', e => {
   if (e.target.closest('#wodSay')) { unlockAudio(); const w = wordFor(); return w && speak([{ lang: 'target', text: w.t }]); }
