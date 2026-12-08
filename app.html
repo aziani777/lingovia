@@ -71,7 +71,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .wod .play{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#fff}
 .vrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.vrow:first-child{border-top:0}.vrow>div{flex:1;min-width:0}.vrow b{display:block;font-size:15px}.vrow span{color:var(--muted);font-size:13.5px}
 .vrow i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line)}.vrow i.lv1{background:#f5b98f}.vrow i.lv2{background:var(--accent)}.vrow i.lv3{background:var(--ok)}
-.vrow .play,.wod .play{flex:none;width:34px;height:34px;display:grid;place-items:center;color:var(--teal)}.vrow .play svg,.wod .play svg{width:19px;height:19px}.vrow .del{flex:none;color:var(--muted);font-size:13px;padding:6px}
+.vrow .play,.wod .play{flex:none;width:34px;height:34px;padding:0;gap:0;display:grid;place-items:center;color:var(--teal)}.vrow .play svg,.wod .play svg{width:19px;height:19px}.vrow .del{flex:none;color:var(--muted);font-size:13px;padding:6px}
 .tile b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--teal)}.tile span{font-size:12px;color:var(--muted);font-weight:600}
 .les{display:grid;gap:8px;margin-top:10px}
 .lrow{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line)}
@@ -319,7 +319,9 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 #toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:88%;text-align:center}
 #gate{position:absolute;inset:0;z-index:60;background:rgba(20,16,10,.5);display:flex;align-items:flex-end}
 .gatebox{position:relative;width:100%;max-height:92%;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px calc(22px + var(--safe-b))}
-#gateX{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--card);font-size:15px;color:var(--muted)}
+#gateX{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--ink);font-size:15px;font-weight:700;color:#fff}
+#pairTag,#statsTag{cursor:pointer}
+.pick[hidden]{display:none}
 #gateBody h2{font-size:24px;margin-right:36px}
 #gateBody p{color:var(--muted);margin:8px 0 0}
 #gateBody .roles+form{margin-top:4px}
@@ -404,7 +406,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
       <video id="vSimli" playsinline autoplay></video><audio id="aSimli" autoplay></audio>
       <div id="av3d"></div>
       <div class="hud">
-        <button class="pill" id="backBtn" aria-label="Retour">‹ Parcours</button>
+        <button class="pill" id="backBtn" aria-label="Retour">‹ Accueil</button>
         <span class="pill" id="dayPill" style="margin-left:auto"></span>
         <button class="pill" id="endBtn" hidden>Terminer</button>
         <button class="pill" id="helpBtn" hidden>💡 Que dire ?</button>
@@ -467,7 +469,7 @@ const ICON = {
 };
 
 /* ---------- state ---------- */
-const KEY = 'lingovia.v1';
+const KEY = 'lingovia.v1', GUEST = 'lingovia.guest';
 const DEF = { native: 'fr', target: 'nl', plans: {}, streak: 0, last: '', cards: [], set: { rate: 0.85, showTr: true, three: true, avatar: 'sanne', subs: 1, audioOnly: false } };
 const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch { return true; } })();   // nothing saved yet: first launch
 let S;
@@ -596,6 +598,7 @@ const acct = {
   async sign(email, password, isNew) {
     const j = await this.auth(isNew ? 'signup' : 'token?grant_type=password', { email, password });
     if (!j.access_token) throw new Error('confirm');          // the project asks to confirm the email first
+    try { if (!S.owner) localStorage.setItem(GUEST, JSON.stringify(S)); } catch {}      // kept aside, to give back at sign-out
     this.keep(j); await this.sync(isNew);
   },
   async token() {
@@ -640,16 +643,29 @@ const acct = {
     S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
     return before !== JSON.stringify([S.plans, (S.cards || []).length, S.stats, S.target, S.native]);
   },
+  // What this device shows when nobody is signed in: nothing of any account, only the language of the app.
+  blank() { return Object.assign(structuredClone(DEF), { native: S.native, trialDone: !!(S.trialDone || S.owner) }); },
+  mine(id) { if (S.owner && id && S.owner !== id) S = this.blank(); },      // the device still held another account's progress: never mix the two
   // After signing in: a new account receives this device's progress; an existing one is joined with it.
   async sync(isNew) {
     const i = await this.refresh(); if (!i) return;
-    if (!isNew && i.state) { this.take(i.state); UI.all(); }
-    this.push();
+    this.mine(i.id);
+    if (!isNew && i.state) this.take(i.state);
+    S.owner = i.id; S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+    UI.all(); this.push();
+  },
+  // Signing out: the account's languages, themes and phrases leave the device. What was there before signing in (a trial lesson, say) comes back.
+  leave() {
+    this.push(); this.out();
+    let g = null; try { g = JSON.parse(localStorage.getItem(GUEST) || 'null'); localStorage.removeItem(GUEST); } catch {}
+    const b = this.blank(); S = g ? Object.assign({}, DEF, g, { trialDone: true }) : b; S.set = Object.assign({}, DEF.set, S.set); delete S.owner;
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
   },
   // When the app opens or comes back to the front: pick up what was done on another device since.
   async pull() {
     this.pulled = Date.now(); const i = await this.refresh();
     if (!i || (typeof L !== 'undefined' && L && (L.conv || L.started))) return i;
+    this.mine(i.id); if (!S.owner) S.owner = i.id;
     if (!i.state) { this.push(); return i; }             // nothing saved on the account yet
     const sig = st => JSON.stringify([st.plans || {}, (st.cards || []).length, st.stats || null]);
     if (this.take(i.state)) { UI.all(); try { show($('.view.on').id); } catch {} }
@@ -710,6 +726,9 @@ function gate(kind, why) {
       <div class="err" id="authErr"></div><button class="btn block">Ajouter à mon programme</button></form>`;
   } else if (kind === 'native') {
     b.innerHTML = `<h2>Langue de l'appli</h2><p>Ton prof t'expliquera dans cette langue.</p><div class="mylangs" style="margin-top:14px">${Object.values(LANGS).filter(l => l.ui !== false).map(l => `<button data-native="${l.code}" class="${l.code === S.native ? 'sel' : ''}">${l.flag} ${esc(l.self)}</button>`).join('')}</div>`;
+  } else if (kind === 'langs') {
+    b.innerHTML = `<h2>Mes langues</h2><div class="mylangs" style="margin-top:14px">${myLangs().map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native] || LANGS[k].self)} · ${esc(S.plans[k].level || '')}</button>`).join('')}</div>
+      <button class="lnk" id="changeLang">Apprendre une autre langue</button>`;
   } else if (kind === 'course') {
     b.innerHTML = `<h2>Ajuster mon programme</h2><p>Change de niveau si c'est trop facile ou trop difficile. Tes progrès restent enregistrés.</p>
       <div class="mins" style="margin-top:14px">${LEVELS.map((l, k) => `<button data-level="${k}" class="${k === levelIdx() ? 'sel' : ''}">${l}</button>`).join('')}</div>
@@ -752,6 +771,7 @@ function gate(kind, why) {
   }
 }
 $('#gateX').addEventListener('click', () => { $('#gate').hidden = true; });
+const landing = () => { const v = ($('.view.on') || {}).id || 'home'; return v === 'onb' && S.profile && S.profile.done ? 'home' : v; };   // signed in from the questionnaire with an account that already has a profile: straight home
 $('#gate').addEventListener('click', e => { if (e.target.closest('#gateOk')) $('#gate').hidden = true; });
 $('#gate').addEventListener('click', async e => {
   const sw = e.target.closest('[data-gate]'); if (sw) return gate(sw.dataset.gate);
@@ -798,8 +818,8 @@ $('#gate').addEventListener('submit', async e => {
       const r = await fetch(`${CFG.supabaseUrl}/auth/v1/user`, { method: 'PUT', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ password: String(d.get('password')) }) });
       const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error_code || 'auth');
       if (j.email) { acct.s.email = j.email; try { localStorage.setItem(AUTHKEY, JSON.stringify(acct.s)); } catch {} }
-      await acct.sync(false); $('#gate').hidden = true; toast('Mot de passe enregistré'); show($('.view.on').id); return; }
-    await acct.sign(String(d.get('email')).trim(), String(d.get('password')), !!f.dataset.new); $('#gate').hidden = true; toast('Te voilà connecté'); show($('.view.on').id); }
+      await acct.sync(false); $('#gate').hidden = true; toast('Mot de passe enregistré'); show(landing()); return; }
+    await acct.sign(String(d.get('email')).trim(), String(d.get('password')), !!f.dataset.new); $('#gate').hidden = true; toast('Te voilà connecté'); show(landing()); }
   catch (er) { $('#authErr').textContent = AUTH_ERR[er.message] || 'Connexion impossible. Vérifie tes informations et réessaie.'; if (er.message === 'confirm') gate('login', AUTH_ERR.confirm); }
   btn.disabled = false;
 });
@@ -831,7 +851,7 @@ const UI = (() => {
     const lang = S.native; if (!str || lang === 'fr' || !data[lang]) return str;
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(str), core = m[2].replace(/\s+/g, ' '); if (!/\p{L}/u.test(core)) return str;
     const t = table(lang); let out = find(t, core);
-    if (out == null) { const p = /^([^\p{L}$]+)(.+)$/u.exec(core); if (p) { const r = find(t, p[2]); if (r != null) out = p[1] + r; } }   // "💡 Que dire ?", "‹ Parcours"
+    if (out == null) { const p = /^([^\p{L}$]+)(.+)$/u.exec(core); if (p) { const r = find(t, p[2]); if (r != null) out = p[1] + r; } }   // "💡 Que dire ?", "‹ Accueil"
     return out == null ? str : m[1] + out + m[3];
   }
   function text(n) {
@@ -876,13 +896,15 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
 const myLangs = () => Object.keys(S.plans || {}).filter(k => LANGS[k] && k !== S.native);
 function paintLangs() { const ks = myLangs(), h = ks.length > 1 ? ks.map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native] || LANGS[k].self)}</button>`).join('') : '';
   document.querySelectorAll('[data-lb]').forEach(e => { e.innerHTML = h; }); }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sw]'); if (!b || b.dataset.sw === S.target) return; S.target = b.dataset.sw; save(); show(($('.view.on') || {}).id || 'home'); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#obLogin')) return gate('login');
+  if (e.target.closest && e.target.closest('#pairTag, #statsTag')) return gate('langs');
+  const b = e.target.closest && e.target.closest('[data-sw]'); if (!b) return; $('#gate').hidden = true; if (b.dataset.sw === S.target) return; S.target = b.dataset.sw; save(); show(($('.view.on') || {}).id || 'home'); });
 
 /* ---------- home ---------- */
 function renderHome() {
   paintLangs();
   const c = C(), pl = PLAN(), a = AV();
-  $('#pairTag').textContent = `${c.target.flag} ${pl ? pl.level : LEVELS[levelIdx()]}`;
+  $('#pairTag').textContent = `${c.target.flag} ${pl ? pl.level : LEVELS[levelIdx()]} ▾`;
   $('#streakTag').textContent = `${S.streak} jour${S.streak > 1 ? 's' : ''} de suite`;
   if (!pl) {
     $('#homeBody').innerHTML = `<div class="card" style="text-align:center;padding:28px 18px"><h3>On prépare ton programme…</h3><p class="sub" style="margin:8px 0 14px">Des thèmes choisis pour ton niveau et tes objectifs.</p><div class="typing" id="planWait"><i></i><i></i><i></i></div></div>`;
@@ -932,7 +954,7 @@ function renderStats() {
   const pl = PLAN(), st = S.stats || { secs: 0, calls: 0 }, all = pl ? lessonsOf(pl) : [], done = all.filter(x => x.l.done).length + ((pl && pl.past) || 0);
   const cards = cardsNow(), known = cards.filter(c => (c.box || 0) >= 3).length, errs = ((S.errs || {})[S.target] || []).slice(-5).reverse();
   const sc = st.scores || [], avg = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null;
-  $('#statsTag').textContent = `${C().target.flag} ${pl ? pl.level : LEVELS[levelIdx()]}`;
+  $('#statsTag').textContent = `${C().target.flag} ${pl ? pl.level : LEVELS[levelIdx()]} ▾`;
   const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
   let h = `<div class="tiles">${tile(Math.round(st.secs / 60), 'minutes parlées')}${tile(st.calls, 'appels')}${tile(done, 'leçons terminées')}${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(S.streak, 'jours de suite')}</div>`;
   if (avg != null) h += `<div class="card" style="margin-top:14px"><div class="overall" style="margin:0 0 6px"><span>Note moyenne de tes derniers appels</span><span>${avg} / 100</span></div><div class="bar"><b style="width:${avg}%"></b></div></div>`;
@@ -1384,7 +1406,8 @@ function openLesson(info, trial) {
   face.use(AV()); face.start(); av3d.show();
   add(`<h3>${esc(info.title)}</h3><p class="sub">${esc(info.intro || info.focus)}</p>
     ${info.phrases.map((p, i) => `<button class="ph" data-say="${i}"><div><b>${esc(p.target)}</b><span>${esc(p.native)}</span></div>${ICON.spk}</button>`).join('')}
-    <div class="pick" id="lessonTutor" style="margin-top:12px">${TUTORS().map(a => `<button data-tutor="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div>
+    <button class="lnk" id="tutorMore" style="margin-top:10px">Changer de prof</button>
+    <div class="pick" id="lessonTutor" style="margin-top:12px" hidden>${TUTORS().map(a => `<button data-tutor="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div>
     <button class="btn block" id="startBtn" style="margin-top:10px">Appeler ${esc(AV().name)}</button>
     <div class="rowsw"><div><b>Mode audio seul</b><span>Sans avatar, pour pratiquer en marchant.</span></div><button class="sw ${S.set.audioOnly ? 'on' : ''}" id="audioSw" aria-label="Mode audio seul"></button></div>`, 'card');
   paintMic();
@@ -1402,6 +1425,7 @@ chat.addEventListener('click', e => {
   const sw = e.target.closest('#audioSw'); if (sw) { S.set.audioOnly = !S.set.audioOnly; save(); return sw.classList.toggle('on', S.set.audioOnly); }
   const pc = e.target.closest('.pc'); if (pc) return speak([{ lang: 'target', text: pc.dataset.t }]);
   const tu = e.target.closest('[data-tutor]');
+  if (e.target.closest('#tutorMore')) { const pk = $('#lessonTutor'); if (pk) pk.hidden = !pk.hidden; return; }
   if (tu && L && !L.started) { setAV(tu.dataset.tutor); save(); simli.stop(); const keep = L.trial; return openLesson(L.info, keep); }
   const kp = e.target.closest('[data-keep]');
   if (kp) { e.stopPropagation(); const el = kp.closest('.msg'), txt = el.dataset.x; kp.remove();
@@ -2065,7 +2089,7 @@ $('#settingsBody').addEventListener('click', e => {
     return acct.api('?do=delete', { method: 'POST' }).then(r => { if (!r.ok) throw new Error('delete');
       acct.out(); S = structuredClone(DEF); save(); R = null; UI.all(); toast('Compte supprimé'); startOnb(); }).catch(() => toast('Suppression impossible pour le moment. Réessaie plus tard.'));
   }
-  if (e.target.closest('#accOut')) { acct.push(); acct.out(); toast('Déconnecté'); return renderSettings(); }
+  if (e.target.closest('#accOut')) { acct.leave(); R = null; UI.all(); toast('Déconnecté'); return S.profile && S.profile.done ? show('settings') : startOnb(); }
   if (e.target.closest('#accTopup')) return gate('topup');
   if (NATIVE && e.target.closest('#accPortal')) return shop.manage();
   if (e.target.closest('#accPortal')) return acct.api('?do=portal', { method: 'POST' }).then(r => r.json()).then(j => j.url ? location.assign(j.url) : toast('Indisponible pour le moment')).catch(() => toast('Indisponible pour le moment'));
@@ -2113,7 +2137,7 @@ function renderOnb() {
   foot.innerHTML = '';
   const langRow = (l, sel, label) => `<button class="opt ${sel ? 'sel' : ''}" data-o="${l.code}"><span class="em">${l.flag}</span><span>${esc(label)}</span></button>`;
   if (step === 'native') {
-    body.innerHTML = `<h1>Quelle est ta langue ?</h1><p class="lead">Ton prof t'expliquera dans cette langue.</p>${S.native === 'en' ? '' : '<p class="lead" dir="ltr" style="margin-top:-12px;font-weight:700;color:var(--ink)">Which language do you speak?</p>'}<div class="opts">${Object.values(LANGS).filter(l => l.ui !== false).map(l => langRow(l, S.native === l.code && ob.nat, l.self)).join('')}</div>`;
+    body.innerHTML = `<h1>Quelle est ta langue ?</h1><p class="lead">Ton prof t'expliquera dans cette langue.</p>${S.native === 'en' ? '' : '<p class="lead" dir="ltr" style="margin-top:-12px;font-weight:700;color:var(--ink)">Which language do you speak?</p>'}<div class="opts">${Object.values(LANGS).filter(l => l.ui !== false).map(l => langRow(l, S.native === l.code && ob.nat, l.self)).join('')}</div>${acct.on && !acct.s && !ob.edit ? '<button class="lnk" id="obLogin" style="margin-top:14px">J\'ai déjà un compte</button>' : ''}`;
   } else if (step === 'target') {
     body.innerHTML = `<h1>Quelle langue veux-tu apprendre ?</h1><p class="lead"></p><div class="opts">${Object.values(LANGS).filter(l => l.code !== S.native).map(l => langRow(l, S.target === l.code && ob.tgt, l.names[S.native][0].toUpperCase() + l.names[S.native].slice(1))).join('')}</div>`;
   } else if (step === 'level') {
