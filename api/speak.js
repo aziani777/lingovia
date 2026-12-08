@@ -38,6 +38,20 @@ export default async function handler(req, res) {
       return res.status(200).send(Buffer.from(await r.arrayBuffer()));
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
+  // { iwtts, text, voice, nat }: one sentence with the tutor's Inworld voice. nat is the learner's language when the sentence is in it, so that it is said like a native.
+  if (req.body?.iwtts) {
+    const ik = process.env.INWORLD_API_KEY; if (!ik) return res.status(503).json({ error: 'no_key' });
+    const raw = String(req.body.text || '').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600); if (!raw) return res.status(400).json({ error: 'no_text' });
+    const nat = /^[a-z]{2}-[A-Z]{2}$/.test(req.body.nat || '') ? req.body.nat : '', voiceId = /^[\w-]{3,80}$/.test(req.body.voice || '') ? req.body.voice : '';
+    if (!voiceId) return res.status(400).json({ error: 'no_voice' });
+    try {
+      const r = await fetch('https://api.inworld.ai/tts/v1/voice', { method: 'POST', headers: { Authorization: `Basic ${ik}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: nat ? `<lang lang="${nat}">${raw}</lang>` : raw, voiceId, modelId: 'inworld-tts-2', audioConfig: { audioEncoding: 'MP3', speakingRate: Math.max(0.7, Math.min(1.3, +req.body.speed || 1)) } }) });
+      if (!r.ok) return res.status(502).json({ error: `inworld ${r.status}`, detail: (await r.text()).slice(0, 200) });
+      res.setHeader('Content-Type', 'audio/mpeg'); res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).send(Buffer.from((await r.json()).audioContent || '', 'base64'));
+    } catch (e) { return res.status(500).json({ error: e.message }); }
+  }
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) return res.status(503).json({ error: 'no_key' });
   // { listen }: a few seconds of the learner's voice, returned as text (the word of the day, in the apps, where the browser cannot recognise speech itself)
@@ -55,7 +69,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ text: String((await r.json()).text || '').slice(0, 200) });
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
-  const text = String(req.body?.text ?? '').trim().slice(0, 400);
+  const text = String(req.body?.text ?? '').trim().slice(0, req.body?.live ? 600 : 400);
   if (!text) return res.status(400).json({ error: 'Empty text' });
   const speed = Math.min(1.2, Math.max(0.7, Number(req.body?.speed) || 1));
   try {
@@ -63,11 +77,11 @@ export default async function handler(req, res) {
     const r = await fetch(`${API}/v1/text-to-speech/${voice}?output_format=mp3_44100_64`, {
       method: 'POST',
       headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5', voice_settings: { speed } }),
+      body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5', voice_settings: { speed }, ...(req.body?.live && /^[a-z]{2}$/.test(req.body.lang || '') ? { language_code: req.body.lang } : {}) }),   // in a call, each sentence is said in its own language
     });
     if (!r.ok) return res.status(r.status).json({ error: (await r.text()).slice(0, 300) });
     res.setHeader('Content-Type', 'audio/mpeg');
-    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.setHeader('Cache-Control', req.body?.live ? 'no-store' : 'public, max-age=86400');
     return res.status(200).send(Buffer.from(await r.arrayBuffer()));
   } catch (e) {
     return res.status(500).json({ error: e.message });

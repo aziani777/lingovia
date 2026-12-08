@@ -1893,14 +1893,14 @@ async function iwStart(cfg, opts) {
   let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
   const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, mid = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
   // what happened on the line, for us: counts of each kind of event and any error, never what was said
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? 'kokoro' : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, toolOnly, think, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? kprov : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, toolOnly, think, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
   const mode = on => { if (on === speaking || closed) return; speaking = on; try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   // Test of another voice (?tts=kokoro): the line gives text only, and each sentence is spoken here by Kokoro, one voice per language
-  const koko = TTSV() === 'kokoro', kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
+  const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw' }[TTSV()] || '', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
   let kq = Promise.resolve(), kgen = 0, kleft = 0, kcur = null, kpend = '', klang = null, kgain = null, kFirst = 0; const klat = [];
   const kSay = (text, lang) => { text = String(text).replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(); if (!/[\p{L}\p{N}]/u.test(text)) return;
-    const g = kgen, t0 = Date.now(), au = fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kokoro: 1, text, lang, speed: cfg.speed || 1 }) })
+    const g = kgen, t0 = Date.now(), au = fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(kprov === 'el' ? { text, lang, voice: cfg.elVoice, speed: cfg.speed || 1, live: 1 } : kprov === 'iw' ? { iwtts: 1, text, voice: cfg.voice, nat: lang === kNat ? cfg.nat : '', speed: cfg.speed || 1 } : { kokoro: 1, text, lang, speed: cfg.speed || 1 }) })
       .then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? ctx.decodeAudioData(b) : null).then(b => { if (klat.length < 40) klat.push(Date.now() - t0); return b; }).catch(() => null);
     kleft++; mode(true);
     kq = kq.then(() => au).then(b => new Promise(done => { if (!b || g !== kgen || closed) return done();
@@ -2067,7 +2067,7 @@ async function startCall0(resume) {
   // Picture-only live face (iPhone, iPad): the call runs over the plain socket, which hands us the tutor's voice as data to pass on to the face.
   // If the face is not ready by now, this call goes without it.
   const vo = !iw && simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
-  if (iw) conv = await iwStart({ ...cfg, tl: S.target, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
+  if (iw) conv = await iwStart({ ...cfg, tl: S.target, elVoice: tutorVoice(), voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
   if (vo) { simli.vo = true; let rate = 0;
     try { conv = await C2.startSession({ signedUrl, connectionType: 'websocket', ...opts, onAudio: a => { if (L === mine) simli.push(a, rate || (rate = (L.conv && L.conv.connection && L.conv.connection.outputFormat && L.conv.connection.outputFormat.sampleRate) || 16000)); }, onInterruption: () => simli.skip() }); }
     catch (e) { console.warn('live call', e); simli.stop(); if (e && e.name === 'NotAllowedError') throw e; } }
