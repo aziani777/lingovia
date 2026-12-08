@@ -1893,10 +1893,33 @@ async function iwStart(cfg, opts) {
   let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
   const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, mid = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
   // what happened on the line, for us: counts of each kind of event and any error, never what was said
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: flash ? 'flash' : '2', ios: IOS, lat, wait, toolOnly, think, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? 'kokoro' : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, toolOnly, think, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
   const mode = on => { if (on === speaking || closed) return; speaking = on; try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
-  pc.ontrack = e => { const ms = new MediaStream([e.track]); audio.srcObject = ms; audio.play().catch(() => {});
+  // Test of another voice (?tts=kokoro): the line gives text only, and each sentence is spoken here by Kokoro, one voice per language
+  const koko = TTSV() === 'kokoro', kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
+  let kq = Promise.resolve(), kgen = 0, kleft = 0, kcur = null, kpend = '', klang = null, kgain = null, kFirst = 0; const klat = [];
+  const kSay = (text, lang) => { text = String(text).replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(); if (!/[\p{L}\p{N}]/u.test(text)) return;
+    const g = kgen, t0 = Date.now(), au = fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kokoro: 1, text, lang, speed: cfg.speed || 1 }) })
+      .then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? ctx.decodeAudioData(b) : null).then(b => { if (klat.length < 40) klat.push(Date.now() - t0); return b; }).catch(() => null);
+    kleft++; mode(true);
+    kq = kq.then(() => au).then(b => new Promise(done => { if (!b || g !== kgen || closed) return done();
+      if (kFirst) { if (lat.length < 40) lat.push(Date.now() - kFirst); kFirst = 0; }
+      const src = ctx.createBufferSource(); src.buffer = b; src.connect(an); kcur = src; src.onended = done; src.start(); }))
+      .then(() => { kleft = Math.max(0, kleft - 1); if (!kleft && !busy) mode(false); }); };
+  const kStop = () => { kgen++; try { kcur && kcur.stop(); } catch {} };
+  // cuts the text as it arrives into sentences, each with its language (the model wraps the learner's own language in <lang> tags)
+  const kFeed = (delta, final) => { kpend += delta || '';
+    for (;;) { let m;
+      if ((m = kpend.match(/^\s*<lang[^>]*lang="([^"]+)"[^>]*>/))) { klang = m[1].slice(0, 2); kpend = kpend.slice(m[0].length); continue; }
+      if ((m = kpend.match(/^\s*<\/lang>/))) { klang = null; kpend = kpend.slice(m[0].length); continue; }
+      const lt = kpend.search(/\s*</); if (lt === 0) { if (!final) break; kpend = kpend.replace(/^\s*<[^>]*>?/, ''); continue; }
+      if (!kpend.trim()) { kpend = ''; break; }
+      const body = lt > 0 ? kpend.slice(0, lt) : kpend, end = body.match(/^[\s\S]*?[.!?…:](?=\s|$)/);
+      const cut = end && (end[0].length < body.length || lt > 0 || final) ? end[0].length : (lt > 0 || final ? body.length : 0);
+      if (!cut) break; kSay(kpend.slice(0, cut), klang || kTar); kpend = kpend.slice(cut); } };
+  if (koko) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); kgain = ctx.createGain(); an.connect(kgain); kgain.connect(ctx.destination); ctx.resume().catch(() => {}); } catch {} }
+  pc.ontrack = e => { if (koko) return; const ms = new MediaStream([e.track]); audio.srcObject = ms; audio.play().catch(() => {});
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.createMediaStreamSource(ms).connect(an); } catch {} };
   // "speaking" lasts until the tutor's voice has really stopped, not until the text was generated
   const settle = () => { clearTimeout(quietT); const est = Math.min(20000, 400 + said.length * 70), t0 = Date.now(); let quiet = 0;
@@ -1907,10 +1930,11 @@ async function iwStart(cfg, opts) {
     const ty = m.type; seen[ty] = (seen[ty] || 0) + 1;
     if (ty === 'input_audio_buffer.speech_started') { if (mid) lost++; mid = true; if (busy || speaking) over++; }
     if (ty === 'input_audio_buffer.speech_stopped') { mid = false; tStop = Date.now(); }
-    else if (ty === 'input_audio_buffer.committed') { clearTimeout(cutT); tCommit = Date.now(); if (tStop && wait.length < 40) wait.push(tCommit - tStop); }
+    else if (ty === 'input_audio_buffer.committed') { if (koko) { kStop(); kFirst = Date.now(); } clearTimeout(cutT); tCommit = Date.now(); if (tStop && wait.length < 40) wait.push(tCommit - tStop); }
     if (ty === 'response.created') busy = true; else if (ty === 'response.done') busy = false;
     if (ty === 'response.created') { clearTimeout(cutT); clearTimeout(quietT); said = ''; mode(true); }
-    else if (ty === 'response.output_audio_transcript.delta' || ty === 'response.output_text.delta') { if (tCommit) { if (lat.length < 40) lat.push(Date.now() - tCommit); tCommit = 0; } said += m.delta || ''; }
+    else if (ty === 'response.output_audio_transcript.delta' || ty === 'response.output_text.delta') { if (tCommit && !koko) { if (lat.length < 40) lat.push(Date.now() - tCommit); } tCommit = 0; said += m.delta || ''; if (koko && ty === 'response.output_text.delta') kFeed(m.delta); }
+    else if (koko && ty === 'response.output_text.done') { kFeed('', true); if (/<lang/.test(m.text || said)) tagged++; const tx = clean(m.text || said); if (tx) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: tx }); } catch {} } }
     else if (ty === 'response.output_audio_transcript.done') { if (/<lang/.test(m.transcript || said)) tagged++; if (/\[/.test(m.transcript || said)) steered++; const tx = clean(m.transcript || said); if (tx) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: tx }); } catch {} } }
     else if (ty === 'conversation.item.input_audio_transcription.completed') { if (m.transcript && m.transcript.trim()) { try { opts.onMessage && opts.onMessage({ source: 'user', message: m.transcript.trim() }); } catch {} } }
     else if (ty === 'input_audio_buffer.speech_started') { clearTimeout(cutT); clearTimeout(quietT); mode(false); }
@@ -1920,6 +1944,7 @@ async function iwStart(cfg, opts) {
     else if (ty === 'response.done') { think += (((m.response || {}).usage || {}).output_token_details || {}).reasoning_tokens || 0; const out = (m.response && m.response.output) || [], spoke = out.some(o => o.type === 'message'), called = out.some(o => o.type === 'function_call');
       if (m.response && m.response.status === 'cancelled') { cuts++; clearTimeout(cutT); cutT = setTimeout(() => { if (!closed) send({ type: 'response.create' }); }, 1800); settle(); }   // cut by a noise and nobody spoke: it takes its sentence again
       else if (called && !spoke) { toolOnly++; send({ type: 'response.create' }); }      // it only used a tool: let it say its sentence now
+      else if (koko) { if (!kleft) mode(false); }
       else settle(); }
     else if (ty === 'error') { console.warn('inworld', m.error || m); if (errs.length < 8) errs.push(JSON.stringify(m.error || m).slice(0, 300)); }
   };
@@ -1948,13 +1973,14 @@ async function iwStart(cfg, opts) {
     + '\n- Directions are always in English and short. Nothing else goes between square brackets, and never put one in a tool argument.'
     + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags. These tags are never spoken. Never put them in tool arguments.` : '');
   const clean = s => String(s || '').replace(/<\/?lang[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
-  send({ type: 'session.update', session: { type: 'realtime', model: cfg.model, instructions: plain ? instructions.replace(/\n\n# Voice[\s\S]*?(?=\nYour voice is a native|$)/, '\n\n# Voice\nNever write anything between square brackets: it would be read aloud. Every question ends with a question mark. Write lively, natural sentences with exclamation marks where they fit: the energy comes from your words.') : instructions, output_modalities: ['audio', 'text'],
+  send({ type: 'session.update', session: { type: 'realtime', model: cfg.model, instructions: plain ? instructions.replace(/\n\n# Voice[\s\S]*?(?=\nYour voice is a native|$)/, '\n\n# Voice\nNever write anything between square brackets: it would be read aloud. Every question ends with a question mark. Write lively, natural sentences with exclamation marks where they fit: the energy comes from your words.') : instructions, output_modalities: koko ? ['text'] : ['audio', 'text'],
     audio: { input: { transcription: { model: 'inworld/inworld-stt-1' }, turn_detection: { type: 'semantic_vad', eagerness: 'high', create_response: true, interrupt_response: true } },
       output: { model: flash ? 'inworld-tts-2-flash' : 'inworld-tts-2', voice: cfg.voice, speed: Math.max(0.7, Math.min(1.3, cfg.speed || 1)) } },
     tools: IW_TOOLS, tool_choice: 'auto',
     text_generation_config: { reasoning: { effort: 'NONE' } },   // no silent thinking before speaking: it cost about two seconds per turn
     providerData: { auto_tool_response: false, stt: { vad_threshold: 0.75, min_end_of_turn_silence: 220, max_turn_silence: 800 }, tts: { delivery_mode: 'BALANCED' }, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
-  if (v.greeting) send({ type: 'response.speak', text: (plain ? '' : '[warm and cheerful] ') + (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) });      // the hello is fixed text: said as written, no model call
+  if (v.greeting && koko) { const g = String(v.greeting); send({ type: 'conversation.item.create', item: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: g }] } }); klang = kNat || null; kFeed(g, true); klang = null; try { opts.onMessage && opts.onMessage({ source: 'ai', message: clean(g) }); } catch {} }
+  else if (v.greeting) send({ type: 'response.speak', text: (plain ? '' : '[warm and cheerful] ') + (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) });      // the hello is fixed text: said as written, no model call
   const id = 'iw_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
   return {
     engine: 'inworld', connection: { outputFormat: { sampleRate: 24000 } },
@@ -1962,11 +1988,11 @@ async function iwStart(cfg, opts) {
     output: { getAnalyser: () => an, get analyser() { return an; }, get context() { return ctx; } },
     getOutputVolume: () => Math.min(1, level() * 1.5),
     getOutputByteFrequencyData: () => { if (!an) return new Uint8Array(0); const f = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(f); return f; },
-    setVolume: ({ volume }) => { audio.volume = Math.max(0, Math.min(1, volume)); },
+    setVolume: ({ volume }) => { audio.volume = Math.max(0, Math.min(1, volume)); if (kgain) kgain.gain.value = audio.volume; },
     setMicMuted: m => { stream.getAudioTracks().forEach(t => { t.enabled = !m; }); },
     sendUserMessage: text => { send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: String(text) }] } }); send({ type: 'response.create' }); },
     sendContextualUpdate: text => send({ type: 'conversation.item.create', item: { type: 'message', role: 'system', content: [{ type: 'input_text', text: String(text) }] } }),
-    endSession: async () => { report('end'); closed = true; clearTimeout(quietT); try { stream.getTracks().forEach(t => t.stop()); pc.close(); audio.remove(); if (ctx) ctx.close(); } catch {} },
+    endSession: async () => { report('end'); closed = true; kStop(); clearTimeout(quietT); try { stream.getTracks().forEach(t => t.stop()); pc.close(); audio.remove(); if (ctx) ctx.close(); } catch {} },
   };
 }
 { let n = 0, t0 = 0; $('#setTitle').addEventListener('click', () => { const now = Date.now(); n = now - t0 < 600 ? n + 1 : 1; t0 = now;
@@ -2041,7 +2067,7 @@ async function startCall0(resume) {
   // Picture-only live face (iPhone, iPad): the call runs over the plain socket, which hands us the tutor's voice as data to pass on to the face.
   // If the face is not ready by now, this call goes without it.
   const vo = !iw && simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
-  if (iw) conv = await iwStart({ ...cfg, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
+  if (iw) conv = await iwStart({ ...cfg, tl: S.target, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
   if (vo) { simli.vo = true; let rate = 0;
     try { conv = await C2.startSession({ signedUrl, connectionType: 'websocket', ...opts, onAudio: a => { if (L === mine) simli.push(a, rate || (rate = (L.conv && L.conv.connection && L.conv.connection.outputFormat && L.conv.connection.outputFormat.sampleRate) || 16000)); }, onInterruption: () => simli.skip() }); }
     catch (e) { console.warn('live call', e); simli.stop(); if (e && e.name === 'NotAllowedError') throw e; } }

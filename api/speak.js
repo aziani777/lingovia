@@ -20,8 +20,24 @@ const VOICES = new Set(['OlBRrVAItyi00MuGMbna', '94W4cf0CMSgymY1uoRiX', 'F6nGuJb
   'MEuFCMd6dNJqQaLoEa8r', 'MaM4vxmqWxP0xmLoyjXl', 'nuuc5IxOF8nXjwigOQWK', 'PBHwEnXdzx0yfhIO2UCH', 'AZzja2JCoYeMe9vDQBll',   // Hebrew
   'ycdKCM2Fj0Us7dTwCGoM', 'uNsWM1StCcpydKYOjKyu', 'gIfqD5jrnhkFu8ENVbXC', 'YSabzCJMvEHDduIDMdwV', 'gHu9GtaHOXcSqFTK06ux', 'C5sH6vPhsC46AKaQmXXJ', '4Ct5uMEndw4cJ7q0Jx0l', 'pSuPcYPRhKrCEH0xQhRU', '6YKajEZO7fjiakslxwff', '2Yg0KQ858zsEJOsoPmT2', 'jUjRbhZWoMK4aDciW36V', 'ugVysa6SU3kBjf7zmeSV', '4xkUqaR9MYOJHoaC1Nak', 'BRY5wALXFkJsxVM6sEOH', '4RklGmuxoAskAbGXplXN', '8X97zFR9k9pK2xyFI7Nr', 'xoV6iGVuOGYHLWjXhVC7', 'OfGMGmhShO8iL9jCkXy8', 'ISDDl0xPNLMD73L5PQj4', 'Nx71NdDPCA3mcaxfmnWj', 'JLMqv5lKEDYQ41t8jcST', 'dlbXHgJnwobU5JdZ8F5M', '7qBNUtXRGP0jPi0H4r8k', 'hIvt4L9VXpeewKZtybZ7', 'SrEXuatZsaPiMUKtNYnc', 'vUmLiNBm6MDcy1NUHaVr', '5K3IO0HfV3wfSKco8b31', 'ESapivUCtGNuYKDCwzcI', 'xZp4zaaBzoWhWxxrcAij', 'PmGnwGtnBs40iau7JfoF']);
 
+// Kokoro has one voice per language: the French one is a woman, the others are picked to be clear and steady
+const KOKORO = { fr: 'ff_siwis', en: 'bm_george', es: 'em_alex', it: 'im_nicola', pt: 'pm_alex', hi: 'hm_omega', ja: 'jm_kumo', zh: 'zm_yunxi' };
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  // { kokoro, text, lang }: one sentence spoken by Kokoro (open source voice, hosted at DeepInfra), for the test of another voice in calls
+  if (req.body?.kokoro) {
+    const dk = process.env.DEEPINFRA_API_KEY; if (!dk) return res.status(503).json({ error: 'no_key' });
+    const text = String(req.body.text || '').replace(/\s+/g, ' ').trim().slice(0, 600); if (!text) return res.status(400).json({ error: 'no_text' });
+    const voice = KOKORO[String(req.body.lang || '').slice(0, 2)] || KOKORO.en, speed = Math.max(0.7, Math.min(1.3, +req.body.speed || 1));
+    try {
+      const r = await fetch('https://api.deepinfra.com/v1/openai/audio/speech', { method: 'POST', headers: { Authorization: 'Bearer ' + dk, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'hexgrad/Kokoro-82M', input: text, voice, response_format: 'mp3', speed }) });
+      if (!r.ok) return res.status(502).json({ error: `kokoro ${r.status}`, detail: (await r.text()).slice(0, 200) });
+      res.setHeader('Content-Type', r.headers.get('content-type') || 'audio/mpeg'); res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).send(Buffer.from(await r.arrayBuffer()));
+    } catch (e) { return res.status(500).json({ error: e.message }); }
+  }
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) return res.status(503).json({ error: 'no_key' });
   // { listen }: a few seconds of the learner's voice, returned as text (the word of the day, in the apps, where the browser cannot recognise speech itself)
