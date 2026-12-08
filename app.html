@@ -1727,6 +1727,7 @@ const ENGINE = () => { const q = new URLSearchParams(location.search).get('engin
   let s = ''; try { s = sessionStorage.getItem('lv.engine') || ''; } catch {}
   const want = (q || s || (S.set.lab && S.set.engine ? 'inworld' : '')) === 'inworld'; return want && (window.IW_VOICES || {})[S.target] && S.target === 'en' && AV().id === 'youssef' ? 'inworld' : ''; };   // first test: Youssef teaching English only
 // the tutor's voice on that engine: a native voice of the language taught, of the tutor's gender, each tutor taking the next one
+const BRAIN = () => { const q = new URLSearchParams(location.search).get('brain'); try { if (q) sessionStorage.setItem('lv.brain', q); return q || sessionStorage.getItem('lv.brain') || ''; } catch { return q || ''; } };   // which model to try, for our tests
 const IW_OWN = { youssef: 'swift-mint-5103__design-voice-c9c510dd' };   // voices made for a tutor, with a native French version
 const iwVoice = () => { if (IW_OWN[AV().id]) return IW_OWN[AV().id]; const av = AV(), g = av.gender === 'M' ? 'm' : 'f', list = ((window.IW_VOICES || {})[S.target] || {})[g] || [];
   const same = window.AVATARS.filter(a => (a.gender === 'M') === (av.gender === 'M')); return list.length ? list[same.indexOf(av) % list.length] : ''; };
@@ -1822,7 +1823,7 @@ async function startCall0(resume) {
   const live = simli.warm();
   const tk = await acct.token();
   if (acct.on && !tk && S.trialDone) { gate('auth', 'Ton appel découverte est terminé. Crée ton compte pour continuer : 10 minutes d\'appel sont offertes.'); throw Object.assign(new Error('gate'), { gate: true }); }
-  const [ok, r] = await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk, ...(ENGINE() ? { engine: ENGINE(), ...(new URLSearchParams(location.search).get('brain') === 'fast' ? { brain: 'fast' } : {}) } : {}) }) })]);
+  const [ok, r] = await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk, ...(ENGINE() ? { engine: ENGINE(), ...(BRAIN() ? { brain: BRAIN() } : {}) } : {}) }) })]);
   if (r.status === 401) { gate('auth'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (r.status === 402) { await acct.refresh(); gate('plans', 'Tu as utilisé toutes tes minutes'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (!ok || !r.ok) throw new Error('unavailable');
