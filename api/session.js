@@ -11,6 +11,8 @@ const AGENT = process.env.VERCEL_ENV === 'production' ? PROD : STAGING;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  // a short technical report at the end of a call on the second voice engine (kinds of events and errors, never what was said)
+  if (req.body && req.body.log) { console.log('iwlog', JSON.stringify(req.body.log).slice(0, 3000)); return res.status(204).end(); }
   const key = process.env.ELEVENLABS_API_KEY, engine = req.body && req.body.engine === 'inworld' && process.env.INWORLD_API_KEY ? 'inworld' : 'elevenlabs';
   if (engine === 'elevenlabs' && !key) return res.status(503).json({ error: 'no_key' });
   // With accounts on, a call needs minutes: a signed-in learner with time left, or the very first discovery call.
