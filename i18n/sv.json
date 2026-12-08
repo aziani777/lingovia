@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "Vill du radera $1 och alla dina framsteg i det språket?",
 "Langue supprimée": "Språket har raderats",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "Lektionen är avklarad! Du kan fortsätta prata eller lägga på.",
-"Changer de prof": "Byt lärare"
+"Changer de prof": "Byt lärare",
+"Ressources de la leçon": "Lektionens material",
+"Terminer la leçon": "Avsluta lektionen",
+"Phrases de la leçon": "Lektionens fraser",
+"Phrases": "Fraser",
+"Dis chaque phrase pendant l'appel pour la cocher.": "Säg varje fras under samtalet för att bocka av den."
 }

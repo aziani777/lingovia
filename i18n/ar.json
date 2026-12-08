@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "حذف $1 وكل تقدّمك في هذه اللغة؟",
 "Langue supprimée": "تم حذف اللغة",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "انتهى الدرس! يمكنك متابعة الحديث أو إنهاء المكالمة.",
-"Changer de prof": "تغيير المعلم"
+"Changer de prof": "تغيير المعلم",
+"Ressources de la leçon": "مواد الدرس",
+"Terminer la leçon": "إنهاء الدرس",
+"Phrases de la leçon": "عبارات الدرس",
+"Phrases": "العبارات",
+"Dis chaque phrase pendant l'appel pour la cocher.": "قل كل عبارة أثناء المكالمة لوضع علامة عليها."
 }

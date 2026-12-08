@@ -185,6 +185,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 #lesson.call .stage::before{content:"";position:absolute;inset:0 0 auto 0;height:130px;background:linear-gradient(rgba(0,0,0,.45),transparent);z-index:1;pointer-events:none}
 #lesson.call #backBtn,#lesson.call #dayPill{display:none}
 #lesson.call .hud{justify-content:flex-end}
+#lesson.call #resBtn{margin-right:auto}
 #lesson.call .who{left:0;right:0;top:calc(14px + var(--safe-t));bottom:auto;text-align:center;pointer-events:none}
 #lesson.call .who b{font-size:20px}
 #lesson.call .who span{justify-content:center;font-size:13px}
@@ -195,6 +196,28 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .cctl .cb.off{background:#fff;color:#1d2733}
 .cctl .cb.on{background:#fff;color:#1d2733}
 .cctl .cb.hang{width:66px;height:66px;background:#e5382b;color:#fff}
+#lesson{position:relative}
+.res{display:none;flex-direction:column;background:var(--card);color:var(--ink)}
+.res.open{display:flex;position:absolute;left:0;right:0;bottom:0;max-height:72%;z-index:30;border-radius:24px 24px 0 0;padding:16px 16px calc(16px + var(--safe-b));box-shadow:0 -10px 40px rgba(0,0,0,.35);overflow:auto}
+.reshead{display:flex;align-items:center;gap:8px}
+.reshead b{font-size:17px}
+.reshead span{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
+.reshead button{width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:14px}
+.reshint{margin:4px 0 10px;font-size:13px;color:var(--muted)}
+.rph{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-top:8px;width:100%;text-align:left;border-radius:14px;background:var(--bg);border:1.5px solid transparent;transition:border-color .3s,background .3s}
+.rph .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;color:#fff}
+.rph.ok{border-color:#2fa56b33;background:#2fa56b14}
+.rph.ok .ck{background:#2fa56b;border-color:#2fa56b}
+.rph.ok .ck::before{content:"✓"}
+.rph.pop{animation:rpop .5s}
+@keyframes rpop{40%{transform:scale(1.04)}}
+.rph b{display:block;font-size:15px}
+.rph span{font-size:13px;color:var(--muted)}
+.rph svg{width:20px;height:20px;color:var(--accent);flex:none;margin-left:auto}
+.finbtn{position:absolute;left:16px;right:16px;bottom:calc(104px + var(--safe-b));z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kept{display:flex;flex-wrap:wrap;gap:6px}
+.kept span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.kept span.ok{background:#2fa56b1f;color:#1c7a4c}
 .subs{position:absolute;left:14px;right:14px;bottom:calc(108px + var(--safe-b));z-index:3;display:none;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 #lesson.call .subs{display:flex}
 .subs .line{max-width:100%;background:rgba(0,0,0,.55);color:#fff;border-radius:14px;padding:9px 13px;font-size:16px;line-height:1.35;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:in .2s ease}
@@ -345,7 +368,10 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 
 /* wide screens: the tutor in the middle, the conversation beside them */
 @media (min-width:900px) and (min-height:560px) and (orientation:landscape){
-  #app:has(#lesson.on){max-width:1060px}
+  #app:has(#lesson.on){max-width:1360px}
+  #lesson .res,#lesson .res.open{display:flex;position:static;flex:none;width:300px;max-height:none;border-radius:26px;border:1px solid var(--line);padding:20px 16px;box-shadow:none;overflow:auto}
+  #resX,#resBtn{display:none!important}
+  #lesson #chat .card .ph{display:none}
   #lesson.on{flex-direction:row;background:var(--bg);gap:18px;padding:18px}
   #lesson .stage,#lesson.call .stage{flex:none;height:100%;max-height:none;min-height:0;aspect-ratio:9/15;border-radius:26px}
   #lesson .sheet,#lesson.call .sheet{display:flex;flex:1;min-width:0;margin-top:0;border-radius:26px;border:1px solid var(--line);overflow:hidden}
@@ -397,6 +423,11 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 
   <!-- LESSON -->
   <section class="view" id="lesson">
+    <aside class="res" id="res">
+      <div class="reshead"><b>Ressources de la leçon</b><span id="resCount"></span><button id="resX" aria-label="Fermer">✕</button></div>
+      <p class="reshint">Dis chaque phrase pendant l'appel pour la cocher.</p>
+      <div id="resList"></div>
+    </aside>
     <div class="stage" id="stage">
       <img src="" alt="">
       <video id="vIdle" muted loop playsinline preload="auto"></video>
@@ -409,6 +440,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
         <button class="pill" id="backBtn" aria-label="Retour">‹ Accueil</button>
         <span class="pill" id="dayPill" style="margin-left:auto"></span>
         <button class="pill" id="endBtn" hidden>Terminer</button>
+        <button class="pill" id="resBtn" hidden aria-label="Phrases">📖 <em id="resN" style="font-style:normal"></em></button>
         <button class="pill" id="helpBtn" hidden>💡 Que dire ?</button>
       </div>
       <div class="who"><b id="tutorName">Sanne</b><span><i class="dot"></i><em id="status" style="font-style:normal">À l'écoute</em><em id="timer" style="font-style:normal"></em><em id="liveTag" hidden style="font-style:normal;margin-left:6px;padding:1px 6px;border-radius:6px;background:#e5484d;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em">LIVE</em></span></div>
@@ -417,6 +449,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
       <div class="lost" id="lost" hidden><div><b>Connexion perdue</b><p>L'appel a été coupé. Ta conversation est conservée.</p>
         <button class="btn block" id="resumeBtn">Reprendre l'appel</button><button class="btn block ghost" id="stopBtn" style="margin-top:8px">Terminer et voir le bilan</button></div></div>
       <div class="subs" id="subs"></div>
+      <button class="btn finbtn" id="finBtn" hidden>Terminer la leçon</button>
       <div class="cctl" id="cctl" hidden>
         <button class="cb" id="muteBtn" aria-label="Couper le micro"></button>
         <button class="cb" id="camBtn" aria-label="Caméra"></button>
@@ -1402,11 +1435,12 @@ function add(html, cls) { const d = document.createElement('div'); d.className =
 
 function openLesson(info, trial) {
   setTimeout(() => simli.warm(), 0);   // connect the live face while the learner reads the lesson card
-  L = { info, history: [], turns: 0, mode: 'ai', step: 0, expect: null, complete: false, learned: [], busy: false, started: false, conv: null, log: [], fixes: [], t0: 0, reported: false, trial: !!trial, limit: trial ? 120 : 0 };
+  L = { said: new Set(), info, history: [], turns: 0, mode: 'ai', step: 0, expect: null, complete: false, learned: [], busy: false, started: false, conv: null, log: [], fixes: [], t0: 0, reported: false, trial: !!trial, limit: trial ? 120 : 0 };
   loadSDK();
   micLang = 'target';
   chat.innerHTML = ''; $('#sugg').innerHTML = ''; $('#txt').value = '';
   $('#composer').hidden = true; $('#endBtn').hidden = true; $('#lesson').classList.remove('call'); camOff();
+  $('#finBtn').hidden = true; $('#resBtn').hidden = true; $('#res').classList.remove('open'); paintRes();
   $('#dayPill').textContent = info.free ? info.level : `Leçon ${info.n} · ${info.level}`;
   $('#tutorName').textContent = AV().name; $('#timer').textContent = ''; $('#helpBtn').hidden = true; $('#cctl').hidden = true; $('#lost').hidden = true; $('#subs').innerHTML = ''; $('#lesson').classList.remove('audio'); $('#orb').querySelector('b').textContent = AV().name[0];
   show('lesson');
@@ -1419,6 +1453,19 @@ function openLesson(info, trial) {
     <div class="rowsw"><div><b>Mode audio seul</b><span>Sans avatar, pour pratiquer en marchant.</span></div><button class="sw ${S.set.audioOnly ? 'on' : ''}" id="audioSw" aria-label="Mode audio seul"></button></div>`, 'card');
   paintMic();
 }
+// The lesson's phrases, beside the tutor: each one is ticked the first time the learner says it
+const flat = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+function paintRes() { if (!L) return; const ph = L.info.phrases || [];
+  $('#resList').innerHTML = ph.map((p, i) => `<button class="rph ${L.said.has(i) ? 'ok' : ''}" data-say="${i}"><i class="ck"></i><div><b>${esc(p.target)}</b><span>${esc(p.native)}</span></div>${ICON.spk}</button>`).join('');
+  $('#resCount').textContent = $('#resN').textContent = ph.length ? `${L.said.size}/${ph.length}` : ''; }
+function heard(text) { if (!L) return; const said = flat(text); if (!said) return; let hit = -1;
+  (L.info.phrases || []).forEach((p, i) => { if (L.said.has(i)) return; const want = flat(p.target); if (!want) return;
+    if (/\s/.test(said + want) || /^[a-z0-9 ]+$/.test(want) ? ` ${said} `.includes(` ${want} `) : said.includes(want)) { L.said.add(i); hit = i; } });
+  if (hit < 0) return; paintRes(); const el = $('#resList').children[hit]; if (el) { el.classList.add('pop'); if ($('#res').classList.contains('open') || innerWidth >= 900) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+$('#res').addEventListener('click', e => { if (e.target.closest('#resX')) return $('#res').classList.remove('open');
+  const say = e.target.closest('[data-say]'); if (say && L) { unlockAudio(); if (L.conv) return; speak([{ lang: 'target', text: L.info.phrases[+say.dataset.say].target }]); } });
+$('#resBtn').addEventListener('click', () => $('#res').classList.toggle('open'));
+$('#finBtn').addEventListener('click', () => { $('#finBtn').hidden = true; endCall(); });
 function closeLesson() { simli.stop(); if (L && L.conv) { const c = L.conv; L.conv = null; c.endSession().catch(() => {}); } clearInterval(tick); releaseWake(); camOff(); stopSpeaking(); stopListening(); $('#vIdle').pause(); face.stop(); av3d.hide(); L = null; show('home'); }
 $('#backBtn').addEventListener('click', closeLesson);
 $('#endBtn').addEventListener('click', () => finish());
@@ -1560,7 +1607,7 @@ const balance = () => { const n = C().native.en, t = C().target.en, lv = levelId
   : lv === 4 ? `${t} only, at natural speed, with natural everyday phrasing. ${n} only if the learner explicitly asks for it. Run a real discussion: opinions, advantages and disadvantages, what if. Push back politely so they have to defend and qualify their view. No repeating after you and no basic questions about who they are. When something is correct but stiff, offer the more natural way to say it and move on.`
   : lv === 5 ? `${t} only, at natural speed, the way educated native speakers talk to each other: precise words, idioms, changes of register. Never switch to ${n} unless they ask. Treat the learner as a fluent colleague: skip any getting-to-know-you ritual and any basic question, go straight into a substantial subject (their field, current affairs, society, culture, a dilemma) and discuss it properly. Have them argue, nuance, reformulate for another audience or register, read between the lines. Never make them repeat a phrase and never explain basics. Teach by offering a sharper word, a collocation or an idiom where theirs was only adequate.`
   : `${t} only, exactly as you would talk to a native speaker, an equal: fast, idiomatic, with humour, irony and cultural references. Never switch to ${n}. No introductions beyond one natural sentence, no basic questions, no repeating, no explaining. Have a genuine, demanding conversation: debate, play devil's advocate, ask for the finer distinction, change register on purpose. Comment on language rarely, at most once every few turns, and only on a real subtlety of nuance or style; otherwise just talk.`;
-  const notes = lv >= 3 ? ` Today's key phrases are expressions worth slipping into the conversation yourself and bringing the learner to use naturally, not sentences to recite.` + (lv >= 5 ? ` The steps for beginners described under "How you teach" and "Shape of the call" do not apply to this learner: no modelling and repeating, no translating, no step by step. The only shape is a good conversation that ends with one or two expressions worth keeping.` : ` The step by step teaching described under "How you teach" is for beginners: with this learner, conversation comes first.`) : '';
+  const notes = lv >= 3 ? ` Today's key phrases are expressions worth slipping into the conversation yourself and bringing the learner to use naturally, not sentences to recite.` + (lv >= 5 ? ` The steps for beginners described under "How you teach" and "Shape of the call" do not apply to this learner: no modelling and repeating, no translating, no step by step. The shape is the one given for this level under "Shape of the call": a good conversation, a rephrasing challenge, a demanding role play, and one or two expressions worth keeping.` : ` The step by step teaching described under "How you teach" is for beginners: with this learner, conversation comes first, in the three parts given for this level under "Shape of the call".`) : '';
   // what this level means in the European framework, so a beginner never hears advanced sentences and an advanced speaker is never treated as a beginner
   return `${mix}${notes}\nLevel ${L} means, and everything you say and teach in ${t} must fit it: ${(window.LEVEL_GUIDE || {})[L] || ''}`; };
 // The tutor's first sentence. Beginners are greeted in their own language, with a hello in the language they learn; later on, in that language.
@@ -1719,7 +1766,7 @@ async function iwStart(cfg, opts) {
     audio: { input: { transcription: { model: 'inworld/inworld-stt-1' }, turn_detection: { type: 'semantic_vad', eagerness: 'medium', create_response: true, interrupt_response: true } },
       output: { model: 'inworld-tts-2', voice: cfg.voice, speed: Math.max(0.7, Math.min(1.3, cfg.speed || 1)) } },
     tools: IW_TOOLS, tool_choice: 'auto',
-    providerData: { auto_tool_response: false, stt: { vad_threshold: 0.6, min_end_of_turn_silence: 400, max_turn_silence: 1200 }, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
+    providerData: { auto_tool_response: false, stt: { min_end_of_turn_silence: 400, max_turn_silence: 1200 }, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
   if (v.greeting) send({ type: 'response.speak', text: cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting) });      // the hello is fixed text: said as written, no model call
   const id = 'iw_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
   return {
@@ -1768,7 +1815,7 @@ async function startCall0(resume) {
         add(`<h4>Petite correction</h4><s>${esc(said)}</s><div class="good">${esc(correct)}</div><p>${esc(why)}</p>`, 'fix');
         sub(`<h4>Petite correction</h4><s>${esc(said)}</s><b>${esc(correct)}</b><span>${esc(why)}</span>`, 'tcard fixc', 11000); reactTo('thinking', 2); },
       // the goal of the lesson is reached: it is recorded, and the call goes on for as long as the learner likes
-      lesson_done: ({ praise }) => { if (L === mine && !L.complete) { L.complete = true; L.praise = praise || ''; reactTo('thumbs_up', 3); toast('Leçon terminée ! Tu peux continuer à parler, ou raccrocher.'); } },
+      lesson_done: ({ praise }) => { if (L === mine && !L.complete) { L.complete = true; L.praise = praise || ''; reactTo('thumbs_up', 3); $('#finBtn').hidden = false; } },
       hang_up: () => { if (L === mine) L.bye = true; },
       react: ({ reaction }) => { if (L === mine) reactTo(reaction); },
     },
@@ -1778,7 +1825,7 @@ async function startCall0(resume) {
       if (!m.message || /^[.\s…]+$/.test(m.message)) return;
       const me = m.source === 'user' || m.role === 'user';
       L.log.push({ role: me ? 'user' : 'tutor', text: m.message });
-      if (me) { L.turns++; if (!L.bye) clearTimeout(L.endT); add(esc(m.message), 'msg me'); if (S.set.subs) sub(esc(m.message), 'line me', 5000);
+      if (me) { L.turns++; heard(m.message); if (!L.bye) clearTimeout(L.endT); add(esc(m.message), 'msg me'); if (S.set.subs) sub(esc(m.message), 'line me', 5000);
         if (L.state !== 'speaking') { setState('thinking'); if (Math.random() < 0.45) reactTo('nod', 2); } }
       else { add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire <button class="rep" data-rep aria-label="Réécouter">${ICON.spk}</button><button class="rep" data-keep aria-label="Ajouter à mon vocabulaire">＋</button></div>`, 'msg her tap').dataset.x = m.message; subTutor(m.message); }
     },
@@ -1830,7 +1877,7 @@ async function startCall0(resume) {
   if (simli.ready) simli.attach(conv, mine); else live.then(ok => { if (ok) simli.attach(conv, mine, true); });
   const audio = S.set.audioOnly;
   $('#lesson').classList.add('call'); $('#lesson').classList.toggle('audio', audio);
-  $('#cctl').hidden = false; $('#helpBtn').hidden = false; $('#lost').hidden = true; setState('online'); paintCall();
+  $('#cctl').hidden = false; $('#helpBtn').hidden = false; $('#resBtn').hidden = !(L.info.phrases || []).length; $('#lost').hidden = true; setState('online'); paintCall();
   if (audio) av3d.hide(); else { av3d.view(true); if (AV().video) face.react('wave'); else setTimeout(() => av3d.react('wave', 2.5), 500); }
   clearInterval(tick);
   tick = setInterval(() => {
@@ -1893,7 +1940,7 @@ async function afterCall() {
   L.reported = true; const mine = L, i = L.info; simli.stop();
   clearInterval(tick); releaseWake(); clearTimeout(L.cap);
   if (acct.on && acct.s && L.cid) acct.api('?do=call', { method: 'POST', body: { conversationId: L.cid, seconds: Math.round((Date.now() - L.t0) / 1000) } }).then(() => acct.refresh()).catch(() => {});
-  $('#cctl').hidden = true; $('#helpBtn').hidden = true; $('#lost').hidden = true; $('#composer').hidden = true; $('#lesson').classList.remove('call', 'audio');
+  $('#cctl').hidden = true; $('#helpBtn').hidden = true; $('#resBtn').hidden = true; $('#finBtn').hidden = true; $('#res').classList.remove('open'); $('#lost').hidden = true; $('#composer').hidden = true; $('#lesson').classList.remove('call', 'audio');
   camOff(); $('#subs').innerHTML = ''; setState('ended'); $('#timer').textContent = '';
   if (S.set.audioOnly) av3d.show(); else av3d.view(false);
   const said = L.log.filter(m => m.role === 'user').length;
@@ -1919,6 +1966,7 @@ async function afterCall() {
   const keep = (rep.takeaways || []).slice(0, 3), fixes = (rep.corrections || []).slice(0, 3);
   card.innerHTML = `<div style="display:flex;align-items:flex-end;gap:12px;justify-content:space-between"><div><h3>Appel terminé</h3><p class="sub" style="margin:0">Durée ${dur} · ${said} prises de parole</p></div>${rep.score != null ? `<div class="score">${Math.round(rep.score)}</div>` : ''}</div>
     <p style="margin:12px 0 0">${esc(rep.summary)}</p>
+    ${(i.phrases || []).length ? `<h4>Phrases de la leçon</h4><div class="kept">${i.phrases.map((p, k) => `<span class="${L.said.has(k) ? 'ok' : ''}">${L.said.has(k) ? '✓ ' : ''}${esc(p.target)}</span>`).join('')}</div>` : ''}
     <h4>3 points à retenir</h4>${keep.length ? `<ul>${keep.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p style="margin:0;color:var(--muted)">Rien de nouveau cette fois.</p>'}
     <h4>3 corrections principales</h4>${fixes.length ? fixes.map(f => `<div class="fx"><s>${esc(f.said)}</s><b>${esc(f.correct)}</b><span>${esc(f.why)}</span></div>`).join('') : '<p style="margin:0;color:var(--muted)">Aucune faute importante. Bravo.</p>'}
     <button class="btn block teal" id="doneBtn" style="margin-top:16px">${i.free ? 'Terminer' : 'Valider la leçon'}</button>

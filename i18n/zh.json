@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "要删除$1以及你在这门语言中的全部学习进度吗？",
 "Langue supprimée": "语言已删除",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "课程结束！你可以继续聊，也可以挂断。",
-"Changer de prof": "更改老师"
+"Changer de prof": "更改老师",
+"Ressources de la leçon": "课程资料",
+"Terminer la leçon": "结束课程",
+"Phrases de la leçon": "本课短语",
+"Phrases": "短语",
+"Dis chaque phrase pendant l'appel pour la cocher.": "通话中说出每个短语即可打勾。"
 }

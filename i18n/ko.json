@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "$1: 이 언어와 모든 학습 기록을 삭제할까요?",
 "Langue supprimée": "언어를 삭제했어요",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "레슨 완료! 계속 이야기해도 되고, 통화를 끊어도 돼요.",
-"Changer de prof": "튜터 변경"
+"Changer de prof": "튜터 변경",
+"Ressources de la leçon": "레슨 자료",
+"Terminer la leçon": "레슨 마치기",
+"Phrases de la leçon": "레슨 표현",
+"Phrases": "표현",
+"Dis chaque phrase pendant l'appel pour la cocher.": "통화 중에 각 표현을 말하면 체크됩니다."
 }

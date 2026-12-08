@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "$1 और इस भाषा में तुम्हारी पूरी प्रोग्रेस डिलीट करनी है?",
 "Langue supprimée": "भाषा डिलीट हो गई",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "लेसन पूरा! चाहो तो बात करते रहो, या कॉल काट दो।",
-"Changer de prof": "ट्यूटर बदलो"
+"Changer de prof": "ट्यूटर बदलो",
+"Ressources de la leçon": "पाठ की सामग्री",
+"Terminer la leçon": "पाठ समाप्त करें",
+"Phrases de la leçon": "पाठ के वाक्य",
+"Phrases": "वाक्य",
+"Dis chaque phrase pendant l'appel pour la cocher.": "कॉल के दौरान हर वाक्य बोलें ताकि उस पर निशान लग जाए।"
 }

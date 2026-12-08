@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "Usunąć język $1 i wszystkie twoje postępy w tym języku?",
 "Langue supprimée": "Usunięto język",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "Lekcja ukończona! Możesz rozmawiać dalej albo się rozłączyć.",
-"Changer de prof": "Zmień lektora"
+"Changer de prof": "Zmień lektora",
+"Ressources de la leçon": "Materiały do lekcji",
+"Terminer la leçon": "Zakończ lekcję",
+"Phrases de la leçon": "Zwroty z lekcji",
+"Phrases": "Zwroty",
+"Dis chaque phrase pendant l'appel pour la cocher.": "Powiedz każdy zwrot podczas rozmowy, aby go odhaczyć."
 }

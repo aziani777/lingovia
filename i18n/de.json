@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "$1 und deinen gesamten Lernpfad in dieser Sprache löschen?",
 "Langue supprimée": "Sprache gelöscht",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "Lektion beendet! Du kannst weitersprechen oder auflegen.",
-"Changer de prof": "Coach ändern"
+"Changer de prof": "Coach ändern",
+"Ressources de la leçon": "Materialien der Lektion",
+"Terminer la leçon": "Lektion beenden",
+"Phrases de la leçon": "Sätze der Lektion",
+"Phrases": "Sätze",
+"Dis chaque phrase pendant l'appel pour la cocher.": "Sag jeden Satz im Anruf, um ihn abzuhaken."
 }

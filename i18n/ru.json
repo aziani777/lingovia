@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "Удалить язык «$1» и весь твой прогресс в нём?",
 "Langue supprimée": "Язык удалён",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "Урок завершён! Можешь продолжить разговор или завершить звонок.",
-"Changer de prof": "Изменить репетитора"
+"Changer de prof": "Изменить репетитора",
+"Ressources de la leçon": "Материалы урока",
+"Terminer la leçon": "Завершить урок",
+"Phrases de la leçon": "Фразы урока",
+"Phrases": "Фразы",
+"Dis chaque phrase pendant l'appel pour la cocher.": "Произнеси каждую фразу во время звонка, чтобы отметить её."
 }

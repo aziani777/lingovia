@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "למחוק את $1 ואת כל ההתקדמות שלך בשפה הזאת?",
 "Langue supprimée": "השפה נמחקה",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "השיעור הסתיים! אפשר להמשיך לדבר, או לסיים את השיחה.",
-"Changer de prof": "החלפת המורה"
+"Changer de prof": "החלפת המורה",
+"Ressources de la leçon": "חומרי השיעור",
+"Terminer la leçon": "סיום השיעור",
+"Phrases de la leçon": "משפטי השיעור",
+"Phrases": "משפטים",
+"Dis chaque phrase pendant l'appel pour la cocher.": "אמור כל משפט במהלך השיחה כדי לסמן אותו."
 }

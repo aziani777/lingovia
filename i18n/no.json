@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "Vil du slette $1 og all fremgangen din i dette språket?",
 "Langue supprimée": "Språket er slettet",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "Leksjonen er ferdig! Du kan fortsette å snakke, eller legge på.",
-"Changer de prof": "Bytt lærer"
+"Changer de prof": "Bytt lærer",
+"Ressources de la leçon": "Leksjonens ressurser",
+"Terminer la leçon": "Avslutt leksjonen",
+"Phrases de la leçon": "Leksjonens fraser",
+"Phrases": "Fraser",
+"Dis chaque phrase pendant l'appel pour la cocher.": "Si hver frase i samtalen for å krysse den av."
 }

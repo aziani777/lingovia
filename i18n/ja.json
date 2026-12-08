@@ -454,5 +454,10 @@
 "Supprimer $1 et tout ton parcours dans cette langue ?": "$1と、この言語の学習記録をすべて削除しますか？",
 "Langue supprimée": "言語を削除しました",
 "Leçon terminée ! Tu peux continuer à parler, ou raccrocher.": "レッスン終了！このまま話し続けても、通話を終了してもOKです。",
-"Changer de prof": "先生を変更"
+"Changer de prof": "先生を変更",
+"Ressources de la leçon": "レッスンの教材",
+"Terminer la leçon": "レッスンを終了",
+"Phrases de la leçon": "レッスンのフレーズ",
+"Phrases": "フレーズ",
+"Dis chaque phrase pendant l'appel pour la cocher.": "通話中に各フレーズを言うとチェックが付きます。"
 }
