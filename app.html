@@ -1891,9 +1891,9 @@ async function iwStart(cfg, opts) {
   const audio = document.createElement('audio'); audio.autoplay = true; audio.style.display = 'none'; document.body.appendChild(audio);
   const send = o => { try { if (dc.readyState === 'open') dc.send(JSON.stringify(o)); } catch {} };
   let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
-  const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, tagged = 0, steered = 0;
+  const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, open = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
   // what happened on the line, for us: counts of each kind of event and any error, never what was said
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: flash ? 'flash' : '2', ios: IOS, lat, wait, toolOnly, think, cuts, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: flash ? 'flash' : '2', ios: IOS, lat, wait, toolOnly, think, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
   const mode = on => { if (on === speaking || closed) return; speaking = on; try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   pc.ontrack = e => { const ms = new MediaStream([e.track]); audio.srcObject = ms; audio.play().catch(() => {});
@@ -1905,8 +1905,10 @@ async function iwStart(cfg, opts) {
       quietT = setTimeout(tick, 120); }; tick(); };
   dc.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch { return; }
     const ty = m.type; seen[ty] = (seen[ty] || 0) + 1;
-    if (ty === 'input_audio_buffer.speech_stopped') tStop = Date.now();
+    if (ty === 'input_audio_buffer.speech_started') { if (open) lost++; open = true; if (busy || speaking) over++; }
+    if (ty === 'input_audio_buffer.speech_stopped') { open = false; tStop = Date.now(); }
     else if (ty === 'input_audio_buffer.committed') { clearTimeout(cutT); tCommit = Date.now(); if (tStop && wait.length < 40) wait.push(tCommit - tStop); }
+    if (ty === 'response.created') busy = true; else if (ty === 'response.done') busy = false;
     if (ty === 'response.created') { clearTimeout(cutT); clearTimeout(quietT); said = ''; mode(true); }
     else if (ty === 'response.output_audio_transcript.delta' || ty === 'response.output_text.delta') { if (tCommit) { if (lat.length < 40) lat.push(Date.now() - tCommit); tCommit = 0; } said += m.delta || ''; }
     else if (ty === 'response.output_audio_transcript.done') { if (/<lang/.test(m.transcript || said)) tagged++; if (/\[/.test(m.transcript || said)) steered++; const tx = clean(m.transcript || said); if (tx) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: tx }); } catch {} } }
@@ -1932,6 +1934,7 @@ async function iwStart(cfg, opts) {
   await pc.setRemoteDescription({ type: 'answer', sdp: await ans.text() });
   await open;
   const v = opts.dynamicVariables || {};
+  const plain = TTSV() !== 'steer';   // no voice directions: they made the pace uneven (slow, then fast). ?tts=steer brings them back to compare
   const flash = TTSV() === 'flash';   // the lighter, faster voice model, to compare: it takes no directions
   const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
     + '\n\n# Order of a turn\nEvery turn of yours starts with the words you say. Tools come after your sentence, in the same turn. Never answer with a tool call alone: the learner would hear nothing and wait.'
@@ -1945,13 +1948,13 @@ async function iwStart(cfg, opts) {
     + '\n- Directions are always in English and short. Nothing else goes between square brackets, and never put one in a tool argument.'
     + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags. These tags are never spoken. Never put them in tool arguments.` : '');
   const clean = s => String(s || '').replace(/<\/?lang[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
-  send({ type: 'session.update', session: { type: 'realtime', model: cfg.model, instructions: flash ? instructions.replace(/\n\n# Voice[\s\S]*?(?=\nYour voice is a native|$)/, '\n\n# Voice\nNever write anything between square brackets: it would be read aloud. Every question ends with a question mark.') : instructions, output_modalities: ['audio', 'text'],
-    audio: { input: { transcription: { model: 'inworld/inworld-stt-1' }, turn_detection: { type: 'semantic_vad', eagerness: 'medium', create_response: true, interrupt_response: true } },
+  send({ type: 'session.update', session: { type: 'realtime', model: cfg.model, instructions: plain ? instructions.replace(/\n\n# Voice[\s\S]*?(?=\nYour voice is a native|$)/, '\n\n# Voice\nNever write anything between square brackets: it would be read aloud. Every question ends with a question mark. Write lively, natural sentences with exclamation marks where they fit: the energy comes from your words.') : instructions, output_modalities: ['audio', 'text'],
+    audio: { input: { transcription: { model: 'inworld/inworld-stt-1' }, turn_detection: { type: 'semantic_vad', eagerness: 'high', create_response: true, interrupt_response: true } },
       output: { model: flash ? 'inworld-tts-2-flash' : 'inworld-tts-2', voice: cfg.voice, speed: Math.max(0.7, Math.min(1.3, cfg.speed || 1)) } },
     tools: IW_TOOLS, tool_choice: 'auto',
     text_generation_config: { reasoning: { effort: 'NONE' } },   // no silent thinking before speaking: it cost about two seconds per turn
-    providerData: { auto_tool_response: false, stt: { vad_threshold: 0.9, end_of_turn_confidence_threshold: 0.6, min_end_of_turn_silence: 280, max_turn_silence: 1000 }, tts: { delivery_mode: 'BALANCED' }, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
-  if (v.greeting) send({ type: 'response.speak', text: (flash ? '' : '[warm and cheerful] ') + (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) });      // the hello is fixed text: said as written, no model call
+    providerData: { auto_tool_response: false, stt: { vad_threshold: 0.75, min_end_of_turn_silence: 280, max_turn_silence: 900 }, tts: { delivery_mode: plain ? 'STABLE' : 'BALANCED' }, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
+  if (v.greeting) send({ type: 'response.speak', text: (plain ? '' : '[warm and cheerful] ') + (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) });      // the hello is fixed text: said as written, no model call
   const id = 'iw_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
   return {
     engine: 'inworld', connection: { outputFormat: { sampleRate: 24000 } },
