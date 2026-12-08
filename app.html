@@ -1653,7 +1653,8 @@ const ENGINE = () => { const q = new URLSearchParams(location.search).get('engin
   let s = ''; try { s = sessionStorage.getItem('lv.engine') || ''; } catch {}
   const want = (q || s || (S.set.lab && S.set.engine ? 'inworld' : '')) === 'inworld'; return want && (window.IW_VOICES || {})[S.target] && S.target === 'en' && AV().id === 'youssef' ? 'inworld' : ''; };   // first test: Youssef teaching English only
 // the tutor's voice on that engine: a native voice of the language taught, of the tutor's gender, each tutor taking the next one
-const iwVoice = () => { const av = AV(), g = av.gender === 'M' ? 'm' : 'f', list = ((window.IW_VOICES || {})[S.target] || {})[g] || [];
+const IW_OWN = { youssef: 'swift-mint-5103__design-voice-c9c510dd' };   // voices made for a tutor, with a native French version
+const iwVoice = () => { if (IW_OWN[AV().id]) return IW_OWN[AV().id]; const av = AV(), g = av.gender === 'M' ? 'm' : 'f', list = ((window.IW_VOICES || {})[S.target] || {})[g] || [];
   const same = window.AVATARS.filter(a => (a.gender === 'M') === (av.gender === 'M')); return list.length ? list[same.indexOf(av) % list.length] : ''; };
 const IW_TOOLS = [
   ['show_phrase', 'Show a phrase in the language being learned and its meaning in the learner\'s own language on their screen. Call it whenever you teach or use a phrase worth remembering.', { dutch: 'The phrase in the language being learned, exactly as said.', french: 'Its meaning in the learner\'s own language.' }],
