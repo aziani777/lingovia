@@ -2038,7 +2038,7 @@ async function startCall0(resume) {
   // Picture-only live face (iPhone, iPad): the call runs over the plain socket, which hands us the tutor's voice as data to pass on to the face.
   // If the face is not ready by now, this call goes without it.
   const vo = !iw && simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
-  if (iw) conv = await iwStart({ ...cfg, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(1.05, callSpeed()) }, opts);
+  if (iw) conv = await iwStart({ ...cfg, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
   if (vo) { simli.vo = true; let rate = 0;
     try { conv = await C2.startSession({ signedUrl, connectionType: 'websocket', ...opts, onAudio: a => { if (L === mine) simli.push(a, rate || (rate = (L.conv && L.conv.connection && L.conv.connection.outputFormat && L.conv.connection.outputFormat.sampleRate) || 16000)); }, onInterruption: () => simli.skip() }); }
     catch (e) { console.warn('live call', e); simli.stop(); if (e && e.name === 'NotAllowedError') throw e; } }
