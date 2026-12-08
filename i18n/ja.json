@@ -465,5 +465,18 @@
 "Continuer sur le site": "サイトで続ける",
 "Leçon incomplète": "レッスンは未完了です",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "このレッスンはまだ終わっていません。続けますか、それともここでやめますか？",
-"Continuer la leçon": "レッスンを続ける"
+"Continuer la leçon": "レッスンを続ける",
+"Mot du jour": "今日の単語",
+"Vérifier ma prononciation": "発音をチェック",
+"$1 / 100 · Réessayer": "$1 / 100 · もう一度",
+"Je t'écoute…": "聞いています…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "何も聞こえませんでした。マイクに近づいてもう一度試してください。",
+"Excellent, c'est très clair !": "素晴らしい、とてもはっきりしています！",
+"Presque. Réécoute le mot et réessaie.": "あと少し。もう一度聞いてから試してください。",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "まだです。もう一度聞いて、ゆっくり言ってみましょう。",
+"J'ai entendu : « $1 »": "聞こえた言葉：「$1」",
+"Écoute le mot, puis dis-le à voix haute.": "単語を聞いてから、声に出して言ってください。",
+"Dis-le à voix haute et découvre ton score.": "声に出して言って、スコアを確認しましょう。",
+"Rappel quotidien": "毎日のリマインダー",
+"Une notification par jour avec ton mot du jour.": "今日の単語を1日1回通知します。"
 }

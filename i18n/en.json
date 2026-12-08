@@ -465,5 +465,18 @@
 "Continuer sur le site": "Continue on the website",
 "Leçon incomplète": "Lesson not finished",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "You have not finished this lesson yet. Do you want to continue or stop here?",
-"Continuer la leçon": "Continue the lesson"
+"Continuer la leçon": "Continue the lesson",
+"Mot du jour": "Word of the day",
+"Vérifier ma prononciation": "Check my pronunciation",
+"$1 / 100 · Réessayer": "$1 / 100 · Try again",
+"Je t'écoute…": "I'm listening…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "I didn't hear anything. Move closer to the microphone and try again.",
+"Excellent, c'est très clair !": "Excellent, that's very clear!",
+"Presque. Réécoute le mot et réessaie.": "Almost. Listen to the word again and retry.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "Not yet. Listen to the word again, then say it slowly.",
+"J'ai entendu : « $1 »": "I heard: “$1”",
+"Écoute le mot, puis dis-le à voix haute.": "Listen to the word, then say it aloud.",
+"Dis-le à voix haute et découvre ton score.": "Say it aloud and see your score.",
+"Rappel quotidien": "Daily reminder",
+"Une notification par jour avec ton mot du jour.": "One notification a day with your word of the day."
 }

@@ -465,5 +465,18 @@
 "Continuer sur le site": "继续使用网站",
 "Leçon incomplète": "课程未完成",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "你还没有完成这节课。要继续还是在这里停止？",
-"Continuer la leçon": "继续课程"
+"Continuer la leçon": "继续课程",
+"Mot du jour": "今日单词",
+"Vérifier ma prononciation": "检查我的发音",
+"$1 / 100 · Réessayer": "$1 / 100 · 再试一次",
+"Je t'écoute…": "我在听…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "我什么也没听到。请靠近麦克风再试一次。",
+"Excellent, c'est très clair !": "太棒了，非常清晰！",
+"Presque. Réécoute le mot et réessaie.": "差一点。再听一遍这个词，然后重试。",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "还不行。再听一遍这个词，然后慢慢说。",
+"J'ai entendu : « $1 »": "我听到的是：“$1”",
+"Écoute le mot, puis dis-le à voix haute.": "先听这个词，然后大声说出来。",
+"Dis-le à voix haute et découvre ton score.": "大声说出来，看看你的得分。",
+"Rappel quotidien": "每日提醒",
+"Une notification par jour avec ton mot du jour.": "每天一条通知，带来你的今日单词。"
 }

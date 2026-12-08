@@ -465,5 +465,18 @@
 "Continuer sur le site": "Jatka sivustolla",
 "Leçon incomplète": "Oppitunti kesken",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "Et ole vielä suorittanut tätä oppituntia. Haluatko jatkaa vai lopettaa tähän?",
-"Continuer la leçon": "Jatka oppituntia"
+"Continuer la leçon": "Jatka oppituntia",
+"Mot du jour": "Päivän sana",
+"Vérifier ma prononciation": "Tarkista ääntämiseni",
+"$1 / 100 · Réessayer": "$1 / 100 · Yritä uudelleen",
+"Je t'écoute…": "Kuuntelen…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "En kuullut mitään. Tule lähemmäs mikrofonia ja yritä uudelleen.",
+"Excellent, c'est très clair !": "Erinomaista, todella selkeää!",
+"Presque. Réécoute le mot et réessaie.": "Melkein. Kuuntele sana uudelleen ja yritä vielä.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "Ei vielä. Kuuntele sana uudelleen ja sano se sitten hitaasti.",
+"J'ai entendu : « $1 »": "Kuulin: ”$1”",
+"Écoute le mot, puis dis-le à voix haute.": "Kuuntele sana ja sano se sitten ääneen.",
+"Dis-le à voix haute et découvre ton score.": "Sano se ääneen ja katso pisteesi.",
+"Rappel quotidien": "Päivittäinen muistutus",
+"Une notification par jour avec ton mot du jour.": "Yksi ilmoitus päivässä päivän sanasta."
 }

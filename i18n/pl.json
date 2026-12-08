@@ -465,5 +465,18 @@
 "Continuer sur le site": "Kontynuuj na stronie",
 "Leçon incomplète": "Lekcja nieukończona",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "Nie ukończyłeś jeszcze tej lekcji. Chcesz kontynuować czy zakończyć tutaj?",
-"Continuer la leçon": "Kontynuuj lekcję"
+"Continuer la leçon": "Kontynuuj lekcję",
+"Mot du jour": "Słowo dnia",
+"Vérifier ma prononciation": "Sprawdź moją wymowę",
+"$1 / 100 · Réessayer": "$1 / 100 · Spróbuj ponownie",
+"Je t'écoute…": "Słucham…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "Nic nie usłyszałem. Zbliż się do mikrofonu i spróbuj ponownie.",
+"Excellent, c'est très clair !": "Świetnie, bardzo wyraźnie!",
+"Presque. Réécoute le mot et réessaie.": "Prawie. Posłuchaj słowa jeszcze raz i spróbuj ponownie.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "Jeszcze nie. Posłuchaj słowa jeszcze raz, a potem powiedz je powoli.",
+"J'ai entendu : « $1 »": "Usłyszałem: „$1”",
+"Écoute le mot, puis dis-le à voix haute.": "Posłuchaj słowa, a potem powiedz je na głos.",
+"Dis-le à voix haute et découvre ton score.": "Powiedz je na głos i poznaj swój wynik.",
+"Rappel quotidien": "Codzienne przypomnienie",
+"Une notification par jour avec ton mot du jour.": "Jedno powiadomienie dziennie ze słowem dnia."
 }

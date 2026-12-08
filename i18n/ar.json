@@ -465,5 +465,18 @@
 "Continuer sur le site": "المتابعة على الموقع",
 "Leçon incomplète": "الدرس غير مكتمل",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "لم تُنهِ هذا الدرس بعد. هل تريد المتابعة أم التوقف هنا؟",
-"Continuer la leçon": "متابعة الدرس"
+"Continuer la leçon": "متابعة الدرس",
+"Mot du jour": "كلمة اليوم",
+"Vérifier ma prononciation": "تحقّق من نطقي",
+"$1 / 100 · Réessayer": "$1 / 100 · أعد المحاولة",
+"Je t'écoute…": "أنا أستمع…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "لم أسمع شيئًا. اقترب من الميكروفون وحاول مرة أخرى.",
+"Excellent, c'est très clair !": "ممتاز، النطق واضح جدًا!",
+"Presque. Réécoute le mot et réessaie.": "تقريبًا. استمع إلى الكلمة مرة أخرى وأعد المحاولة.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "ليس بعد. استمع إلى الكلمة مرة أخرى ثم قلها ببطء.",
+"J'ai entendu : « $1 »": "سمعت: «$1»",
+"Écoute le mot, puis dis-le à voix haute.": "استمع إلى الكلمة ثم قلها بصوت عالٍ.",
+"Dis-le à voix haute et découvre ton score.": "قلها بصوت عالٍ واكتشف نتيجتك.",
+"Rappel quotidien": "تذكير يومي",
+"Une notification par jour avec ton mot du jour.": "إشعار واحد يوميًا مع كلمة اليوم."
 }

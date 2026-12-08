@@ -215,6 +215,20 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .rph span{font-size:13px;color:var(--muted)}
 .rph svg{width:20px;height:20px;color:var(--accent);flex:none;margin-left:auto}
 .finbtn{position:absolute;left:16px;right:16px;bottom:calc(104px + var(--safe-b));z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.wday{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wday>div{flex:1;min-width:0}
+.wday small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.wday b{display:block;font-size:20px;margin-top:2px}
+.wday span{font-size:14px;color:var(--muted)}
+.wday .btn{flex-basis:100%}
+.wodspk{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.wodspk svg{width:22px;height:22px}
+.wodbig{text-align:center}
+.wodbig small{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.wodbig #wodOut{margin-top:14px;min-height:64px}
+.wodbig .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.wodbig .btn svg{width:20px;height:20px}
+.wodbig .btn.live{background:#e5382b}
 .storeb{background:#111;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
 .kept{display:flex;flex-wrap:wrap;gap:6px}
 .kept span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg);color:var(--muted)}
@@ -666,7 +680,7 @@ const acct = {
     for (const k in out.gone) if (out.plans[k] && (out.plans[k].made || 0) < out.gone[k]) { delete out.plans[k]; out.cards = out.cards.filter(c => (c.l || 'nl') !== k); }   // removed after it was made: stays removed
     const sa = srv.stats, sb = loc.stats; if (sa || sb) out.stats = !sa ? sb : !sb ? sa : (sb.secs || 0) > (sa.secs || 0) ? sb : sa;
     if ((loc.last || '') > (srv.last || '')) { out.last = loc.last; out.streak = loc.streak; } else { out.last = srv.last || ''; out.streak = srv.streak || 0; }
-    const dev = {}; for (const k of ['liveIOS', 'liveZoom', 'lipDelay', 'noSpeed', 'lab', 'engine']) if (loc.set && k in loc.set) dev[k] = loc.set[k];   // settings that belong to the device
+    const dev = {}; for (const k of ['liveIOS', 'liveZoom', 'lipDelay', 'noSpeed', 'lab', 'engine', 'remind']) if (loc.set && k in loc.set) dev[k] = loc.set[k];   // settings that belong to the device
     out.set = Object.assign({}, DEF.set, own ? srv.set : loc.set, dev, { avatarBy: Object.assign({}, (loc.set || {}).avatarBy, (srv.set || {}).avatarBy) });
     if (here) { out.native = loc.native; if (loc.target && out.plans[loc.target]) out.target = loc.target; }   // what was just chosen on this device stays on screen
     if (!out.plans[out.target]) out.target = Object.keys(out.plans)[0] || out.target;
@@ -751,6 +765,14 @@ function gate(kind, why) {
       <button class="lnk" id="appLater" style="margin-top:12px">Continuer sur le site</button>`;
     return;
   }
+  if (kind === 'word') { const w = wordFor(); if (!w) { g.hidden = true; return; }
+    b.innerHTML = `<div class="wodbig"><small>Mot du jour</small><h2 style="margin:6px 0 0">${esc(w.t)}</h2><p>${esc(w.n)}</p>
+      <button class="wodspk" id="wodHear" aria-label="Réécouter" style="margin:14px auto 0">${ICON.spk}</button>
+      <div id="wodOut"><p>Écoute le mot, puis dis-le à voix haute.</p></div>
+      <button class="btn block" id="wodMic" style="margin-top:14px">${ICON.mic} Vérifier ma prononciation</button></div>`;
+    notif.plan(true);   // the first time, this is where the app asks whether it may send the daily reminder
+    return;
+  }
   if (kind === 'quit') {
     b.innerHTML = `<h2>Leçon incomplète</h2><p>Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?</p>
       <button class="btn block" id="quitStay" style="margin-top:18px">Continuer la leçon</button><button class="btn block ghost" id="quitGo" style="margin-top:8px">Arrêter</button>`;
@@ -826,6 +848,8 @@ function gate(kind, why) {
 $('#gateX').addEventListener('click', () => { $('#gate').hidden = true; });
 $('#gateBody').addEventListener('click', e => {
   if (e.target.closest('[data-store]')) return toast('Bientôt disponible');
+  if (e.target.closest('#wodHear')) { unlockAudio(); const w = wordFor(); return w && speak([{ lang: 'target', text: w.t }]); }
+  if (e.target.closest('#wodMic')) return wodTry();
   if (e.target.closest('#appLater') || e.target.closest('#quitStay')) return void ($('#gate').hidden = true);
   if (e.target.closest('#quitGo')) { $('#gate').hidden = true; endCall(); }
 });
@@ -968,6 +992,52 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
   const b = e.target.closest && e.target.closest('[data-sw]'); if (!b) return; $('#gate').hidden = true; if (b.dataset.sw === S.target) return; S.target = b.dataset.sw; save(); show(($('.view.on') || {}).id || 'home'); });
 
 /* ---------- home ---------- */
+/* ---------- word of the day: one word from the learner's own vocabulary, said aloud for a score ---------- */
+// the same word all day, another one tomorrow; taken from what the learner has met, so it is never out of reach
+function wordFor(day) { const list = cardsNow(); if (!list.length) return null; day = day || today();
+  let h = 0; for (const ch of day) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return list[h % list.length]; }
+function wodCard() { const w = wordFor(); if (!w) return ''; const best = S.wod && S.wod.d === today() && S.wod.k === cardKey(w.t) ? S.wod.best : null;
+  return `<div class="card wday"><div><small>Mot du jour</small><b>${esc(w.t)}</b><span>${esc(w.n)}</span></div>
+    <button class="wodspk" id="wodSay" aria-label="Réécouter">${ICON.spk}</button>
+    <button class="btn" id="wodGo">${best != null ? `${best} / 100 · Réessayer` : 'Vérifier ma prononciation'}</button></div>`; }
+// how close what was heard is to the word: 100 when it is the same, less for every letter that differs
+function closeness(a, b) { a = cardKey(a); b = cardKey(b); if (!a || !b) return 0; if (a === b || ` ${a} `.includes(` ${b} `)) return 1;
+  const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (x, i) => i);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return Math.max(0, 1 - prev[n] / Math.max(m, n)); }
+// listens for a few seconds and returns what was understood: the browser's own recognition where there is one, our server otherwise (the apps)
+async function hearOnce(lang) {
+  if (SR) return new Promise(res => { const r = new SR(); let out = null; r.lang = lang; r.interimResults = false; r.maxAlternatives = 1;
+    r.onresult = e => { const a = e.results[0][0]; out = { text: a.transcript, conf: a.confidence || 0.9 }; }; r.onerror = () => {}; r.onend = () => res(out); try { r.start(); } catch { res(null); } setTimeout(() => { try { r.stop(); } catch {} }, 6000); });
+  const st = await navigator.mediaDevices.getUserMedia({ audio: true }), mr = new MediaRecorder(st), parts = [];
+  mr.ondataavailable = e => parts.push(e.data); mr.start(); await new Promise(r => setTimeout(r, 3500)); const done = new Promise(r => { mr.onstop = r; }); mr.stop(); await done; st.getTracks().forEach(x => x.stop());
+  const blob = new Blob(parts, { type: mr.mimeType || 'audio/mp4' }), b64 = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
+  const r = await fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ listen: b64, mime: blob.type, lang: lang.slice(0, 2) }) });
+  return r.ok ? { text: (await r.json()).text || '', conf: 0.9 } : null; }
+async function wodTry() { const w = wordFor(), out = $('#wodOut'), b = $('#wodMic'); if (!w || !out || b.disabled) return;
+  unlockAudio(); stopSpeaking(); b.disabled = true; b.classList.add('live'); out.innerHTML = '<p>Je t\'écoute…</p>';
+  let got = null; try { got = await hearOnce(C().target.voice[0]); } catch (e) { console.warn('listen', e); }
+  if (!$('#wodMic')) return; b.disabled = false; b.classList.remove('live');
+  if (!got || !got.text.trim()) { out.innerHTML = '<p>Je n\'ai rien entendu. Approche-toi du micro et réessaie.</p>'; return; }
+  const score = Math.round(100 * closeness(got.text, w.t) * (0.75 + 0.25 * Math.min(1, got.conf || 0.9)));
+  const k = cardKey(w.t), best = Math.max(score, S.wod && S.wod.d === today() && S.wod.k === k ? S.wod.best : 0); S.wod = { d: today(), k, best }; save();
+  out.innerHTML = `<div class="score" style="margin:0 auto">${score}</div><p>${score >= 90 ? 'Excellent, c\'est très clair !' : score >= 60 ? 'Presque. Réécoute le mot et réessaie.' : 'Pas encore. Réécoute le mot, puis dis-le lentement.'}</p><p style="font-size:13px">J'ai entendu : « ${esc(got.text.trim())} »</p>`;
+  if ($('#home').classList.contains('on')) renderHome(); }
+/* ---------- daily reminder (apps only): the word of the day, once a day, to bring the learner back ---------- */
+const notif = {
+  get lib() { return NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications || null; },
+  // the next seven days are planned each time the app opens, each with its own word
+  async plan(ask) { const P = this.lib; if (!P || S.set.remind === false) return false;
+    try { let ok = (await P.checkPermissions()).display === 'granted'; if (!ok && ask) ok = (await P.requestPermissions()).display === 'granted'; if (!ok) return false;
+      const ids = [1, 2, 3, 4, 5, 6, 7]; await P.cancel({ notifications: ids.map(id => ({ id })) }).catch(() => {});
+      const list = []; for (const n of ids) { const at = new Date(); at.setDate(at.getDate() + n - (at.getHours() < 18 ? 1 : 0)); at.setHours(18, 30, 0, 0);
+        const w = wordFor(at.toISOString().slice(0, 10)); if (!w) break;
+        list.push({ id: n, title: UI.tr('Mot du jour') + ' : ' + w.t, body: UI.tr('Dis-le à voix haute et découvre ton score.'), schedule: { at, allowWhileIdle: true } }); }
+      if (list.length) await P.schedule({ notifications: list }); return true; } catch (e) { console.warn('notif', e); return false; } },
+  async off() { const P = this.lib; if (P) await P.cancel({ notifications: [1, 2, 3, 4, 5, 6, 7].map(id => ({ id })) }).catch(() => {}); },
+  init() { const P = this.lib; if (!P) return; try { P.addListener('localNotificationActionPerformed', () => { if (!L && wordFor()) { show('home'); gate('word'); } }); } catch {} this.plan(false); },
+};
+setTimeout(() => notif.init(), 3000);
 function renderHome() {
   paintLangs();
   const c = C(), pl = PLAN(), a = AV();
@@ -984,6 +1054,7 @@ function renderHome() {
     <button class="btn" data-les="${nx.ti}.${nx.li}">${n ? 'Continuer' : 'Commencer'} avec ${esc(a.name)}</button><button class="lnk" data-gate="tutor" style="display:block;margin:8px 0 0;padding:0;text-align:left">Changer de prof</button></div></div>`
     : `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}"><div style="flex:1;min-width:0"><small>Niveau ${esc(pl.level)} terminé</small><h2>Bravo, tu as fini ce niveau !</h2>
     <button class="btn" id="nextLevel">${levelIdx() < LEVELS.length - 1 ? `Passer au niveau ${LEVELS[levelIdx() + 1]}` : 'Créer un nouveau plan'}</button></div></div>`;
+  h += wodCard();
   h += `<div class="modes"><button id="freeTalk"><img src="/assets/icons/chat.webp" alt=""><b>Conversation libre</b><small>Parle de ce que tu veux</small></button>
     <button id="rolePlay"><img src="/assets/icons/funny.webp" alt=""><b>Jeu de rôle</b><small>Choisis une situation</small></button>
     <button id="newTheme"><img src="/assets/icons/books.webp" alt=""><b>Nouveau thème</b><small>Ajoute ton sujet</small></button></div>
@@ -997,6 +1068,8 @@ function renderHome() {
   $('#homeBody').innerHTML = h;
 }
 $('#homeBody').addEventListener('click', e => {
+  if (e.target.closest('#wodSay')) { unlockAudio(); const w = wordFor(); return w && speak([{ lang: 'target', text: w.t }]); }
+  if (e.target.closest('#wodGo')) return gate('word');
   if (e.target.closest('#planRetry')) return renderHome();
   if (e.target.closest('#freeTalk')) return openLesson(freeInfo());
   if (e.target.closest('#rolePlay')) return gate('role');
@@ -2248,6 +2321,7 @@ function renderSettings() {
     <div class="set"><div><b>Afficher les traductions</b><span>Désactive pour deviner avant de toucher la phrase.</span></div><button class="sw ${s.showTr ? 'on' : ''}" data-k="showTr" aria-label="Traductions"></button></div>
     <div class="set"><div><b>Cadrage en direct</b><span>Vers la gauche, on voit le prof de plus loin. S'applique au prochain appel.</span></div><input type="range" id="liveZoom" min="0.5" max="1.2" step="0.05" value="${s.liveZoom || 0.7}"></div>
 <div class="set"><div><b>Vitesse des lèvres</b><span>Vers la gauche, le prof parle avec des gestes plus lents.</span></div><input type="range" id="lipSpeed" min="0.3" max="1" step="0.05" value="${s.lipSpeed || 0.6}"></div>
+    ${notif.lib ? `<div class="set"><div><b>Rappel quotidien</b><span>Une notification par jour avec ton mot du jour.</span></div><button class="sw ${s.remind !== false ? 'on' : ''}" data-k="remind" aria-label="Rappel quotidien"></button></div>` : ''}
     ${s.lab ? `<div class="set"><div><b>Nouvelle voix (test)</b><span>Essaie le nouveau moteur vocal pendant tes appels. Réservé aux tests.</span></div><button class="sw ${s.engine ? 'on' : ''}" data-k="engine" aria-label="Nouvelle voix (test)"></button></div>` : ''}
     ${IOS ? `<div class="set"><div><b>Visage en direct</b><span>Les lèvres suivent chaque mot. Désactive si le son se dégrade.</span></div><button class="sw ${s.liveIOS !== false ? 'on' : ''}" data-k="liveIOS" aria-label="Visage en direct"></button></div>` : ''}
     <div class="set"><div><b>Retard des lèvres</b><span>Si la bouche bouge avant le son sur ton téléphone, augmente un peu. Actuel : ${s.lipDelay || 0} ms.</span></div><input type="range" id="lipDelay" min="0" max="300" step="20" value="${s.lipDelay || 0}"></div>
@@ -2258,7 +2332,7 @@ function renderSettings() {
 }
 $('#settingsBody').addEventListener('click', e => {
   const sw = e.target.closest('.sw');
-  if (sw) { const k = sw.dataset.k; S.set[k] = k === 'liveIOS' ? S.set[k] === false : !S.set[k]; save(); return renderSettings(); }   // liveIOS is on unless switched off
+  if (sw) { const k = sw.dataset.k; S.set[k] = k === 'liveIOS' || k === 'remind' ? S.set[k] === false : !S.set[k]; save(); if (k === 'remind') { if (S.set.remind === false) notif.off(); else notif.plan(true); } return renderSettings(); }   // liveIOS is on unless switched off
   if (e.target.closest('#testVoice')) unlockAudio();
   if (e.target.closest('#testVoice')) return speak([{ lang: 'target', text: GREET_T[S.target] || LANGS[S.target].hello }, { lang: 'native', text: (GREET[S.native] || GREET.fr).free(LANGS[S.native].hello, AV().name) }]);
   const pk = e.target.closest('[data-av]'); if (pk) { setAV(pk.dataset.av); save(); unlockAudio(); const av = AV();

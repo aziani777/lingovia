@@ -465,5 +465,18 @@
 "Continuer sur le site": "Continuar en la web",
 "Leçon incomplète": "Lección incompleta",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "Todavía no has terminado esta lección. ¿Quieres continuar o parar aquí?",
-"Continuer la leçon": "Continuar la lección"
+"Continuer la leçon": "Continuar la lección",
+"Mot du jour": "Palabra del día",
+"Vérifier ma prononciation": "Comprobar mi pronunciación",
+"$1 / 100 · Réessayer": "$1 / 100 · Reintentar",
+"Je t'écoute…": "Te escucho…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "No he oído nada. Acércate al micrófono e inténtalo de nuevo.",
+"Excellent, c'est très clair !": "¡Excelente, se entiende muy bien!",
+"Presque. Réécoute le mot et réessaie.": "Casi. Vuelve a escuchar la palabra e inténtalo otra vez.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "Todavía no. Vuelve a escuchar la palabra y dila despacio.",
+"J'ai entendu : « $1 »": "He oído: «$1»",
+"Écoute le mot, puis dis-le à voix haute.": "Escucha la palabra y luego dila en voz alta.",
+"Dis-le à voix haute et découvre ton score.": "Dila en voz alta y descubre tu puntuación.",
+"Rappel quotidien": "Recordatorio diario",
+"Une notification par jour avec ton mot du jour.": "Una notificación al día con tu palabra del día."
 }

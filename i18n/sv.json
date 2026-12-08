@@ -465,5 +465,18 @@
 "Continuer sur le site": "Fortsätt på webbplatsen",
 "Leçon incomplète": "Lektionen är inte klar",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "Du har inte avslutat den här lektionen än. Vill du fortsätta eller sluta här?",
-"Continuer la leçon": "Fortsätt lektionen"
+"Continuer la leçon": "Fortsätt lektionen",
+"Mot du jour": "Dagens ord",
+"Vérifier ma prononciation": "Kontrollera mitt uttal",
+"$1 / 100 · Réessayer": "$1 / 100 · Försök igen",
+"Je t'écoute…": "Jag lyssnar…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "Jag hörde ingenting. Kom närmare mikrofonen och försök igen.",
+"Excellent, c'est très clair !": "Utmärkt, det är väldigt tydligt!",
+"Presque. Réécoute le mot et réessaie.": "Nästan. Lyssna på ordet igen och försök en gång till.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "Inte än. Lyssna på ordet igen och säg det sedan långsamt.",
+"J'ai entendu : « $1 »": "Jag hörde: ”$1”",
+"Écoute le mot, puis dis-le à voix haute.": "Lyssna på ordet och säg det sedan högt.",
+"Dis-le à voix haute et découvre ton score.": "Säg det högt och se din poäng.",
+"Rappel quotidien": "Daglig påminnelse",
+"Une notification par jour avec ton mot du jour.": "En avisering om dagen med dagens ord."
 }

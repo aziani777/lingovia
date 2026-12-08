@@ -465,5 +465,18 @@
 "Continuer sur le site": "Продолжить на сайте",
 "Leçon incomplète": "Урок не завершён",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "Ты ещё не закончил этот урок. Продолжить или остановиться здесь?",
-"Continuer la leçon": "Продолжить урок"
+"Continuer la leçon": "Продолжить урок",
+"Mot du jour": "Слово дня",
+"Vérifier ma prononciation": "Проверить произношение",
+"$1 / 100 · Réessayer": "$1 / 100 · Ещё раз",
+"Je t'écoute…": "Слушаю…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "Я ничего не услышал. Подойди ближе к микрофону и попробуй ещё раз.",
+"Excellent, c'est très clair !": "Отлично, очень чётко!",
+"Presque. Réécoute le mot et réessaie.": "Почти. Послушай слово ещё раз и попробуй снова.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "Пока нет. Послушай слово ещё раз, затем произнеси его медленно.",
+"J'ai entendu : « $1 »": "Я услышал: «$1»",
+"Écoute le mot, puis dis-le à voix haute.": "Послушай слово, затем произнеси его вслух.",
+"Dis-le à voix haute et découvre ton score.": "Произнеси его вслух и узнай свой результат.",
+"Rappel quotidien": "Ежедневное напоминание",
+"Une notification par jour avec ton mot du jour.": "Одно уведомление в день со словом дня."
 }

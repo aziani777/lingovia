@@ -465,5 +465,18 @@
 "Continuer sur le site": "वेबसाइट पर जारी रखें",
 "Leçon incomplète": "पाठ अधूरा है",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "आपने अभी यह पाठ पूरा नहीं किया है। जारी रखना चाहते हैं या यहीं रुकना?",
-"Continuer la leçon": "पाठ जारी रखें"
+"Continuer la leçon": "पाठ जारी रखें",
+"Mot du jour": "आज का शब्द",
+"Vérifier ma prononciation": "मेरा उच्चारण जाँचें",
+"$1 / 100 · Réessayer": "$1 / 100 · फिर कोशिश करें",
+"Je t'écoute…": "मैं सुन रहा हूँ…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "मुझे कुछ सुनाई नहीं दिया। माइक के पास आकर फिर कोशिश करें।",
+"Excellent, c'est très clair !": "बहुत बढ़िया, बिल्कुल साफ़!",
+"Presque. Réécoute le mot et réessaie.": "लगभग। शब्द फिर से सुनें और दोबारा कोशिश करें।",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "अभी नहीं। शब्द फिर से सुनें, फिर धीरे-धीरे बोलें।",
+"J'ai entendu : « $1 »": "मैंने सुना: “$1”",
+"Écoute le mot, puis dis-le à voix haute.": "शब्द सुनें, फिर ज़ोर से बोलें।",
+"Dis-le à voix haute et découvre ton score.": "इसे ज़ोर से बोलें और अपना स्कोर देखें।",
+"Rappel quotidien": "दैनिक रिमाइंडर",
+"Une notification par jour avec ton mot du jour.": "आज के शब्द के साथ रोज़ एक सूचना।"
 }

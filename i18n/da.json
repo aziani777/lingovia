@@ -465,5 +465,18 @@
 "Continuer sur le site": "Fortsæt på hjemmesiden",
 "Leçon incomplète": "Lektionen er ikke færdig",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "Du har ikke afsluttet denne lektion endnu. Vil du fortsætte eller stoppe her?",
-"Continuer la leçon": "Fortsæt lektionen"
+"Continuer la leçon": "Fortsæt lektionen",
+"Mot du jour": "Dagens ord",
+"Vérifier ma prononciation": "Tjek min udtale",
+"$1 / 100 · Réessayer": "$1 / 100 · Prøv igen",
+"Je t'écoute…": "Jeg lytter…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "Jeg hørte ingenting. Kom tættere på mikrofonen, og prøv igen.",
+"Excellent, c'est très clair !": "Fremragende, det er meget tydeligt!",
+"Presque. Réécoute le mot et réessaie.": "Næsten. Lyt til ordet igen, og prøv en gang til.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "Ikke endnu. Lyt til ordet igen, og sig det så langsomt.",
+"J'ai entendu : « $1 »": "Jeg hørte: »$1«",
+"Écoute le mot, puis dis-le à voix haute.": "Lyt til ordet, og sig det så højt.",
+"Dis-le à voix haute et découvre ton score.": "Sig det højt, og se din score.",
+"Rappel quotidien": "Daglig påmindelse",
+"Une notification par jour avec ton mot du jour.": "Én notifikation om dagen med dagens ord."
 }

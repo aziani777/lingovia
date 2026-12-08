@@ -465,5 +465,18 @@
 "Continuer sur le site": "להמשיך באתר",
 "Leçon incomplète": "השיעור לא הושלם",
 "Tu n'as pas encore terminé cette leçon. Tu veux continuer ou arrêter ici ?": "עדיין לא סיימת את השיעור הזה. להמשיך או לעצור כאן?",
-"Continuer la leçon": "להמשיך בשיעור"
+"Continuer la leçon": "להמשיך בשיעור",
+"Mot du jour": "המילה היומית",
+"Vérifier ma prononciation": "בדיקת ההגייה שלי",
+"$1 / 100 · Réessayer": "$1 / 100 · נסה שוב",
+"Je t'écoute…": "אני מקשיב…",
+"Je n'ai rien entendu. Approche-toi du micro et réessaie.": "לא שמעתי כלום. התקרב למיקרופון ונסה שוב.",
+"Excellent, c'est très clair !": "מצוין, זה ברור מאוד!",
+"Presque. Réécoute le mot et réessaie.": "כמעט. הקשב שוב למילה ונסה שוב.",
+"Pas encore. Réécoute le mot, puis dis-le lentement.": "עדיין לא. הקשב שוב למילה ואז אמור אותה לאט.",
+"J'ai entendu : « $1 »": "שמעתי: «$1»",
+"Écoute le mot, puis dis-le à voix haute.": "הקשב למילה ואז אמור אותה בקול.",
+"Dis-le à voix haute et découvre ton score.": "אמור אותה בקול וגלה את הציון שלך.",
+"Rappel quotidien": "תזכורת יומית",
+"Une notification par jour avec ton mot du jour.": "התראה אחת ביום עם המילה היומית."
 }

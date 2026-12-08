@@ -24,6 +24,21 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) return res.status(503).json({ error: 'no_key' });
+  // { listen }: a few seconds of the learner's voice, returned as text (the word of the day, in the apps, where the browser cannot recognise speech itself)
+  if (req.body?.listen) {
+    try {
+      const buf = Buffer.from(String(req.body.listen), 'base64');
+      if (!buf.length || buf.length > 700000) return res.status(400).json({ error: 'bad_audio' });
+      const mime = /^audio\/[\w.+-]+/.test(req.body.mime || '') ? String(req.body.mime).split(';')[0] : 'audio/mp4';
+      const form = new FormData();
+      form.append('model_id', 'scribe_v1'); form.append('file', new Blob([buf], { type: mime }), 'word.' + (mime.includes('webm') ? 'webm' : 'm4a'));
+      if (/^[a-z]{2}$/.test(req.body.lang || '')) form.append('language_code', req.body.lang);
+      const r = await fetch(`${API}/v1/speech-to-text`, { method: 'POST', headers: { 'xi-api-key': key }, body: form });
+      if (!r.ok) return res.status(502).json({ error: `stt ${r.status}` });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json({ text: String((await r.json()).text || '').slice(0, 200) });
+    } catch (e) { return res.status(500).json({ error: e.message }); }
+  }
   const text = String(req.body?.text ?? '').trim().slice(0, 400);
   if (!text) return res.status(400).json({ error: 'Empty text' });
   const speed = Math.min(1.2, Math.max(0.7, Number(req.body?.speed) || 1));
