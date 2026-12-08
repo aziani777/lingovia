@@ -1,5 +1,6 @@
 // Hands out a short-lived token for one realtime voice call with the tutor.
 import { accountsOn, userOf, profileOf, usageOf, TRIAL_SECONDS } from './_lib.js';
+import { PROMPT } from './_prompt.js';
 
 const API = 'https://api.elevenlabs.io';
 // Production keeps its own agent. Preview deployments (branches) talk to a staging agent,
@@ -10,8 +11,8 @@ const AGENT = process.env.VERCEL_ENV === 'production' ? PROD : STAGING;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const key = process.env.ELEVENLABS_API_KEY;
-  if (!key) return res.status(503).json({ error: 'no_key' });
+  const key = process.env.ELEVENLABS_API_KEY, engine = req.body && req.body.engine === 'inworld' && process.env.INWORLD_API_KEY ? 'inworld' : 'elevenlabs';
+  if (engine === 'elevenlabs' && !key) return res.status(503).json({ error: 'no_key' });
   // With accounts on, a call needs minutes: a signed-in learner with time left, or the very first discovery call.
   let maxSeconds = null;
   if (accountsOn()) {
@@ -24,6 +25,20 @@ export default async function handler(req, res) {
       } else if (req.body && req.body.trial) maxSeconds = TRIAL_SECONDS;
       else return res.status(401).json({ error: 'login' });
     } catch (e) { console.error('quota check failed, letting the call through', e); }
+  }
+  // The second voice engine (far cheaper per minute): the browser talks to it directly over WebRTC with a short-lived token minted here.
+  if (engine === 'inworld') {
+    try {
+      const H = { Authorization: `Basic ${process.env.INWORLD_API_KEY}`, 'Content-Type': 'application/json' };
+      const [t, ice] = await Promise.all([
+        fetch('https://api.inworld.ai/v1/sessionTokens/token:generate', { method: 'POST', headers: H, body: '{}' }),
+        fetch('https://api.inworld.ai/v1/realtime/ice-servers', { headers: H }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      ]);
+      if (!t.ok) return res.status(502).json({ error: `inworld ${t.status}` });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json({ engine, token: (await t.json()).token, ice: ice.ice_servers || [], url: 'https://api.inworld.ai/v1/realtime/calls',
+        model: process.env.INWORLD_MODEL || 'anthropic/claude-haiku-5-5', prompt: PROMPT, maxSeconds });
+    } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   try {
     const get = async path => {

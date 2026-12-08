@@ -384,7 +384,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 
   <!-- SETTINGS -->
   <section class="view" id="settings">
-    <div class="top"><div class="brand">Réglages</div></div>
+    <div class="top"><div class="brand" id="setTitle">Réglages</div></div>
     <div class="scroll" id="settingsBody"></div>
   </section>
 
@@ -450,6 +450,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 <script src="/langs.js"></script>
 <script src="/i18n-data.js"></script>
 <script src="/avatars.js"></script>
+<script src="/voices-inworld.js"></script>
 <script src="/onboarding.js"></script>
 <script>
 (() => {
@@ -631,7 +632,7 @@ const acct = {
     for (const k in out.gone) if (out.plans[k] && (out.plans[k].made || 0) < out.gone[k]) { delete out.plans[k]; out.cards = out.cards.filter(c => (c.l || 'nl') !== k); }   // removed after it was made: stays removed
     const sa = srv.stats, sb = loc.stats; if (sa || sb) out.stats = !sa ? sb : !sb ? sa : (sb.secs || 0) > (sa.secs || 0) ? sb : sa;
     if ((loc.last || '') > (srv.last || '')) { out.last = loc.last; out.streak = loc.streak; } else { out.last = srv.last || ''; out.streak = srv.streak || 0; }
-    const dev = {}; for (const k of ['liveIOS', 'liveZoom', 'lipDelay', 'noSpeed']) if (loc.set && k in loc.set) dev[k] = loc.set[k];   // settings that belong to the device
+    const dev = {}; for (const k of ['liveIOS', 'liveZoom', 'lipDelay', 'noSpeed', 'lab', 'engine']) if (loc.set && k in loc.set) dev[k] = loc.set[k];   // settings that belong to the device
     out.set = Object.assign({}, DEF.set, own ? srv.set : loc.set, dev, { avatarBy: Object.assign({}, (loc.set || {}).avatarBy, (srv.set || {}).avatarBy) });
     if (here) { out.native = loc.native; if (loc.target && out.plans[loc.target]) out.target = loc.target; }   // what was just chosen on this device stays on screen
     if (!out.plans[out.target]) out.target = Object.keys(out.plans)[0] || out.target;
@@ -1645,6 +1646,88 @@ async function subTutor(text) {
   } catch {}
 }
 
+/* ---------- second voice engine (Inworld): same call, far cheaper per minute ----------
+   The browser talks to it over WebRTC. This wraps the connection in the few methods and callbacks the rest of the app
+   already uses for a call, so nothing else has to know which engine is behind it. */
+const ENGINE = () => { const q = new URLSearchParams(location.search).get('engine'); if (q) { try { sessionStorage.setItem('lv.engine', q); } catch {} }
+  let s = ''; try { s = sessionStorage.getItem('lv.engine') || ''; } catch {}
+  const want = (q || s || (S.set.lab && S.set.engine ? 'inworld' : '')) === 'inworld'; return want && (window.IW_VOICES || {})[S.target] ? 'inworld' : ''; };
+// the tutor's voice on that engine: a native voice of the language taught, of the tutor's gender, each tutor taking the next one
+const iwVoice = () => { const av = AV(), g = av.gender === 'M' ? 'm' : 'f', list = ((window.IW_VOICES || {})[S.target] || {})[g] || [];
+  const same = window.AVATARS.filter(a => (a.gender === 'M') === (av.gender === 'M')); return list.length ? list[same.indexOf(av) % list.length] : ''; };
+const IW_TOOLS = [
+  ['show_phrase', 'Show a phrase in the language being learned and its meaning in the learner\'s own language on their screen. Call it whenever you teach or use a phrase worth remembering.', { dutch: 'The phrase in the language being learned, exactly as said.', french: 'Its meaning in the learner\'s own language.' }],
+  ['show_correction', 'Show a correction card on the learner\'s screen after they make a real mistake in the language they are learning.', { said: 'What the learner said.', correct: 'The correct sentence in the language being learned.', why: 'One short sentence in the learner\'s own language explaining the mistake.' }],
+  ['lesson_done', 'Record that the goal of today\'s lesson is reached. Call once, when the learner has managed the key phrases and the scene has been played. It does not end the call.', { praise: 'One short sentence in the learner\'s own language about what the learner did well.' }],
+  ['react', 'Make your on-screen body react: a facial expression or a hand gesture. Call it often, the way a person reacts while talking.', { reaction: 'One of: smile, laugh, surprised, thinking, wink, nod, shake_head, wave, thumbs_up, ok, shrug, proud, oops.' }],
+  ['hang_up', 'End the call. Call it only when the learner wants to stop, says goodbye or has to go, in the same turn as your short goodbye.', { reason: 'Why the call ends, in a few words.' }],
+].map(([name, description, props]) => ({ type: 'function', name, description, parameters: { type: 'object', required: Object.keys(props), properties: Object.fromEntries(Object.entries(props).map(([k, d]) => [k, { type: 'string', description: d }])) } }));
+async function iwStart(cfg, opts) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const pc = new RTCPeerConnection({ iceServers: cfg.ice || [] }), dc = pc.createDataChannel('oai-events', { ordered: true });
+  stream.getAudioTracks().forEach(t => pc.addTrack(t, stream));
+  const audio = document.createElement('audio'); audio.autoplay = true; audio.style.display = 'none'; document.body.appendChild(audio);
+  const send = o => { try { if (dc.readyState === 'open') dc.send(JSON.stringify(o)); } catch {} };
+  let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
+  const mode = on => { if (on === speaking || closed) return; speaking = on; try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
+  const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
+  pc.ontrack = e => { const ms = new MediaStream([e.track]); audio.srcObject = ms; audio.play().catch(() => {});
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.createMediaStreamSource(ms).connect(an); } catch {} };
+  // "speaking" lasts until the tutor's voice has really stopped, not until the text was generated
+  const settle = () => { clearTimeout(quietT); const est = Math.min(20000, 400 + said.length * 70), t0 = Date.now(); let quiet = 0;
+    const tick = () => { if (closed) return; const lv = level(); if (lv > 0.02) { heard = true; quiet = 0; } else quiet += 120;
+      if ((heard && quiet >= 600) || (!heard && Date.now() - t0 > est) || Date.now() - t0 > est + 8000) return mode(false);
+      quietT = setTimeout(tick, 120); }; tick(); };
+  dc.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch { return; }
+    const ty = m.type;
+    if (ty === 'response.created') { clearTimeout(quietT); said = ''; mode(true); }
+    else if (ty === 'response.output_audio_transcript.delta' || ty === 'response.output_text.delta') said += m.delta || '';
+    else if (ty === 'response.output_audio_transcript.done') { const tx = m.transcript || said; if (tx) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: tx }); } catch {} } }
+    else if (ty === 'conversation.item.input_audio_transcription.completed') { if (m.transcript && m.transcript.trim()) { try { opts.onMessage && opts.onMessage({ source: 'user', message: m.transcript.trim() }); } catch {} } }
+    else if (ty === 'input_audio_buffer.speech_started') { clearTimeout(quietT); mode(false); }
+    else if (ty === 'response.function_call_arguments.done') { let a = {}; try { a = JSON.parse(m.arguments || '{}'); } catch {}
+      try { const f = (opts.clientTools || {})[m.name]; if (f) f(a); } catch (e) { console.warn('tool', m.name, e); }
+      send({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: m.call_id, output: 'ok' } }); }
+    else if (ty === 'response.done') { const out = (m.response && m.response.output) || [], spoke = out.some(o => o.type === 'message'), called = out.some(o => o.type === 'function_call');
+      if (called && !spoke && !(m.response && m.response.status === 'cancelled')) send({ type: 'response.create' });      // it only used a tool: let it say its sentence now
+      else settle(); }
+    else if (ty === 'error') console.warn('inworld', m.error || m);
+  };
+  const dead = why => { if (closed) return; closed = true; clearTimeout(quietT); clearInterval(poll); try { opts.onDisconnect && opts.onDisconnect({ reason: why }); } catch {} };
+  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') dead('error'); };
+  const open = new Promise((ok, no) => { dc.onopen = ok; setTimeout(() => no(new Error('inworld timeout')), 20000); });
+  await pc.setLocalDescription(await pc.createOffer());
+  await new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); let t; const done = () => { clearTimeout(t); r(); };
+    pc.onicecandidate = e => { if (e.candidate) { clearTimeout(t); t = setTimeout(done, 500); } }; pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') done(); }; setTimeout(done, 3000); });
+  const ans = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/sdp', Authorization: 'Bearer ' + cfg.token }, body: pc.localDescription.sdp });
+  if (!ans.ok) { try { pc.close(); stream.getTracks().forEach(t => t.stop()); audio.remove(); } catch {} throw new Error('inworld ' + ans.status); }
+  await pc.setRemoteDescription({ type: 'answer', sdp: await ans.text() });
+  await open;
+  const v = opts.dynamicVariables || {};
+  const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
+    + '\n\n# Voice\nWrite only the words to be spoken. Do not use any tag in brackets, such as [laughs] or [warmly]: they would be read aloud.';
+  send({ type: 'session.update', session: { type: 'realtime', model: cfg.model, instructions, output_modalities: ['audio', 'text'], temperature: 0.6,
+    audio: { input: { transcription: { model: 'inworld/inworld-stt-1' }, turn_detection: { type: 'semantic_vad', eagerness: 'low', create_response: true, interrupt_response: true } },
+      output: { model: 'inworld-tts-2', voice: cfg.voice, speed: Math.max(0.7, Math.min(1.3, cfg.speed || 1)) } },
+    tools: IW_TOOLS, tool_choice: 'auto',
+    providerData: { auto_tool_response: false, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
+  if (v.greeting) send({ type: 'response.speak', text: String(v.greeting) });      // the hello is fixed text: said as written, no model call
+  const id = 'iw_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
+  return {
+    engine: 'inworld', connection: { outputFormat: { sampleRate: 24000 } },
+    getId: () => id,
+    output: { getAnalyser: () => an, get analyser() { return an; }, get context() { return ctx; } },
+    getOutputVolume: () => Math.min(1, level() * 1.5),
+    getOutputByteFrequencyData: () => { if (!an) return new Uint8Array(0); const f = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(f); return f; },
+    setVolume: ({ volume }) => { audio.volume = Math.max(0, Math.min(1, volume)); },
+    setMicMuted: m => { stream.getAudioTracks().forEach(t => { t.enabled = !m; }); },
+    sendUserMessage: text => { send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: String(text) }] } }); send({ type: 'response.create' }); },
+    sendContextualUpdate: text => send({ type: 'conversation.item.create', item: { type: 'message', role: 'system', content: [{ type: 'input_text', text: String(text) }] } }),
+    endSession: async () => { closed = true; clearTimeout(quietT); try { stream.getTracks().forEach(t => t.stop()); pc.close(); audio.remove(); if (ctx) ctx.close(); } catch {} },
+  };
+}
+{ let n = 0, t0 = 0; $('#setTitle').addEventListener('click', () => { const now = Date.now(); n = now - t0 < 600 ? n + 1 : 1; t0 = now;
+  if (n >= 5) { n = 0; S.set.lab = !S.set.lab; save(); toast(S.set.lab ? 'Options de test affichées' : 'Options de test masquées'); renderSettings(); } }); }   // five quick taps on the title show the test options
 async function startCall(resume) { try { return await startCall0(resume); } catch (e) { simli.stop(); throw e; } }
 async function startCall0(resume) {
   const mine = L, i = L.info, av = AV();
@@ -1652,11 +1735,11 @@ async function startCall0(resume) {
   const live = simli.warm();
   const tk = await acct.token();
   if (acct.on && !tk && S.trialDone) { gate('auth', 'Ton appel découverte est terminé. Crée ton compte pour continuer : 10 minutes d\'appel sont offertes.'); throw Object.assign(new Error('gate'), { gate: true }); }
-  const [ok, r] = await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk }) })]);
+  const [ok, r] = await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk, ...(ENGINE() ? { engine: ENGINE() } : {}) }) })]);
   if (r.status === 401) { gate('auth'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (r.status === 402) { await acct.refresh(); gate('plans', 'Tu as utilisé toutes tes minutes'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (!ok || !r.ok) throw new Error('unavailable');
-  const { token, signedUrl, maxSeconds } = await r.json();
+  const cfg = await r.json(), { token, signedUrl, maxSeconds } = cfg, iw = cfg.engine === 'inworld';
   const opts = {
     dynamicVariables: { day: String(i.n), level: i.level, lesson_title: i.title, focus: i.focus, scenario: i.scenario,
       phrases: i.phrases.map(p => `- ${p.target} = ${p.native}`).join('\n'), balance: balance(), target_language: C().target.en + (S.target === 'nl' && S.profile && S.profile.variant === 'be' ? ' (Flemish, as spoken in Belgium)' : ''), native_language: C().native.en,
@@ -1714,7 +1797,8 @@ async function startCall0(resume) {
   let conv;
   // Picture-only live face (iPhone, iPad): the call runs over the plain socket, which hands us the tutor's voice as data to pass on to the face.
   // If the face is not ready by now, this call goes without it.
-  const vo = simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
+  const vo = !iw && simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
+  if (iw) conv = await iwStart({ ...cfg, voice: iwVoice(), speed: S.set.noSpeed ? 1 : callSpeed() }, opts);
   if (vo) { simli.vo = true; let rate = 0;
     try { conv = await C2.startSession({ signedUrl, connectionType: 'websocket', ...opts, onAudio: a => { if (L === mine) simli.push(a, rate || (rate = (L.conv && L.conv.connection && L.conv.connection.outputFormat && L.conv.connection.outputFormat.sampleRate) || 16000)); }, onInterruption: () => simli.skip() }); }
     catch (e) { console.warn('live call', e); simli.stop(); if (e && e.name === 'NotAllowedError') throw e; } }
@@ -1881,7 +1965,7 @@ async function begin() {
   try { await startCall(); document.getElementById('ringing')?.remove(); return; }
   catch (e) {
     if (L !== mine) return;
-    document.getElementById('ringing')?.remove(); setState('ended');
+    document.getElementById('ringing')?.remove(); setState('ended'); if (!e || !e.gate) console.warn('call', e);
     if (e && e.gate) return add(`<button class="btn block" id="againBtn">Appeler ${esc(AV().name)}</button>`, 'card');
     const denied = e && (e.name === 'NotAllowedError' || /permission|denied/i.test(e.message || ''));
     if (denied) return add(`<h3>Micro refusé</h3><p class="sub">${esc(AV().name)} a besoin de ton micro pour t'entendre. Autorise-le dans les réglages du navigateur pour ce site, puis réessaie.</p>
@@ -2074,6 +2158,7 @@ function renderSettings() {
     <div class="set"><div><b>Afficher les traductions</b><span>Désactive pour deviner avant de toucher la phrase.</span></div><button class="sw ${s.showTr ? 'on' : ''}" data-k="showTr" aria-label="Traductions"></button></div>
     <div class="set"><div><b>Cadrage en direct</b><span>Vers la gauche, on voit le prof de plus loin. S'applique au prochain appel.</span></div><input type="range" id="liveZoom" min="0.5" max="1.2" step="0.05" value="${s.liveZoom || 0.7}"></div>
 <div class="set"><div><b>Vitesse des lèvres</b><span>Vers la gauche, le prof parle avec des gestes plus lents.</span></div><input type="range" id="lipSpeed" min="0.3" max="1" step="0.05" value="${s.lipSpeed || 0.6}"></div>
+    ${s.lab ? `<div class="set"><div><b>Nouvelle voix (test)</b><span>Essaie le nouveau moteur vocal pendant tes appels. Réservé aux tests.</span></div><button class="sw ${s.engine ? 'on' : ''}" data-k="engine" aria-label="Nouvelle voix (test)"></button></div>` : ''}
     ${IOS ? `<div class="set"><div><b>Visage en direct</b><span>Les lèvres suivent chaque mot. Désactive si le son se dégrade.</span></div><button class="sw ${s.liveIOS !== false ? 'on' : ''}" data-k="liveIOS" aria-label="Visage en direct"></button></div>` : ''}
     <div class="set"><div><b>Retard des lèvres</b><span>Si la bouche bouge avant le son sur ton téléphone, augmente un peu. Actuel : ${s.lipDelay || 0} ms.</span></div><input type="range" id="lipDelay" min="0" max="300" step="20" value="${s.lipDelay || 0}"></div>
     <div class="set"><div><b>Tester la voix</b><span>La voix de ${esc(c.tutor)}, en ${esc(c.target.name)} puis en ${esc(c.native.name)}.</span></div><button class="btn ghost" id="testVoice">Écouter</button></div>

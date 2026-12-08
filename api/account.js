@@ -30,7 +30,7 @@ export default async function handler(req, res) {
 
     if (act === 'call') {
       const id = String((req.body && req.body.conversationId) || '');
-      if (!/^conv_[A-Za-z0-9]{6,80}$/.test(id)) return res.status(400).json({ error: 'bad_call' });
+      if (!/^(conv|iw)_[A-Za-z0-9]{6,80}$/.test(id)) return res.status(400).json({ error: 'bad_call' });   // iw_: a call on the second voice engine
       const secs = Math.max(0, Math.min(7200, Math.round(+req.body.seconds || 0)));
       const have = await db(`calls?conversation_id=eq.${id}&select=id,user_id,verified`);
       if (!have.length) await db('calls', { method: 'POST', body: { user_id: user.id, conversation_id: id, seconds: secs } });

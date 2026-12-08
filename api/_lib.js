@@ -111,6 +111,8 @@ async function settle(userId) {
   const open = await db(`calls?user_id=eq.${userId}&verified=is.false&select=id,conversation_id,started_at,seconds&order=id.desc&limit=10`);
   await Promise.all((open || []).map(async c => {
     try {
+      // calls on the second voice engine have no record to check against: the length the app reported stands once the call is over
+      if (String(c.conversation_id).startsWith('iw_')) { if (Date.now() - new Date(c.started_at).getTime() > 2 * 3600e3 || c.seconds) return db(`calls?id=eq.${c.id}`, { method: 'PATCH', body: { verified: true } }); return; }
       const r = await fetch(`https://api.elevenlabs.io/v1/convai/conversations/${c.conversation_id}`, { headers: { 'xi-api-key': key } });
       if (r.ok) {
         const j = await r.json();
