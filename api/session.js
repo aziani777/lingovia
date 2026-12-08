@@ -39,7 +39,8 @@ export default async function handler(req, res) {
       if (!t.ok) return res.status(502).json({ error: `inworld ${t.status}` });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ engine, token: (await t.json()).token, ice: ice.ice_servers || [], url: 'https://api.inworld.ai/v1/realtime/calls',
-        model: process.env.INWORLD_MODEL || 'anthropic/claude-haiku-5-5', prompt: PROMPT, maxSeconds });
+        // ?brain=fast in the app asks for a quicker, lighter model, to compare reaction time
+        model: (req.body.brain === 'fast' && 'google-ai-studio/gemini-2.5-flash-lite') || process.env.INWORLD_MODEL || 'anthropic/claude-haiku-5-5', prompt: PROMPT, maxSeconds });
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   try {
