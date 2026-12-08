@@ -10,7 +10,7 @@ const STAGING = process.env.ELEVENLABS_AGENT_ID_STAGING || 'agent_6901m81e19gkfj
 const AGENT = process.env.VERCEL_ENV === 'production' ? PROD : STAGING;
 
 // The model behind the tutor on the second voice engine. ?brain=openai or ?brain=claude in the app picks another one, to compare by ear.
-const BRAINS = { gemini: 'google-ai-studio/gemini-3.5-flash-lite', gemini2: 'google-ai-studio/gemini-2.5-flash-lite', openai: 'openai/gpt-5.4-nano', claude: 'anthropic/claude-haiku-5-5', sonnet: 'anthropic/claude-sonnet-5' };
+const BRAINS = { gemini: 'google-ai-studio/gemini-3.5-flash-lite', gemini2: 'google-ai-studio/gemini-2.5-flash-lite', openai: 'openai/gpt-5.4-nano', claude: 'anthropic/claude-haiku-5-5', sonnet: 'anthropic/claude-sonnet-5', haiku45: 'anthropic/claude-haiku-4-5-20251001', mistral: 'mistral/mistral-small-latest', grok: 'xai/grok-4.20-non-reasoning', glm: 'inworld/models/GLM-5.3-Flash', qwen: 'inworld/models/qwen4-35b-a3b', kimi: 'deepinfra/moonshotai/Kimi-K2.6' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
