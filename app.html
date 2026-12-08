@@ -1953,7 +1953,7 @@ async function iwStart(cfg, opts) {
       output: { model: flash ? 'inworld-tts-2-flash' : 'inworld-tts-2', voice: cfg.voice, speed: Math.max(0.7, Math.min(1.3, cfg.speed || 1)) } },
     tools: IW_TOOLS, tool_choice: 'auto',
     text_generation_config: { reasoning: { effort: 'NONE' } },   // no silent thinking before speaking: it cost about two seconds per turn
-    providerData: { auto_tool_response: false, stt: { vad_threshold: 0.75, min_end_of_turn_silence: 280, max_turn_silence: 900 }, tts: { delivery_mode: plain ? 'STABLE' : 'BALANCED' }, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
+    providerData: { auto_tool_response: false, stt: { vad_threshold: 0.75, min_end_of_turn_silence: 220, max_turn_silence: 800 }, tts: { delivery_mode: 'BALANCED' }, caching: { enabled: true, ttl: '5m', cache_instructions: true, cache_tools: true, cache_transcript: true } } } });
   if (v.greeting) send({ type: 'response.speak', text: (plain ? '' : '[warm and cheerful] ') + (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) });      // the hello is fixed text: said as written, no model call
   const id = 'iw_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
   return {
