@@ -10,7 +10,7 @@ const STAGING = process.env.ELEVENLABS_AGENT_ID_STAGING || 'agent_6901m81e19gkfj
 const AGENT = process.env.VERCEL_ENV === 'production' ? PROD : STAGING;
 
 // The model behind the tutor on the second voice engine. ?brain=openai or ?brain=claude in the app picks another one, to compare by ear.
-const BRAINS = { gemini: 'google-ai-studio/gemini-3.5-flash-lite', gemini2: 'google-ai-studio/gemini-2.5-flash-lite', openai: 'openai/gpt-5.4-nano', claude: 'anthropic/claude-haiku-5-5' };
+const BRAINS = { gemini: 'google-ai-studio/gemini-3.5-flash-lite', gemini2: 'google-ai-studio/gemini-2.5-flash-lite', openai: 'openai/gpt-5.4-nano', claude: 'anthropic/claude-haiku-5-5', sonnet: 'anthropic/claude-sonnet-5' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       if (!t.ok) return res.status(502).json({ error: `inworld ${t.status}` });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ engine, token: (await t.json()).token, ice: ice.ice_servers || [], url: 'https://api.inworld.ai/v1/realtime/calls',
-        model: BRAINS[req.body.brain] || process.env.INWORLD_MODEL || BRAINS.gemini, prompt: PROMPT, maxSeconds });
+        model: BRAINS[req.body.brain] || process.env.INWORLD_MODEL || BRAINS.claude, prompt: PROMPT, maxSeconds });
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   try {
