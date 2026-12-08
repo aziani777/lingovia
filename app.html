@@ -576,7 +576,9 @@ const shop = {
           const year = /an/.test(x.dataset.plan);
           // the amount really charged is the big one (a store rule); the monthly equivalent comes second
           box.querySelector('em').textContent = p.priceString + (year ? ' / an' : ' / mois');
-          box.querySelector('small').textContent = year ? (p.pricePerMonthString ? 'soit ' + p.pricePerMonthString + ' / mois' : '') : 'Sans engagement'; }); }
+          box.querySelector('small').textContent = year ? (p.pricePerMonthString ? 'soit ' + p.pricePerMonthString + ' / mois' : '') : 'Sans engagement'; });
+        // a free week set up in the store: say so, with what it includes
+        if (Object.values(pr).some(p => p.introPrice && !p.introPrice.price)) { const lead = b.querySelector('p'); if (lead) lead.textContent = '7 jours d\'essai gratuit, avec 3 minutes d\'appel par jour. Tu peux annuler avant la fin sans rien payer.'; } }
       UI.all();
     } catch (e) { console.warn('shop', e); const er = $('#authErr'); if (er) er.textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; UI.all(); }
   },
@@ -754,7 +756,7 @@ function gate(kind, why) {
     if (pay && why && acct.info.plan && acct.info.plan !== 'free') return gate('topup');
     // in the apps the store decides who gets a trial, so nothing is promised here; buttons wake up once the store's prices are in
     const tr = !NATIVE && (!acct.info || acct.info.canTrial !== false), go = pay ? (tr ? 'Essayer gratuitement' : 'Choisir') : 'Bientôt disponible', dis = pay && !NATIVE ? '' : 'disabled';
-    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${NATIVE ? 'L\'abonnement se renouvelle automatiquement. Tu peux l\'arrêter quand tu veux depuis ton compte App Store ou Google Play.' : tr ? '7 jours d\'essai gratuit, avec 30 minutes d\'appel. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
+    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${NATIVE ? 'L\'abonnement se renouvelle automatiquement. Tu peux l\'arrêter quand tu veux depuis ton compte App Store ou Google Play.' : tr ? '7 jours d\'essai gratuit, avec 3 minutes d\'appel par jour. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
       <div class="bill2" id="billSw"><button type="button" data-bill="month">Mensuel</button><button type="button" data-bill="year" class="on">Annuel</button></div>
       <div id="planBox" data-bill="year">
         <div class="plan best"><i class="ptag">Le plus choisi</i><b>Premium</b>
