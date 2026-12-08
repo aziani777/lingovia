@@ -578,7 +578,7 @@ const shop = {
           box.querySelector('em').textContent = p.priceString + (year ? ' / an' : ' / mois');
           box.querySelector('small').textContent = year ? (p.pricePerMonthString ? 'soit ' + p.pricePerMonthString + ' / mois' : '') : 'Sans engagement'; });
         // a free week set up in the store: say so, with what it includes
-        if (Object.values(pr).some(p => p.introPrice && !p.introPrice.price)) { const lead = b.querySelector('p'); if (lead) lead.textContent = '7 jours d\'essai gratuit, avec 3 minutes d\'appel par jour. Tu peux annuler avant la fin sans rien payer.'; } }
+        if (Object.values(pr).some(p => p.introPrice && !p.introPrice.price)) { const lead = b.querySelector('p'); if (lead) lead.textContent = '7 jours d\'essai gratuit, avec 10 minutes d\'appel par jour. Tu peux annuler avant la fin sans rien payer.'; } }
       UI.all();
     } catch (e) { console.warn('shop', e); const er = $('#authErr'); if (er) er.textContent = 'Le paiement est indisponible pour le moment. Réessaie plus tard.'; UI.all(); }
   },
@@ -728,6 +728,8 @@ function gate(kind, why) {
       <div class="err" id="authErr"></div><button class="btn block">Ajouter à mon programme</button></form>`;
   } else if (kind === 'native') {
     b.innerHTML = `<h2>Langue de l'appli</h2><p>Ton prof t'expliquera dans cette langue.</p><div class="mylangs" style="margin-top:14px">${Object.values(LANGS).filter(l => l.ui !== false).map(l => `<button data-native="${l.code}" class="${l.code === S.native ? 'sel' : ''}">${l.flag} ${esc(l.self)}</button>`).join('')}</div>`;
+  } else if (kind === 'tutor') {
+    b.innerHTML = `<h2>Mon prof</h2><div class="pick" style="margin-top:14px">${TUTORS().map(a => `<button data-gav="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div>`;
   } else if (kind === 'langs') {
     b.innerHTML = `<h2>Mes langues</h2><div class="mylangs" style="margin-top:14px">${myLangs().map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native] || LANGS[k].self)} · ${esc(S.plans[k].level || '')}</button>`).join('')}</div>
       <button class="lnk" id="changeLang">Apprendre une autre langue</button>`;
@@ -756,7 +758,7 @@ function gate(kind, why) {
     if (pay && why && acct.info.plan && acct.info.plan !== 'free') return gate('topup');
     // in the apps the store decides who gets a trial, so nothing is promised here; buttons wake up once the store's prices are in
     const tr = !NATIVE && (!acct.info || acct.info.canTrial !== false), go = pay ? (tr ? 'Essayer gratuitement' : 'Choisir') : 'Bientôt disponible', dis = pay && !NATIVE ? '' : 'disabled';
-    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${NATIVE ? 'L\'abonnement se renouvelle automatiquement. Tu peux l\'arrêter quand tu veux depuis ton compte App Store ou Google Play.' : tr ? '7 jours d\'essai gratuit, avec 3 minutes d\'appel par jour. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
+    b.innerHTML = `<h2>${why ? esc(why) : 'Choisis ton offre'}</h2><p>${NATIVE ? 'L\'abonnement se renouvelle automatiquement. Tu peux l\'arrêter quand tu veux depuis ton compte App Store ou Google Play.' : tr ? '7 jours d\'essai gratuit, avec 10 minutes d\'appel par jour. Tu peux annuler avant la fin sans rien payer.' : 'Sans engagement. Tu peux arrêter quand tu veux, en un clic.'}</p>
       <div class="bill2" id="billSw"><button type="button" data-bill="month">Mensuel</button><button type="button" data-bill="year" class="on">Annuel</button></div>
       <div id="planBox" data-bill="year">
         <div class="plan best"><i class="ptag">Le plus choisi</i><b>Premium</b>
@@ -899,6 +901,8 @@ const myLangs = () => Object.keys(S.plans || {}).filter(k => LANGS[k] && k !== S
 function paintLangs() { const ks = myLangs(), h = ks.length > 1 ? ks.map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native] || LANGS[k].self)}</button>`).join('') : '';
   document.querySelectorAll('[data-lb]').forEach(e => { e.innerHTML = h; }); }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#obLogin')) return gate('login');
+  { const gt = e.target.closest && e.target.closest('#homeBody [data-gate="tutor"]'); if (gt) return gate('tutor'); }
+  { const gv = e.target.closest && e.target.closest('[data-gav]'); if (gv) { setAV(gv.dataset.gav); save(); $('#gate').hidden = true; return show(($('.view.on') || {}).id || 'home'); } }
   if (e.target.closest && e.target.closest('#pairTag, #statsTag')) return gate('langs');
   const b = e.target.closest && e.target.closest('[data-sw]'); if (!b) return; $('#gate').hidden = true; if (b.dataset.sw === S.target) return; S.target = b.dataset.sw; save(); show(($('.view.on') || {}).id || 'home'); });
 
@@ -914,9 +918,9 @@ function renderHome() {
     return;
   }
   const all = lessonsOf(pl), n = all.filter(x => x.l.done).length, nx = nextLesson();
-  let h = nx ? `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}"><div style="flex:1;min-width:0">
+  let h = nx ? `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}" data-gate="tutor" style="cursor:pointer"><div style="flex:1;min-width:0">
     <small>${esc(nx.t.title)} · ${esc(pl.level)}</small><h2>${esc(nx.l.title)}</h2>
-    <button class="btn" data-les="${nx.ti}.${nx.li}">${n ? 'Continuer' : 'Commencer'} avec ${esc(a.name)}</button></div></div>`
+    <button class="btn" data-les="${nx.ti}.${nx.li}">${n ? 'Continuer' : 'Commencer'} avec ${esc(a.name)}</button><button class="lnk" data-gate="tutor" style="display:block;margin:8px 0 0;padding:0;text-align:left">Changer de prof</button></div></div>`
     : `<div class="hero"><img src="${esc(a.thumb)}" alt="${esc(a.name)}"><div style="flex:1;min-width:0"><small>Niveau ${esc(pl.level)} terminé</small><h2>Bravo, tu as fini ce niveau !</h2>
     <button class="btn" id="nextLevel">${levelIdx() < LEVELS.length - 1 ? `Passer au niveau ${LEVELS[levelIdx() + 1]}` : 'Créer un nouveau plan'}</button></div></div>`;
   h += `<div class="modes"><button id="freeTalk"><img src="/assets/icons/chat.webp" alt=""><b>Conversation libre</b><small>Parle de ce que tu veux</small></button>

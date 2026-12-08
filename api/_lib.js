@@ -21,7 +21,7 @@ export const PACKS = {
   p5: { cents: 500, minutes: 25 }, p10: { cents: 1000, minutes: 55 }, p20: { cents: 2000, minutes: 120 },
   p50: { cents: 5000, minutes: 320 }, p100: { cents: 10000, minutes: 700 },
 };
-export const TRIAL = { days: 7, dailySeconds: 180 };   // the free week of a first subscription: a few minutes each day, to try
+export const TRIAL = { days: 7, dailySeconds: 600 };   // the free week of a first subscription: a few minutes each day, to try
 export const TRIAL_SECONDS = 180;   // first call, before any account exists
 
 const sbHeaders = extra => ({ apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', ...extra });
