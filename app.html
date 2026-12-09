@@ -2136,7 +2136,13 @@ async function glStart(cfg, opts) {
   const sys = () => core + (hist.length ? '\n\n# The call so far\nThis call is already under way: you have greeted the learner, and this is what has been said, most recent last. Do not greet again, do not announce the plan again, do not start over. Carry on from exactly here, and wait for the learner\'s next words before you speak.'
     + (taught.length ? '\nPhrases already taught: ' + taught.join(' | ') : '') + '\n---\n' + hist.join('\n').slice(-5000) : '');
   const roll = () => { if (rolling || closed) return; rolling = true; ready = false; base = 0; const old = ws; old.onclose = old.onmessage = old.onerror = null; try { old.close(); } catch {} open(); };
-  const tools = [{ functionDeclarations: IW_TOOLS.map(t => ({ name: t.name, description: t.description, parameters: t.parameters })) }];
+  // the tools are billed again at every turn too: they are described in as few words as possible, the instructions say when to use them
+  const brief = { show_phrase: ['Show a phrase and its meaning on screen.', { dutch: 'The phrase in the language being learned.', french: 'Its meaning in the learner\'s language.' }],
+    show_correction: ['Show a correction on screen.', { said: 'What the learner said.', correct: 'The correct sentence.', why: 'Short reason, in the learner\'s language.' }],
+    lesson_done: ['Record that today\'s goal is reached. Does not end the call.', { praise: 'What the learner did well.' }],
+    react: ['React with your face or hands.', { reaction: 'smile, laugh, surprised, thinking, wink, nod, shake_head, wave, thumbs_up, ok, shrug, proud or oops' }],
+    hang_up: ['End the call, only when the learner wants to stop.', { reason: 'Why.' }] };
+  const tools = [{ functionDeclarations: IW_TOOLS.map(t => { const b = brief[t.name]; return b ? { name: t.name, description: b[0], parameters: { type: 'object', required: Object.keys(b[1]), properties: Object.fromEntries(Object.entries(b[1]).map(([k, d]) => [k, { type: 'string', description: d }])) } } : { name: t.name, description: t.description, parameters: t.parameters }; }) }];
   const onOpen = () => send({ setup: { model: cfg.model, generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.gvoice } } }, ...(rich ? { thinkingConfig: { thinkingLevel: 'MINIMAL' } } : {}) },
     ...(rich ? { contextWindowCompression: { triggerTokens: 9000, slidingWindow: { targetTokens: 4500 } } } : {}),   // the whole call so far is billed again at every turn: only its recent part is kept
     systemInstruction: { parts: [{ text: sys() }] }, tools,
@@ -2157,7 +2163,7 @@ async function glStart(cfg, opts) {
       const parts = (sc.modelTurn && sc.modelTurn.parts) || [];
       for (const p of parts) if (p.inlineData && p.inlineData.data) { if (heard) flushHeard(); if (tHeard) { if (lat.length < 40) lat.push(Date.now() - tHeard); tHeard = 0; } play(p.inlineData.data); }
       if (sc.outputTranscription && sc.outputTranscription.text) said += sc.outputTranscription.text;
-      if (sc.turnComplete) { if (heard) flushHeard(); flushSaid(); if (rich && !NOROLL && base && lastIn > base + 450) roll(); } }
+      if (sc.turnComplete) { if (heard) flushHeard(); flushSaid(); if (rich && !NOROLL && base && lastIn > base + 200) roll(); } }
     if (m.toolCall) { const out = []; for (const c of m.toolCall.functionCalls || []) { if (c.name === 'show_phrase' && c.args && c.args.dutch && taught.length < 40) taught.push(String(c.args.dutch).slice(0, 80)); try { const f = (opts.clientTools || {})[c.name]; if (f) f(c.args || {}); } catch (e) { console.warn('tool', c.name, e); } out.push({ id: c.id, name: c.name, scheduling: 'SILENT', response: { result: 'ok', scheduling: 'SILENT' } }); }   // silent: a tool result must not make the tutor speak again as if the learner had answered
       send({ toolResponse: { functionResponses: out } }); }
     // what the call really uses, as counted by Google at each turn, so that its cost is known and not guessed
