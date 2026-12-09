@@ -18,6 +18,10 @@ async def main() -> None:
         turn_handling=TurnHandlingOptions(turn_detection=inference.TurnDetector(), endpointing={"min_delay": 0.2, "max_delay": 1.5},
                                           preemptive_generation={"enabled": True, "preemptive_tts": True}),
     )
+    for choice in ("", "dg", "aai", "flux"):
+        e = agent.ears(choice, ["Thank you", "Hello"])
+        assert e is not None, choice
+    assert agent.ears("", []) is not None
     agent.Tutor("instructions", "learner")
     for choice in ("", "gemini", "direct"):
         assert agent.brain(choice) is not None, choice

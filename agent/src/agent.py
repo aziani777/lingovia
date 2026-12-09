@@ -26,7 +26,21 @@ server = AgentServer()
 
 MODEL = os.environ.get("TUTOR_MODEL", "anthropic/claude-haiku-5-5")
 VOICE_MODEL = os.environ.get("TUTOR_VOICE_MODEL", "inworld-tts-2-flash")
-STT_MODEL = os.environ.get("TUTOR_STT_MODEL", "assemblyai/universal-streaming-multilingual")
+STT_MODEL = os.environ.get("TUTOR_STT_MODEL", "deepgram/nova-3")
+EARS = {"dg": "deepgram/nova-3", "aai": "assemblyai/universal-streaming-multilingual", "flux": "deepgram/flux-general-multi"}
+
+
+def ears(choice: str = "", terms: list | None = None):
+    """The listening. A learner answers with one or two words of the language they are learning, said with an accent:
+    the words of the lesson are given to the listening model, so that it expects them and does not drop them."""
+    model = EARS.get(choice, STT_MODEL)
+    words = [str(t)[:60] for t in (terms or []) if str(t).strip()][:40]
+    spare = "assemblyai/universal-streaming-multilingual"
+    if model.startswith("deepgram/"):
+        extra = {"keyterm": words} if words else {}
+        return inference.STT(model=model, language="multi", extra_kwargs=extra,
+                             fallback=[{"model": spare, "extra_kwargs": {"keyterms_prompt": words} if words else {}}])
+    return inference.STT(model=model, extra_kwargs={"keyterms_prompt": words} if words else {})
 ROUTER_KEY = os.environ.get("INWORLD_ROUTER_KEY") or os.environ.get("INWORLD_API_KEY", "")   # one Inworld key can serve the voice and the router
 # the app may ask for another model for one call (?brain=...), to compare them
 MODELS = {"claude": "anthropic/claude-haiku-5-5", "haiku45": "anthropic/claude-haiku-4-5-20251001", "gemini": "google-ai-studio/gemini-3.5-flash-lite",
@@ -148,12 +162,12 @@ async def tutor(ctx: JobContext) -> None:
         return
 
     session = AgentSession(
-        stt=inference.STT(model=STT_MODEL),
+        stt=ears(str(cfg.get("ears") or ""), cfg.get("terms") or []),
         llm=brain(str(cfg.get("brain") or "")),
         # one voice in both languages: less randomness, so that it does not drift when the tutor switches language
-        tts=inworld.TTS(model=VOICE_MODEL, voice=str(cfg.get("voice") or "Ashley"),
+        tts=inworld.TTS(model="inworld-tts-2" if cfg.get("steady") == "2" else VOICE_MODEL, voice=str(cfg.get("voice") or "Ashley"),
                         speaking_rate=max(0.7, min(1.3, float(cfg.get("speed") or 1))),
-                        temperature=0.6, **({"delivery_mode": "STABLE"} if cfg.get("steady") == "1" else {})),
+                        temperature=0.6, **({"delivery_mode": "STABLE"} if cfg.get("steady") in ("1", "2") else {})),
         turn_handling=TurnHandlingOptions(
             turn_detection=inference.TurnDetector(),
             endpointing={"min_delay": 0.2, "max_delay": 1.5},
