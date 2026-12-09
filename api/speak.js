@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       const rate = +(/rate=(\d+)/.exec(part.inlineData.mimeType || '') || [])[1] || 24000, h = Buffer.alloc(44);   // raw sound comes back: a WAV header is put in front so that the browser can play it
       h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
       res.setHeader('Content-Type', 'audio/wav'); res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).send(Buffer.concat([h, pcm]));
+      return res.status(200).send(pcm.subarray(0, 4).toString('latin1') === 'RIFF' ? pcm : Buffer.concat([h, pcm]));   // already a WAV file: sent as it is
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   // { iwtts, text, voice, nat }: one sentence with the tutor's Inworld voice. nat is the learner's language when the sentence is in it, so that it is said like a native.
