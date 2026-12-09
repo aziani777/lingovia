@@ -1961,6 +1961,14 @@ const IW_TOOLS = [
   ['react', 'Make your on-screen body react: a facial expression or a hand gesture. Call it often, the way a person reacts while talking.', { reaction: 'One of: smile, laugh, surprised, thinking, wink, nod, shake_head, wave, thumbs_up, ok, shrug, proud, oops.' }],
   ['hang_up', 'End the call. Call it only when the learner wants to stop, says goodbye or has to go, in the same turn as your short goodbye.', { reason: 'Why the call ends, in a few words.' }],
 ].map(([name, description, props]) => ({ type: 'function', name, description, parameters: { type: 'object', required: Object.keys(props), properties: Object.fromEntries(Object.entries(props).map(([k, d]) => [k, { type: 'string', description: d }])) } }));
+// How long the learner really waits, measured the same way on every engine: from the moment their voice stops to the moment the tutor's voice starts
+function gapMeter(stream, outLevel) { const gaps = []; let ac, an, buf, t = null, voiced = 0, lastVoice = 0, armed = false;
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(512); ac.createMediaStreamSource(stream).connect(an); ac.resume().catch(() => {}); } catch { return { gaps, stop() {} }; }
+  const lv = () => { an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < 512; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
+  t = setInterval(() => { const now = Date.now();
+    if (outLevel() > 0.03) { if (armed && now - lastVoice < 8000 && gaps.length < 60) gaps.push(now - lastVoice); armed = false; voiced = 0; return; }   // while the tutor speaks the microphone is not read: it would hear the tutor
+    if (lv() > 0.06) { voiced += 40; if (voiced >= 160) { armed = true; lastVoice = now; } } else if (voiced > 0) voiced = Math.max(0, voiced - 20); }, 40);
+  return { gaps, stop() { clearInterval(t); try { ac.close(); } catch {} } }; }
 async function iwStart(cfg, opts) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const pc = new RTCPeerConnection({ iceServers: cfg.ice || [] }), dc = pc.createDataChannel('oai-events', { ordered: true });
@@ -1970,13 +1978,14 @@ async function iwStart(cfg, opts) {
   let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
   const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, silent = 0, started = false, mid = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
   // what happened on the line, for us: counts of each kind of event and any error, never what was said
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? kprov : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, toolOnly, think, silent, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? kprov : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, gap: gm.gaps, toolOnly, think, silent, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
   // No answer about three seconds after the tutor has finished: the tutor invites again, twice at most, then waits
   let nudgeT = null, nudges = 0, micOff = false;
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || micOff || nudges >= 2) return;
     nudgeT = setTimeout(() => { if (closed || speaking || busy || micOff) return; nudges++; silent++;
       send({ type: 'conversation.item.create', item: { type: 'message', role: 'system', content: [{ type: 'input_text', text: 'The learner has not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.' }] } }); send({ type: 'response.create' }); }, 3500); };
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on && started); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
+  const gm = gapMeter(stream, () => level());
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   // Test of another voice (?tts=kokoro): the line gives text only, and each sentence is spoken here by Kokoro, one voice per language
   const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw', gemini: 'gm', geminilite: 'gml', rt: '', flash: '', steer: '' }[TTSV() || 'iw'] ?? 'iw', kgem = kprov === 'gm' || kprov === 'gml', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
@@ -2089,7 +2098,7 @@ async function iwStart(cfg, opts) {
     setMicMuted: m => { micOff = !!m; if (m) nudge(false); stream.getAudioTracks().forEach(t => { t.enabled = !m; }); },
     sendUserMessage: text => { send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: String(text) }] } }); send({ type: 'response.create' }); },
     sendContextualUpdate: text => send({ type: 'conversation.item.create', item: { type: 'message', role: 'system', content: [{ type: 'input_text', text: String(text) }] } }),
-    endSession: async () => { report('end'); closed = true; clearTimeout(nudgeT); kStop(); clearTimeout(quietT); try { stream.getTracks().forEach(t => t.stop()); pc.close(); audio.remove(); if (ctx) ctx.close(); } catch {} },
+    endSession: async () => { report('end'); closed = true; gm.stop(); clearTimeout(nudgeT); kStop(); clearTimeout(quietT); try { stream.getTracks().forEach(t => t.stop()); pc.close(); audio.remove(); if (ctx) ctx.close(); } catch {} },
   };
 }
 // Third engine, to compare (?engine=gemini): Google's live model over a WebSocket. It hears the learner, thinks and speaks by itself, in one stream.
@@ -2100,8 +2109,9 @@ async function glStart(cfg, opts) {
   let closed = false, ready = false, speaking = false, muted = false, reported = false, said = '', heard = '', tHeard = 0, playAt = 0, live = [], idleT = null, nudgeT = null, nudges = 0, silent = 0, cuts = 0, turns = 0, mic = null, micCtx = null;
   let ws = null, rich = true, gaveUp = false;   // rich: with the settings that keep the cost down; if they are refused, the call starts without them
   const send = o => { try { if (ws.readyState === 1) ws.send(JSON.stringify(o)); } catch {} };
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'gemini', secs: Math.round((Date.now() - t00) / 1000), model: cfg.model, voice: cfg.gvoice, ios: IOS, lat, turns, cuts, silent, use, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'gemini', secs: Math.round((Date.now() - t00) / 1000), model: cfg.model, voice: cfg.gvoice, ios: IOS, lat, gap: gm.gaps, turns, cuts, silent, use, seen, errs } }) }).catch(() => {}); } catch {} };
   const level = () => { an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
+  const gm = gapMeter(stream, level);
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || muted || nudges >= 2) return;
     nudgeT = setTimeout(() => { if (closed || speaking || muted) return; nudges++; silent++; send({ realtimeInput: { text: '(The learner has not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)' } }); }, 3500); };
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
@@ -2163,7 +2173,7 @@ async function glStart(cfg, opts) {
     setMicMuted: m => { muted = !!m; if (m) { nudge(false); send({ realtimeInput: { audioStreamEnd: true } }); } },
     sendUserMessage: text => send({ realtimeInput: { text: String(text) } }),
     sendContextualUpdate: text => send({ clientContent: { turns: [{ role: 'user', parts: [{ text: '(Note for you, not said by the learner: ' + String(text) + ')' }] }], turnComplete: false } }),
-    endSession: async () => { report('end'); closed = true; clearTimeout(nudgeT); clearTimeout(idleT); hush(); try { stream.getTracks().forEach(t => t.stop()); if (mic) mic.disconnect(); if (micCtx) micCtx.close(); ws.close(); ctx.close(); } catch {} },
+    endSession: async () => { report('end'); closed = true; gm.stop(); clearTimeout(nudgeT); clearTimeout(idleT); hush(); try { stream.getTracks().forEach(t => t.stop()); if (mic) mic.disconnect(); if (micCtx) micCtx.close(); ws.close(); ctx.close(); } catch {} },
   };
 }
 
