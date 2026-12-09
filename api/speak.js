@@ -41,12 +41,15 @@ export default async function handler(req, res) {
   // { iwtts, text, voice, nat }: one sentence with the tutor's Inworld voice. nat is the learner's language when the sentence is in it, so that it is said like a native.
   if (req.body?.iwtts) {
     const ik = process.env.INWORLD_TTS_KEY || process.env.INWORLD_API_KEY;   // a key allowed to make speech alone, when the main one is for live calls only if (!ik) return res.status(503).json({ error: 'no_key' });
-    const raw = String(req.body.text || '').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600); if (!raw) return res.status(400).json({ error: 'no_text' });
-    const nat = /^[a-z]{2}-[A-Z]{2}$/.test(req.body.nat || '') ? req.body.nat : '', voiceId = /^[\w-]{3,80}$/.test(req.body.voice || '') ? req.body.voice : '';
+    const nat = /^[a-z]{2}-[A-Z]{2}$/.test(req.body.nat || '') ? req.body.nat : '', tidy = x => String(x || '').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim();
+    // parts: the sentences of one go, each marked as being in the learner's language or not, so that the whole is said by one voice
+    const parts = Array.isArray(req.body.parts) ? req.body.parts.slice(0, 6).map(x => ({ t: tidy(x && x.t), n: !!(x && x.n) })).filter(x => x.t) : [{ t: tidy(req.body.text), n: !!nat }];
+    const raw = parts.map(x => x.n && nat ? `<lang lang="${nat}">${x.t}</lang>` : x.t).join(' ').slice(0, 900); if (!raw) return res.status(400).json({ error: 'no_text' });
+    const voiceId = /^[\w-]{3,80}$/.test(req.body.voice || '') ? req.body.voice : '';
     if (!voiceId) return res.status(400).json({ error: 'no_voice' });
     try {
       const r = await fetch('https://api.inworld.ai/tts/v1/voice', { method: 'POST', headers: { Authorization: `Basic ${ik}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: nat ? `<lang lang="${nat}">${raw}</lang>` : raw, voiceId, modelId: 'inworld-tts-2', audioConfig: { audioEncoding: 'MP3', speakingRate: Math.max(0.7, Math.min(1.3, +req.body.speed || 1)) } }) });
+        body: JSON.stringify({ text: raw, voiceId, modelId: 'inworld-tts-2', audioConfig: { audioEncoding: 'MP3', speakingRate: Math.max(0.7, Math.min(1.3, +req.body.speed || 1)) } }) });
       if (!r.ok) return res.status(502).json({ error: `inworld ${r.status}`, detail: (await r.text()).slice(0, 200) });
       res.setHeader('Content-Type', 'audio/mpeg'); res.setHeader('Cache-Control', 'no-store');
       return res.status(200).send(Buffer.from((await r.json()).audioContent || '', 'base64'));
