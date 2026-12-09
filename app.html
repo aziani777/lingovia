@@ -37,7 +37,16 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .brand{font-weight:800;font-size:22px;letter-spacing:-.02em}
 .brand i{color:var(--accent);font-style:normal}
 .pair{margin-left:auto;font-size:13px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:6px 10px;border-radius:99px}
-.streak{font-size:13px;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:99px}
+.streak{font-size:13px;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:99px;cursor:pointer}.streak.off{filter:grayscale(1);opacity:.75}
+.stk{text-align:center}.stk h3{font-size:16px;margin:18px 0 8px;text-align:left}
+.flame{position:relative;width:92px;height:112px;margin:0 auto 6px}.flame svg{width:100%;height:100%;fill:var(--line)}.flame.on svg{fill:var(--accent)}.flame b{position:absolute;left:0;right:0;bottom:16px;font-size:34px;font-weight:800;color:var(--muted)}.flame.on b{color:#fff}
+.stk3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.stk3>div{background:var(--card);border-radius:14px;padding:10px 6px}.stk3 small{display:block;color:var(--muted);font-size:12px}.stk3 b{font-size:16px}
+.cal{background:var(--card);border-radius:18px;padding:12px}.cal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cal header b{text-transform:capitalize}.cal header button{width:36px;height:36px;border-radius:50%;font-size:22px;color:var(--ink)}.cal header button:disabled{opacity:.25}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calg i{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;padding-bottom:2px}
+.calg span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:700;color:var(--muted);background:var(--bg)}.calg span.x{background:none}.calg span.on{background:var(--accent);color:#fff}.calg span.now{box-shadow:0 0 0 2px var(--accent)}.calg span.later{opacity:.45}
+.cal small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+.bdg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.bdg span{background:var(--card);border-radius:12px;padding:8px 2px;opacity:.4;filter:grayscale(1)}.bdg span.on{opacity:1;filter:none}.bdg em{display:block;font-style:normal;font-size:20px}.bdg b{font-size:11px}
+.stk details{margin-top:14px;text-align:left;font-size:14px}.stk summary{color:var(--teal);font-weight:700;cursor:pointer}
 
 /* hero */
 .hero{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;display:flex;gap:14px;align-items:center}
@@ -457,7 +466,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
     <div class="top">
       <div class="brand">Lingo<i>via</i></div>
       <span class="pair" id="pairTag">NL · FR</span>
-      <span class="streak" id="streakTag">0 jour</span>
+      <button class="streak" id="streakTag" aria-label="Série de jours">🔥 0</button>
     </div>
     <div class="langbar" data-lb></div>
     <div class="scroll" id="homeBody"></div>
@@ -596,7 +605,8 @@ const setAV = id => { S.set.avatar = id; (S.set.avatarBy = S.set.avatarBy || {})
 // Tutors in the order they are offered for the language being learned: at home in it, close to it, the general ones, then the others.
 const TUTORS = () => { const l = S.target, w = a => (a.home || []).includes(l) ? 0 : (a.near || []).includes(l) ? 1 : a.home ? 3 : 2; return window.AVATARS.map((a, i) => [a, i]).sort((x, y) => w(x[0]) - w(y[0]) || x[1] - y[1]).map(x => x[0]); };
 const tutorVoice = () => (S.profile && S.profile.variant === 'be' && S.target === 'nl' && AV().voiceBE) || (AV().voices && AV().voices[S.target]) || AV().voice;
-const today = () => new Date().toISOString().slice(0, 10);
+const dkey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => dkey(new Date()), yday = () => dkey(new Date(Date.now() - 864e5));   // the learner's own day, not the UTC one
 /* ---------- study plan ----------
    No fixed calendar any more: each learner has a plan for their level, made of themes, each with a few lessons.
    The outline is written for them when they finish the questionnaire; a lesson's details are written when they open it. */
@@ -741,6 +751,7 @@ const acct = {
     for (const k in out.gone) if (out.plans[k] && (out.plans[k].made || 0) < out.gone[k]) { delete out.plans[k]; out.cards = out.cards.filter(c => (c.l || 'nl') !== k); }   // removed after it was made: stays removed
     const sa = srv.stats, sb = loc.stats; if (sa || sb) out.stats = !sa ? sb : !sb ? sa : (sb.secs || 0) > (sa.secs || 0) ? sb : sa;
     if ((loc.last || '') > (srv.last || '')) { out.last = loc.last; out.streak = loc.streak; } else { out.last = srv.last || ''; out.streak = srv.streak || 0; }
+    out.act = Object.assign({}, srv.act, loc.act); out.pts = Math.max(srv.pts || 0, loc.pts || 0); out.best = Math.max(srv.best || 0, loc.best || 0, out.streak || 0); out.hard = Object.assign({}, srv.hard, loc.hard);   // active days, points and best streak: nothing earned is lost
     const dev = {}; for (const k of ['liveIOS', 'liveZoom', 'lipDelay', 'noSpeed', 'lab', 'engine', 'remind']) if (loc.set && k in loc.set) dev[k] = loc.set[k];   // settings that belong to the device
     out.set = Object.assign({}, DEF.set, own ? srv.set : loc.set, dev, { avatarBy: Object.assign({}, (loc.set || {}).avatarBy, (srv.set || {}).avatarBy) });
     if (here) { out.native = loc.native; if (loc.target && out.plans[loc.target]) out.target = loc.target; }   // what was just chosen on this device stays on screen
@@ -835,6 +846,7 @@ function gate(kind, why) {
       <button class="lnk" id="appLater" style="margin-top:12px">Continuer sur le site</button>`;
     return;
   }
+  if (kind === 'streak') return streakSheet();
   if (kind === 'word') { const w = wordFor(); if (!w) { g.hidden = true; return; }
     b.innerHTML = `<div class="wodbig"><small>Mot du jour</small><h2 style="margin:6px 0 0">${esc(w.t)}</h2><p>${esc(w.n)}</p>
       <button class="wodspk" id="wodHear" aria-label="Réécouter" style="margin:14px auto 0">${ICON.spk}</button>
@@ -917,6 +929,7 @@ function gate(kind, why) {
 }
 $('#gateX').addEventListener('click', () => { $('#gate').hidden = true; });
 $('#gateBody').addEventListener('click', e => {
+  const cal = e.target.closest('[data-cal]'); if (cal) return streakSheet(+cal.dataset.cal);
   if (e.target.closest('[data-store]')) return toast('Bientôt disponible');
   if (e.target.closest('#wodHear')) { unlockAudio(); const w = wordFor(); return w && speak([{ lang: 'target', text: w.t }]); }
   if (e.target.closest('#wodMic')) return wodTry();
@@ -1064,7 +1077,40 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 /* ---------- home ---------- */
 /* ---------- word of the day: one word from the learner's own vocabulary, said aloud for a score ---------- */
 // the same word all day, another one tomorrow; taken from what the learner has met, so it is never out of reach
-function wordFor(day) { const list = cardsNow(); if (!list.length) return null; day = day || today();
+/* ---------- streak, active days, points ---------- */
+// S.act: the days the learner did something (a call, a lesson, the word of the day), kept for about a year. S.pts: points. S.best: longest streak.
+const BONUS = { 3: 30, 7: 70, 14: 150, 30: 300, 60: 600, 100: 1000 };
+const acts = () => { if (!S.act) { S.act = {}; if (S.last) S.act[S.last] = 1; } return S.act; };
+const streakNow = () => S.last === today() || S.last === yday() ? (S.streak || 0) : 0;   // a streak not continued yesterday or today is over
+const LOCALE = () => ({ br: 'pt-BR', ma: 'ar-MA', no: 'nb', zh: 'zh-CN' })[S.native] || S.native || 'fr';
+function paintStreak() { const el = $('#streakTag'); if (!el) return; el.textContent = '🔥 ' + streakNow(); el.classList.toggle('off', !acts()[today()]); }
+// Something was done today: the day counts, the streak moves on, points are added
+function active(pts) { const t = today(), A = acts(); let bonus = 0;
+  if (!A[t]) { A[t] = 1; if (S.last !== t) { S.streak = S.last === yday() ? (S.streak || 0) + 1 : 1; S.last = t; }
+    bonus = BONUS[S.streak] || 0; const ks = Object.keys(A).sort(); while (ks.length > 400) delete A[ks.shift()]; }
+  S.best = Math.max(S.best || 0, S.streak || 0); S.pts = (S.pts || 0) + pts + bonus; save(); paintStreak();
+  if (bonus) toast(UI.tr(`Série de ${S.streak} jours ! +${pts + bonus} points`)); else if (pts) toast(UI.tr(`+${pts} points`));
+  notif.plan(false); }
+let calM = null;
+function streakSheet(shift) { const b = $('#gateBody'), A = acts(), now = new Date();
+  calM = shift == null || !calM ? new Date(now.getFullYear(), now.getMonth(), 1) : new Date(calM.getFullYear(), calM.getMonth() + shift, 1);
+  const y = calM.getFullYear(), m = calM.getMonth(), n = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 6) % 7, t = today(), s = streakNow(), done = !!A[t], best = Math.max(S.best || 0, s);
+  const first = Object.keys(A).sort()[0] || t, cur = y === now.getFullYear() && m === now.getMonth(), old = dkey(new Date(y, m, 1)) <= first;
+  let wd = '', cells = '', cnt = 0; try { for (let i = 0; i < 7; i++) wd += `<i>${esc(new Intl.DateTimeFormat(LOCALE(), { weekday: 'narrow' }).format(new Date(2024, 0, 1 + i)))}</i>`; } catch {}
+  for (let i = 0; i < lead; i++) cells += '<span class="x"></span>';
+  for (let d = 1; d <= n; d++) { const k = dkey(new Date(y, m, d)); if (A[k]) cnt++; cells += `<span class="${A[k] ? 'on' : ''}${k === t ? ' now' : ''}${k > t ? ' later' : ''}">${d}</span>`; }
+  let month = ''; try { month = new Intl.DateTimeFormat(LOCALE(), { month: 'long', year: 'numeric' }).format(calM); } catch { month = `${m + 1} / ${y}`; }
+  const days = k => `${k} jour${k > 1 ? 's' : ''}`;
+  b.innerHTML = `<div class="stk"><div class="flame${done ? ' on' : ''}"><svg viewBox="0 0 64 80"><path d="M33 2c3 14 19 22 19 44a20 20 0 0 1-40 0c0-9 4-15 9-21 1 6 3 9 6 11C26 24 27 11 33 2z"/></svg><b>${s}</b></div>
+    <h2>Série de jours</h2><p>${done ? 'C\'est fait pour aujourd\'hui. Reviens demain !' : s ? 'Entraîne-toi aujourd\'hui pour garder ta série.' : 'Commence ta série aujourd\'hui : un appel ou le mot du jour suffit.'}</p>
+    <div class="stk3"><div><small>Série en cours</small><b>${days(s)}</b></div><div><small>Meilleure série</small><b>${days(best)}</b></div><div><small>Points</small><b>${S.pts || 0}</b></div></div>
+    <div class="cal"><header><button data-cal="-1" aria-label="‹"${old ? ' disabled' : ''}>‹</button><b>${esc(month)}</b><button data-cal="1" aria-label="›"${cur ? ' disabled' : ''}>›</button></header>
+      <div class="calg">${wd}${cells}</div><small>Jours actifs ce mois-ci : ${cnt}</small></div>
+    <h3>Récompenses</h3><div class="bdg">${Object.keys(BONUS).map(k => `<span class="${best >= k ? 'on' : ''}"><em>🏅</em><b>${days(+k)}</b></span>`).join('')}</div>
+    <details><summary>Comment gagner des points</summary><p>Leçon terminée : 20 points. Appel : 10 points. Mot du jour : 5 points. Des bonus à 3, 7, 14 et 30 jours de suite.</p></details></div>`; }
+
+function wordFor(day) { const all = cardsNow(); if (!all.length) return null; day = day || today();
+  const hard = all.filter(c => (S.hard || {})[cardKey(c.t)]), list = hard.length ? hard : all;   // a word that was difficult comes back until it is said well
   let h = 0; for (const ch of day) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return list[h % list.length]; }
 function wodCard() { const w = wordFor(); if (!w) return ''; const best = S.wod && S.wod.d === today() && S.wod.k === cardKey(w.t) ? S.wod.best : null;
   return `<div class="card wday"><div><small>Mot du jour</small><b>${esc(w.t)}</b><span>${esc(w.n)}</span></div>
@@ -1090,7 +1136,9 @@ async function wodTry() { const w = wordFor(), out = $('#wodOut'), b = $('#wodMi
   if (!$('#wodMic')) return; b.disabled = false; b.classList.remove('live');
   if (!got || !got.text.trim()) { out.innerHTML = '<p>Je n\'ai rien entendu. Approche-toi du micro et réessaie.</p>'; return; }
   const score = Math.round(100 * closeness(got.text, w.t) * (0.75 + 0.25 * Math.min(1, got.conf || 0.9)));
-  const k = cardKey(w.t), best = Math.max(score, S.wod && S.wod.d === today() && S.wod.k === k ? S.wod.best : 0); S.wod = { d: today(), k, best }; save();
+  const k = cardKey(w.t), again = S.wod && S.wod.d === today() && S.wod.k === k, best = Math.max(score, again ? S.wod.best : 0); S.wod = { d: today(), k, best };
+  S.hard = S.hard || {}; if (score < 60) S.hard[k] = today(); else if (score >= 90) delete S.hard[k];
+  save(); if (!again) active(5);
   out.innerHTML = `<div class="score" style="margin:0 auto">${score}</div><p>${score >= 90 ? 'Excellent, c\'est très clair !' : score >= 60 ? 'Presque. Réécoute le mot et réessaie.' : 'Pas encore. Réécoute le mot, puis dis-le lentement.'}</p><p style="font-size:13px">J'ai entendu : « ${esc(got.text.trim())} »</p>`;
   if ($('#home').classList.contains('on')) renderHome(); }
 /* ---------- daily reminder (apps only): the word of the day, once a day, to bring the learner back ---------- */
@@ -1100,20 +1148,28 @@ const notif = {
   async plan(ask) { const P = this.lib; if (!P || S.set.remind === false) return false;
     try { let ok = (await P.checkPermissions()).display === 'granted'; if (!ok && ask) ok = (await P.requestPermissions()).display === 'granted'; if (!ok) return false;
       const ids = [1, 2, 3, 4, 5, 6, 7]; await P.cancel({ notifications: ids.map(id => ({ id })) }).catch(() => {});
-      const list = []; for (const n of ids) { const at = new Date(); at.setDate(at.getDate() + n - (at.getHours() < 18 ? 1 : 0)); at.setHours(18, 30, 0, 0);
-        const w = wordFor(at.toISOString().slice(0, 10)); if (!w) break;
-        list.push({ id: n, title: UI.tr('Mot du jour') + ' : ' + w.t, body: UI.tr('Dis-le à voix haute et découvre ton score.'), schedule: { at, allowWhileIdle: true } }); }
+      // one a day at 18:30. Today's is skipped once the day is done; the first reminds of the streak, a word found difficult comes back, the others invite to come back.
+      const list = [], doneToday = !!acts()[today()], st = streakNow(), skip = new Date().getHours() >= 18 || doneToday ? 1 : 0;
+      for (const n of ids) { const at = new Date(); at.setDate(at.getDate() + n - 1 + skip); at.setHours(18, 30, 0, 0);
+        const w = wordFor(dkey(at)), hard = w && (S.hard || {})[cardKey(w.t)]; let title, body;
+        if (!w) { title = UI.tr('Série de jours'); body = UI.tr('Entraîne-toi aujourd\'hui pour garder ta série.'); }
+        else if (n === 1 && st > 0) { title = st > 1 ? UI.tr(`Garde ta série de ${st} jours`) : UI.tr('Ton mot du jour t\'attend'); body = UI.tr(`Ton mot du jour : ${w.t}. Dis-le à voix haute pour garder ta série.`); }
+        else if (hard) { title = UI.tr(`Un mot à retravailler : ${w.t}`); body = UI.tr('Tu l\'as trouvé difficile. Réessaie, tu vas y arriver !'); }
+        else { title = UI.tr('Ton mot du jour t\'attend'); body = UI.tr(`Cinq minutes suffisent pour reprendre. Aujourd'hui : ${w.t}`); }
+        list.push({ id: n, title, body, schedule: { at, allowWhileIdle: true } }); }
       if (list.length) await P.schedule({ notifications: list }); return true; } catch (e) { console.warn('notif', e); return false; } },
   async off() { const P = this.lib; if (P) await P.cancel({ notifications: [1, 2, 3, 4, 5, 6, 7].map(id => ({ id })) }).catch(() => {}); },
   init() { const P = this.lib; if (!P) return; try { P.addListener('localNotificationActionPerformed', () => { if (!L && wordFor()) { show('home'); gate('word'); } }); } catch {} this.plan(false); },
 };
 setTimeout(() => notif.init(), 3000);
+$('#streakTag').addEventListener('click', () => gate('streak'));
+$('#statsBody').addEventListener('click', e => { if (e.target.closest('[data-gate="streak"]')) gate('streak'); });
 const WIDE = matchMedia('(min-width:900px) and (min-height:560px) and (orientation:landscape)');
 function renderHome() {
   paintLangs();
   const c = C(), pl = PLAN(), a = AV();
   $('#pairTag').textContent = `${c.target.flag} ${pl ? pl.level : LEVELS[levelIdx()]} ▾`;
-  $('#streakTag').textContent = `${S.streak} jour${S.streak > 1 ? 's' : ''} de suite`;
+  paintStreak();
   if (!pl) {
     $('#homeBody').innerHTML = `<div class="card" style="text-align:center;padding:28px 18px"><h3>On prépare ton programme…</h3><p class="sub" style="margin:8px 0 14px">Des thèmes choisis pour ton niveau et tes objectifs.</p><div class="typing" id="planWait"><i></i><i></i><i></i></div></div>`;
     makePlan().then(renderHome).catch(() => { const w = $('#planWait'); if (w) w.outerHTML = '<button class="btn" id="planRetry">Réessayer</button>'; });
@@ -1168,7 +1224,7 @@ function renderStats() {
   const sc = st.scores || [], avg = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null;
   $('#statsTag').textContent = `${C().target.flag} ${pl ? pl.level : LEVELS[levelIdx()]} ▾`;
   const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
-  let h = `<div class="tiles">${tile(Math.round(st.secs / 60), 'minutes parlées')}${tile(st.calls, 'appels')}${tile(done, 'leçons terminées')}${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(S.streak, 'jours de suite')}</div>`;
+  let h = `<div class="tiles">${tile(Math.round(st.secs / 60), 'minutes parlées')}${tile(st.calls, 'appels')}${tile(done, 'leçons terminées')}${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(streakNow(), 'jours de suite')}</div><button class="btn ghost block" data-gate="streak" style="margin-top:12px">🔥 Voir ma série</button>`;
   if (avg != null) h += `<div class="card" style="margin-top:14px"><div class="overall" style="margin:0 0 6px"><span>Note moyenne de tes derniers appels</span><span>${avg} / 100</span></div><div class="bar"><b style="width:${avg}%"></b></div></div>`;
   if (pl) {
     h += `<div class="card" style="margin-top:14px"><h3 style="font-size:17px">Niveau ${esc(pl.level)}</h3>`;
@@ -2159,7 +2215,7 @@ async function afterCall() {
   if (S.set.audioOnly) av3d.show(); else av3d.view(false);
   const said = L.log.filter(m => m.role === 'user').length;
   const secs = Math.max(1, Math.round((Date.now() - L.t0) / 1000));
-  S.stats = S.stats || { secs: 0, calls: 0 }; S.stats.secs += secs; S.stats.calls++; save();
+  S.stats = S.stats || { secs: 0, calls: 0 }; S.stats.secs += secs; S.stats.calls++; save(); if (secs >= 30) active(10);
   const dur = `${Math.floor(secs / 60)} min ${String(secs % 60).padStart(2, '0')} s`;
   if (said < 2) return add(`<h3>Appel terminé</h3><p class="sub">Durée ${dur}. L'appel a été trop court pour faire un bilan.</p><button class="btn block" id="againBtn">Rappeler ${esc(AV().name)}</button>`, 'card');
   const card = add(`<h3>Appel terminé</h3><p class="sub">Durée ${dur}. ${esc(AV().name)} prépare ton bilan…</p><div class="typing"><i></i><i></i><i></i></div>`, 'card rep');
@@ -2351,11 +2407,7 @@ function finish() {
   if (!L) return;
   const i = L.info, pl = PLAN(), les = !i.free && pl && pl.themes[i.ti] && pl.themes[i.ti].lessons[i.li], first = !!les && !les.done;
   if (les) les.done = true;
-  const t = today();
-  if (S.last !== t) {
-    const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
-    S.streak = S.last === y ? S.streak + 1 : 1; S.last = t;
-  }
+  if (first) active(20); else active(0);
   for (const p of [...L.info.phrases, ...L.learned])
     addCard(p.target, p.native);
   save();
