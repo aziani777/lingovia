@@ -1,6 +1,6 @@
 // Hands out a short-lived token for one realtime voice call with the tutor.
 import { accountsOn, userOf, profileOf, usageOf, TRIAL_SECONDS } from './_lib.js';
-import { PROMPT } from './_prompt.js';
+import { PROMPT, PROMPT_LIVE } from './_prompt.js';
 
 const API = 'https://api.elevenlabs.io';
 // Production keeps its own agent. Preview deployments (branches) talk to a staging agent,
@@ -37,10 +37,10 @@ export default async function handler(req, res) {
     try {
       const at = ms => new Date(Date.now() + ms).toISOString().replace(/\.\d+Z$/, 'Z');
       const t = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', { method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ uses: 1, expireTime: at(30 * 60000), newSessionExpireTime: at(2 * 60000) }) });
+        body: JSON.stringify({ uses: 2, expireTime: at(30 * 60000), newSessionExpireTime: at(2 * 60000) }) });   // two uses: the app connects a second time with plainer settings if the first set is refused
       if (!t.ok) return res.status(502).json({ error: `gemini ${t.status}` });
       res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).json({ engine, token: (await t.json()).name, model: 'models/' + (LIVE[req.body.brain] || LIVE.g4), prompt: PROMPT, maxSeconds });
+      return res.status(200).json({ engine, token: (await t.json()).name, model: 'models/' + (LIVE[req.body.brain] || LIVE.g4), prompt: req.body.brain === 'full' ? PROMPT : PROMPT_LIVE, maxSeconds });
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   // The second voice engine (far cheaper per minute): the browser talks to it directly over WebRTC with a short-lived token minted here.
