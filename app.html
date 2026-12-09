@@ -1773,6 +1773,7 @@ const simli = {
   // Opens the Simli session. Called while the call is still connecting, so the live face is ready for the first sentence.
   async prepare(mine) {
     const id = new URLSearchParams(location.search).get('simli') || AV().simli;
+    if (ENGINE() === 'livekit' && new URLSearchParams(location.search).get('face') !== 'live') return false;   // the economical engine keeps to the face drawn in the app; ?face=live brings the live one back to compare
     if (!id || S.set.audioOnly || this.cl || (IOS && S.set.liveIOS === false && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face can be switched off in the settings
     try {
       const [ok, r] = await Promise.all([this.load(), fetch('/api/simli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faceId: id }) })]);
@@ -2109,7 +2110,8 @@ const lkLoad = () => lkLib || (lkLib = new Promise((ok, no) => { if (window.Live
 async function lkStart(cfg, opts) {
   await lkLoad();
   const { Room, RoomEvent, Track } = window.LivekitClient, v = opts.dynamicVariables || {}, t00 = Date.now(), errs = [], seen = {}, turnsM = [];
-  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
+  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, vol = 1, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
+  try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.resume().catch(() => {}); } catch {}   // made at once: the tutor's lips are tied to it as soon as the call starts, before its voice arrives
   const room = new Room({ audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   const clean = x => String(x || '').replace(/<[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
@@ -2121,11 +2123,17 @@ async function lkStart(cfg, opts) {
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || nudges >= 2) return;
     nudgeT = setTimeout(() => { if (closed || speaking) return; nudges++; silent++; say('(Note for you, not said by the learner: they have not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)'); }, 3500); };
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
-  const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
-    + '\n\n# Order of a turn\nEvery turn of yours starts with the words you say. Use the tools in the same turn, never instead of speaking.'
-    + '\n\n# Voice (this replaces what was said earlier about voice tags)\nNever write anything between square brackets: it would be read aloud. Every question ends with a question mark. Write lively, natural sentences: the energy comes from your words.'
+  const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k])).replace(/\n# Tools[\s\S]*$/, '')
+    + '\n# What you show on the learner\'s screen (this replaces the tools: you have none in this call)\nYou show things by writing a marker inside your own sentence. A marker is removed before your words are spoken, so the learner never hears it. Each turn of yours is one complete answer: say everything you have to say in it, down to your request to the learner, markers included.'
+    + '\n- [[phrase: the phrase in ' + v.target_language + ' | its meaning in ' + v.native_language + ']] each time you teach a phrase, right after the sentence where you say it.'
+    + '\n- [[fix: what the learner said | the correct sentence | a short reason in ' + v.native_language + ']] when you correct a real mistake.'
+    + '\n- [[react: smile]] to react with your face or hands, in about one turn out of two. One of: smile, laugh, surprised, thinking, wink, nod, shake_head, wave, thumbs_up, ok, shrug, proud, oops.'
+    + '\n- [[done]] once, when today\'s goal is reached. It does not end the call.'
+    + '\n- [[bye]] only when the learner wants to stop, at the end of your short goodbye.'
+    + '\nWrite the markers exactly like this, with double square brackets. Apart from them, never write anything between square brackets: it would be read aloud.'
+    + '\n\n# Voice (this replaces what was said earlier about voice tags)\nEvery question ends with a question mark. Write lively, natural sentences: the energy comes from your words.'
     + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags, and a tag never runs over the end of a sentence. These tags are never spoken. Never put them in tool arguments.` : '');
-  const setup = JSON.stringify({ instructions, voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
+  const setup = JSON.stringify({ instructions, brain: BRAIN(), voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
   // what the tutor shows on screen arrives as a call from the tutor
   room.registerRpcMethod('lv.tool', async d => { try { const o = JSON.parse(d.payload || '{}'), f = (opts.clientTools || {})[o.name]; seen['tool.' + o.name] = (seen['tool.' + o.name] || 0) + 1; if (f) f(o.args || {}); } catch (e) { console.warn('tool', e); } return 'ok'; });
   room.registerTextStreamHandler('lk.transcription', async (reader, info) => { const a = (reader.info && reader.info.attributes) || {}, mine = info && info.identity === room.localParticipant.identity; let text = '';
@@ -2134,8 +2142,8 @@ async function lkStart(cfg, opts) {
     if (mine) { if (a['lk.transcription_final'] !== 'true') return; turns++; nudges = 0; try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} }
     else { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t }); } catch {} } });
   room.registerTextStreamHandler('lv.metrics', async reader => { try { const m = JSON.parse(await reader.readAll()); if (turnsM.length < 80) turnsM.push(m); } catch {} });
-  room.on(RoomEvent.TrackSubscribed, track => { if (track.kind !== Track.Kind.Audio) return; const el = track.attach(); el.style.display = 'none'; document.body.appendChild(el); room.__el = el;
-    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.createMediaStreamSource(new MediaStream([track.mediaStreamTrack])).connect(an); ctx.resume().catch(() => {}); } catch {} });
+  room.on(RoomEvent.TrackSubscribed, track => { if (track.kind !== Track.Kind.Audio) return; const el = track.attach(); el.style.display = 'none'; el.volume = vol; el.muted = vol === 0; document.body.appendChild(el); room.__el = el;
+    try { if (ctx && an) { ctx.createMediaStreamSource(new MediaStream([track.mediaStreamTrack])).connect(an); ctx.resume().catch(() => {}); } } catch (e) { errs.push('graph ' + e.message); } });
   room.on(RoomEvent.ParticipantAttributesChanged, (changed, p) => { if (!p.isAgent || !('lk.agent.state' in changed)) return; state = changed['lk.agent.state']; seen['st.' + state] = (seen['st.' + state] || 0) + 1; mode(state === 'speaking'); if (state !== 'listening') nudge(false); });
   room.on(RoomEvent.Disconnected, reason => { if (closed) return; errs.push('disconnected ' + reason); report('lost'); closed = true; clearTimeout(nudgeT); try { opts.onDisconnect && opts.onDisconnect({ reason: 'closed' }); } catch {} });
   const fail = async e => { report('fail'); closed = true; try { await room.disconnect(); } catch {} throw e; };
@@ -2153,7 +2161,7 @@ async function lkStart(cfg, opts) {
     output: { getAnalyser: () => an, get analyser() { return an; }, get context() { return ctx; } },
     getOutputVolume: () => Math.min(1, level() * 1.5),
     getOutputByteFrequencyData: () => { if (!an) return new Uint8Array(0); const f = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(f); return f; },
-    setVolume: ({ volume }) => { if (room.__el) room.__el.volume = Math.max(0, Math.min(1, volume)); },
+    setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); if (room.__el) { room.__el.volume = vol; room.__el.muted = vol === 0; } },
     setMicMuted: m => { if (m) nudge(false); room.localParticipant.setMicrophoneEnabled(!m).catch(() => {}); },
     sendUserMessage: text => say(text),
     sendContextualUpdate: text => say('(Note for you, not said by the learner: ' + String(text) + ')'),

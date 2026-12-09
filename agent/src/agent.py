@@ -11,14 +11,13 @@ from livekit.agents import (
     AgentServer,
     AgentSession,
     JobContext,
-    RunContext,
     TurnHandlingOptions,
     cli,
     get_job_context,
     inference,
+    llm,
 )
 import openai as openai_sdk
-from livekit.agents.llm import StopResponse, function_tool
 from livekit.plugins import anthropic, inworld, openai
 
 load_dotenv(".env.local")
@@ -27,85 +26,99 @@ server = AgentServer()
 
 MODEL = os.environ.get("TUTOR_MODEL", "anthropic/claude-haiku-5-5")
 ROUTER_KEY = os.environ.get("INWORLD_ROUTER_KEY", "")
+# the app may ask for another model for one call (?brain=...), to compare them
+MODELS = {"claude": "anthropic/claude-haiku-5-5", "haiku45": "anthropic/claude-haiku-4-5-20251001", "gemini": "google-ai-studio/gemini-3.5-flash-lite",
+          "gemini2": "google-ai-studio/gemini-2.5-flash-lite", "openai": "openai/gpt-5.4-nano", "mistral": "mistral/mistral-small-latest"}
 
 
-def brain():
+def brain(choice: str = ""):
     """Claude through Inworld's router (ten times cheaper per word than the direct line, and no silent thinking).
     Without a router key, Claude is asked directly."""
     if ROUTER_KEY:
         client = openai_sdk.AsyncClient(api_key="unused", base_url="https://api.inworld.ai/v1",
                                         default_headers={"Authorization": f"Basic {ROUTER_KEY}"})
-        return openai.LLM(model=MODEL, client=client, max_completion_tokens=400, extra_body={"reasoning_effort": "none"})
+        return openai.LLM(model=MODELS.get(choice, MODEL), client=client, max_completion_tokens=400, extra_body={"reasoning_effort": "none"})
     return anthropic.LLM(model="claude-haiku-4-5", caching="ephemeral", max_tokens=400)
 VOICE_MODEL = os.environ.get("TUTOR_VOICE_MODEL", "inworld-tts-2-flash")
 STT_MODEL = os.environ.get("TUTOR_STT_MODEL", "assemblyai/universal-streaming-multilingual")
 
 
-class Tutor(Agent):
-    """The five tools only show things on the learner's screen: each one is passed on to the app."""
+# What the tutor shows on the learner's screen is written inside its own sentence, as a marker: [[phrase: Hello | Bonjour]].
+# A marker is taken out before the words are spoken and passed on to the app. The model answers once per turn: asking it to "call a
+# tool" made it stop after two words and wait for the result, so the learner heard a silence.
+MARKS = {"phrase": ("show_phrase", ["dutch", "french"]), "fix": ("show_correction", ["said", "correct", "why"]),
+         "react": ("react", ["reaction"]), "done": ("lesson_done", ["praise"]), "bye": ("hang_up", ["reason"])}
 
+
+class Marks:
+    """Takes [[...]] markers out of a text that arrives in pieces."""
+
+    def __init__(self, found) -> None:
+        self.buf, self.found = "", found
+
+    def feed(self, text: str) -> str:
+        self.buf += text
+        out = ""
+        while True:
+            i = self.buf.find("[[")
+            if i < 0:
+                keep = 1 if self.buf.endswith("[") else 0          # the next piece may start the marker
+                out += self.buf[:len(self.buf) - keep]
+                self.buf = self.buf[len(self.buf) - keep:]
+                break
+            out += self.buf[:i]
+            j = self.buf.find("]]", i)
+            if j < 0:
+                self.buf = "" if len(self.buf) - i > 400 else self.buf[i:]   # never closed: dropped rather than read aloud
+                break
+            try:
+                self.found(self.buf[i + 2:j])
+            except Exception:
+                log.exception("marker")
+            self.buf = self.buf[j + 2:]
+        return out
+
+    def rest(self) -> str:
+        rest, self.buf = self.buf, ""
+        return "" if rest.startswith("[[") else rest
+
+
+class Tutor(Agent):
     def __init__(self, instructions: str, learner: str) -> None:
         super().__init__(instructions=instructions)
         self._learner = learner
 
-    def _show(self, name: str, args: dict) -> str:
+    def _show(self, raw: str) -> None:
+        name, _, rest = raw.partition(":")
+        spec = MARKS.get(name.strip().lower())
+        if not spec:
+            return
+        parts = [x.strip() for x in rest.split("|")] if rest.strip() else []
+        payload = json.dumps({"name": spec[0], "args": {k: (parts[n] if n < len(parts) else "") for n, k in enumerate(spec[1])}})
+
         async def go() -> None:
             try:
                 await get_job_context().room.local_participant.perform_rpc(
-                    destination_identity=self._learner, method="lv.tool",
-                    payload=json.dumps({"name": name, "args": args}), response_timeout=5)
+                    destination_identity=self._learner, method="lv.tool", payload=payload, response_timeout=5)
             except Exception:
-                log.warning("tool %s not delivered", name)
+                log.warning("marker %s not delivered", spec[0])
         asyncio.create_task(go())   # the tutor does not wait for the screen
-        raise StopResponse()        # and is not asked to speak again: it has already said its sentence in this turn
 
-    @function_tool
-    async def show_phrase(self, context: RunContext, dutch: str, french: str) -> str:
-        """Show a phrase and its meaning on the learner's screen.
-
-        Args:
-            dutch: The phrase in the language being learned.
-            french: Its meaning in the learner's language.
-        """
-        self._show("show_phrase", {"dutch": dutch, "french": french})
-
-    @function_tool
-    async def show_correction(self, context: RunContext, said: str, correct: str, why: str) -> str:
-        """Show a correction on the learner's screen.
-
-        Args:
-            said: What the learner said.
-            correct: The correct sentence.
-            why: Short reason, in the learner's language.
-        """
-        self._show("show_correction", {"said": said, "correct": correct, "why": why})
-
-    @function_tool
-    async def lesson_done(self, context: RunContext, praise: str) -> str:
-        """Record that today's goal is reached. Does not end the call.
-
-        Args:
-            praise: What the learner did well.
-        """
-        self._show("lesson_done", {"praise": praise})
-
-    @function_tool
-    async def react(self, context: RunContext, reaction: str) -> str:
-        """React with your face or hands.
-
-        Args:
-            reaction: smile, laugh, surprised, thinking, wink, nod, shake_head, wave, thumbs_up, ok, shrug, proud or oops
-        """
-        self._show("react", {"reaction": reaction})
-
-    @function_tool
-    async def hang_up(self, context: RunContext, reason: str) -> str:
-        """End the call, only when the learner wants to stop.
-
-        Args:
-            reason: Why.
-        """
-        self._show("hang_up", {"reason": reason})
+    async def llm_node(self, chat_ctx, tools, model_settings):
+        marks = Marks(self._show)
+        async for chunk in Agent.default.llm_node(self, chat_ctx, tools, model_settings):
+            if isinstance(chunk, str):
+                text = marks.feed(chunk)
+                if text:
+                    yield text
+            elif isinstance(chunk, llm.ChatChunk) and chunk.delta and chunk.delta.content:
+                chunk.delta.content = marks.feed(chunk.delta.content)
+                yield chunk
+            else:
+                yield chunk
+        rest = marks.rest()
+        if rest:
+            yield rest
 
 
 @server.rtc_session(agent_name="lingovia-tutor")
@@ -134,12 +147,12 @@ async def tutor(ctx: JobContext) -> None:
 
     session = AgentSession(
         stt=inference.STT(model=STT_MODEL),
-        llm=brain(),
+        llm=brain(str(cfg.get("brain") or "")),
         tts=inworld.TTS(model=VOICE_MODEL, voice=str(cfg.get("voice") or "Ashley"),
                         speaking_rate=max(0.7, min(1.3, float(cfg.get("speed") or 1)))),
         turn_handling=TurnHandlingOptions(
             turn_detection=inference.TurnDetector(),
-            endpointing={"min_delay": 0.3, "max_delay": 2.0},
+            endpointing={"min_delay": 0.2, "max_delay": 1.5},
             preemptive_generation={"enabled": True, "preemptive_tts": True},
         ),
     )
