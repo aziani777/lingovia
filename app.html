@@ -1962,12 +1962,13 @@ const IW_TOOLS = [
   ['hang_up', 'End the call. Call it only when the learner wants to stop, says goodbye or has to go, in the same turn as your short goodbye.', { reason: 'Why the call ends, in a few words.' }],
 ].map(([name, description, props]) => ({ type: 'function', name, description, parameters: { type: 'object', required: Object.keys(props), properties: Object.fromEntries(Object.entries(props).map(([k, d]) => [k, { type: 'string', description: d }])) } }));
 // How long the learner really waits, measured the same way on every engine: from the moment their voice stops to the moment the tutor's voice starts
-function gapMeter(stream, outLevel) { const gaps = []; let ac, an, buf, t = null, voiced = 0, lastVoice = 0, armed = false;
+function gapMeter(stream, outLevel, onEnd) { const gaps = []; let ac, an, buf, t = null, voiced = 0, lastVoice = 0, armed = false, told = true;
   try { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(512); ac.createMediaStreamSource(stream).connect(an); ac.resume().catch(() => {}); } catch { return { gaps, stop() {} }; }
   const lv = () => { an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < 512; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   t = setInterval(() => { const now = Date.now();
     if (outLevel() > 0.03) { if (armed && now - lastVoice < 8000 && gaps.length < 60) gaps.push(now - lastVoice); armed = false; voiced = 0; return; }   // while the tutor speaks the microphone is not read: it would hear the tutor
-    if (lv() > 0.06) { voiced += 40; if (voiced >= 160) { armed = true; lastVoice = now; } } else if (voiced > 0) voiced = Math.max(0, voiced - 20); }, 40);
+    if (lv() > 0.06) { voiced += 40; if (voiced >= 160) { armed = true; lastVoice = now; told = false; } } else if (voiced > 0) voiced = Math.max(0, voiced - 20);
+    if (onEnd && armed && !told && now - lastVoice >= 450) { told = true; try { onEnd(); } catch {} } }, 40);
   return { gaps, stop() { clearInterval(t); try { ac.close(); } catch {} } }; }
 async function iwStart(cfg, opts) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
@@ -1978,14 +1979,15 @@ async function iwStart(cfg, opts) {
   let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
   const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, silent = 0, started = false, mid = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
   // what happened on the line, for us: counts of each kind of event and any error, never what was said
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? kprov : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, gap: gm.gaps, toolOnly, think, silent, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? kprov : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, gap: gm.gaps, fast, toolOnly, think, silent, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
   // No answer about three seconds after the tutor has finished: the tutor invites again, twice at most, then waits
   let nudgeT = null, nudges = 0, micOff = false;
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || micOff || nudges >= 2) return;
     nudgeT = setTimeout(() => { if (closed || speaking || busy || micOff) return; nudges++; silent++;
       send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: '(Note for you, not said by the learner: they have not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)' }] } }); send({ type: 'response.create' }); }, 3500); };
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on && started); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
-  const gm = gapMeter(stream, () => level());
+  const fastVad = new URLSearchParams(location.search).get('vad') === 'fast'; let spoke = false, fast = 0;
+  const gm = gapMeter(stream, () => level(), fastVad ? () => { if (closed || busy || speaking || !spoke) return; spoke = false; fast++; send({ type: 'input_audio_buffer.commit' }); send({ type: 'response.create' }); } : null);
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   // Test of another voice (?tts=kokoro): the line gives text only, and each sentence is spoken here by Kokoro, one voice per language
   const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw', gemini: 'gm', geminilite: 'gml', rt: '', flash: '', steer: '' }[TTSV() || 'iw'] ?? 'iw', kgem = kprov === 'gm' || kprov === 'gml', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
@@ -2033,9 +2035,9 @@ async function iwStart(cfg, opts) {
       quietT = setTimeout(tick, 120); }; tick(); };
   dc.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch { return; }
     const ty = m.type; seen[ty] = (seen[ty] || 0) + 1;
-    if (ty === 'input_audio_buffer.speech_started') { nudge(false); if (mid) lost++; mid = true; if (busy || speaking) over++; }
+    if (ty === 'input_audio_buffer.speech_started') { spoke = true; nudge(false); if (mid) lost++; mid = true; if (busy || speaking) over++; }
     if (ty === 'input_audio_buffer.speech_stopped') { mid = false; tStop = Date.now(); }
-    else if (ty === 'input_audio_buffer.committed') { nudges = 0; if (koko) { kStop(); kFirst = Date.now(); } clearTimeout(cutT); tCommit = Date.now(); if (tStop && wait.length < 40) wait.push(tCommit - tStop); }
+    else if (ty === 'input_audio_buffer.committed') { spoke = false; nudges = 0; if (koko) { kStop(); kFirst = Date.now(); } clearTimeout(cutT); tCommit = Date.now(); if (tStop && wait.length < 40) wait.push(tCommit - tStop); }
     if (ty === 'response.created') { busy = true; started = true; nudge(false); } else if (ty === 'response.done') busy = false;
     if (ty === 'response.created') { clearTimeout(cutT); clearTimeout(quietT); said = ''; mode(true); }
     else if (ty === 'response.output_audio_transcript.delta' || ty === 'response.output_text.delta') { if (tCommit && !koko) { if (lat.length < 40) lat.push(Date.now() - tCommit); } tCommit = 0; said += m.delta || ''; if (koko && ty === 'response.output_text.delta') kFeed(m.delta); }
@@ -2079,7 +2081,7 @@ async function iwStart(cfg, opts) {
     + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags. These tags are never spoken. Never put them in tool arguments.` : '');
   const clean = s => String(s || '').replace(/<\/?lang[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
   send({ type: 'session.update', session: { type: 'realtime', model: cfg.model, instructions: plain ? instructions.replace(/\n\n# Voice[\s\S]*?(?=\nYour voice is a native|$)/, '\n\n# Voice\nNever write anything between square brackets: it would be read aloud. Every question ends with a question mark. Write lively, natural sentences with exclamation marks where they fit: the energy comes from your words.') : instructions, output_modalities: koko ? ['text'] : ['audio', 'text'],
-    audio: { input: { transcription: { model: 'inworld/inworld-stt-1' }, turn_detection: { type: 'semantic_vad', eagerness: 'high', create_response: true, interrupt_response: true } },
+    audio: { input: { transcription: { model: 'inworld/inworld-stt-1' }, turn_detection: { type: 'semantic_vad', eagerness: 'high', create_response: !fastVad, interrupt_response: true } },
       output: { model: flash ? 'inworld-tts-2-flash' : 'inworld-tts-2', voice: cfg.voice, speed: Math.max(0.7, Math.min(1.3, cfg.speed || 1)) } },
     tools: IW_TOOLS, tool_choice: 'auto',
     text_generation_config: { reasoning: { effort: 'NONE' } },   // no silent thinking before speaking: it cost about two seconds per turn
