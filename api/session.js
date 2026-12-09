@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // Hands out a short-lived token for one realtime voice call with the tutor.
 import { accountsOn, userOf, profileOf, usageOf, TRIAL_SECONDS } from './_lib.js';
 import { PROMPT, PROMPT_LIVE } from './_prompt.js';
@@ -17,7 +18,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   // a short technical report at the end of a call on the second voice engine (kinds of events and errors, never what was said)
   if (req.body && req.body.log) { console.log('iwlog', JSON.stringify(req.body.log).slice(0, 3000)); return res.status(204).end(); }
-  const key = process.env.ELEVENLABS_API_KEY, want = req.body && req.body.engine, engine = want === 'gemini' && process.env.GEMINI_API_KEY ? 'gemini' : want === 'inworld' && process.env.INWORLD_API_KEY ? 'inworld' : 'elevenlabs';
+  const key = process.env.ELEVENLABS_API_KEY, want = req.body && req.body.engine, engine = want === 'livekit' && process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET ? 'livekit' : want === 'gemini' && process.env.GEMINI_API_KEY ? 'gemini' : want === 'inworld' && process.env.INWORLD_API_KEY ? 'inworld' : 'elevenlabs';
   if (engine === 'elevenlabs' && !key) return res.status(503).json({ error: 'no_key' });
   // With accounts on, a call needs minutes: a signed-in learner with time left, or the very first discovery call.
   let maxSeconds = null;
@@ -31,6 +32,17 @@ export default async function handler(req, res) {
       } else if (req.body && req.body.trial) maxSeconds = TRIAL_SECONDS;
       else return res.status(401).json({ error: 'login' });
     } catch (e) { console.error('quota check failed, letting the call through', e); }
+  }
+  // The fourth engine: our own tutor on LiveKit (listening, end of turn, Claude, the tutor's voice). The browser joins a room made for this call, with a pass signed here; the tutor is sent to that room.
+  if (engine === 'livekit') {
+    try {
+      const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url'), now = Math.floor(Date.now() / 1000), id = crypto.randomBytes(9).toString('base64url');
+      const head = b64({ alg: 'HS256', typ: 'JWT' }), body = b64({ iss: process.env.LIVEKIT_API_KEY, sub: 'learner-' + id, nbf: now - 10, exp: now + Math.min(3600, (maxSeconds || 1800) + 300),
+        video: { room: 'call-' + id, roomJoin: true, canPublish: true, canSubscribe: true, canPublishData: true }, roomConfig: { agents: [{ agentName: 'lingovia-tutor' }] } });
+      const token = `${head}.${body}.` + crypto.createHmac('sha256', process.env.LIVEKIT_API_SECRET).update(`${head}.${body}`).digest('base64url');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json({ engine, url: process.env.LIVEKIT_URL, token, prompt: PROMPT, maxSeconds });
+    } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   // The third engine, to compare: Google's live model. The browser connects to it directly with a token that works once and for a short time.
   if (engine === 'gemini') {

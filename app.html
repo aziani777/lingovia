@@ -1947,7 +1947,7 @@ async function subTutor(text) {
 const ENGINE = () => { const q = new URLSearchParams(location.search).get('engine'); if (q) { try { sessionStorage.setItem('lv.engine', q); } catch {} }
   let s = ''; try { s = sessionStorage.getItem('lv.engine') || ''; } catch {}
   const e = q || s || (S.set.lab && S.set.engine ? 'inworld' : ''), mine = S.target === 'en' && AV().id === 'youssef';
-  return !mine ? '' : e === 'gemini' ? 'gemini' : e === 'inworld' && (window.IW_VOICES || {})[S.target] ? 'inworld' : ''; };   // gemini: Google's live model listens, thinks and speaks by itself, to compare   // first test: Youssef teaching English only
+  return !mine ? '' : e === 'livekit' ? 'livekit' : e === 'gemini' ? 'gemini' : e === 'inworld' && (window.IW_VOICES || {})[S.target] ? 'inworld' : ''; };   // gemini: Google's live model listens, thinks and speaks by itself, to compare   // first test: Youssef teaching English only
 // the tutor's voice on that engine: a native voice of the language taught, of the tutor's gender, each tutor taking the next one
 const TTSV = () => new URLSearchParams(location.search).get('tts') || '';   // which voice model to try, for our tests
 const BRAIN = () => { const q = new URLSearchParams(location.search).get('brain'); try { if (q) sessionStorage.setItem('lv.brain', q); return q || sessionStorage.getItem('lv.brain') || ''; } catch { return q || ''; } };   // which model to try, for our tests
@@ -2103,6 +2103,64 @@ async function iwStart(cfg, opts) {
     endSession: async () => { report('end'); closed = true; gm.stop(); clearTimeout(nudgeT); kStop(); clearTimeout(quietT); try { stream.getTracks().forEach(t => t.stop()); pc.close(); audio.remove(); if (ctx) ctx.close(); } catch {} },
   };
 }
+// Fourth engine (?engine=livekit): our own tutor on LiveKit. The browser joins a room, the tutor joins it too: it hears, decides when the learner has finished, asks Claude and speaks with the tutor's own voice.
+let lkLib = null;
+const lkLoad = () => lkLib || (lkLib = new Promise((ok, no) => { if (window.LivekitClient) return ok(); const el = document.createElement('script'); el.src = '/vendor/livekit-client.umd.js'; el.onload = () => window.LivekitClient ? ok() : no(new Error('livekit')); el.onerror = () => { lkLib = null; no(new Error('livekit')); }; document.head.appendChild(el); }));
+async function lkStart(cfg, opts) {
+  await lkLoad();
+  const { Room, RoomEvent, Track } = window.LivekitClient, v = opts.dynamicVariables || {}, t00 = Date.now(), errs = [], seen = {}, turnsM = [];
+  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
+  const room = new Room({ audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
+  const clean = x => String(x || '').replace(/<[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+  const med = a => { const b = a.filter(x => x > 0).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
+  const report = why => { if (reported) return; reported = true; const pick = k => med(turnsM.map(t => Math.round((t[k] || 0) * 1000)));
+    try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'livekit', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, joinMs, gap: gm.gaps, turns, silent,
+      eot: pick('end_of_turn_delay'), stt: pick('transcription_delay'), llm: pick('llm_node_ttft'), tts: pick('tts_node_ttfb'), e2e: pick('e2e_latency'), seen, errs } }) }).catch(() => {}); } catch {} };
+  const say = text => room.localParticipant.sendText(String(text), { topic: 'lk.chat' }).catch(() => {});
+  const nudge = on => { clearTimeout(nudgeT); if (!on || closed || nudges >= 2) return;
+    nudgeT = setTimeout(() => { if (closed || speaking) return; nudges++; silent++; say('(Note for you, not said by the learner: they have not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)'); }, 3500); };
+  const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
+  const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
+    + '\n\n# Order of a turn\nEvery turn of yours starts with the words you say. Use the tools in the same turn, never instead of speaking.'
+    + '\n\n# Voice (this replaces what was said earlier about voice tags)\nNever write anything between square brackets: it would be read aloud. Every question ends with a question mark. Write lively, natural sentences: the energy comes from your words.'
+    + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags, and a tag never runs over the end of a sentence. These tags are never spoken. Never put them in tool arguments.` : '');
+  const setup = JSON.stringify({ instructions, voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
+  // what the tutor shows on screen arrives as a call from the tutor
+  room.registerRpcMethod('lv.tool', async d => { try { const o = JSON.parse(d.payload || '{}'), f = (opts.clientTools || {})[o.name]; seen['tool.' + o.name] = (seen['tool.' + o.name] || 0) + 1; if (f) f(o.args || {}); } catch (e) { console.warn('tool', e); } return 'ok'; });
+  room.registerTextStreamHandler('lk.transcription', async (reader, info) => { const a = (reader.info && reader.info.attributes) || {}, mine = info && info.identity === room.localParticipant.identity; let text = '';
+    try { for await (const c of reader) text += c; } catch {}
+    const t = clean(text); if (!t) return;
+    if (mine) { if (a['lk.transcription_final'] !== 'true') return; turns++; nudges = 0; try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} }
+    else { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t }); } catch {} } });
+  room.registerTextStreamHandler('lv.metrics', async reader => { try { const m = JSON.parse(await reader.readAll()); if (turnsM.length < 80) turnsM.push(m); } catch {} });
+  room.on(RoomEvent.TrackSubscribed, track => { if (track.kind !== Track.Kind.Audio) return; const el = track.attach(); el.style.display = 'none'; document.body.appendChild(el); room.__el = el;
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.createMediaStreamSource(new MediaStream([track.mediaStreamTrack])).connect(an); ctx.resume().catch(() => {}); } catch {} });
+  room.on(RoomEvent.ParticipantAttributesChanged, (changed, p) => { if (!p.isAgent || !('lk.agent.state' in changed)) return; state = changed['lk.agent.state']; seen['st.' + state] = (seen['st.' + state] || 0) + 1; mode(state === 'speaking'); if (state !== 'listening') nudge(false); });
+  room.on(RoomEvent.Disconnected, reason => { if (closed) return; errs.push('disconnected ' + reason); report('lost'); closed = true; clearTimeout(nudgeT); try { opts.onDisconnect && opts.onDisconnect({ reason: 'closed' }); } catch {} });
+  const fail = async e => { report('fail'); closed = true; try { await room.disconnect(); } catch {} throw e; };
+  try { await room.connect(cfg.url, cfg.token); await room.startAudio().catch(() => {}); await room.localParticipant.setMicrophoneEnabled(true); } catch (e) { errs.push(String(e && e.message).slice(0, 200)); await fail(e); }
+  // the tutor may take a few seconds to arrive; what this call needs is handed to it as soon as it is there
+  const isAgent = p => p && (p.isAgent || /^agent/i.test(p.identity || ''));
+  agent = [...room.remoteParticipants.values()].find(isAgent) || await new Promise(ok => { const t = setTimeout(() => ok(null), 30000); room.on(RoomEvent.ParticipantConnected, p => { if (isAgent(p)) { clearTimeout(t); ok(p); } }); });
+  if (!agent) { errs.push('no tutor joined'); await fail(new Error('livekit no agent')); }
+  joinMs = Date.now() - t00;
+  await new Promise(r => setTimeout(r, 300)); await room.localParticipant.sendText(setup, { topic: 'lv.setup' }).catch(e => errs.push('setup ' + e.message));
+  try { const pub = [...room.localParticipant.audioTrackPublications.values()][0], mt = pub && pub.track && pub.track.mediaStreamTrack; if (mt) gm = gapMeter(new MediaStream([mt]), level); } catch {}
+  const id = 'iw_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
+  return {
+    engine: 'livekit', connection: { outputFormat: { sampleRate: 24000 } }, getId: () => id,
+    output: { getAnalyser: () => an, get analyser() { return an; }, get context() { return ctx; } },
+    getOutputVolume: () => Math.min(1, level() * 1.5),
+    getOutputByteFrequencyData: () => { if (!an) return new Uint8Array(0); const f = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(f); return f; },
+    setVolume: ({ volume }) => { if (room.__el) room.__el.volume = Math.max(0, Math.min(1, volume)); },
+    setMicMuted: m => { if (m) nudge(false); room.localParticipant.setMicrophoneEnabled(!m).catch(() => {}); },
+    sendUserMessage: text => say(text),
+    sendContextualUpdate: text => say('(Note for you, not said by the learner: ' + String(text) + ')'),
+    endSession: async () => { report('end'); closed = true; clearTimeout(nudgeT); gm.stop(); try { if (room.__el) room.__el.remove(); await room.disconnect(); if (ctx) ctx.close(); } catch {} },
+  };
+}
+
 // Third engine, to compare (?engine=gemini): Google's live model over a WebSocket. It hears the learner, thinks and speaks by itself, in one stream.
 async function glStart(cfg, opts) {
   const NOROLL = new URLSearchParams(location.search).get('roll') === '0';   // ?roll=0 keeps one line for the whole call, to compare
@@ -2205,7 +2263,7 @@ async function startCall0(resume) {
   if (r.status === 401) { gate('auth'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (r.status === 402) { await acct.refresh(); gate('plans', 'Tu as utilisé toutes tes minutes'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (!ok || !r.ok) throw new Error('unavailable');
-  const cfg = await r.json(), { token, signedUrl, maxSeconds } = cfg, iw = cfg.engine === 'inworld' || cfg.engine === 'gemini';
+  const cfg = await r.json(), { token, signedUrl, maxSeconds } = cfg, iw = cfg.engine === 'inworld' || cfg.engine === 'gemini' || cfg.engine === 'livekit';
   const opts = {
     dynamicVariables: { day: String(i.n), level: i.level, lesson_title: i.title, focus: i.focus, scenario: i.scenario,
       phrases: i.phrases.map(p => `- ${p.target} = ${p.native}`).join('\n'), balance: balance(), target_language: C().target.en + (S.target === 'nl' && S.profile && S.profile.variant === 'be' ? ' (Flemish, as spoken in Belgium)' : ''), native_language: C().native.en,
@@ -2264,7 +2322,8 @@ async function startCall0(resume) {
   // Picture-only live face (iPhone, iPad): the call runs over the plain socket, which hands us the tutor's voice as data to pass on to the face.
   // If the face is not ready by now, this call goes without it.
   const vo = !iw && simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
-  if (cfg.engine === 'gemini') conv = await glStart({ ...cfg, gvoice: new URLSearchParams(location.search).get('gv') || 'Achird' }, opts);
+  if (cfg.engine === 'livekit') conv = await lkStart({ ...cfg, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
+  else if (cfg.engine === 'gemini') conv = await glStart({ ...cfg, gvoice: new URLSearchParams(location.search).get('gv') || 'Achird' }, opts);
   else if (iw) conv = await iwStart({ ...cfg, tl: S.target, elVoice: tutorVoice(), voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
   if (vo) { simli.vo = true; let rate = 0;
     try { conv = await C2.startSession({ signedUrl, connectionType: 'websocket', ...opts, onAudio: a => { if (L === mine) simli.push(a, rate || (rate = (L.conv && L.conv.connection && L.conv.connection.outputFormat && L.conv.connection.outputFormat.sampleRate) || 16000)); }, onInterruption: () => simli.skip() }); }

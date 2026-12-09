@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lingovia-tutor"
+version = "1.0.0"
+description = "Lingovia tutor: a voice agent on LiveKit"
+requires-python = ">=3.10, <3.15"
+dependencies = [
+    "livekit-agents~=1.9",
+    "livekit-plugins-anthropic~=1.9",
+    "livekit-plugins-inworld~=1.9",
+    "python-dotenv",
+]
+
+[tool.uv]
+constraint-dependencies = ["yarl<1.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"

@@ -1,0 +1,6 @@
+pyproject.toml
+src/lingovia_tutor.egg-info/PKG-INFO
+src/lingovia_tutor.egg-info/SOURCES.txt
+src/lingovia_tutor.egg-info/dependency_links.txt
+src/lingovia_tutor.egg-info/requires.txt
+src/lingovia_tutor.egg-info/top_level.txt
