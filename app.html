@@ -2117,6 +2117,7 @@ async function glStart(cfg, opts) {
   const dead = why => { report('lost'); if (closed) return; closed = true; clearTimeout(nudgeT); clearTimeout(idleT); try { opts.onDisconnect && opts.onDisconnect({ reason: why }); } catch {} };
   const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
     + '\n\n# Order of a turn\nEvery turn of yours starts with the words you say. Use the tools in the same turn, never instead of speaking.'
+    + '\n\n# Waiting for the learner (most important rule of this call)\nWhen you have asked the learner to say, repeat or answer something, stop speaking and stay silent until you actually hear their voice. A tool result, a pause or a noise is not an answer. Never say "perfect", "very good" or move to the next phrase unless the learner has just spoken and you heard what they said. If you heard nothing, wait.'
     + '\n\n# Voice (this replaces what was said earlier about voice tags)\nYou speak aloud, with one voice, in both languages. Never say or write anything between square brackets or angle brackets. Speak with lively, natural intonation, at an even pace.';
   const tools = [{ functionDeclarations: IW_TOOLS.map(t => ({ name: t.name, description: t.description, parameters: t.parameters })) }];
   ws.onopen = () => send({ setup: { model: cfg.model, generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.gvoice } } } },
@@ -2138,7 +2139,7 @@ async function glStart(cfg, opts) {
       for (const p of parts) if (p.inlineData && p.inlineData.data) { if (heard) flushHeard(); if (tHeard) { if (lat.length < 40) lat.push(Date.now() - tHeard); tHeard = 0; } play(p.inlineData.data); }
       if (sc.outputTranscription && sc.outputTranscription.text) said += sc.outputTranscription.text;
       if (sc.turnComplete) { if (heard) flushHeard(); flushSaid(); } }
-    if (m.toolCall) { const out = []; for (const c of m.toolCall.functionCalls || []) { try { const f = (opts.clientTools || {})[c.name]; if (f) f(c.args || {}); } catch (e) { console.warn('tool', c.name, e); } out.push({ id: c.id, name: c.name, response: { result: 'ok' } }); }
+    if (m.toolCall) { const out = []; for (const c of m.toolCall.functionCalls || []) { try { const f = (opts.clientTools || {})[c.name]; if (f) f(c.args || {}); } catch (e) { console.warn('tool', c.name, e); } out.push({ id: c.id, name: c.name, scheduling: 'SILENT', response: { result: 'ok', scheduling: 'SILENT' } }); }   // silent: a tool result must not make the tutor speak again as if the learner had answered
       send({ toolResponse: { functionResponses: out } }); }
     // what the call really uses, as counted by Google at each turn, so that its cost is known and not guessed
     const um = m.usageMetadata; if (um) { use.n++; const add = (list, k) => (list || []).forEach(d => { const key = k + (d.modality === 'AUDIO' ? 'Audio' : 'Text'); use[key] = (use[key] || 0) + (d.tokenCount || 0); });
