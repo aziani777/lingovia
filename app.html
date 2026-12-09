@@ -1946,7 +1946,8 @@ async function subTutor(text) {
    already uses for a call, so nothing else has to know which engine is behind it. */
 const ENGINE = () => { const q = new URLSearchParams(location.search).get('engine'); if (q) { try { sessionStorage.setItem('lv.engine', q); } catch {} }
   let s = ''; try { s = sessionStorage.getItem('lv.engine') || ''; } catch {}
-  const want = (q || s || (S.set.lab && S.set.engine ? 'inworld' : '')) === 'inworld'; return want && (window.IW_VOICES || {})[S.target] && S.target === 'en' && AV().id === 'youssef' ? 'inworld' : ''; };   // first test: Youssef teaching English only
+  const e = q || s || (S.set.lab && S.set.engine ? 'inworld' : ''), mine = S.target === 'en' && AV().id === 'youssef';
+  return !mine ? '' : e === 'gemini' ? 'gemini' : e === 'inworld' && (window.IW_VOICES || {})[S.target] ? 'inworld' : ''; };   // gemini: Google's live model listens, thinks and speaks by itself, to compare   // first test: Youssef teaching English only
 // the tutor's voice on that engine: a native voice of the language taught, of the tutor's gender, each tutor taking the next one
 const TTSV = () => new URLSearchParams(location.search).get('tts') || '';   // which voice model to try, for our tests
 const BRAIN = () => { const q = new URLSearchParams(location.search).get('brain'); try { if (q) sessionStorage.setItem('lv.brain', q); return q || sessionStorage.getItem('lv.brain') || ''; } catch { return q || ''; } };   // which model to try, for our tests
@@ -2091,6 +2092,72 @@ async function iwStart(cfg, opts) {
     endSession: async () => { report('end'); closed = true; clearTimeout(nudgeT); kStop(); clearTimeout(quietT); try { stream.getTracks().forEach(t => t.stop()); pc.close(); audio.remove(); if (ctx) ctx.close(); } catch {} },
   };
 }
+// Third engine, to compare (?engine=gemini): Google's live model over a WebSocket. It hears the learner, thinks and speaks by itself, in one stream.
+async function glStart(cfg, opts) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), an = ctx.createAnalyser(), gain = ctx.createGain(); an.fftSize = 512; an.connect(gain); gain.connect(ctx.destination); ctx.resume().catch(() => {});
+  const buf = new Uint8Array(an.fftSize), v = opts.dynamicVariables || {}, t00 = Date.now(), seen = {}, errs = [], lat = [];
+  let closed = false, ready = false, speaking = false, muted = false, reported = false, said = '', heard = '', tHeard = 0, playAt = 0, live = [], idleT = null, nudgeT = null, nudges = 0, silent = 0, cuts = 0, turns = 0, mic = null, micCtx = null;
+  const ws = new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=' + encodeURIComponent(cfg.token));
+  const send = o => { try { if (ws.readyState === 1) ws.send(JSON.stringify(o)); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'gemini', secs: Math.round((Date.now() - t00) / 1000), model: cfg.model, voice: cfg.gvoice, ios: IOS, lat, turns, cuts, silent, seen, errs } }) }).catch(() => {}); } catch {} };
+  const level = () => { an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
+  const nudge = on => { clearTimeout(nudgeT); if (!on || closed || muted || nudges >= 2) return;
+    nudgeT = setTimeout(() => { if (closed || speaking || muted) return; nudges++; silent++; send({ realtimeInput: { text: '(The learner has not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)' } }); }, 3500); };
+  const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
+  const clean = x => String(x || '').replace(/<[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+  const flushHeard = () => { const t = clean(heard); heard = ''; if (t) { turns++; nudges = 0; try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} } };
+  const flushSaid = () => { const t = clean(said); said = ''; if (t) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t }); } catch {} } };
+  // the tutor's voice arrives as small pieces of raw sound: they are played one after the other, without a gap
+  const play = b64 => { const bin = atob(b64), n = bin.length >> 1, f = new Float32Array(n); for (let i = 0; i < n; i++) { let x = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (x >= 32768) x -= 65536; f[i] = x / 32768; }
+    const ab = ctx.createBuffer(1, n, 24000); ab.getChannelData(0).set(f); const src = ctx.createBufferSource(); src.buffer = ab; src.connect(an);
+    const at = Math.max(ctx.currentTime + 0.02, playAt); src.start(at); playAt = at + ab.duration; live.push(src); src.onended = () => { live = live.filter(x => x !== src); };
+    mode(true); clearTimeout(idleT); idleT = setTimeout(function tick() { if (closed) return; if (ctx.currentTime >= playAt - 0.05) mode(false); else idleT = setTimeout(tick, 120); }, 150); };
+  const hush = () => { live.forEach(x => { try { x.stop(); } catch {} }); live = []; playAt = 0; };
+  const dead = why => { report('lost'); if (closed) return; closed = true; clearTimeout(nudgeT); clearTimeout(idleT); try { opts.onDisconnect && opts.onDisconnect({ reason: why }); } catch {} };
+  const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
+    + '\n\n# Order of a turn\nEvery turn of yours starts with the words you say. Use the tools in the same turn, never instead of speaking.'
+    + '\n\n# Voice (this replaces what was said earlier about voice tags)\nYou speak aloud, with one voice, in both languages. Never say or write anything between square brackets or angle brackets. Speak with lively, natural intonation, at an even pace.';
+  const tools = [{ functionDeclarations: IW_TOOLS.map(t => ({ name: t.name, description: t.description, parameters: t.parameters })) }];
+  ws.onopen = () => send({ setup: { model: cfg.model, generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.gvoice } } } },
+    systemInstruction: { parts: [{ text: instructions }] }, tools,
+    realtimeInputConfig: { automaticActivityDetection: { endOfSpeechSensitivity: 'END_SENSITIVITY_HIGH', prefixPaddingMs: 100, silenceDurationMs: 300 } },
+    inputAudioTranscription: {}, outputAudioTranscription: {} } });
+  const startMic = () => { try { micCtx = new AC({ sampleRate: 16000 }); const srcN = micCtx.createMediaStreamSource(stream), proc = micCtx.createScriptProcessor(1024, 1, 1), mute = micCtx.createGain(); mute.gain.value = 0; mic = proc;
+    proc.onaudioprocess = e => { if (closed || muted || !ready) return; const x = e.inputBuffer.getChannelData(0), o = new Uint8Array(x.length * 2); for (let i = 0; i < x.length; i++) { const s = Math.max(-1, Math.min(1, x[i])) * 32767 | 0; o[2 * i] = s & 255; o[2 * i + 1] = (s >> 8) & 255; }
+      let b = ''; for (let i = 0; i < o.length; i += 4096) b += String.fromCharCode.apply(null, o.subarray(i, i + 4096)); send({ realtimeInput: { audio: { data: btoa(b), mimeType: 'audio/pcm;rate=' + micCtx.sampleRate } } }); };
+    srcN.connect(proc); proc.connect(mute); mute.connect(micCtx.destination); } catch (e) { errs.push('mic ' + e.message); } };
+  ws.onmessage = async ev => { let m; try { const d = ev.data; m = JSON.parse(typeof d === 'string' ? d : d instanceof Blob ? await d.text() : new TextDecoder().decode(d)); } catch { return; }
+    for (const k in m) seen[k] = (seen[k] || 0) + 1;
+    if (m.setupComplete) { ready = true; startMic(); if (v.greeting) send({ realtimeInput: { text: `(The call has just started. Say exactly this greeting, and nothing else: "${String(v.greeting)}")` } }); try { opts.onConnect && opts.onConnect({ conversationId: id }); } catch {} }
+    const sc = m.serverContent;
+    if (sc) { for (const k in sc) seen['sc.' + k] = (seen['sc.' + k] || 0) + 1;
+      if (sc.inputTranscription && sc.inputTranscription.text) { heard += sc.inputTranscription.text; tHeard = Date.now(); nudge(false); }
+      if (sc.interrupted) { cuts++; hush(); flushSaid(); mode(false); }
+      const parts = (sc.modelTurn && sc.modelTurn.parts) || [];
+      for (const p of parts) if (p.inlineData && p.inlineData.data) { if (heard) flushHeard(); if (tHeard) { if (lat.length < 40) lat.push(Date.now() - tHeard); tHeard = 0; } play(p.inlineData.data); }
+      if (sc.outputTranscription && sc.outputTranscription.text) said += sc.outputTranscription.text;
+      if (sc.turnComplete) { if (heard) flushHeard(); flushSaid(); } }
+    if (m.toolCall) { const out = []; for (const c of m.toolCall.functionCalls || []) { try { const f = (opts.clientTools || {})[c.name]; if (f) f(c.args || {}); } catch (e) { console.warn('tool', c.name, e); } out.push({ id: c.id, name: c.name, response: { result: 'ok' } }); }
+      send({ toolResponse: { functionResponses: out } }); }
+    if (m.error) { if (errs.length < 8) errs.push(JSON.stringify(m.error).slice(0, 300)); } };
+  ws.onclose = e => { if (!closed) { if (errs.length < 8) errs.push('close ' + e.code + ' ' + String(e.reason || '').slice(0, 200)); dead('closed'); } };
+  ws.onerror = () => { if (errs.length < 8) errs.push('socket error'); };
+  const id = 'iw_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
+  await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('gemini timeout')), 12000), iv = setInterval(() => { if (ready) { clearTimeout(t); clearInterval(iv); ok(); } else if (ws.readyState > 1) { clearTimeout(t); clearInterval(iv); no(new Error('gemini refused ' + errs.join(' '))); } }, 50); }).catch(e => { report('fail'); closed = true; try { stream.getTracks().forEach(t => t.stop()); ws.close(); } catch {} throw e; });
+  return {
+    engine: 'gemini', connection: { outputFormat: { sampleRate: 24000 } }, getId: () => id,
+    output: { getAnalyser: () => an, get analyser() { return an; }, get context() { return ctx; } },
+    getOutputVolume: () => Math.min(1, level() * 1.5),
+    getOutputByteFrequencyData: () => { const f = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(f); return f; },
+    setVolume: ({ volume }) => { gain.gain.value = Math.max(0, Math.min(1, volume)); },
+    setMicMuted: m => { muted = !!m; if (m) { nudge(false); send({ realtimeInput: { audioStreamEnd: true } }); } },
+    sendUserMessage: text => send({ realtimeInput: { text: String(text) } }),
+    sendContextualUpdate: text => send({ clientContent: { turns: [{ role: 'user', parts: [{ text: '(Note for you, not said by the learner: ' + String(text) + ')' }] }], turnComplete: false } }),
+    endSession: async () => { report('end'); closed = true; clearTimeout(nudgeT); clearTimeout(idleT); hush(); try { stream.getTracks().forEach(t => t.stop()); if (mic) mic.disconnect(); if (micCtx) micCtx.close(); ws.close(); ctx.close(); } catch {} },
+  };
+}
+
 { let n = 0, t0 = 0; $('#setTitle').addEventListener('click', () => { const now = Date.now(); n = now - t0 < 600 ? n + 1 : 1; t0 = now;
   if (n >= 5) { n = 0; S.set.lab = !S.set.lab; save(); toast(S.set.lab ? 'Options de test affichées' : 'Options de test masquées'); renderSettings(); } }); }   // five quick taps on the title show the test options
 async function startCall(resume) { try { return await startCall0(resume); } catch (e) { simli.stop(); throw e; } }
@@ -2104,7 +2171,7 @@ async function startCall0(resume) {
   if (r.status === 401) { gate('auth'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (r.status === 402) { await acct.refresh(); gate('plans', 'Tu as utilisé toutes tes minutes'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (!ok || !r.ok) throw new Error('unavailable');
-  const cfg = await r.json(), { token, signedUrl, maxSeconds } = cfg, iw = cfg.engine === 'inworld';
+  const cfg = await r.json(), { token, signedUrl, maxSeconds } = cfg, iw = cfg.engine === 'inworld' || cfg.engine === 'gemini';
   const opts = {
     dynamicVariables: { day: String(i.n), level: i.level, lesson_title: i.title, focus: i.focus, scenario: i.scenario,
       phrases: i.phrases.map(p => `- ${p.target} = ${p.native}`).join('\n'), balance: balance(), target_language: C().target.en + (S.target === 'nl' && S.profile && S.profile.variant === 'be' ? ' (Flemish, as spoken in Belgium)' : ''), native_language: C().native.en,
@@ -2163,7 +2230,8 @@ async function startCall0(resume) {
   // Picture-only live face (iPhone, iPad): the call runs over the plain socket, which hands us the tutor's voice as data to pass on to the face.
   // If the face is not ready by now, this call goes without it.
   const vo = !iw && simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
-  if (iw) conv = await iwStart({ ...cfg, tl: S.target, elVoice: tutorVoice(), voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
+  if (cfg.engine === 'gemini') conv = await glStart({ ...cfg, gvoice: new URLSearchParams(location.search).get('gv') || 'Achird' }, opts);
+  else if (iw) conv = await iwStart({ ...cfg, tl: S.target, elVoice: tutorVoice(), voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
   if (vo) { simli.vo = true; let rate = 0;
     try { conv = await C2.startSession({ signedUrl, connectionType: 'websocket', ...opts, onAudio: a => { if (L === mine) simli.push(a, rate || (rate = (L.conv && L.conv.connection && L.conv.connection.outputFormat && L.conv.connection.outputFormat.sampleRate) || 16000)); }, onInterruption: () => simli.skip() }); }
     catch (e) { console.warn('live call', e); simli.stop(); if (e && e.name === 'NotAllowedError') throw e; } }

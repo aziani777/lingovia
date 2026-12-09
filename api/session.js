@@ -10,13 +10,14 @@ const STAGING = process.env.ELEVENLABS_AGENT_ID_STAGING || 'agent_6901m81e19gkfj
 const AGENT = process.env.VERCEL_ENV === 'production' ? PROD : STAGING;
 
 // The model behind the tutor on the second voice engine. ?brain=openai or ?brain=claude in the app picks another one, to compare by ear.
+const LIVE = { g4: 'gemini-4-live', g38: 'gemini-3.8-live' };
 const BRAINS = { gemini: 'google-ai-studio/gemini-3.5-flash-lite', gemini2: 'google-ai-studio/gemini-2.5-flash-lite', openai: 'openai/gpt-5.4-nano', claude: 'anthropic/claude-haiku-5-5', sonnet: 'anthropic/claude-sonnet-5', haiku45: 'anthropic/claude-haiku-4-5-20251001', mistral: 'mistral/mistral-small-latest', grok: 'xai/grok-4.20-non-reasoning', glm: 'inworld/models/GLM-5.3-Flash', qwen: 'inworld/models/qwen4-35b-a3b', kimi: 'deepinfra/moonshotai/Kimi-K2.6' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   // a short technical report at the end of a call on the second voice engine (kinds of events and errors, never what was said)
   if (req.body && req.body.log) { console.log('iwlog', JSON.stringify(req.body.log).slice(0, 3000)); return res.status(204).end(); }
-  const key = process.env.ELEVENLABS_API_KEY, engine = req.body && req.body.engine === 'inworld' && process.env.INWORLD_API_KEY ? 'inworld' : 'elevenlabs';
+  const key = process.env.ELEVENLABS_API_KEY, want = req.body && req.body.engine, engine = want === 'gemini' && process.env.GEMINI_API_KEY ? 'gemini' : want === 'inworld' && process.env.INWORLD_API_KEY ? 'inworld' : 'elevenlabs';
   if (engine === 'elevenlabs' && !key) return res.status(503).json({ error: 'no_key' });
   // With accounts on, a call needs minutes: a signed-in learner with time left, or the very first discovery call.
   let maxSeconds = null;
@@ -30,6 +31,17 @@ export default async function handler(req, res) {
       } else if (req.body && req.body.trial) maxSeconds = TRIAL_SECONDS;
       else return res.status(401).json({ error: 'login' });
     } catch (e) { console.error('quota check failed, letting the call through', e); }
+  }
+  // The third engine, to compare: Google's live model. The browser connects to it directly with a token that works once and for a short time.
+  if (engine === 'gemini') {
+    try {
+      const at = ms => new Date(Date.now() + ms).toISOString().replace(/\.\d+Z$/, 'Z');
+      const t = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', { method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ uses: 1, expireTime: at(30 * 60000), newSessionExpireTime: at(2 * 60000) }) });
+      if (!t.ok) return res.status(502).json({ error: `gemini ${t.status}` });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json({ engine, token: (await t.json()).name, model: 'models/' + (LIVE[req.body.brain] || LIVE.g4), prompt: PROMPT, maxSeconds });
+    } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   // The second voice engine (far cheaper per minute): the browser talks to it directly over WebRTC with a short-lived token minted here.
   if (engine === 'inworld') {
