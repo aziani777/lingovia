@@ -1983,7 +1983,7 @@ async function iwStart(cfg, opts) {
   let nudgeT = null, nudges = 0, micOff = false;
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || micOff || nudges >= 2) return;
     nudgeT = setTimeout(() => { if (closed || speaking || busy || micOff) return; nudges++; silent++;
-      send({ type: 'conversation.item.create', item: { type: 'message', role: 'system', content: [{ type: 'input_text', text: 'The learner has not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.' }] } }); send({ type: 'response.create' }); }, 3500); };
+      send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: '(Note for you, not said by the learner: they have not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)' }] } }); send({ type: 'response.create' }); }, 3500); };
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on && started); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const gm = gapMeter(stream, () => level());
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
@@ -2103,11 +2103,12 @@ async function iwStart(cfg, opts) {
 }
 // Third engine, to compare (?engine=gemini): Google's live model over a WebSocket. It hears the learner, thinks and speaks by itself, in one stream.
 async function glStart(cfg, opts) {
+  const NOROLL = new URLSearchParams(location.search).get('roll') === '0';   // ?roll=0 keeps one line for the whole call, to compare
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), an = ctx.createAnalyser(), gain = ctx.createGain(); an.fftSize = 512; an.connect(gain); gain.connect(ctx.destination); ctx.resume().catch(() => {});
   const buf = new Uint8Array(an.fftSize), v = opts.dynamicVariables || {}, t00 = Date.now(), seen = {}, errs = [], lat = [], use = { n: 0, inAll: 0, outAll: 0, think: 0, cached: 0 };
   let closed = false, ready = false, speaking = false, muted = false, reported = false, said = '', heard = '', tHeard = 0, playAt = 0, live = [], idleT = null, nudgeT = null, nudges = 0, silent = 0, cuts = 0, turns = 0, mic = null, micCtx = null;
-  let ws = null, rich = true, gaveUp = false;   // rich: with the settings that keep the cost down; if they are refused, the call starts without them
+  let ws = null, rich = true, gaveUp = false, first = true, rolling = false, rolls = 0, base = 0, lastIn = 0, pend = []; const hist = [], taught = [];   // rich: with the settings that keep the cost down; if they are refused, the call starts without them
   const send = o => { try { if (ws.readyState === 1) ws.send(JSON.stringify(o)); } catch {} };
   const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'gemini', secs: Math.round((Date.now() - t00) / 1000), model: cfg.model, voice: cfg.gvoice, ios: IOS, lat, gap: gm.gaps, turns, cuts, silent, use, seen, errs } }) }).catch(() => {}); } catch {} };
   const level = () => { an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
@@ -2116,8 +2117,8 @@ async function glStart(cfg, opts) {
     nudgeT = setTimeout(() => { if (closed || speaking || muted) return; nudges++; silent++; send({ realtimeInput: { text: '(The learner has not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)' } }); }, 3500); };
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const clean = x => String(x || '').replace(/<[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
-  const flushHeard = () => { const t = clean(heard); heard = ''; if (t) { turns++; nudges = 0; try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} } };
-  const flushSaid = () => { const t = clean(said); said = ''; if (t) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t }); } catch {} } };
+  const flushHeard = () => { const t = clean(heard); heard = ''; if (t) { turns++; nudges = 0; hist.push('Learner: ' + t); try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} } };
+  const flushSaid = () => { const t = clean(said); said = ''; if (t) { hist.push('You: ' + t); try { opts.onMessage && opts.onMessage({ source: 'ai', message: t }); } catch {} } };
   // the tutor's voice arrives as small pieces of raw sound: they are played one after the other, without a gap
   const play = b64 => { const bin = atob(b64), n = bin.length >> 1, f = new Float32Array(n); for (let i = 0; i < n; i++) { let x = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (x >= 32768) x -= 65536; f[i] = x / 32768; }
     const ab = ctx.createBuffer(1, n, 24000); ab.getChannelData(0).set(f); const src = ctx.createBufferSource(); src.buffer = ab; src.connect(an);
@@ -2125,23 +2126,28 @@ async function glStart(cfg, opts) {
     mode(true); clearTimeout(idleT); idleT = setTimeout(function tick() { if (closed) return; if (ctx.currentTime >= playAt - 0.05) mode(false); else idleT = setTimeout(tick, 120); }, 150); };
   const hush = () => { live.forEach(x => { try { x.stop(); } catch {} }); live = []; playAt = 0; };
   const dead = why => { report('lost'); if (closed) return; closed = true; clearTimeout(nudgeT); clearTimeout(idleT); try { opts.onDisconnect && opts.onDisconnect({ reason: why }); } catch {} };
-  const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
+  const core = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k]))
     + (/# Rules, in order/.test(cfg.prompt || '') ? '' : '\n\n# Order of a turn\nEvery turn of yours starts with the words you say. Use the tools in the same turn, never instead of speaking.'
     + '\n\n# Waiting for the learner (most important rule of this call)\nWhen you have asked the learner to say, repeat or answer something, stop speaking and stay silent until you actually hear their voice. A tool result, a pause or a noise is not an answer. Never say "perfect", "very good" or move to the next phrase unless the learner has just spoken and you heard what they said. If you heard nothing, wait.'
     + '\n\n# Voice (this replaces what was said earlier about voice tags)\nYou speak aloud, with one voice, in both languages. Never say or write anything between square brackets or angle brackets. Speak with lively, natural intonation, at an even pace.');
+  // Google bills the sound of the whole call again at every turn. So the line is renewed now and then, between two turns, and the call so far is handed over as text, which costs far less than sound.
+  const sys = () => core + (hist.length ? '\n\n# The call so far\nThis call is already under way: you have greeted the learner, and this is what has been said, most recent last. Do not greet again, do not announce the plan again, do not start over. Carry on from exactly here, and wait for the learner\'s next words before you speak.'
+    + (taught.length ? '\nPhrases already taught: ' + taught.join(' | ') : '') + '\n---\n' + hist.join('\n').slice(-5000) : '');
+  const roll = () => { if (rolling || closed) return; rolling = true; ready = false; base = 0; const old = ws; old.onclose = old.onmessage = old.onerror = null; try { old.close(); } catch {} open(); };
   const tools = [{ functionDeclarations: IW_TOOLS.map(t => ({ name: t.name, description: t.description, parameters: t.parameters })) }];
   const onOpen = () => send({ setup: { model: cfg.model, generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.gvoice } } }, ...(rich ? { thinkingConfig: { thinkingLevel: 'MINIMAL' } } : {}) },
     ...(rich ? { contextWindowCompression: { triggerTokens: 9000, slidingWindow: { targetTokens: 4500 } } } : {}),   // the whole call so far is billed again at every turn: only its recent part is kept
-    systemInstruction: { parts: [{ text: instructions }] }, tools,
+    systemInstruction: { parts: [{ text: sys() }] }, tools,
     realtimeInputConfig: { automaticActivityDetection: { endOfSpeechSensitivity: 'END_SENSITIVITY_HIGH', prefixPaddingMs: 100, silenceDurationMs: 300 } },
     inputAudioTranscription: {}, outputAudioTranscription: {} } });
   const startMic = () => { try { micCtx = new AC({ sampleRate: 16000 }); const srcN = micCtx.createMediaStreamSource(stream), proc = micCtx.createScriptProcessor(1024, 1, 1), mute = micCtx.createGain(); mute.gain.value = 0; mic = proc;
-    proc.onaudioprocess = e => { if (closed || muted || !ready) return; const x = e.inputBuffer.getChannelData(0), o = new Uint8Array(x.length * 2); for (let i = 0; i < x.length; i++) { const s = Math.max(-1, Math.min(1, x[i])) * 32767 | 0; o[2 * i] = s & 255; o[2 * i + 1] = (s >> 8) & 255; }
-      let b = ''; for (let i = 0; i < o.length; i += 4096) b += String.fromCharCode.apply(null, o.subarray(i, i + 4096)); send({ realtimeInput: { audio: { data: btoa(b), mimeType: 'audio/pcm;rate=' + micCtx.sampleRate } } }); };
+    proc.onaudioprocess = e => { if (closed || muted || (!ready && !rolling)) return; const x = e.inputBuffer.getChannelData(0), o = new Uint8Array(x.length * 2); for (let i = 0; i < x.length; i++) { const s = Math.max(-1, Math.min(1, x[i])) * 32767 | 0; o[2 * i] = s & 255; o[2 * i + 1] = (s >> 8) & 255; }
+      let b = ''; for (let i = 0; i < o.length; i += 4096) b += String.fromCharCode.apply(null, o.subarray(i, i + 4096)); const msg = { realtimeInput: { audio: { data: btoa(b), mimeType: 'audio/pcm;rate=' + micCtx.sampleRate } } }; if (!ready) { if (pend.length < 60) pend.push(msg); } else send(msg); };
     srcN.connect(proc); proc.connect(mute); mute.connect(micCtx.destination); } catch (e) { errs.push('mic ' + e.message); } };
   const onMessage = async ev => { let m; try { const d = ev.data; m = JSON.parse(typeof d === 'string' ? d : d instanceof Blob ? await d.text() : new TextDecoder().decode(d)); } catch { return; }
     for (const k in m) seen[k] = (seen[k] || 0) + 1;
-    if (m.setupComplete) { ready = true; use.rich = rich ? 1 : 0; startMic(); if (v.greeting) send({ realtimeInput: { text: `(The call has just started. Say exactly this greeting, and nothing else: "${String(v.greeting)}")` } }); try { opts.onConnect && opts.onConnect({ conversationId: id }); } catch {} }
+    if (m.setupComplete && !first) { ready = true; rolling = false; rolls++; use.rolls = rolls; pend.splice(0).forEach(send); }
+    else if (m.setupComplete) { first = false; ready = true; use.rich = rich ? 1 : 0; startMic(); if (v.greeting) send({ realtimeInput: { text: `(The call has just started. Say exactly this greeting, and nothing else: "${String(v.greeting)}")` } }); try { opts.onConnect && opts.onConnect({ conversationId: id }); } catch {} }
     const sc = m.serverContent;
     if (sc) { for (const k in sc) seen['sc.' + k] = (seen['sc.' + k] || 0) + 1;
       if (sc.inputTranscription && sc.inputTranscription.text) { heard += sc.inputTranscription.text; tHeard = Date.now(); nudge(false); }
@@ -2149,16 +2155,17 @@ async function glStart(cfg, opts) {
       const parts = (sc.modelTurn && sc.modelTurn.parts) || [];
       for (const p of parts) if (p.inlineData && p.inlineData.data) { if (heard) flushHeard(); if (tHeard) { if (lat.length < 40) lat.push(Date.now() - tHeard); tHeard = 0; } play(p.inlineData.data); }
       if (sc.outputTranscription && sc.outputTranscription.text) said += sc.outputTranscription.text;
-      if (sc.turnComplete) { if (heard) flushHeard(); flushSaid(); } }
-    if (m.toolCall) { const out = []; for (const c of m.toolCall.functionCalls || []) { try { const f = (opts.clientTools || {})[c.name]; if (f) f(c.args || {}); } catch (e) { console.warn('tool', c.name, e); } out.push({ id: c.id, name: c.name, scheduling: 'SILENT', response: { result: 'ok', scheduling: 'SILENT' } }); }   // silent: a tool result must not make the tutor speak again as if the learner had answered
+      if (sc.turnComplete) { if (heard) flushHeard(); flushSaid(); if (rich && !NOROLL && base && lastIn > base + 450) roll(); } }
+    if (m.toolCall) { const out = []; for (const c of m.toolCall.functionCalls || []) { if (c.name === 'show_phrase' && c.args && c.args.dutch && taught.length < 40) taught.push(String(c.args.dutch).slice(0, 80)); try { const f = (opts.clientTools || {})[c.name]; if (f) f(c.args || {}); } catch (e) { console.warn('tool', c.name, e); } out.push({ id: c.id, name: c.name, scheduling: 'SILENT', response: { result: 'ok', scheduling: 'SILENT' } }); }   // silent: a tool result must not make the tutor speak again as if the learner had answered
       send({ toolResponse: { functionResponses: out } }); }
     // what the call really uses, as counted by Google at each turn, so that its cost is known and not guessed
     const um = m.usageMetadata; if (um) { use.n++; const add = (list, k) => (list || []).forEach(d => { const key = k + (d.modality === 'AUDIO' ? 'Audio' : 'Text'); use[key] = (use[key] || 0) + (d.tokenCount || 0); });
-      add(um.promptTokensDetails, 'in'); add(um.responseTokensDetails, 'out'); use.inAll += um.promptTokenCount || 0; use.outAll += um.responseTokenCount || 0; use.think += um.thoughtsTokenCount || 0; use.cached += um.cachedContentTokenCount || 0; use.inMax = Math.max(use.inMax || 0, um.promptTokenCount || 0); }
+      add(um.promptTokensDetails, 'in'); add(um.responseTokensDetails, 'out'); use.inAll += um.promptTokenCount || 0; use.outAll += um.responseTokenCount || 0; use.think += um.thoughtsTokenCount || 0; use.cached += um.cachedContentTokenCount || 0; use.inMax = Math.max(use.inMax || 0, um.promptTokenCount || 0); lastIn = um.promptTokenCount || 0; if (!base) base = lastIn; }
     if (m.error) { if (errs.length < 8) errs.push(JSON.stringify(m.error).slice(0, 300)); } };
   const open = () => { ws = new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=' + encodeURIComponent(cfg.token));
     ws.onopen = onOpen; ws.onmessage = onMessage; ws.onerror = () => { if (errs.length < 8) errs.push('socket error'); };
     ws.onclose = e => { if (closed) return; if (errs.length < 8) errs.push('close ' + e.code + ' ' + String(e.reason || '').slice(0, 200));
+      if (rolling) { if (errs.length < 8) errs.push('renewal failed'); return dead('closed'); }
       if (!ready && rich) { rich = false; return open(); }   // refused before it started: once more, plainly
       if (!ready) gaveUp = true; else dead('closed'); }; };
   open();
