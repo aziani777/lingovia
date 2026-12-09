@@ -25,7 +25,7 @@ log = logging.getLogger("tutor")
 server = AgentServer()
 
 MODEL = os.environ.get("TUTOR_MODEL", "anthropic/claude-haiku-5-5")
-ROUTER_KEY = os.environ.get("INWORLD_ROUTER_KEY", "")
+ROUTER_KEY = os.environ.get("INWORLD_ROUTER_KEY") or os.environ.get("INWORLD_API_KEY", "")   # one Inworld key can serve the voice and the router
 # the app may ask for another model for one call (?brain=...), to compare them
 MODELS = {"claude": "anthropic/claude-haiku-5-5", "haiku45": "anthropic/claude-haiku-4-5-20251001", "gemini": "google-ai-studio/gemini-3.5-flash-lite",
           "gemini2": "google-ai-studio/gemini-2.5-flash-lite", "openai": "openai/gpt-5.4-nano", "mistral": "mistral/mistral-small-latest"}
@@ -33,14 +33,14 @@ MODELS = {"claude": "anthropic/claude-haiku-5-5", "haiku45": "anthropic/claude-h
 
 def brain(choice: str = ""):
     """Claude through Inworld's router (ten times cheaper per word than the direct line, and no silent thinking).
-    Without a router key, Claude is asked directly."""
-    if ROUTER_KEY:
-        client = openai_sdk.AsyncClient(api_key="unused", base_url="https://api.inworld.ai/v1",
-                                        default_headers={"Authorization": f"Basic {ROUTER_KEY}"})
-        return openai.LLM(model=MODELS.get(choice, MODEL), client=client, max_completion_tokens=400, extra_body={"reasoning_effort": "none"})
-    return anthropic.LLM(model="claude-haiku-4-5", caching="ephemeral", max_tokens=400)
-VOICE_MODEL = os.environ.get("TUTOR_VOICE_MODEL", "inworld-tts-2-flash")
-STT_MODEL = os.environ.get("TUTOR_STT_MODEL", "assemblyai/universal-streaming-multilingual")
+    If the router refuses (a key without that right, a breakdown), Claude is asked directly, so the call goes on."""
+    direct = anthropic.LLM(model="claude-haiku-4-5", caching="ephemeral", max_tokens=400) if os.environ.get("ANTHROPIC_API_KEY") else None
+    if not ROUTER_KEY or choice == "direct":
+        return direct
+    client = openai_sdk.AsyncClient(api_key="unused", base_url="https://api.inworld.ai/v1",
+                                    default_headers={"Authorization": f"Basic {ROUTER_KEY}"})
+    router = openai.LLM(model=MODELS.get(choice, MODEL), client=client, max_completion_tokens=400, extra_body={"reasoning_effort": "none"})
+    return llm.FallbackAdapter([router, direct], attempt_timeout=6.0) if direct else router
 
 
 # What the tutor shows on the learner's screen is written inside its own sentence, as a marker: [[phrase: Hello | Bonjour]].
