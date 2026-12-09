@@ -1463,7 +1463,7 @@ const face = (() => {
       CW = meta.w; CH = meta.h; cv.width = CW; cv.height = CH; tmp.width = meta.mouth.w; tmp.height = meta.mouth.h;
       base = img(v.dir + 'base.jpg'); mouth = img(v.dir + 'mouth.webp'); blink = img(v.dir + 'blink.jpg');
       M = meta.mouth; B = meta.blink; track = meta.track || null; fps = meta.fps || 24; loaded = a.id;
-      talkClips = (v.talk || []).map(f => v.dir + f); talkAt = 0;
+      talkClips = new URLSearchParams(location.search).get('lips') === 'draw' ? [] : (v.talk || []).map(f => v.dir + f); talkAt = 0;   // ?lips=draw: the mouth is drawn from the sound itself (it opens with each syllable), instead of the filmed talking loop
       stage.classList.toggle('hastalk', talkClips.length > 0); stage.classList.remove('voiced');
       live = !talkClips.length && v.live && meta.live ? meta.live : null;
       const lv = $('#vLive'); stage.classList.toggle('haslive', !!live);
@@ -2110,14 +2110,14 @@ const lkLoad = () => lkLib || (lkLib = new Promise((ok, no) => { if (window.Live
 async function lkStart(cfg, opts) {
   await lkLoad();
   const { Room, RoomEvent, Track } = window.LivekitClient, v = opts.dynamicVariables || {}, t00 = Date.now(), errs = [], seen = {}, turnsM = [];
-  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, vol = 1, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
+  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, vol = 1, use = null, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.resume().catch(() => {}); } catch {}   // made at once: the tutor's lips are tied to it as soon as the call starts, before its voice arrives
   const room = new Room({ audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   const clean = x => String(x || '').replace(/<[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
   const med = a => { const b = a.filter(x => x > 0).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
   const report = why => { if (reported) return; reported = true; const pick = k => med(turnsM.map(t => Math.round((t[k] || 0) * 1000)));
-    try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'livekit', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, joinMs, gap: gm.gaps, turns, silent,
+    try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'livekit', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, brain: BRAIN() || 'gemini', lips: new URLSearchParams(location.search).get('face') === 'live' ? 'simli' : new URLSearchParams(location.search).get('lips') || 'film', joinMs, gap: gm.gaps, turns, silent, use,
       eot: pick('end_of_turn_delay'), stt: pick('transcription_delay'), llm: pick('llm_node_ttft'), tts: pick('tts_node_ttfb'), e2e: pick('e2e_latency'), seen, errs } }) }).catch(() => {}); } catch {} };
   const say = text => room.localParticipant.sendText(String(text), { topic: 'lk.chat' }).catch(() => {});
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || nudges >= 2) return;
@@ -2133,7 +2133,7 @@ async function lkStart(cfg, opts) {
     + '\nWrite the markers exactly like this, with double square brackets. Apart from them, never write anything between square brackets: it would be read aloud.'
     + '\n\n# Voice (this replaces what was said earlier about voice tags)\nEvery question ends with a question mark. Write lively, natural sentences: the energy comes from your words.'
     + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags, and a tag never runs over the end of a sentence. These tags are never spoken. Never put them in tool arguments.` : '');
-  const setup = JSON.stringify({ instructions, brain: BRAIN(), voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
+  const setup = JSON.stringify({ instructions, brain: BRAIN() || 'gemini', voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
   // what the tutor shows on screen arrives as a call from the tutor
   room.registerRpcMethod('lv.tool', async d => { try { const o = JSON.parse(d.payload || '{}'), f = (opts.clientTools || {})[o.name]; seen['tool.' + o.name] = (seen['tool.' + o.name] || 0) + 1; if (f) f(o.args || {}); } catch (e) { console.warn('tool', e); } return 'ok'; });
   room.registerTextStreamHandler('lk.transcription', async (reader, info) => { const a = (reader.info && reader.info.attributes) || {}, mine = info && info.identity === room.localParticipant.identity; let text = '';
@@ -2141,7 +2141,7 @@ async function lkStart(cfg, opts) {
     const t = clean(text); if (!t) return;
     if (mine) { if (a['lk.transcription_final'] !== 'true') return; turns++; nudges = 0; try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} }
     else { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t }); } catch {} } });
-  room.registerTextStreamHandler('lv.metrics', async reader => { try { const m = JSON.parse(await reader.readAll()); if (turnsM.length < 80) turnsM.push(m); } catch {} });
+  room.registerTextStreamHandler('lv.metrics', async reader => { try { const m = JSON.parse(await reader.readAll()); if (m.use) { use = m.use; delete m.use; } if (turnsM.length < 80) turnsM.push(m); } catch {} });
   room.on(RoomEvent.TrackSubscribed, track => { if (track.kind !== Track.Kind.Audio) return; const el = track.attach(); el.style.display = 'none'; el.volume = vol; el.muted = vol === 0; document.body.appendChild(el); room.__el = el;
     try { if (ctx && an) { ctx.createMediaStreamSource(new MediaStream([track.mediaStreamTrack])).connect(an); ctx.resume().catch(() => {}); } } catch (e) { errs.push('graph ' + e.message); } });
   room.on(RoomEvent.ParticipantAttributesChanged, (changed, p) => { if (!p.isAgent || !('lk.agent.state' in changed)) return; state = changed['lk.agent.state']; seen['st.' + state] = (seen['st.' + state] || 0) + 1; mode(state === 'speaking'); if (state !== 'listening') nudge(false); });

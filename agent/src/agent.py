@@ -167,13 +167,25 @@ async def tutor(ctx: JobContext) -> None:
                 pass
         asyncio.create_task(go())
 
+    def used() -> list:
+        """What the call has used so far (tokens, characters spoken, seconds heard), so that its cost is counted, not guessed."""
+        out = []
+        try:
+            for u in session.usage.model_usage:
+                d = u.model_dump() if hasattr(u, "model_dump") else dict(getattr(u, "__dict__", {}))
+                out.append({k: (round(v, 2) if isinstance(v, float) else v) for k, v in d.items()
+                            if k in ("type", "model") or (isinstance(v, (int, float)) and not isinstance(v, bool) and v)})
+        except Exception:
+            pass
+        return out
+
     @session.on("conversation_item_added")
     def on_item(ev) -> None:                # what each turn took, for our measurements (no words are sent)
         m = getattr(ev.item, "metrics", None)
         if not m:
             return
         d = m if isinstance(m, dict) else getattr(m, "__dict__", {})
-        send("lv.metrics", {"role": getattr(ev.item, "role", ""), **{k: round(v, 3) for k, v in d.items() if isinstance(v, (int, float))}})
+        send("lv.metrics", {"role": getattr(ev.item, "role", ""), "use": used(), **{k: round(v, 3) for k, v in d.items() if isinstance(v, (int, float))}})
 
     async def on_end() -> None:
         try:
