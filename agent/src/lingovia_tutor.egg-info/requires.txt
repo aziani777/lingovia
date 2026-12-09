@@ -1,4 +1,0 @@
-livekit-agents~=1.9
-livekit-plugins-anthropic~=1.9
-livekit-plugins-inworld~=1.9
-python-dotenv
