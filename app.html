@@ -87,6 +87,8 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .lrow{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line)}
 .lrow i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:var(--card);color:var(--muted);border:1.5px solid var(--line)}
 .lrow b{display:block;font-size:15px}.lrow small{display:block;color:var(--muted);font-size:13px}
+.lrow .kd{position:relative;flex:none;width:44px;height:44px}.lrow .kd img{width:44px;height:44px;display:block}.lrow .kd i{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;font-size:11px;background:var(--ok);color:#fff;border:2px solid var(--card)}
+.lrow em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
 .lrow.done i{background:var(--teal-soft);color:var(--teal);border-color:transparent}
 .lrow.cur{border-color:var(--accent);background:var(--accent-soft)}.lrow.cur i{background:var(--accent);color:#fff;border-color:var(--accent)}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
@@ -101,7 +103,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .tabs button{flex:1;padding:8px 4px;font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
 .tabs button.on{color:var(--accent)}
 .tabs svg{width:22px;height:22px}
-.tabs .getapp{display:none}
+.tabs .getapp,.tabs .navbrand{display:none}
 
 /* lesson */
 #lesson{background:#000}
@@ -129,6 +131,8 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .stage.nophoto{background:radial-gradient(120% 90% at 50% 35%,#f7efe2 0%,#e7ddcb 45%,#b9cfc9 100%)}
 .stage::after{z-index:1;content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
 .stage .hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--safe-t)) 12px 0;display:flex;gap:8px;align-items:center;z-index:2}
+.pill.back{background:#fff;color:#14171c;font-size:14px;padding:9px 16px 9px 11px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#dayPill{background:rgba(20,23,28,.82);border:1.5px solid rgba(255,255,255,.35);font-size:14px;padding:9px 14px}
 .pill{background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:700;min-height:36px;display:inline-flex;align-items:center;gap:6px}
 .stage .who{position:absolute;left:14px;bottom:26px;z-index:2;color:#fff}
 .stage .who b{font-size:18px;display:block}
@@ -321,7 +325,9 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .mylangs button.sel{border-color:var(--accent);background:var(--accent-soft)}
 .mylangs #addLang{border-style:dashed;color:var(--muted)}
 .langbar{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;flex:none}.langbar:empty{display:none}
-.langbar button{flex:none;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.fl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;overflow:hidden;vertical-align:middle;background:var(--line);flex:none}.fl i{font-style:normal;font-size:34px;line-height:1}
+.pair{display:inline-flex;align-items:center;gap:6px}
+.langbar button{display:inline-flex;align-items:center;gap:7px;flex:none;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .langbar button.sel{border-color:var(--accent);background:var(--accent-soft)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:400px}
 .wchip{padding:10px 15px;border-radius:99px;background:var(--card);font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(60,40,10,.05)}
@@ -411,7 +417,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
   #app:has(#lesson.on){max-width:none}
   #lesson.on{max-width:1640px;margin:0 auto}
   .tabs{order:-1;flex:none;width:228px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:22px 14px}
-  .tabs::before{content:"Lingovia";font-weight:800;font-size:24px;letter-spacing:-.02em;padding:4px 12px 22px}
+  .tabs .navbrand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.02em;padding:2px 8px 22px}.navbrand img{width:38px;height:38px;border-radius:11px}.navbrand i{font-style:normal;color:var(--accent)}
   .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px}
   .tabs button.on{background:var(--accent-soft)}
   .view{min-width:0}
@@ -437,7 +443,10 @@ input[type=range]{width:120px;accent-color:var(--accent)}
   .hero h2{font-size:22px}
   .tiles{grid-template-columns:repeat(6,1fr)}
   #gate{align-items:center;justify-content:center}
-  .tabs .getapp{display:flex;margin-top:auto;background:var(--accent);color:#fff;justify-content:center;border-radius:14px;font-size:14px;gap:8px}
+  .tabs .getapp{display:flex;flex-direction:column;align-items:center;margin-top:auto;background:linear-gradient(160deg,#f26b1d,#f7a04b 60%,#1f8f88);color:#fff;border-radius:18px;font-size:14px;gap:8px;padding:16px 10px 14px;text-align:center}
+  .gav{position:relative;display:block;width:64px;height:64px}.gav img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #fff;background:#e7ddcb}
+  .tabs .gav svg{position:absolute;right:-8px;bottom:-4px;width:28px;height:28px;padding:5px;border-radius:50%;background:#14171c;color:#fff}
+  .tabs .getapp b{font-weight:800;line-height:1.2}
   .tabs .getapp:hover{background:var(--accent);filter:brightness(1.08)}
   #gate.wide .gatebox{max-width:940px;padding:18px;overflow:hidden}
   .geta{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
@@ -464,7 +473,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
   <!-- HOME -->
   <section class="view on" id="home">
     <div class="top">
-      <div class="brand">Lingo<i>via</i></div>
+      <div class="brand"><img src="/icon-192.png" alt="" style="width:30px;height:30px;border-radius:9px;vertical-align:-7px;margin-right:8px">Lingo<i>via</i></div>
       <span class="pair" id="pairTag">NL · FR</span>
       <button class="streak" id="streakTag" aria-label="Série de jours">🔥 0</button>
     </div>
@@ -515,7 +524,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
       <video id="vSimli" playsinline autoplay></video><audio id="aSimli" autoplay></audio>
       <div id="av3d"></div>
       <div class="hud">
-        <button class="pill" id="backBtn" aria-label="Retour">‹ Accueil</button>
+        <button class="pill back" id="backBtn" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M15 5l-7 7 7 7"/></svg><span>Accueil</span></button>
         <span class="pill" id="dayPill" style="margin-left:auto"></span>
         <button class="pill" id="endBtn" hidden>Terminer</button>
         <button class="pill" id="resBtn" hidden aria-label="Phrases">📖 <em id="resN" style="font-style:normal"></em></button>
@@ -548,11 +557,12 @@ input[type=range]{width:120px;accent-color:var(--accent)}
   </section>
 
   <nav class="tabs" id="tabs">
+    <div class="navbrand"><img src="/icon-192.png" alt=""><span>Lingo<i>via</i></span></div>
     <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Accueil</button>
     <button data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Vocabulaire</button>
     <button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Progrès</button>
     <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
-    <button id="getApp" class="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Installer l'application</button>
+    <button id="getApp" class="getapp"><span class="gav"><img id="getAppImg" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><b>Installer l'application</b></button>
   </nav>
   <div id="gate" hidden><div class="gatebox"><button id="gateX" aria-label="Fermer">✕</button><div id="gateBody"></div></div></div>
   <div id="toast"></div>
@@ -611,7 +621,13 @@ const today = () => dkey(new Date()), yday = () => dkey(new Date(Date.now() - 86
    No fixed calendar any more: each learner has a plan for their level, made of themes, each with a few lessons.
    The outline is written for them when they finish the questionnaire; a lesson's details are written when they open it. */
 const levelIdx = () => Math.max(0, Math.min(LEVELS.length - 1, (S.profile && S.profile.level) || 0));
-const PLAN_V = 2;   // raised when the rules for vocabulary by level change: older plans are written again
+// The four lessons of a theme, in order: its words, its phrases, a real situation, then a challenge that brings it all back
+const KINDS = [['words', 'Mots', 'vocab'], ['phrases', 'Phrases', 'speak'], ['scene', 'Situation', 'meet'], ['challenge', 'Défi', 'exam']];
+const kindOf = li => KINDS[li % KINDS.length];
+const KIND_NOTE = { words: ' Lesson type: WORDS. The items are single words or very short ones. Go through them briskly, two or three at a time, the learner repeating each, then quiz them out of order. Keep the role play to two or three lines.',
+  phrases: '', scene: ' Lesson type: SITUATION. Go through the phrases quickly, then spend most of the call in the role play, played twice if time allows, the second time with a small change.',
+  challenge: ' Lesson type: CHALLENGE, the review of the whole theme. No new teaching: start with the quiz straight away ("how do you say ... ?"), then a role play that mixes everything, and help only when the learner is stuck.' };
+const PLAN_V = 3;   // raised when the rules for vocabulary by level change: older plans are written again
 const PLAN = () => { const pl = (S.plans || {})[S.target]; if (!pl) return null;
   if (pl.level !== LEVELS[levelIdx()] || (pl.v || 1) < PLAN_V) { stalePast[S.target] = (pl.past || 0) + lessonsOf(pl).filter(x => x.l.done).length; delete S.plans[S.target]; return null; }   // written for another level or under older rules: a new one is made, the lessons done still count
   return pl; };
@@ -619,10 +635,12 @@ const stalePast = {};
 const lessonsOf = pl => pl.themes.flatMap((t, ti) => t.lessons.map((l, li) => ({ t, l, ti, li })));
 const doneCount = () => { const pl = PLAN(); return pl ? lessonsOf(pl).filter(x => x.l.done).length : 0; };
 const nextLesson = () => { const pl = PLAN(); return pl ? lessonsOf(pl).find(x => !x.l.done) || null : null; };
+// said by the tutor in its first turn, as encouragement
+const streakNote = () => { const s = streakNow(); return s >= 1 && !acts()[today()] ? ` The learner has practised ${s} day${s > 1 ? 's' : ''} in a row and this call makes it ${s + 1}: say so in a few words in your first turn, as encouragement.` : ''; };
 function lessonInfo(ti, li) {
   const pl = PLAN(), t = pl.themes[ti], l = t.lessons[li];
   return { n: lessonsOf(pl).findIndex(x => x.ti === ti && x.li === li) + 1, ti, li, theme: t.title, title: l.title, focus: l.focus, intro: l.intro || '',
-    scenario: l.scenario || `Play a short real-life scene about "${l.title}" (${l.focus}), within the theme "${t.title}".`, phrases: l.phrases || [], level: pl.level };
+    scenario: (l.scenario || `Play a short real-life scene about "${l.title}" (${l.focus}), within the theme "${t.title}".`) + KIND_NOTE[kindOf(li)[0]] + streakNote(), kind: kindOf(li)[0], phrases: l.phrases || [], level: pl.level };
 }
 const freeInfo = () => ({ free: true, n: 0, title: 'Conversation libre', focus: 'Parle de ce que tu veux', intro: '', phrases: [], level: (PLAN() || {}).level || LEVELS[levelIdx()],
   scenario: 'Free conversation: no lesson today. Chat about whatever the learner wants (their day, their interests, their plans), at their level, and teach useful phrases as they come up.' });
@@ -653,7 +671,7 @@ async function openAt(ti, li, trial) {
   if (!l.phrases) {
     toast('Préparation de la leçon…');
     try {
-      const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'lesson', theme: pl.themes[ti].title, title: l.title, focus: l.focus }) });
+      const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'lesson', kind: kindOf(li)[0], theme: pl.themes[ti].title, title: l.title, focus: l.focus, known: pl.themes[ti].lessons.slice(0, li).flatMap(x => (x.phrases || []).map(p => p.target)).slice(0, 24).join(' | ') }) });
       if (r.ok) { const d = await r.json(); l.scenario = d.scenario; l.intro = d.intro; l.phrases = d.phrases; save(); }
     } catch {}
   }
@@ -884,7 +902,7 @@ function gate(kind, why) {
   } else if (kind === 'tutor') {
     b.innerHTML = `<h2>Mon prof</h2><div class="pick" style="margin-top:14px">${TUTORS().map(a => `<button data-gav="${a.id}" class="${a.id === AV().id ? 'sel' : ''}"><img src="${a.thumb}" alt="">${esc(a.name)}</button>`).join('')}</div>`;
   } else if (kind === 'langs') {
-    b.innerHTML = `<h2>Mes langues</h2><div class="mylangs" style="margin-top:14px">${myLangs().map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native] || LANGS[k].self)} · ${esc(S.plans[k].level || '')}</button>`).join('')}</div>
+    b.innerHTML = `<h2>Mes langues</h2><div class="mylangs" style="margin-top:14px">${myLangs().map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${FL(LANGS[k].flag)} ${esc(LANGS[k].names[S.native] || LANGS[k].self)} · ${esc(S.plans[k].level || '')}</button>`).join('')}</div>
       <button class="lnk" id="changeLang">Apprendre une autre langue</button>`;
   } else if (kind === 'course') {
     b.innerHTML = `<h2>Ajuster mon programme</h2><p>Change de niveau si c'est trop facile ou trop difficile. Tes progrès restent enregistrés.</p>
@@ -1066,7 +1084,8 @@ function show(v) {
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.id === 'getApp') return gate('getapp'); if (b) show(b.dataset.v); });
 // Someone learning several languages switches between them from the top of the home, vocabulary and progress screens.
 const myLangs = () => Object.keys(S.plans || {}).filter(k => LANGS[k] && k !== S.native);
-function paintLangs() { const ks = myLangs(), h = ks.length > 1 ? ks.map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${LANGS[k].flag} ${esc(LANGS[k].names[S.native] || LANGS[k].self)}</button>`).join('') : '';
+const FL = f => `<span class="fl"><i>${f}</i></span>`;   // the flag, larger and in a circle
+function paintLangs() { const ks = myLangs(), h = ks.length > 1 ? ks.map(k => `<button data-sw="${k}" class="${k === S.target ? 'sel' : ''}">${FL(LANGS[k].flag)} ${esc(LANGS[k].names[S.native] || LANGS[k].self)}</button>`).join('') : '';
   document.querySelectorAll('[data-lb]').forEach(e => { e.innerHTML = h; }); }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#obLogin')) return gate('login');
   { const gt = e.target.closest && e.target.closest('#homeBody [data-gate="tutor"]'); if (gt) return gate('tutor'); }
@@ -1083,7 +1102,8 @@ const BONUS = { 3: 30, 7: 70, 14: 150, 30: 300, 60: 600, 100: 1000 };
 const acts = () => { if (!S.act) { S.act = {}; if (S.last) S.act[S.last] = 1; } return S.act; };
 const streakNow = () => S.last === today() || S.last === yday() ? (S.streak || 0) : 0;   // a streak not continued yesterday or today is over
 const LOCALE = () => ({ br: 'pt-BR', ma: 'ar-MA', no: 'nb', zh: 'zh-CN' })[S.native] || S.native || 'fr';
-function paintStreak() { const el = $('#streakTag'); if (!el) return; el.textContent = '🔥 ' + streakNow(); el.classList.toggle('off', !acts()[today()]); }
+function paintStreak() { const gi = $('#getAppImg'); if (gi && gi.getAttribute('src') !== AV().thumb) gi.src = AV().thumb;
+  const el = $('#streakTag'); if (!el) return; el.textContent = '🔥 ' + streakNow(); el.classList.toggle('off', !acts()[today()]); }
 // Something was done today: the day counts, the streak moves on, points are added
 function active(pts) { const t = today(), A = acts(); let bonus = 0;
   if (!A[t]) { A[t] = 1; if (S.last !== t) { S.streak = S.last === yday() ? (S.streak || 0) + 1 : 1; S.last = t; }
@@ -1168,7 +1188,7 @@ const WIDE = matchMedia('(min-width:900px) and (min-height:560px) and (orientati
 function renderHome() {
   paintLangs();
   const c = C(), pl = PLAN(), a = AV();
-  $('#pairTag').textContent = `${c.target.flag} ${pl ? pl.level : LEVELS[levelIdx()]} ▾`;
+  $('#pairTag').innerHTML = `${FL(c.target.flag)} ${esc(pl ? pl.level : LEVELS[levelIdx()])} ▾`;
   paintStreak();
   if (!pl) {
     $('#homeBody').innerHTML = `<div class="card" style="text-align:center;padding:28px 18px"><h3>On prépare ton programme…</h3><p class="sub" style="margin:8px 0 14px">Des thèmes choisis pour ton niveau et tes objectifs.</p><div class="typing" id="planWait"><i></i><i></i><i></i></div></div>`;
@@ -1190,7 +1210,7 @@ function renderHome() {
     const d = t.lessons.filter(l => l.done).length;
     const open = !WIDE.matches || !nx || nx.ti === ti;   // on a large screen only the theme in progress is unfolded
     h += `<details class="phase"${open ? ' open' : ''}><summary><header><h3>${esc(t.emoji || '')} ${esc(t.title)}</h3><span class="lvl">${d} / ${t.lessons.length}</span></header></summary><div class="les">`;
-    t.lessons.forEach((l, li) => { h += `<button class="lrow ${l.done ? 'done' : nx && nx.ti === ti && nx.li === li ? 'cur' : ''}" data-les="${ti}.${li}"><i>${l.done ? '✓' : li + 1}</i><span><b>${esc(l.title)}</b><small>${esc(l.focus)}</small></span></button>`; });
+    t.lessons.forEach((l, li) => { h += `<button class="lrow ${l.done ? 'done' : nx && nx.ti === ti && nx.li === li ? 'cur' : ''}" data-les="${ti}.${li}"><span class="kd"><img src="/assets/icons/${kindOf(li)[2]}.webp" alt="">${l.done ? '<i>✓</i>' : ''}</span><span><em>${kindOf(li)[1]}</em><b>${esc(l.title)}</b><small>${esc(l.focus)}</small></span></button>`; });
     h += `</div></details>`;
   });
   $('#homeBody').innerHTML = h + '</div>';
@@ -1222,7 +1242,7 @@ function renderStats() {
   const pl = PLAN(), st = S.stats || { secs: 0, calls: 0 }, all = pl ? lessonsOf(pl) : [], done = all.filter(x => x.l.done).length + ((pl && pl.past) || 0);
   const cards = cardsNow(), known = cards.filter(c => (c.box || 0) >= 3).length, errs = ((S.errs || {})[S.target] || []).slice(-5).reverse();
   const sc = st.scores || [], avg = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null;
-  $('#statsTag').textContent = `${C().target.flag} ${pl ? pl.level : LEVELS[levelIdx()]} ▾`;
+  $('#statsTag').innerHTML = `${FL(C().target.flag)} ${esc(pl ? pl.level : LEVELS[levelIdx()])} ▾`;
   const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
   let h = `<div class="tiles">${tile(Math.round(st.secs / 60), 'minutes parlées')}${tile(st.calls, 'appels')}${tile(done, 'leçons terminées')}${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(streakNow(), 'jours de suite')}</div><button class="btn ghost block" data-gate="streak" style="margin-top:12px">🔥 Voir ma série</button>`;
   if (avg != null) h += `<div class="card" style="margin-top:14px"><div class="overall" style="margin:0 0 6px"><span>Note moyenne de tes derniers appels</span><span>${avg} / 100</span></div><div class="bar"><b style="width:${avg}%"></b></div></div>`;
@@ -2454,29 +2474,34 @@ function renderReview() {
   if (!R.q.length) { R = null; return renderReview(); }
   const c = R.q[0];
   body.innerHTML = `<div class="flash"><div class="q">${esc(c.n)}</div>
-    ${R.open ? `<div class="a">${esc(c.t)}</div>` : `<div style="color:var(--muted)">Dis-le en ${esc(C().target.name)}, puis vérifie.</div>`}</div>
+    ${R.open ? `<div class="a">${esc(c.t)}</div>${R.score != null ? `<div class="score" style="margin:6px auto 0">${R.score}</div><div style="color:var(--muted);font-size:13px">J'ai entendu : « ${esc(R.heard)} »</div>` : ''}` : `<div style="color:var(--muted)" id="revHint">${R.wait ? 'Je t\'écoute…' : R.none ? 'Je n\'ai rien entendu. Approche-toi du micro et réessaie.' : `Dis-le en ${esc(C().target.name)}, puis vérifie.`}</div>`}</div>
     ${R.open ? `<div class="row"><button class="btn ghost" data-r="0">À revoir</button><button class="btn teal" data-r="1">Je sais</button></div>
       <div class="row"><button class="btn ghost" data-r="say">Réécouter</button></div>`
-    : `<div class="row"><button class="btn" data-r="open">Voir la réponse</button></div>`}
-    <p class="overall" style="justify-content:center">${R.q.length} carte${R.q.length > 1 ? 's' : ''} restante${R.q.length > 1 ? 's' : ''}</p>
+    : `<div class="row"><button class="btn${R.wait ? ' live' : ''}" data-r="mic"${R.wait ? ' disabled' : ''}>${ICON.mic || ''} Dire la phrase</button></div><div class="row"><button class="btn ghost" data-r="open">Voir la réponse</button></div>`}
+    <p class="overall" style="justify-content:center">Carte ${Math.min(R.n, R.n - R.q.length + 1)} sur ${R.n}</p>
     <button class="lnk" id="revQuit" style="display:block;width:100%;text-align:center;color:var(--muted);font-weight:600;margin-top:6px">Terminer</button>`;
 }
 $('#reviewBody').addEventListener('click', e => {
   const cards = cardsNow();
-  if (e.target.closest('#revStart')) { const due = cards.filter(c => c.due <= Date.now()); R = { q: (due.length ? due : cards).slice().sort(() => Math.random() - .5).slice(0, 20), open: false }; return renderReview(); }
+  if (e.target.closest('#revStart')) { const due = cards.filter(c => c.due <= Date.now()); R = { q: (due.length ? due : cards).slice().sort(() => Math.random() - .5).slice(0, 20), open: false }; R.n = R.q.length; return renderReview(); }
   if (e.target.closest('#revQuit')) { R = null; return renderReview(); }
   const sy = e.target.closest('[data-vsay]'); if (sy) { unlockAudio(); return speak([{ lang: 'target', text: cards[+sy.dataset.vsay].t }]); }
   const dl = e.target.closest('[data-vdel]'); if (dl) { const c = cards[+dl.dataset.vdel]; S.cards.splice(S.cards.indexOf(c), 1); save(); return renderReview(); }
   const b = e.target.closest('[data-r]'); if (!b || !R) return;
   const c = R.q[0], a = b.dataset.r;
   unlockAudio();
-  if (a === 'open') { R.open = true; speak([{ lang: 'target', text: c.t }]); }
+  if (a === 'mic') { if (R.wait) return; stopSpeaking(); R.wait = true; R.none = false; renderReview(); const mine = R;
+    hearOnce(C().target.voice[0]).catch(() => null).then(got => { if (R !== mine || R.q[0] !== c) return; R.wait = false;
+      if (!got || !got.text.trim()) { R.none = true; return renderReview(); }
+      R.score = Math.round(100 * closeness(got.text, c.t) * (0.75 + 0.25 * Math.min(1, got.conf || 0.9))); R.heard = got.text.trim(); R.open = true; renderReview(); speak([{ lang: 'target', text: c.t }]); });
+    return; }
+  if (a === 'open') { R.open = true; R.score = null; speak([{ lang: 'target', text: c.t }]); }
   else if (a === 'say') speak([{ lang: 'target', text: c.t }]);
   else {
     if (a === '1') { c.box = Math.min(c.box + 1, GAP.length - 1); c.due = Date.now() + GAP[c.box] * 864e5; R.q.shift(); }
     else { c.box = 0; c.due = Date.now(); R.q.push(R.q.shift()); }
-    R.open = false; save();
-    if (!R.q.length) { R = null; toast('Révision terminée'); }
+    R.open = false; R.score = null; R.none = false; save();
+    if (!R.q.length) { R = null; toast('Révision terminée'); active(5); }
   }
   renderReview();
 });

@@ -32,6 +32,12 @@ const STEP = {
   B2: `Vocabulary to teach at B2: the B2 band of the standard word lists (about 4,000 to 5,000 words): abstract and topical subjects, precise verbs, idioms in common use, hedging and nuance, formal and informal variants. Already known, never taught again and never given as a key phrase: everything up to B1, including all practical and survival language and simple opinion phrases such as "I think that" or "in my opinion".`,
   C1: `Vocabulary to teach at C1: the C1 band (8,000 words and more): precise and less frequent words, strong collocations, idioms, register shifts, discourse markers of an educated speaker. Everything up to B2 is known and is never a key phrase.`,
   C2: `Vocabulary to teach at C2: rare and precise words, cultural references, humour, irony, the finest distinctions of style. Everything up to C1 is known and is never a key phrase.` };
+// The four lessons of a theme and what each one gives the learner to say
+const KIND = {
+  words: 'this is the WORDS lesson of the theme: 6 to 8 single words or very short items that belong together and that the theme needs (for example the numbers, the days, the things on a table), not full sentences. From B1 up, they are the precise words and collocations of the subject.',
+  phrases: 'this is the PHRASES lesson: exactly 5 useful phrases and questions for the theme, built with the words of the theme.',
+  scene: 'this is the SITUATION lesson: exactly 4 lines the learner needs to get through the scene, in the order they would say them. Make the scenario concrete: who the tutor plays, where, and what the learner must obtain.',
+  challenge: 'this is the CHALLENGE lesson, the review of the theme: exactly 5 phrases, taken from or built with what was seen in the earlier lessons of this theme, with nothing new except how the pieces are combined.' };
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 const Outline = z.object({ themes: z.array(z.object({ emoji: z.string(), title: z.string(), lessons: z.array(z.object({ title: z.string(), focus: z.string() })) })) });
@@ -65,15 +71,15 @@ ${who}
 Fields:
 - scenario: in English, two sentences telling the tutor which real-life scene to play with the learner and which role the tutor takes. Up to A2 it is a simple everyday exchange. At B1 and B2 it is a conversation where the learner tells, explains or defends an opinion. At C1 and C2 it is a demanding discussion between equals: a debate, a negotiation, a professional or cultural subject with a real point of tension, never a service exchange and never introductions.
 - intro: in ${native}, one short sentence telling the learner what they will be able to do after this lesson.
-- phrases: exactly 4 useful ${target} phrases for this lesson, each with its natural ${native} meaning. They must stay strictly inside the limits of level ${level} given above: its vocabulary, its sentence length and its grammar. At A0 a phrase is 1 to 4 words. At A1, 4 to 7 words in the present tense. At A2, 6 to 10 words. At B1, a full sentence of 9 to 15 words. At B2, 12 to 20 words. Never give a beginner a sentence a higher level would say, and never give a learner a phrase a lower level already knows: every phrase must contain at least one word, expression or structure that is new at level ${level}, following the vocabulary to teach and the already known list given above. If the lesson title or focus is too easy for level ${level}, keep its situation but raise the language to level ${level}. When ${target} is not written in Latin letters, the target field is always the phrase in its own script, then one space, then its reading in Latin letters in round brackets, for example "شكرا (shukran)": never Latin letters alone, never the script alone, and never put the reading in the native field. At C1 and C2, choose precise, idiomatic expressions worth learning.`,
-        `Theme: ${clip(b.theme, 100)}\nLesson: ${clip(b.title, 120)}\nFocus: ${clip(b.focus, 200)}`, Lesson, 3000);
-      out.phrases = out.phrases.slice(0, 5);
+- phrases: ${KIND[b.kind] || KIND.phrases} Each comes with its natural ${native} meaning. They must stay strictly inside the limits of level ${level} given above: its vocabulary, its sentence length and its grammar. At A0 a phrase is 1 to 4 words. At A1, 4 to 7 words in the present tense. At A2, 6 to 10 words. At B1, a full sentence of 9 to 15 words. At B2, 12 to 20 words. Never give a beginner a sentence a higher level would say, and never give a learner a phrase a lower level already knows: every phrase must contain at least one word, expression or structure that is new at level ${level}, following the vocabulary to teach and the already known list given above. If the lesson title or focus is too easy for level ${level}, keep its situation but raise the language to level ${level}. When ${target} is not written in Latin letters, the target field is always the phrase in its own script, then one space, then its reading in Latin letters in round brackets, for example "شكرا (shukran)": never Latin letters alone, never the script alone, and never put the reading in the native field. At C1 and C2, choose precise, idiomatic expressions worth learning.`,
+        `Theme: ${clip(b.theme, 100)}\nLesson: ${clip(b.title, 120)}\nFocus: ${clip(b.focus, 200)}` + (clip(b.known, 900) ? `\nSeen in the earlier lessons of this theme: ${clip(b.known, 900)}` : ''), Lesson, 3000);
+      out.phrases = out.phrases.slice(0, b.kind === 'words' ? 8 : 5);
       return res.status(200).json(out);
     }
     if (b.do === 'theme') {
       const out = await ask(`You add one theme to a learner's study plan in a language learning app where the learner talks with a tutor on a call.
 ${who}
-The learner asks for a theme on a subject of their choice. Write that theme, feasible within the limits of level ${level} given above, with exactly 4 lessons that build on each other. Fields:
+The learner asks for a theme on a subject of their choice. Write that theme, feasible within the limits of level ${level} given above, with exactly 4 lessons, always in this order: 1. the words of the theme; 2. the phrases and questions built with them; 3. a real situation to play; 4. a challenge that brings the whole theme back. Fields:
 - emoji: one emoji for the theme.
 - title: the theme, in ${native}, 2 to 4 words.
 - lessons[].title: in ${native}, 3 to 6 words, concrete.
@@ -88,7 +94,7 @@ Write 8 themes that take this learner through level ${level}, ordered from the m
 From B1 up, do not include any theme about greetings, introducing yourself or other first-contact basics: that is acquired. From B2 up, do not include survival situations (ordering, asking the way, booking) either: choose opinion, work, society, culture, storytelling, negotiation, humour, register.
 For A0, the first three themes must be, in this order: first words (hello, thank you, please, sorry, okay, yes and no, my name is), getting by when you do not understand (I don't understand, can you repeat, can you speak more slowly, how do you say, I need help), and basic needs (where is, I want to eat, I want to drink, I need).
 For A0 and A1, build everything from the most frequent words of the language before any rarer vocabulary: to be, to have, to do, to go, to want, can, to know, to say, to see, to give; I, you, he, she, we, they; and, or, but, because, also, very; yes, no, here, there.
-Each theme has exactly 4 lessons that build on each other. Fields:
+Each theme has exactly 4 lessons, always in this order: 1. the words of the theme (its key vocabulary); 2. the phrases and questions built with them; 3. a real situation to play; 4. a challenge that brings the whole theme back. Fields:
 - emoji: one emoji for the theme.
 - title: the theme, in ${native}, 2 to 4 words.
 - lessons[].title: in ${native}, 3 to 6 words, concrete ("Commander un café", not "Leçon 1").
