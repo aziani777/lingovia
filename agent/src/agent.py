@@ -25,6 +25,8 @@ log = logging.getLogger("tutor")
 server = AgentServer()
 
 MODEL = os.environ.get("TUTOR_MODEL", "anthropic/claude-haiku-5-5")
+VOICE_MODEL = os.environ.get("TUTOR_VOICE_MODEL", "inworld-tts-2-flash")
+STT_MODEL = os.environ.get("TUTOR_STT_MODEL", "assemblyai/universal-streaming-multilingual")
 ROUTER_KEY = os.environ.get("INWORLD_ROUTER_KEY") or os.environ.get("INWORLD_API_KEY", "")   # one Inworld key can serve the voice and the router
 # the app may ask for another model for one call (?brain=...), to compare them
 MODELS = {"claude": "anthropic/claude-haiku-5-5", "haiku45": "anthropic/claude-haiku-4-5-20251001", "gemini": "google-ai-studio/gemini-3.5-flash-lite",
