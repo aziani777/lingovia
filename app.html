@@ -2096,11 +2096,11 @@ async function iwStart(cfg, opts) {
 async function glStart(cfg, opts) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), an = ctx.createAnalyser(), gain = ctx.createGain(); an.fftSize = 512; an.connect(gain); gain.connect(ctx.destination); ctx.resume().catch(() => {});
-  const buf = new Uint8Array(an.fftSize), v = opts.dynamicVariables || {}, t00 = Date.now(), seen = {}, errs = [], lat = [];
+  const buf = new Uint8Array(an.fftSize), v = opts.dynamicVariables || {}, t00 = Date.now(), seen = {}, errs = [], lat = [], use = { n: 0, inAll: 0, outAll: 0, think: 0, cached: 0 };
   let closed = false, ready = false, speaking = false, muted = false, reported = false, said = '', heard = '', tHeard = 0, playAt = 0, live = [], idleT = null, nudgeT = null, nudges = 0, silent = 0, cuts = 0, turns = 0, mic = null, micCtx = null;
   const ws = new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=' + encodeURIComponent(cfg.token));
   const send = o => { try { if (ws.readyState === 1) ws.send(JSON.stringify(o)); } catch {} };
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'gemini', secs: Math.round((Date.now() - t00) / 1000), model: cfg.model, voice: cfg.gvoice, ios: IOS, lat, turns, cuts, silent, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'gemini', secs: Math.round((Date.now() - t00) / 1000), model: cfg.model, voice: cfg.gvoice, ios: IOS, lat, turns, cuts, silent, use, seen, errs } }) }).catch(() => {}); } catch {} };
   const level = () => { an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || muted || nudges >= 2) return;
     nudgeT = setTimeout(() => { if (closed || speaking || muted) return; nudges++; silent++; send({ realtimeInput: { text: '(The learner has not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)' } }); }, 3500); };
@@ -2140,6 +2140,9 @@ async function glStart(cfg, opts) {
       if (sc.turnComplete) { if (heard) flushHeard(); flushSaid(); } }
     if (m.toolCall) { const out = []; for (const c of m.toolCall.functionCalls || []) { try { const f = (opts.clientTools || {})[c.name]; if (f) f(c.args || {}); } catch (e) { console.warn('tool', c.name, e); } out.push({ id: c.id, name: c.name, response: { result: 'ok' } }); }
       send({ toolResponse: { functionResponses: out } }); }
+    // what the call really uses, as counted by Google at each turn, so that its cost is known and not guessed
+    const um = m.usageMetadata; if (um) { use.n++; const add = (list, k) => (list || []).forEach(d => { const key = k + (d.modality === 'AUDIO' ? 'Audio' : 'Text'); use[key] = (use[key] || 0) + (d.tokenCount || 0); });
+      add(um.promptTokensDetails, 'in'); add(um.responseTokensDetails, 'out'); use.inAll += um.promptTokenCount || 0; use.outAll += um.responseTokenCount || 0; use.think += um.thoughtsTokenCount || 0; use.cached += um.cachedContentTokenCount || 0; }
     if (m.error) { if (errs.length < 8) errs.push(JSON.stringify(m.error).slice(0, 300)); } };
   ws.onclose = e => { if (!closed) { if (errs.length < 8) errs.push('close ' + e.code + ' ' + String(e.reason || '').slice(0, 200)); dead('closed'); } };
   ws.onerror = () => { if (errs.length < 8) errs.push('socket error'); };
