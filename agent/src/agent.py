@@ -150,8 +150,10 @@ async def tutor(ctx: JobContext) -> None:
     session = AgentSession(
         stt=inference.STT(model=STT_MODEL),
         llm=brain(str(cfg.get("brain") or "")),
+        # one voice in both languages: less randomness, so that it does not drift when the tutor switches language
         tts=inworld.TTS(model=VOICE_MODEL, voice=str(cfg.get("voice") or "Ashley"),
-                        speaking_rate=max(0.7, min(1.3, float(cfg.get("speed") or 1)))),
+                        speaking_rate=max(0.7, min(1.3, float(cfg.get("speed") or 1))),
+                        temperature=0.6, **({"delivery_mode": "STABLE"} if cfg.get("steady") == "1" else {})),
         turn_handling=TurnHandlingOptions(
             turn_detection=inference.TurnDetector(),
             endpointing={"min_delay": 0.2, "max_delay": 1.5},

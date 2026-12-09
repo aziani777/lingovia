@@ -2108,21 +2108,24 @@ async function iwStart(cfg, opts) {
 let lkLib = null;
 const lkLoad = () => lkLib || (lkLib = new Promise((ok, no) => { if (window.LivekitClient) return ok(); const el = document.createElement('script'); el.src = '/vendor/livekit-client.umd.js'; el.onload = () => window.LivekitClient ? ok() : no(new Error('livekit')); el.onerror = () => { lkLib = null; no(new Error('livekit')); }; document.head.appendChild(el); }));
 async function lkStart(cfg, opts) {
+  const LIVEFACE = new URLSearchParams(location.search).get('face') === 'live';
   const held = [], showHeld = () => { clearTimeout(heldT); held.splice(0).forEach(f => { try { f(); } catch (e) { console.warn('tool', e); } }); };
   await lkLoad();
   const { Room, RoomEvent, Track } = window.LivekitClient, v = opts.dynamicVariables || {}, t00 = Date.now(), errs = [], seen = {}, turnsM = [];
-  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, vol = 1, use = null, parts = 0, heldT = 0, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
+  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, vol = 1, use = null, parts = 0, heldT = 0, voiceAt = 0, waited = 0, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.resume().catch(() => {}); } catch {}   // made at once: the tutor's lips are tied to it as soon as the call starts, before its voice arrives
   const room = new Room({ audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   const clean = x => String(x || '').replace(/<[^>]*>/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
   const med = a => { const b = a.filter(x => x > 0).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
   const report = why => { if (reported) return; reported = true; const pick = k => med(turnsM.map(t => Math.round((t[k] || 0) * 1000)));
-    try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'livekit', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, brain: BRAIN() || 'gemini', lips: new URLSearchParams(location.search).get('face') === 'live' ? 'simli' : new URLSearchParams(location.search).get('lips') || 'film', joinMs, gap: gm.gaps, turns, silent, use,
+    try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'livekit', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, brain: BRAIN() || 'gemini', lips: new URLSearchParams(location.search).get('face') === 'live' ? 'simli' : new URLSearchParams(location.search).get('lips') || 'film', joinMs, gap: gm.gaps, turns, silent, waited, use,
       eot: pick('end_of_turn_delay'), stt: pick('transcription_delay'), llm: pick('llm_node_ttft'), tts: pick('tts_node_ttfb'), e2e: pick('e2e_latency'), seen, errs } }) }).catch(() => {}); } catch {} };
   const say = text => room.localParticipant.sendText(String(text), { topic: 'lk.chat' }).catch(() => {});
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || nudges >= 2) return;
-    nudgeT = setTimeout(() => { if (closed || speaking) return; nudges++; silent++; say('(Note for you, not said by the learner: they have not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)'); }, 3500); };
+    nudgeT = setTimeout(() => { if (closed || speaking) return;
+      if (Date.now() - voiceAt < 4000 || (room && room.localParticipant && room.localParticipant.isSpeaking)) { waited++; return nudge(true); }   // the learner is speaking or has just spoken: the reminder would cut them off and their answer would be lost
+      nudges++; silent++; say('(Note for you, not said by the learner: they have not answered for a few seconds. Invite them again in one short sentence and say the phrase once more.)'); }, LIVEFACE ? 6000 : 4500); };   // with the live face the voice reaches the learner a little later: they get more time
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const instructions = String(cfg.prompt || '').replace(/\{\{(\w+)\}\}/g, (x, k) => v[k] == null ? '' : String(v[k])).replace(/\n# Tools[\s\S]*$/, '')
     + '\n# What you show on the learner\'s screen (this replaces the tools: you have none in this call)\nYou show things by writing a marker inside your own sentence. A marker is removed before your words are spoken, so the learner never hears it. Each turn of yours is one complete answer: say everything you have to say in it, down to your request to the learner, markers included.'
@@ -2134,13 +2137,13 @@ async function lkStart(cfg, opts) {
     + '\nWrite the markers exactly like this, with double square brackets. Apart from them, never write anything between square brackets: it would be read aloud.'
     + '\n\n# Voice (this replaces what was said earlier about voice tags)\nEvery question ends with a question mark. Write lively, natural sentences: the energy comes from your words.'
     + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags, and a tag never runs over the end of a sentence. These tags are never spoken. Never put them in tool arguments.` : '');
-  const setup = JSON.stringify({ instructions, brain: BRAIN() || 'gemini', voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
+  const setup = JSON.stringify({ instructions, brain: BRAIN() || 'gemini', steady: new URLSearchParams(location.search).get('steady') || '', voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
   // what the tutor shows on screen arrives as a call from the tutor
   room.registerRpcMethod('lv.tool', async d => { try { const o = JSON.parse(d.payload || '{}'), f = (opts.clientTools || {})[o.name]; seen['tool.' + o.name] = (seen['tool.' + o.name] || 0) + 1; if (!f) return 'ok'; if (o.name === 'react') f(o.args || {}); else { held.push(() => f(o.args || {})); clearTimeout(heldT); heldT = setTimeout(showHeld, 9000); } } catch (e) { console.warn('tool', e); } return 'ok'; });   // the card comes with the tutor's thought, well before he has said the sentence: it is kept until he has finished saying it
   room.registerTextStreamHandler('lk.transcription', async (reader, info) => { const a = (reader.info && reader.info.attributes) || {}, mine = info && info.identity === room.localParticipant.identity; let text = '';
     // the tutor's words arrive as he says them: his line is written while he speaks, not once he has finished
     const part = mine ? null : 'p' + (++parts);
-    try { for await (const c of reader) { text += c; if (part) { const t = clean(text); if (t) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t, part }); } catch {} } } } } catch {}
+    try { for await (const c of reader) { text += c; if (part) { const t = clean(text); if (t) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t, part }); } catch {} } } else voiceAt = Date.now(); } } catch {}
     if (part) { const t = clean(text); if (t) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t, part, done: true }); } catch {} } showHeld(); return; }
     const t = clean(text); if (!t) return;
     if (mine) { if (a['lk.transcription_final'] !== 'true') return; turns++; nudges = 0; try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} }
