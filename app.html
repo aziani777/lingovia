@@ -2108,9 +2108,10 @@ async function iwStart(cfg, opts) {
 let lkLib = null;
 const lkLoad = () => lkLib || (lkLib = new Promise((ok, no) => { if (window.LivekitClient) return ok(); const el = document.createElement('script'); el.src = '/vendor/livekit-client.umd.js'; el.onload = () => window.LivekitClient ? ok() : no(new Error('livekit')); el.onerror = () => { lkLib = null; no(new Error('livekit')); }; document.head.appendChild(el); }));
 async function lkStart(cfg, opts) {
+  const held = [], showHeld = () => { clearTimeout(heldT); held.splice(0).forEach(f => { try { f(); } catch (e) { console.warn('tool', e); } }); };
   await lkLoad();
   const { Room, RoomEvent, Track } = window.LivekitClient, v = opts.dynamicVariables || {}, t00 = Date.now(), errs = [], seen = {}, turnsM = [];
-  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, vol = 1, use = null, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
+  let closed = false, reported = false, speaking = false, agent = null, an = null, ctx = null, buf = null, vol = 1, use = null, parts = 0, heldT = 0, gm = { gaps: [], stop() {} }, nudgeT = null, nudges = 0, silent = 0, turns = 0, joinMs = 0, state = '';
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.resume().catch(() => {}); } catch {}   // made at once: the tutor's lips are tied to it as soon as the call starts, before its voice arrives
   const room = new Room({ audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
@@ -2135,12 +2136,15 @@ async function lkStart(cfg, opts) {
     + (cfg.nat ? `\nYour voice is a native ${v.target_language} voice. So that ${v.native_language} is pronounced like a native too, wrap every passage you say in ${v.native_language} in a language tag, exactly like this: <lang lang="${cfg.nat}">...</lang>. Text in ${v.target_language} stays outside the tags. A sentence that mixes both languages has only its ${v.native_language} parts inside tags, and a tag never runs over the end of a sentence. These tags are never spoken. Never put them in tool arguments.` : '');
   const setup = JSON.stringify({ instructions, brain: BRAIN() || 'gemini', voice: cfg.voice, speed: cfg.speed || 1, greeting: v.greeting ? (cfg.nat ? `<lang lang="${cfg.nat}">${String(v.greeting)}</lang>` : String(v.greeting)) : '' });
   // what the tutor shows on screen arrives as a call from the tutor
-  room.registerRpcMethod('lv.tool', async d => { try { const o = JSON.parse(d.payload || '{}'), f = (opts.clientTools || {})[o.name]; seen['tool.' + o.name] = (seen['tool.' + o.name] || 0) + 1; if (f) f(o.args || {}); } catch (e) { console.warn('tool', e); } return 'ok'; });
+  room.registerRpcMethod('lv.tool', async d => { try { const o = JSON.parse(d.payload || '{}'), f = (opts.clientTools || {})[o.name]; seen['tool.' + o.name] = (seen['tool.' + o.name] || 0) + 1; if (!f) return 'ok'; if (o.name === 'react') f(o.args || {}); else { held.push(() => f(o.args || {})); clearTimeout(heldT); heldT = setTimeout(showHeld, 9000); } } catch (e) { console.warn('tool', e); } return 'ok'; });   // the card comes with the tutor's thought, well before he has said the sentence: it is kept until he has finished saying it
   room.registerTextStreamHandler('lk.transcription', async (reader, info) => { const a = (reader.info && reader.info.attributes) || {}, mine = info && info.identity === room.localParticipant.identity; let text = '';
-    try { for await (const c of reader) text += c; } catch {}
+    // the tutor's words arrive as he says them: his line is written while he speaks, not once he has finished
+    const part = mine ? null : 'p' + (++parts);
+    try { for await (const c of reader) { text += c; if (part) { const t = clean(text); if (t) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t, part }); } catch {} } } } } catch {}
+    if (part) { const t = clean(text); if (t) { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t, part, done: true }); } catch {} } showHeld(); return; }
     const t = clean(text); if (!t) return;
     if (mine) { if (a['lk.transcription_final'] !== 'true') return; turns++; nudges = 0; try { opts.onMessage && opts.onMessage({ source: 'user', message: t }); } catch {} }
-    else { try { opts.onMessage && opts.onMessage({ source: 'ai', message: t }); } catch {} } });
+  });
   room.registerTextStreamHandler('lv.metrics', async reader => { try { const m = JSON.parse(await reader.readAll()); if (m.use) { use = m.use; delete m.use; } if (turnsM.length < 80) turnsM.push(m); } catch {} });
   room.on(RoomEvent.TrackSubscribed, track => { if (track.kind !== Track.Kind.Audio) return; const el = track.attach(); el.style.display = 'none'; el.volume = vol; el.muted = vol === 0; document.body.appendChild(el); room.__el = el;
     try { if (ctx && an) { ctx.createMediaStreamSource(new MediaStream([track.mediaStreamTrack])).connect(an); ctx.resume().catch(() => {}); } } catch (e) { errs.push('graph ' + e.message); } });
@@ -2300,10 +2304,12 @@ async function startCall0(resume) {
       m = { ...m, message: m.message.replace(/\[[^\]\n]{1,24}\]\s*/g, '').trim() };
       if (!m.message || /^[.\s…]+$/.test(m.message)) return;
       const me = m.source === 'user' || m.role === 'user';
+      if (m.part) { const o = (L.parts = L.parts || {})[m.part];   // a line still being said: the same bubble grows
+        if (o) { o.log.text = m.message; o.el.dataset.x = m.message; o.el.firstChild.textContent = m.message; scrollDown(); if (m.done) subTutor(m.message); else if (S.set.subs) sub(esc(m.message), 'line her'); return; } }
       L.log.push({ role: me ? 'user' : 'tutor', text: m.message });
       if (me) { L.turns++; heard(m.message); if (!L.bye) clearTimeout(L.endT); add(esc(m.message), 'msg me'); if (S.set.subs) sub(esc(m.message), 'line me', 5000);
         if (L.state !== 'speaking') { setState('thinking'); if (Math.random() < 0.45) reactTo('nod', 2); } }
-      else { add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire <button class="rep" data-rep aria-label="Réécouter">${ICON.spk}</button><button class="rep" data-keep aria-label="Ajouter à mon vocabulaire">＋</button></div>`, 'msg her tap').dataset.x = m.message; subTutor(m.message); }
+      else { const el = add(`<div>${esc(m.message)}</div><div class="hint">Touche pour traduire <button class="rep" data-rep aria-label="Réécouter">${ICON.spk}</button><button class="rep" data-keep aria-label="Ajouter à mon vocabulaire">＋</button></div>`, 'msg her tap'); el.dataset.x = m.message; if (m.part) { L.parts[m.part] = { el, log: L.log[L.log.length - 1] }; if (S.set.subs) sub(esc(m.message), 'line her'); } else subTutor(m.message); }
     },
     onModeChange: ({ mode }) => {
       if (L !== mine) return;
