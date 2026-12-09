@@ -1978,12 +1978,12 @@ async function iwStart(cfg, opts) {
   const mode = on => { if (on === speaking || closed) return; speaking = on; nudge(!on && started); try { opts.onModeChange && opts.onModeChange({ mode: on ? 'speaking' : 'listening' }); } catch {} };
   const level = () => { if (!an) return 0; an.getByteTimeDomainData(buf); let m = 0; for (let i = 0; i < buf.length; i += 4) m = Math.max(m, Math.abs(buf[i] - 128)); return m / 128; };
   // Test of another voice (?tts=kokoro): the line gives text only, and each sentence is spoken here by Kokoro, one voice per language
-  const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw', rt: '', flash: '', steer: '' }[TTSV() || 'iw'] ?? 'iw', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
+  const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw', gemini: 'gm', geminilite: 'gml', rt: '', flash: '', steer: '' }[TTSV() || 'iw'] ?? 'iw', kgem = kprov === 'gm' || kprov === 'gml', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
   let kq = Promise.resolve(), kgen = 0, kleft = 0, kcur = null, kpend = '', klang = null, kgain = null, kFirst = 0; const klat = [], kmem = new Map();
   // parts: [[text, lang], ...] said in one go. With the Inworld voice, a phrase in the language being learned is made in the same go as the sentence before it, so the voice does not change between the two.
   const kSay = parts => { parts = parts.map(([t, l]) => [String(t).replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(), l]).filter(([t]) => /[\p{L}\p{N}]/u.test(t)); if (!parts.length) return;
     const text = parts.map(x => x[0]).join(' '), lang = parts[0][1], key = JSON.stringify(parts), g = kgen, t0 = Date.now();
-    const body = kprov === 'el' ? { text, lang, voice: cfg.elVoice, speed: cfg.speed || 1, live: 1 } : kprov === 'iw' ? { iwtts: 1, parts: parts.map(([t, l]) => ({ t, n: l === kNat ? 1 : 0 })), voice: cfg.voice, nat: cfg.nat, speed: cfg.speed || 1 } : { kokoro: 1, text, lang, speed: cfg.speed || 1 };
+    const body = kprov === 'el' ? { text, lang, voice: cfg.elVoice, speed: cfg.speed || 1, live: 1 } : kgem ? { gtts: 1, lite: kprov === 'gml' ? 1 : 0, text, voice: new URLSearchParams(location.search).get('gv') || '', nat: kNat, tl: kTar } : kprov === 'iw' ? { iwtts: 1, parts: parts.map(([t, l]) => ({ t, n: l === kNat ? 1 : 0 })), voice: cfg.voice, nat: cfg.nat, speed: cfg.speed || 1 } : { kokoro: 1, text, lang, speed: cfg.speed || 1 };
     const au = kmem.get(key) || fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? ctx.decodeAudioData(b) : null).then(b => { if (klat.length < 40) klat.push(Date.now() - t0); return b; }).catch(() => null);
     if (text.length < 60 && kmem.size < 80) kmem.set(key, au);
@@ -1994,7 +1994,7 @@ async function iwStart(cfg, opts) {
       .then(() => { kleft = Math.max(0, kleft - 1); if (!kleft && !busy) mode(false); }); };
   let khold = [];
   const kFlush = () => { if (khold.length) { kSay(khold); khold = []; } };
-  const kEmit = (text, lang) => { if (kprov !== 'iw') return kSay([[text, lang]]);
+  const kEmit = (text, lang) => { if (kprov !== 'iw' && !kgem) return kSay([[text, lang]]);
     const last = khold.length ? khold[khold.length - 1][1] : null, own = lang === kNat;
     if (!khold.length) khold = [[text, lang]];
     else if (!own) khold.push([text, lang]);                                             // the phrase to learn goes with what was just said

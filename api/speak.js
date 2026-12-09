@@ -38,6 +38,23 @@ export default async function handler(req, res) {
       return res.status(200).send(Buffer.from(await r.arrayBuffer()));
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
+  // { gtts, text, voice, lite }: one go of speech by Google's Gemini speech models, to compare: a single voice that speaks every language
+  if (req.body?.gtts) {
+    const gk = process.env.GEMINI_API_KEY; if (!gk) return res.status(503).json({ error: 'no_key' });
+    const text = String(req.body.text || '').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 900); if (!text) return res.status(400).json({ error: 'no_text' });
+    const voiceName = /^[A-Za-z]{3,24}$/.test(req.body.voice || '') ? req.body.voice : 'Puck', model = req.body.lite ? 'gemini-3.8-flash-lite-tts' : 'gemini-3.8-flash-tts';
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': gk, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } } }) });
+      if (!r.ok) return res.status(502).json({ error: `gemini ${r.status}`, detail: (await r.text()).slice(0, 300) });
+      const part = ((((await r.json()).candidates || [])[0] || {}).content || {}).parts?.find(x => x.inlineData), pcm = Buffer.from(part?.inlineData?.data || '', 'base64');
+      if (!pcm.length) return res.status(502).json({ error: 'gemini empty' });
+      const rate = +(/rate=(\d+)/.exec(part.inlineData.mimeType || '') || [])[1] || 24000, h = Buffer.alloc(44);   // raw sound comes back: a WAV header is put in front so that the browser can play it
+      h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+      res.setHeader('Content-Type', 'audio/wav'); res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).send(Buffer.concat([h, pcm]));
+    } catch (e) { return res.status(500).json({ error: e.message }); }
+  }
   // { iwtts, text, voice, nat }: one sentence with the tutor's Inworld voice. nat is the learner's language when the sentence is in it, so that it is said like a native.
   if (req.body?.iwtts) {
     const ik = process.env.INWORLD_TTS_KEY || process.env.INWORLD_API_KEY;   // a key allowed to make speech alone, when the main one is for live calls only if (!ik) return res.status(503).json({ error: 'no_key' });
