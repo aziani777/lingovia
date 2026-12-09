@@ -41,7 +41,7 @@ export default async function handler(req, res) {
         video: { room: 'call-' + id, roomJoin: true, canPublish: true, canSubscribe: true, canPublishData: true }, roomConfig: { agents: [{ agentName: 'lingovia-tutor' }] } });
       const token = `${head}.${body}.` + crypto.createHmac('sha256', process.env.LIVEKIT_API_SECRET).update(`${head}.${body}`).digest('base64url');
       res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).json({ engine, url: process.env.LIVEKIT_URL, token, prompt: PROMPT, maxSeconds });
+      return res.status(200).json({ engine, url: process.env.LIVEKIT_URL, token, prompt: req.body.brain === 'full' ? PROMPT : PROMPT_LIVE, maxSeconds });   // the short instructions: a quicker and cheaper answer at every turn
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   // The third engine, to compare: Google's live model. The browser connects to it directly with a token that works once and for a short time.

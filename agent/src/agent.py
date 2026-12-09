@@ -17,14 +17,26 @@ from livekit.agents import (
     get_job_context,
     inference,
 )
-from livekit.agents.llm import function_tool
-from livekit.plugins import anthropic, inworld
+import openai as openai_sdk
+from livekit.agents.llm import StopResponse, function_tool
+from livekit.plugins import anthropic, inworld, openai
 
 load_dotenv(".env.local")
 log = logging.getLogger("tutor")
 server = AgentServer()
 
-MODEL = os.environ.get("TUTOR_MODEL", "claude-haiku-4-5")          # answers at once, no silent thinking
+MODEL = os.environ.get("TUTOR_MODEL", "anthropic/claude-haiku-5-5")
+ROUTER_KEY = os.environ.get("INWORLD_ROUTER_KEY", "")
+
+
+def brain():
+    """Claude through Inworld's router (ten times cheaper per word than the direct line, and no silent thinking).
+    Without a router key, Claude is asked directly."""
+    if ROUTER_KEY:
+        client = openai_sdk.AsyncClient(api_key="unused", base_url="https://api.inworld.ai/v1",
+                                        default_headers={"Authorization": f"Basic {ROUTER_KEY}"})
+        return openai.LLM(model=MODEL, client=client, max_completion_tokens=400, extra_body={"reasoning_effort": "none"})
+    return anthropic.LLM(model="claude-haiku-4-5", caching="ephemeral", max_tokens=400)
 VOICE_MODEL = os.environ.get("TUTOR_VOICE_MODEL", "inworld-tts-2-flash")
 STT_MODEL = os.environ.get("TUTOR_STT_MODEL", "assemblyai/universal-streaming-multilingual")
 
@@ -36,7 +48,7 @@ class Tutor(Agent):
         super().__init__(instructions=instructions)
         self._learner = learner
 
-    def _show(self, name: str, args: dict) -> None:
+    def _show(self, name: str, args: dict) -> str:
         async def go() -> None:
             try:
                 await get_job_context().room.local_participant.perform_rpc(
@@ -45,6 +57,7 @@ class Tutor(Agent):
             except Exception:
                 log.warning("tool %s not delivered", name)
         asyncio.create_task(go())   # the tutor does not wait for the screen
+        raise StopResponse()        # and is not asked to speak again: it has already said its sentence in this turn
 
     @function_tool
     async def show_phrase(self, context: RunContext, dutch: str, french: str) -> str:
@@ -55,7 +68,6 @@ class Tutor(Agent):
             french: Its meaning in the learner's language.
         """
         self._show("show_phrase", {"dutch": dutch, "french": french})
-        return "ok"
 
     @function_tool
     async def show_correction(self, context: RunContext, said: str, correct: str, why: str) -> str:
@@ -67,7 +79,6 @@ class Tutor(Agent):
             why: Short reason, in the learner's language.
         """
         self._show("show_correction", {"said": said, "correct": correct, "why": why})
-        return "ok"
 
     @function_tool
     async def lesson_done(self, context: RunContext, praise: str) -> str:
@@ -77,7 +88,6 @@ class Tutor(Agent):
             praise: What the learner did well.
         """
         self._show("lesson_done", {"praise": praise})
-        return "ok"
 
     @function_tool
     async def react(self, context: RunContext, reaction: str) -> str:
@@ -87,7 +97,6 @@ class Tutor(Agent):
             reaction: smile, laugh, surprised, thinking, wink, nod, shake_head, wave, thumbs_up, ok, shrug, proud or oops
         """
         self._show("react", {"reaction": reaction})
-        return "ok"
 
     @function_tool
     async def hang_up(self, context: RunContext, reason: str) -> str:
@@ -97,7 +106,6 @@ class Tutor(Agent):
             reason: Why.
         """
         self._show("hang_up", {"reason": reason})
-        return "ok"
 
 
 @server.rtc_session(agent_name="lingovia-tutor")
@@ -126,7 +134,7 @@ async def tutor(ctx: JobContext) -> None:
 
     session = AgentSession(
         stt=inference.STT(model=STT_MODEL),
-        llm=anthropic.LLM(model=MODEL, caching="ephemeral", max_tokens=500),
+        llm=brain(),
         tts=inworld.TTS(model=VOICE_MODEL, voice=str(cfg.get("voice") or "Ashley"),
                         speaking_rate=max(0.7, min(1.3, float(cfg.get("speed") or 1)))),
         turn_handling=TurnHandlingOptions(
