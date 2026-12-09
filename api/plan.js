@@ -34,7 +34,7 @@ const STEP = {
   C2: `Vocabulary to teach at C2: rare and precise words, cultural references, humour, irony, the finest distinctions of style. Everything up to C1 is known and is never a key phrase.` };
 // The four lessons of a theme and what each one gives the learner to say
 const KIND = {
-  words: 'this is the WORDS lesson of the theme: 6 to 8 single words or very short items that belong together and that the theme needs (for example the numbers, the days, the things on a table), not full sentences. From B1 up, they are the precise words and collocations of the subject.',
+  words: 'this is the WORDS lesson of the theme: 6 to 8 single words or very short items that belong together and that the theme needs (for example the numbers, the days, the things on a table), never full sentences: "mother", "father", "brother", not "This is my mother.". Each item is 1 to 3 words (a noun with its article where the language needs one, a verb, a short fixed expression). The rules on sentence length given below do not apply to this lesson. From B1 up, they are the precise words and collocations of the subject.',
   phrases: 'this is the PHRASES lesson: exactly 5 useful phrases and questions for the theme, built with the words of the theme.',
   scene: 'this is the SITUATION lesson: exactly 4 lines the learner needs to get through the scene, in the order they would say them. Make the scenario concrete: who the tutor plays, where, and what the learner must obtain.',
   challenge: 'this is the CHALLENGE lesson, the review of the theme: exactly 5 phrases, taken from or built with what was seen in the earlier lessons of this theme, with nothing new except how the pieces are combined.' };
