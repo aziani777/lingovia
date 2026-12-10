@@ -1773,7 +1773,7 @@ const simli = {
   // Opens the Simli session. Called while the call is still connecting, so the live face is ready for the first sentence.
   async prepare(mine) {
     const id = new URLSearchParams(location.search).get('simli') || AV().simli;
-    if (ENGINE() === 'livekit' && new URLSearchParams(location.search).get('face') !== 'live') return false;   // the economical engine keeps to the face drawn in the app; ?face=live brings the live one back to compare
+    if (ENGINE() === 'script' || (ENGINE() === 'livekit' && new URLSearchParams(location.search).get('face') !== 'live')) return false;   // the economical engine keeps to the face drawn in the app; ?face=live brings the live one back to compare
     if (!id || S.set.audioOnly || this.cl || (IOS && S.set.liveIOS === false && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face can be switched off in the settings
     try {
       const [ok, r] = await Promise.all([this.load(), fetch('/api/simli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faceId: id }) })]);
@@ -1948,7 +1948,7 @@ async function subTutor(text) {
 const ENGINE = () => { const q = new URLSearchParams(location.search).get('engine'); if (q) { try { sessionStorage.setItem('lv.engine', q); } catch {} }
   let s = ''; try { s = sessionStorage.getItem('lv.engine') || ''; } catch {}
   const e = q || s || (S.set.lab && S.set.engine ? 'inworld' : ''), mine = S.target === 'en' && AV().id === 'youssef';
-  return !mine ? '' : e === 'livekit' ? 'livekit' : e === 'gemini' ? 'gemini' : e === 'inworld' && (window.IW_VOICES || {})[S.target] ? 'inworld' : ''; };   // gemini: Google's live model listens, thinks and speaks by itself, to compare   // first test: Youssef teaching English only
+  return !mine ? '' : e === 'script' ? 'script' : e === 'livekit' ? 'livekit' : e === 'gemini' ? 'gemini' : e === 'inworld' && (window.IW_VOICES || {})[S.target] ? 'inworld' : ''; };   // gemini: Google's live model listens, thinks and speaks by itself, to compare   // first test: Youssef teaching English only
 // the tutor's voice on that engine: a native voice of the language taught, of the tutor's gender, each tutor taking the next one
 const TTSV = () => new URLSearchParams(location.search).get('tts') || '';   // which voice model to try, for our tests
 const BRAIN = () => { const q = new URLSearchParams(location.search).get('brain'); try { if (q) sessionStorage.setItem('lv.brain', q); return q || sessionStorage.getItem('lv.brain') || ''; } catch { return q || ''; } };   // which model to try, for our tests
@@ -2265,6 +2265,61 @@ async function glStart(cfg, opts) {
   };
 }
 
+// ---------- A lesson played from clips made in advance (test) ----------
+// The tutor's lines are filmed once, with his voice and his lips, and played one after the other. Between two clips the learner's answer is
+// listened to and compared with the word expected: no model thinks, no voice is made, no face is drawn during the lesson, so a minute costs almost nothing.
+const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US',
+  say: { intro: "Hello ! C'est Youssef. Aujourd'hui, on apprend les mots de base. Je dis le mot, et tu le répètes. On y va !", ok1: 'Bien joué !', ok2: 'Parfait !', ok3: "Super, c'est ça !",
+    retry: 'Presque. Écoute bien, et essaie encore une fois.', skip: 'Pas grave, on y reviendra. On continue.', outro: 'Bravo ! Tu connais maintenant sept mots en anglais. À la prochaine !' },
+  words: [['w1', 'Hello', 'Bonjour', 'Pour dire bonjour, on dit Hello. À toi !'], ['w2', 'Thank you', 'Merci', 'Pour dire merci, on dit Thank you. Vas-y !'],
+    ['w3', 'Excuse me', 'Pardon', "Pour attirer l'attention de quelqu'un, on dit Excuse me. À toi !"], ['w4', 'Okay', "D'accord", "Pour dire d'accord, on dit Okay. À toi !"],
+    ['w5', 'Sorry', 'Désolé', "Pour s'excuser, on dit Sorry. Vas-y !"], ['w6', 'Please', "S'il te plaît", "Pour dire s'il te plaît, on dit Please. À toi !"],
+    ['w7', 'Goodbye', 'Au revoir', 'Et pour dire au revoir, on dit Goodbye. À toi !']] };
+async function scStart(cfg, opts) {
+  const t00 = Date.now(), stage = $('#stage'), vid = document.createElement('video'), tools = opts.clientTools || {};
+  vid.id = 'vScript'; vid.playsInline = true; vid.preload = 'auto'; vid.style.cssText = 'z-index:2;opacity:0;transition:opacity .18s'; stage.insertBefore(vid, $('#vReact'));
+  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [];
+  const cb = (f, a) => { try { f && f(a); } catch (e) { console.warn('script', e); } };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, sr: !!SR, good, missed, unheard, tries, heard: heardLog.slice(0, 30) } }) }).catch(() => {}); } catch {} };
+  for (const k of ['w1', 'ok1', 'ok2', 'ok3', 'retry']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {});   // the next clips are fetched ahead, so that they start at once
+  const play = (k, text) => new Promise(res => { if (closed) return res();
+    let done = false; const end = () => { if (done) return; done = true; vid.onended = vid.onerror = null; vid.style.opacity = 0; cb(opts.onModeChange, { mode: 'listening' }); res(); };
+    vid.src = SCRIPT.dir + k + '.mp4'; vid.volume = vol; vid.onended = end; vid.onerror = end;
+    vid.onplaying = () => { vid.style.opacity = 1; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text }); };
+    vid.play().catch(end); setTimeout(end, 15000); });
+  const listen = async () => { while (muted && !closed) await new Promise(r => setTimeout(r, 300)); if (closed) return null; try { return await hearOnce(SCRIPT.lang); } catch (e) { console.warn('listen', e); return null; } };
+  (async () => {
+    await play('intro', SCRIPT.say.intro);
+    for (let n = 0; n < SCRIPT.words.length && !closed; n++) { const [k, target, native, line] = SCRIPT.words[n]; let ok = false;
+      if (SCRIPT.words[n + 1]) fetch(SCRIPT.dir + SCRIPT.words[n + 1][0] + '.mp4').catch(() => {});
+      for (let t = 0; t < 3 && !ok && !closed; t++) {
+        if (t) await play('retry', SCRIPT.say.retry);
+        await play(k, line); if (closed) break;
+        if (!t) cb(tools.show_phrase, { dutch: target, french: native });   // the word is shown once he has said it
+        tries++; const got = await listen(); if (closed) break;
+        const said = got && got.text ? got.text.trim() : ''; if (heardLog.length < 30) heardLog.push(target + ' <- ' + said);
+        if (!said) { unheard++; continue; }
+        cb(opts.onMessage, { source: 'user', message: said });
+        ok = closeness(said, target) >= 0.6 || said.toLowerCase().split(/\s+/).some(w => closeness(w, target) >= 0.75);
+      }
+      if (closed) break;
+      if (ok) { good++; const p = 'ok' + (good % 3 + 1); await play(p, SCRIPT.say[p]); } else { missed++; await play('skip', SCRIPT.say.skip); }
+    }
+    if (closed) return;
+    await play('outro', SCRIPT.say.outro); if (closed) return;
+    cb(tools.lesson_done, { praise: good >= 6 ? 'Tu as répété presque tous les mots du premier coup.' : 'Tu as découvert les mots de base.' }); cb(tools.hang_up, {});
+    cb(opts.onModeChange, { mode: 'speaking' }); cb(opts.onModeChange, { mode: 'listening' });
+  })();
+  return {
+    engine: 'script', connection: { outputFormat: { sampleRate: 24000 } }, getId: () => '',
+    output: { getAnalyser: () => null, analyser: null, context: null },
+    getOutputVolume: () => 0, getOutputByteFrequencyData: () => new Uint8Array(0),
+    setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); vid.volume = vol; },
+    setMicMuted: m => { muted = !!m; }, sendUserMessage: () => {}, sendContextualUpdate: () => {},
+    endSession: async () => { report('end'); closed = true; try { vid.pause(); vid.remove(); } catch {} },
+  };
+}
+
 { let n = 0, t0 = 0; $('#setTitle').addEventListener('click', () => { const now = Date.now(); n = now - t0 < 600 ? n + 1 : 1; t0 = now;
   if (n >= 5) { n = 0; S.set.lab = !S.set.lab; save(); toast(S.set.lab ? 'Options de test affichées' : 'Options de test masquées'); renderSettings(); } }); }   // five quick taps on the title show the test options
 async function startCall(resume) { try { return await startCall0(resume); } catch (e) { simli.stop(); throw e; } }
@@ -2274,11 +2329,12 @@ async function startCall0(resume) {
   const live = simli.warm();
   const tk = await acct.token();
   if (acct.on && !tk && S.trialDone) { gate('auth', 'Ton appel découverte est terminé. Crée ton compte pour continuer : 10 minutes d\'appel sont offertes.'); throw Object.assign(new Error('gate'), { gate: true }); }
-  const [ok, r] = await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk, ...(ENGINE() ? { engine: ENGINE(), ...(BRAIN() ? { brain: BRAIN() } : {}) } : {}) }) })]);
+  // a lesson played from clips made in advance needs no line and no server: nothing is asked
+  const [ok, r] = ENGINE() === 'script' ? [true, { status: 200, ok: true, json: async () => ({ engine: 'script', maxSeconds: 900 }) }] : await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk, ...(ENGINE() ? { engine: ENGINE(), ...(BRAIN() ? { brain: BRAIN() } : {}) } : {}) }) })]);
   if (r.status === 401) { gate('auth'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (r.status === 402) { await acct.refresh(); gate('plans', 'Tu as utilisé toutes tes minutes'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (!ok || !r.ok) throw new Error('unavailable');
-  const cfg = await r.json(), { token, signedUrl, maxSeconds } = cfg, iw = cfg.engine === 'inworld' || cfg.engine === 'gemini' || cfg.engine === 'livekit';
+  const cfg = await r.json(), { token, signedUrl, maxSeconds } = cfg, iw = cfg.engine === 'inworld' || cfg.engine === 'gemini' || cfg.engine === 'livekit' || cfg.engine === 'script';
   const opts = {
     dynamicVariables: { day: String(i.n), level: i.level, lesson_title: i.title, focus: i.focus, scenario: i.scenario,
       phrases: i.phrases.map(p => `- ${p.target} = ${p.native}`).join('\n'), balance: balance(), target_language: C().target.en + (S.target === 'nl' && S.profile && S.profile.variant === 'be' ? ' (Flemish, as spoken in Belgium)' : ''), native_language: C().native.en,
@@ -2339,7 +2395,8 @@ async function startCall0(resume) {
   // Picture-only live face (iPhone, iPad): the call runs over the plain socket, which hands us the tutor's voice as data to pass on to the face.
   // If the face is not ready by now, this call goes without it.
   const vo = !iw && simli.lite() && simli.ready && !!signedUrl; if (simli.lite() && !vo) simli.stop();
-  if (cfg.engine === 'livekit') conv = await lkStart({ ...cfg, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
+  if (cfg.engine === 'script') conv = await scStart(cfg, opts);
+  else if (cfg.engine === 'livekit') conv = await lkStart({ ...cfg, voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
   else if (cfg.engine === 'gemini') conv = await glStart({ ...cfg, gvoice: new URLSearchParams(location.search).get('gv') || 'Achird' }, opts);
   else if (iw) conv = await iwStart({ ...cfg, tl: S.target, elVoice: tutorVoice(), voice: iwVoice(), nat: S.native === S.target ? '' : ({ fr: 'fr-FR', en: 'en-US', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ar: 'ar-SA', ma: 'ar-MA', hi: 'hi-IN', he: 'he-IL', sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI' }[S.native] || ''), speed: Math.max(0.99, callSpeed()) }, opts);
   if (vo) { simli.vo = true; let rate = 0;
