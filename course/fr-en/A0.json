@@ -16,7 +16,7 @@
             { "en": "no", "fr": "non" },
             { "en": "please", "fr": "s'il vous plaît" },
             { "en": "thanks", "fr": "merci" },
-            { "en": "sorry", "fr": "pardon, désolé" },
+            { "en": "sorry", "fr": "pardon, désolé", "fr_f": "pardon, désolée" },
             { "en": "okay", "fr": "d'accord" }
           ]
         },
@@ -58,7 +58,7 @@
           "items": [
             { "en": "Okay, thanks!", "fr": "D'accord, merci !", "from": "theme" },
             { "en": "Yes, thank you.", "fr": "Oui, merci.", "from": "theme" },
-            { "en": "No, sorry.", "fr": "Non, désolé.", "from": "theme" },
+            { "en": "No, sorry.", "fr": "Non, désolé.", "fr_f": "Non, désolée.", "from": "theme" },
             { "en": "Sorry, excuse me.", "fr": "Pardon, excusez-moi.", "from": "theme" },
             { "en": "Thanks, goodbye!", "fr": "Merci, au revoir !", "from": "theme" }
           ]
@@ -118,12 +118,12 @@
         {
           "kind": "challenge",
           "title": "Te débrouiller sans tout comprendre",
-          "focus": "Rester poli quand tu es perdu",
+          "focus": "Demander de l'aide avec politesse",
           "items": [
             { "en": "I need help.", "fr": "J'ai besoin d'aide.", "from": "theme" },
             { "en": "In English, please.", "fr": "En anglais, s'il vous plaît.", "from": "theme" },
             { "en": "I don't understand English.", "fr": "Je ne comprends pas l'anglais.", "from": "theme" },
-            { "en": "Sorry, I don't understand.", "fr": "Désolé, je ne comprends pas.", "from": "Premiers mots" },
+            { "en": "Sorry, I don't understand.", "fr": "Désolé, je ne comprends pas.", "fr_f": "Désolée, je ne comprends pas.", "from": "Premiers mots" },
             { "en": "Okay, I understand, thanks.", "fr": "D'accord, je comprends, merci.", "from": "Premiers mots" }
           ]
         }
@@ -144,7 +144,7 @@
             { "en": "water", "fr": "de l'eau" },
             { "en": "something", "fr": "quelque chose" },
             { "en": "where is", "fr": "où est" },
-            { "en": "the toilet", "fr": "les toilettes" }
+            { "en": "the bathroom", "fr": "les toilettes" }
           ]
         },
         {
@@ -156,7 +156,7 @@
             { "en": "I need water.", "fr": "J'ai besoin d'eau." },
             { "en": "I want to eat.", "fr": "Je veux manger." },
             { "en": "I want to drink.", "fr": "Je veux boire." },
-            { "en": "Where is the toilet?", "fr": "Où sont les toilettes ?" }
+            { "en": "Where is the bathroom?", "fr": "Où sont les toilettes ?" }
           ]
         },
         {
@@ -169,13 +169,13 @@
             { "tutor": "Hello! Are you okay?", "learner": "I need water, please.", "fr": "J'ai besoin d'eau, s'il vous plaît." },
             { "tutor": "Here you are. Are you hungry?", "learner": "I want to eat.", "fr": "Je veux manger." },
             { "tutor": "A sandwich?", "learner": "Yes, please.", "fr": "Oui, je veux bien." },
-            { "tutor": "Here. Anything else?", "learner": "Where is the toilet?", "fr": "Où sont les toilettes ?" }
+            { "tutor": "Here. Anything else?", "learner": "Where is the bathroom?", "fr": "Où sont les toilettes ?" }
           ],
           "dialogue2": [
             { "tutor": "Hi! Do you need something?", "learner": "Something to drink, please.", "fr": "Quelque chose à boire, s'il vous plaît." },
             { "tutor": "Water? Or a tea?", "learner": "Water, please.", "fr": "De l'eau, s'il vous plaît." },
             { "tutor": "Here you are. Something to eat?", "learner": "No, thank you.", "fr": "Non, merci." },
-            { "tutor": "Okay. Anything else?", "learner": "The toilet, please?", "fr": "Les toilettes, s'il vous plaît ?" }
+            { "tutor": "Okay. Anything else?", "learner": "The bathroom, please?", "fr": "Les toilettes, s'il vous plaît ?" }
           ]
         },
         {
@@ -185,9 +185,9 @@
           "items": [
             { "en": "I need to eat.", "fr": "J'ai besoin de manger.", "from": "theme" },
             { "en": "Something to eat, please.", "fr": "Quelque chose à manger, s'il vous plaît.", "from": "theme" },
-            { "en": "I need the toilet.", "fr": "J'ai besoin d'aller aux toilettes.", "from": "theme" },
+            { "en": "I need the bathroom.", "fr": "J'ai besoin d'aller aux toilettes.", "from": "theme" },
             { "en": "No water, thank you.", "fr": "Pas d'eau, merci.", "from": "Premiers mots" },
-            { "en": "The toilet? Slowly, please.", "fr": "Les toilettes ? Plus lentement, s'il vous plaît.", "from": "Quand je ne comprends pas" }
+            { "en": "The bathroom? Slowly, please.", "fr": "Les toilettes ? Plus lentement, s'il vous plaît.", "from": "Quand je ne comprends pas" }
           ]
         }
       ]
@@ -203,10 +203,10 @@
           "items": [
             { "en": "my name is", "fr": "je m'appelle" },
             { "en": "I'm", "fr": "je suis" },
-            { "en": "French", "fr": "français, française" },
+            { "en": "French", "fr": "français", "fr_f": "française" },
             { "en": "from France", "fr": "de France" },
             { "en": "from Paris", "fr": "de Paris" },
-            { "en": "on holiday", "fr": "en vacances" },
+            { "en": "on vacation", "fr": "en vacances" },
             { "en": "and you", "fr": "et toi, et vous" }
           ]
         },
@@ -215,11 +215,11 @@
           "title": "Dire qui tu es",
           "focus": "Dire ton nom et d'où tu viens",
           "items": [
-            { "en": "I'm French.", "fr": "Je suis français." },
+            { "en": "I'm French.", "fr": "Je suis français.", "fr_f": "Je suis française." },
             { "en": "I'm from France.", "fr": "Je viens de France." },
-            { "en": "I'm on holiday.", "fr": "Je suis en vacances." },
-            { "en": "My name is Paul.", "fr": "Je m'appelle Paul." },
-            { "en": "Nice to meet you.", "fr": "Enchanté." }
+            { "en": "I'm on vacation.", "fr": "Je suis en vacances." },
+            { "en": "My name is {name}.", "fr": "Je m'appelle {name}." },
+            { "en": "Nice to meet you.", "fr": "Enchanté.", "fr_f": "Enchantée." }
           ]
         },
         {
@@ -227,30 +227,30 @@
           "title": "Rencontrer quelqu'un en voyage",
           "focus": "Te présenter à une inconnue",
           "scenario": "Je joue Emma, une voyageuse que tu croises à l'auberge. Tu dois te présenter et lui dire d'où tu viens.",
-          "change": "Cette fois, c'est David, et il te prend pour un Italien.",
+          "change": "Cette fois, c'est David, et il croit que tu viens d'Italie.",
           "dialogue": [
-            { "tutor": "Hi! What's your name?", "learner": "My name is Paul.", "fr": "Je m'appelle Paul." },
-            { "tutor": "I'm Emma. Nice to meet you!", "learner": "Nice to meet you.", "fr": "Enchanté." },
+            { "tutor": "Hi! What's your name?", "learner": "My name is {name}.", "fr": "Je m'appelle {name}." },
+            { "tutor": "I'm Emma. Nice to meet you!", "learner": "Nice to meet you.", "fr": "Enchanté.", "fr_f": "Enchantée." },
             { "tutor": "Where are you from?", "learner": "I'm from France.", "fr": "Je viens de France." },
-            { "tutor": "Oh, nice! Are you on holiday?", "learner": "Yes. And you?", "fr": "Oui. Et toi ?" }
+            { "tutor": "Oh, nice! Are you on vacation?", "learner": "Yes. And you?", "fr": "Oui. Et toi ?" }
           ],
           "dialogue2": [
-            { "tutor": "Hello! I'm David. And you?", "learner": "I'm Paul.", "fr": "Moi, c'est Paul." },
-            { "tutor": "Paul… Are you Italian?", "learner": "No, I'm French.", "fr": "Non, je suis français." },
+            { "tutor": "Hello! I'm David. And you?", "learner": "I'm {name}.", "fr": "Moi, c'est {name}." },
+            { "tutor": "Oh… Are you Italian?", "learner": "No, I'm French.", "fr": "Non, je suis français.", "fr_f": "Non, je suis française." },
             { "tutor": "Oh, sorry! From Paris?", "learner": "Yes, I'm from Paris.", "fr": "Oui, je viens de Paris." },
-            { "tutor": "Are you on holiday here?", "learner": "Yes, I'm on holiday.", "fr": "Oui, je suis en vacances." }
+            { "tutor": "Are you on vacation here?", "learner": "Yes, I'm on vacation.", "fr": "Oui, je suis en vacances." }
           ]
         },
         {
           "kind": "challenge",
           "title": "Te présenter en toute situation",
-          "focus": "Te présenter, même un peu perdu",
+          "focus": "Te présenter, même sans tout comprendre",
           "items": [
-            { "en": "I'm Paul. And you?", "fr": "Moi, c'est Paul. Et toi ?", "from": "theme" },
-            { "en": "I'm French, from Paris.", "fr": "Je suis français, de Paris.", "from": "theme" },
-            { "en": "And you, on holiday?", "fr": "Et toi, en vacances ?", "from": "theme" },
-            { "en": "Hello, I'm Paul.", "fr": "Bonjour, moi c'est Paul.", "from": "Premiers mots" },
-            { "en": "I'm French. Slowly, please.", "fr": "Je suis français. Plus lentement, s'il vous plaît.", "from": "Quand je ne comprends pas" }
+            { "en": "I'm {name}. And you?", "fr": "Moi, c'est {name}. Et toi ?", "from": "theme" },
+            { "en": "I'm French, from Paris.", "fr": "Je suis français, de Paris.", "fr_f": "Je suis française, de Paris.", "from": "theme" },
+            { "en": "And you, on vacation?", "fr": "Et toi, en vacances ?", "from": "theme" },
+            { "en": "Hello, I'm {name}.", "fr": "Bonjour, moi c'est {name}.", "from": "Premiers mots" },
+            { "en": "I'm French. Slowly, please.", "fr": "Je suis français. Plus lentement, s'il vous plaît.", "fr_f": "Je suis française. Plus lentement, s'il vous plaît.", "from": "Quand je ne comprends pas" }
           ]
         }
       ]
@@ -334,7 +334,7 @@
             { "en": "with milk", "fr": "avec du lait" },
             { "en": "with sugar", "fr": "avec du sucre" },
             { "en": "for me", "fr": "pour moi" },
-            { "en": "the bill", "fr": "l'addition" },
+            { "en": "the check", "fr": "l'addition" },
             { "en": "here you are", "fr": "tenez, voilà" }
           ]
         },
@@ -345,7 +345,7 @@
           "items": [
             { "en": "Here you are.", "fr": "Tenez." },
             { "en": "A coffee, please.", "fr": "Un café, s'il vous plaît." },
-            { "en": "The bill, please.", "fr": "L'addition, s'il vous plaît." },
+            { "en": "The check, please.", "fr": "L'addition, s'il vous plaît." },
             { "en": "For me, a tea.", "fr": "Pour moi, un thé." },
             { "en": "A tea with milk.", "fr": "Un thé au lait." }
           ]
@@ -359,7 +359,7 @@
           "dialogue": [
             { "tutor": "Hello! What would you like?", "learner": "A coffee, please.", "fr": "Un café, s'il vous plaît." },
             { "tutor": "With milk?", "learner": "Yes, with milk, please.", "fr": "Oui, avec du lait, s'il vous plaît." },
-            { "tutor": "Here's your coffee. Anything else?", "learner": "No, the bill, please.", "fr": "Non, l'addition, s'il vous plaît." },
+            { "tutor": "Here's your coffee. Anything else?", "learner": "No, the check, please.", "fr": "Non, l'addition, s'il vous plaît." },
             { "tutor": "It's three euros.", "learner": "Here you are.", "fr": "Tenez." }
           ],
           "dialogue2": [
@@ -504,7 +504,7 @@
             { "en": "Is it near here?", "fr": "C'est près d'ici ?", "from": "theme" },
             { "en": "It's straight ahead.", "fr": "C'est tout droit.", "from": "theme" },
             { "en": "The station is there.", "fr": "La gare est là-bas.", "from": "theme" },
-            { "en": "Is the toilet far?", "fr": "Les toilettes, c'est loin ?", "from": "Mes besoins" },
+            { "en": "Is the bathroom far?", "fr": "Les toilettes, c'est loin ?", "from": "Mes besoins" },
             { "en": "My sister is there.", "fr": "Ma sœur est là-bas.", "from": "Ma famille" }
           ]
         }

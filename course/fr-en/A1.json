@@ -37,7 +37,7 @@
           "title": "Parler de son travail",
           "focus": "Dire ton métier et tes horaires",
           "scenario": "Ton tuteur joue un voisin que tu viens de rencontrer. Tu dois lui dire quel travail tu fais et comment se passe ta journée, du matin au soir.",
-          "change": "Cette fois, tu es infirmier ou infirmière et tu travailles le soir : tous tes horaires changent.",
+          "change": "Cette fois, tu travailles à l'hôpital, le soir : tous tes horaires changent.",
           "dialogue": [
             { "tutor": "What's your job?", "learner": "I work in an office.", "fr": "Je travaille dans un bureau." },
             { "tutor": "What time do you get up?", "learner": "I always get up at seven.", "fr": "Je me lève toujours à sept heures." },
@@ -45,7 +45,7 @@
             { "tutor": "Do you go to bed late?", "learner": "No, I never go to bed late.", "fr": "Non, je ne me couche jamais tard." }
           ],
           "dialogue2": [
-            { "tutor": "Are you a doctor?", "learner": "No, I'm a nurse.", "fr": "Non, je suis infirmier / infirmière." },
+            { "tutor": "Are you a doctor?", "learner": "No, I'm a nurse.", "fr": "Non, je suis infirmier.", "fr_f": "Non, je suis infirmière." },
             { "tutor": "Do you work in the morning?", "learner": "No, I always work in the evening.", "fr": "Non, je travaille toujours le soir." },
             { "tutor": "So you get up late?", "learner": "Yes, I usually get up at ten.", "fr": "Oui, d'habitude je me lève à dix heures." },
             { "tutor": "And when do you go to bed?", "learner": "I never go to bed before one.", "fr": "Je ne me couche jamais avant une heure." }
@@ -58,7 +58,7 @@
           "items": [
             { "en": "I always have lunch at one.", "fr": "Je déjeune toujours à une heure.", "from": "theme" },
             { "en": "I never work in the evening.", "fr": "Je ne travaille jamais le soir.", "from": "theme" },
-            { "en": "I'm a nurse, I work every day.", "fr": "Je suis infirmier / infirmière, je travaille tous les jours.", "from": "theme" },
+            { "en": "I'm a nurse, I work every day.", "fr": "Je suis infirmier, je travaille tous les jours.", "fr_f": "Je suis infirmière, je travaille tous les jours.", "from": "theme" },
             { "en": "I always have coffee in the morning.", "fr": "Je prends toujours un café le matin.", "from": "niveau précédent" },
             { "en": "I usually have lunch with my mother.", "fr": "D'habitude, je déjeune avec ma mère.", "from": "niveau précédent" }
           ]
@@ -111,7 +111,7 @@
           "dialogue2": [
             { "tutor": "Hello! When do you want to come?", "learner": "In the morning, at eleven o'clock?", "fr": "Le matin, à onze heures ?" },
             { "tutor": "Eleven is full. Quarter to twelve?", "learner": "Yes, quarter to twelve is good.", "fr": "Oui, midi moins le quart, c'est bien." },
-            { "tutor": "Perfect. With the colour, it's fifty euros.", "learner": "It costs fifty euros? Not forty?", "fr": "Ça coûte cinquante euros ? Pas quarante ?" },
+            { "tutor": "Perfect. With the color, it's fifty euros.", "learner": "It costs fifty euros? Not forty?", "fr": "Ça coûte cinquante euros ? Pas quarante ?" },
             { "tutor": "Yes, fifty. Is that okay?", "learner": "Okay. Quarter to twelve, fifty euros.", "fr": "D'accord. Midi moins le quart, cinquante euros." }
           ]
         },
@@ -208,7 +208,7 @@
             { "en": "a kilo of apples", "fr": "un kilo de pommes" },
             { "en": "I'll take it", "fr": "je le prends" },
             { "en": "too expensive", "fr": "trop cher" },
-            { "en": "this one", "fr": "celui-ci / celle-ci" },
+            { "en": "this one", "fr": "celui-ci ou celle-ci" },
             { "en": "cheaper than", "fr": "moins cher que" }
           ]
         },
@@ -303,7 +303,7 @@
           "dialogue2": [
             { "tutor": "Is this your house?", "learner": "Yes, I live in this house.", "fr": "Oui, j'habite dans cette maison." },
             { "tutor": "How many bedrooms are there?", "learner": "There are three bedrooms upstairs.", "fr": "Il y a trois chambres à l'étage." },
-            { "tutor": "Is there a garden?", "learner": "Look, there's a small garden!", "fr": "Regarde, il y a un petit jardin !" },
+            { "tutor": "Is there a yard?", "learner": "Look, there's a small yard!", "fr": "Regarde, il y a un petit jardin !" },
             { "tutor": "And where's the bathroom?", "learner": "It's upstairs, next to my bedroom.", "fr": "Elle est à l'étage, à côté de ma chambre." }
           ]
         },
@@ -333,7 +333,7 @@
             { "en": "what day is it", "fr": "on est quel jour" },
             { "en": "today", "fr": "aujourd'hui" },
             { "en": "tomorrow", "fr": "demain" },
-            { "en": "on Monday", "fr": "lundi / le lundi" },
+            { "en": "on Monday", "fr": "lundi, le lundi" },
             { "en": "in July", "fr": "en juillet" },
             { "en": "it's sunny", "fr": "il y a du soleil" },
             { "en": "it's cold", "fr": "il fait froid" },
@@ -458,11 +458,11 @@
           "title": "Ce que j'aime faire",
           "focus": "Les morceaux pour parler de tes loisirs",
           "items": [
-            { "en": "I play football", "fr": "je joue au foot" },
+            { "en": "I play soccer", "fr": "je joue au foot" },
             { "en": "I go swimming", "fr": "je vais nager" },
-            { "en": "at the weekend", "fr": "le week-end" },
+            { "en": "on the weekend", "fr": "le week-end" },
             { "en": "with my friends", "fr": "avec mes amis" },
-            { "en": "watching films", "fr": "regarder des films" },
+            { "en": "watching movies", "fr": "regarder des films" },
             { "en": "what do you do", "fr": "qu'est-ce que tu fais" },
             { "en": "I can, I can't", "fr": "je sais, je ne sais pas (faire)" },
             { "en": "often, sometimes", "fr": "souvent, parfois" }
@@ -475,9 +475,9 @@
           "items": [
             { "en": "I can't play tennis.", "fr": "Je ne sais pas jouer au tennis." },
             { "en": "I can swim very well.", "fr": "Je sais très bien nager." },
-            { "en": "Do you like watching films?", "fr": "Tu aimes regarder des films ?" },
-            { "en": "I often play football with my friends.", "fr": "Je joue souvent au foot avec mes amis." },
-            { "en": "I sometimes go swimming at the weekend.", "fr": "Je vais parfois nager le week-end." }
+            { "en": "Do you like watching movies?", "fr": "Tu aimes regarder des films ?" },
+            { "en": "I often play soccer with my friends.", "fr": "Je joue souvent au foot avec mes amis." },
+            { "en": "I sometimes go swimming on the weekend.", "fr": "Je vais parfois nager le week-end." }
           ]
         },
         {
@@ -487,16 +487,16 @@
           "scenario": "Ton tuteur joue une nouvelle collègue pendant la pause. Tu dois lui dire ce que tu fais de ton temps libre et découvrir ce qu'elle aime.",
           "change": "Cette fois, tu n'aimes pas le foot : tu préfères regarder des films.",
           "dialogue": [
-            { "tutor": "What do you do at the weekend?", "learner": "I often play football with my friends.", "fr": "Je joue souvent au foot avec mes amis." },
+            { "tutor": "What do you do on the weekend?", "learner": "I often play soccer with my friends.", "fr": "Je joue souvent au foot avec mes amis." },
             { "tutor": "Nice! Every weekend?", "learner": "Not always. Sometimes I go swimming.", "fr": "Pas toujours. Parfois je vais nager." },
             { "tutor": "I can't swim! Can you play tennis?", "learner": "No, I can't play tennis.", "fr": "Non, je ne sais pas jouer au tennis." },
-            { "tutor": "Me neither! But I like films.", "learner": "Me too! I like watching films.", "fr": "Moi aussi ! J'aime regarder des films." }
+            { "tutor": "Me neither! But I like movies.", "learner": "Me too! I like watching movies.", "fr": "Moi aussi ! J'aime regarder des films." }
           ],
           "dialogue2": [
-            { "tutor": "Do you play football at the weekend?", "learner": "No, I never play football.", "fr": "Non, je ne joue jamais au foot." },
+            { "tutor": "Do you play soccer on the weekend?", "learner": "No, I never play soccer.", "fr": "Non, je ne joue jamais au foot." },
             { "tutor": "Oh! Why not?", "learner": "Because I don't like it.", "fr": "Parce que je n'aime pas ça." },
-            { "tutor": "So what do you do?", "learner": "I like watching films at home.", "fr": "J'aime regarder des films à la maison." },
-            { "tutor": "I like films too!", "learner": "What do you do on Sunday?", "fr": "Qu'est-ce que tu fais le dimanche ?" }
+            { "tutor": "So what do you do?", "learner": "I like watching movies at home.", "fr": "J'aime regarder des films à la maison." },
+            { "tutor": "I like movies too!", "learner": "What do you do on Sunday?", "fr": "Qu'est-ce que tu fais le dimanche ?" }
           ]
         },
         {
@@ -504,9 +504,9 @@
           "title": "Défi : ton temps libre",
           "focus": "Parler loisirs sans aide",
           "items": [
-            { "en": "Can you play football on Saturday?", "fr": "Tu peux jouer au foot samedi ?", "from": "theme" },
+            { "en": "Can you play soccer on Saturday?", "fr": "Tu peux jouer au foot samedi ?", "from": "theme" },
             { "en": "I sometimes go swimming with my friends.", "fr": "Je vais parfois nager avec mes amis.", "from": "theme" },
-            { "en": "In my free time, I watch films.", "fr": "Pendant mon temps libre, je regarde des films.", "from": "theme" },
+            { "en": "In my free time, I watch movies.", "fr": "Pendant mon temps libre, je regarde des films.", "from": "theme" },
             { "en": "What do you do in the evening?", "fr": "Qu'est-ce que tu fais le soir ?", "from": "Ma journée" },
             { "en": "I can't swim today because it's cold.", "fr": "Je ne peux pas nager aujourd'hui parce qu'il fait froid.", "from": "Les jours et la météo" }
           ]
@@ -571,7 +571,7 @@
             { "en": "What does your mother look like?", "fr": "Elle est comment, ta mère ?", "from": "theme" },
             { "en": "My brother is taller than my father.", "fr": "Mon frère est plus grand que mon père.", "from": "theme" },
             { "en": "She's really funny, she's the best!", "fr": "Elle est vraiment drôle, c'est la meilleure !", "from": "theme" },
-            { "en": "He often plays football with his friends.", "fr": "Il joue souvent au foot avec ses amis.", "from": "Mes loisirs" },
+            { "en": "He often plays soccer with his friends.", "fr": "Il joue souvent au foot avec ses amis.", "from": "Mes loisirs" },
             { "en": "The tall man lives upstairs.", "fr": "Le grand monsieur habite au-dessus.", "from": "Chez moi" }
           ]
         }
@@ -589,9 +589,9 @@
             { "en": "I was at home", "fr": "j'étais à la maison" },
             { "en": "it was great", "fr": "c'était super" },
             { "en": "we were tired", "fr": "on était fatigués" },
-            { "en": "I went to", "fr": "je suis allé(e) à" },
-            { "en": "I saw a film", "fr": "j'ai vu un film" },
-            { "en": "I didn't go", "fr": "je n'y suis pas allé(e)" },
+            { "en": "I went to", "fr": "je suis allé à", "fr_f": "je suis allée à" },
+            { "en": "I saw a movie", "fr": "j'ai vu un film" },
+            { "en": "I didn't go", "fr": "je n'y suis pas allé", "fr_f": "je n'y suis pas allée" },
             { "en": "what did you do yesterday", "fr": "qu'est-ce que tu as fait hier" },
             { "en": "I'm going to visit", "fr": "je vais aller voir" }
           ]
@@ -603,8 +603,8 @@
           "items": [
             { "en": "What did you do yesterday?", "fr": "Qu'est-ce que tu as fait hier ?" },
             { "en": "I was at home yesterday evening.", "fr": "J'étais à la maison hier soir." },
-            { "en": "I went to London last weekend.", "fr": "Je suis allé(e) à Londres le week-end dernier." },
-            { "en": "I didn't go because we were tired.", "fr": "Je n'y suis pas allé(e) parce qu'on était fatigués." },
+            { "en": "I went to London last weekend.", "fr": "Je suis allé à Londres le week-end dernier.", "fr_f": "Je suis allée à Londres le week-end dernier." },
+            { "en": "I didn't go because we were tired.", "fr": "Je n'y suis pas allé parce qu'on était fatigués.", "fr_f": "Je n'y suis pas allée parce qu'on était fatigués." },
             { "en": "I'm going to visit my sister tomorrow.", "fr": "Je vais aller voir ma sœur demain." }
           ]
         },
@@ -613,15 +613,15 @@
           "title": "Raconter son week-end",
           "focus": "Ton week-end et tes projets",
           "scenario": "Ton tuteur joue un collègue, le lundi matin. Tu dois lui raconter ce que tu as fait ce week-end et lui dire ce que tu prévois pour le prochain.",
-          "change": "Cette fois, tu n'es pas sorti : vous étiez fatigués, et le week-end prochain tu restes chez toi.",
+          "change": "Cette fois, pas de plage hier : trop de fatigue, et le week-end prochain tu restes chez toi.",
           "dialogue": [
-            { "tutor": "Hi! What did you do yesterday?", "learner": "I went to the beach with friends.", "fr": "Je suis allé(e) à la plage avec des amis." },
+            { "tutor": "Hi! What did you do yesterday?", "learner": "I went to the beach with friends.", "fr": "Je suis allé à la plage avec des amis.", "fr_f": "Je suis allée à la plage avec des amis." },
             { "tutor": "Nice! How was it?", "learner": "It was great, but it was cold.", "fr": "C'était super, mais il faisait froid." },
-            { "tutor": "And what did you do on Saturday?", "learner": "I saw a film at home.", "fr": "J'ai vu un film à la maison." },
+            { "tutor": "And what did you do on Saturday?", "learner": "I saw a movie at home.", "fr": "J'ai vu un film à la maison." },
             { "tutor": "What about next weekend?", "learner": "I'm going to visit my sister.", "fr": "Je vais aller voir ma sœur." }
           ],
           "dialogue2": [
-            { "tutor": "Did you go to the beach yesterday?", "learner": "No, I didn't go to the beach.", "fr": "Non, je ne suis pas allé(e) à la plage." },
+            { "tutor": "Did you go to the beach yesterday?", "learner": "No, I didn't go to the beach.", "fr": "Non, je ne suis pas allé à la plage.", "fr_f": "Non, je ne suis pas allée à la plage." },
             { "tutor": "Oh! Why not?", "learner": "Because we were very tired.", "fr": "Parce qu'on était très fatigués." },
             { "tutor": "So what did you do?", "learner": "I had lunch with my parents.", "fr": "J'ai déjeuné avec mes parents." },
             { "tutor": "And next weekend? Any plans?", "learner": "I'm going to stay at home.", "fr": "Je vais rester à la maison." }
@@ -634,7 +634,7 @@
           "items": [
             { "en": "What did you do last weekend?", "fr": "Qu'est-ce que tu as fait le week-end dernier ?", "from": "theme" },
             { "en": "We were in Paris, it was great.", "fr": "On était à Paris, c'était super.", "from": "theme" },
-            { "en": "I didn't go to work yesterday.", "fr": "Je ne suis pas allé(e) au travail hier.", "from": "theme" },
+            { "en": "I didn't go to work yesterday.", "fr": "Je ne suis pas allé au travail hier.", "fr_f": "Je ne suis pas allée au travail hier.", "from": "theme" },
             { "en": "I'm going to play tennis on Saturday.", "fr": "Je vais jouer au tennis samedi.", "from": "Mes loisirs" },
             { "en": "Yesterday it was colder than today.", "fr": "Hier, il faisait plus froid qu'aujourd'hui.", "from": "Les jours et la météo" }
           ]
