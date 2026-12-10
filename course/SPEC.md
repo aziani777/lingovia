@@ -75,3 +75,17 @@ The course follows the British Council / EAQUALS Core Inventory for General Engl
 from A1 to C1). Lingovia's A0 and A1 together cover the official A1. `python3 course/official.py course/fr-en` lists the points of the
 inventory that the learner never says, level by level: a level is complete when nothing is MISSING. The points are taught through
 phrases the learner says, never as rules, and never named.
+
+## House rules (decided with the product owner)
+
+1. **American English.** Words and spelling are American: "the check", "apartment", "on the weekend", "vacation", "movie", "soccer",
+   "elevator", "line" (not queue), "realize", "color", "favorite", "center". The accent itself comes from the tutor, not from the text.
+2. **"Tu" and "vous".** Everything the tutor says to the learner in French (titles, focus, scenario, change) uses "tu". The French meaning
+   of a line the learner says to a stranger or in a formal setting (a waiter, a doctor, a recruiter, a supplier, a client, an audience)
+   uses "vous", as a French person would. Lines said to friends, family and close colleagues use "tu".
+3. **Feminine.** The English is the same for everyone. When the French meaning differs for a woman, the masculine goes in `fr` and the
+   feminine in an extra field `fr_f` next to it ("fr": "Je suis allé à Londres.", "fr_f": "Je suis allée à Londres."). Never write
+   "allé(e)" or "infirmier / infirmière". Leave `fr_f` out when both are identical.
+4. **The learner's name.** The learner's own first name is never written out: use `{name}` in the English and in the French
+   ("My name is {name}.", "Je m'appelle {name}."). Tutor lines never say the learner's name (they are filmed once for everybody).
+   Other people in a scene keep ordinary names.

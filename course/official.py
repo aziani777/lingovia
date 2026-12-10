@@ -41,8 +41,8 @@ INV = {
   'G: basic intensifiers (very, really)': r"\b(very|really)\b",
   'D: and, but, because': r"\bbecause\b",
   'T: family life': r"\b(mother|father|brother|sister|family|children|parents)\b",
-  'T: hobbies, leisure': r"\b(i play|swimming|at the weekend|in my free time|music|football)\b",
-  'T: holidays': r"\b(on holiday|holidays?|the beach|hotel)\b",
+  'T: hobbies, leisure': r"\b(i play|swimming|(at|on) the weekend|on weekends|in my free time|music|football|soccer)\b",
+  'T: holidays': r"\b(on (holiday|vacation)|holidays?|vacation|the beach|hotel)\b",
   'T: shopping': r"\b(i'll take it|i'm looking for|how much is|the shop|a bottle of)\b",
   'T: work and jobs': r"\b(i work|my job|i'm a (teacher|nurse|doctor|student|engineer)|at work|office)\b",
   'T: food and drink': r"\b(coffee|tea|breakfast|lunch|dinner|bread|water|hungry)\b" }},
@@ -102,7 +102,7 @@ INV = {
   'G: will / going to for prediction': r"\b(i think|probably|i'm sure|i bet|i doubt)[^.?!]*(will|'ll|going to|won't)\b",
   'G: used to': r"\bused to\b",
   'D: story linkers (as soon as, eventually, meanwhile)': r"\b(first of all|after that|eventually|in the end|meanwhile|suddenly|as soon as|luckily)\b",
-  'T: books, film and media': r"\b(the plot|series|film|book|podcast|watching|episode)\b",
+  'T: books, film and media': r"\b(the plot|series|film|movie|show|book|podcast|watching|episode)\b",
   'T: education and work': r"\b(interview|career|studies|degree|experience|skills)\b",
   'T: news and current affairs': r"\b(the news|in the news|headline|article|i read that)\b" }},
  'B2': {'levels': ['B2'], 'points': {
@@ -130,7 +130,7 @@ INV = {
   'G: would for past habits, used to': r"\b(used to|would (always|often|sometimes|spend|sit))\b",
   'D: although, in spite of, despite': r"\b(although|in spite of|despite|even though|whereas)\b",
   'D: markers that structure formal speech': r"\b(firstly|to begin with|on the one hand|on the other hand|in conclusion|moreover|furthermore|what's more)\b",
-  'T: arts, books and film': r"\b(film|novel|series|comedy|director|the plot|exhibition)\b",
+  'T: arts, books and film': r"\b(film|movie|novel|series|comedy|director|the plot|exhibition)\b",
   'T: news, media and current affairs': r"\b(housing|inflation|the media|social media|climate|wages|the gap between)\b" }},
  'C1': {'levels': ['C1'], 'points': {
   'F: conceding a point': r"\b(granted|admittedly|i'll give you that|fair point|you have a point|i concede|true, but)\b",
@@ -155,7 +155,7 @@ INV = {
   'V: idiomatic expressions': r"\b(a blessing in disguise|read between the lines|in the loop|at a crossroads|common ground|clear the air)\b",
   'T: news and current affairs': r"\b(inflation|policy|the economy|election|across the board)\b",
   'T: scientific developments': r"\b(research|data|scientists?|technology|artificial intelligence|study shows|evidence)\b",
-  'T: arts, books and media': r"\b(novel|film|the media|exhibition|the author|review)\b" }},
+  'T: arts, books and media': r"\b(novel|film|movie|the media|exhibition|the author|review)\b" }},
 }
 NAME = {'F': 'Fonctions', 'G': 'Structures', 'D': 'Connecteurs', 'V': 'Vocabulaire', 'T': 'Thèmes'}
 
