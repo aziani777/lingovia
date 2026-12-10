@@ -2285,13 +2285,17 @@ const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US', rate: 0.92
 async function scStart(cfg, opts) {
   const t00 = Date.now(), stage = $('#stage'), vid = document.createElement('video'), tools = opts.clientTools || {};
   vid.id = 'vScript'; vid.playsInline = true; vid.preload = 'auto'; vid.style.cssText = 'z-index:2;opacity:0;transition:opacity .18s'; stage.insertBefore(vid, $('#vReact'));
-  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [], quizOk = 0, roleOk = 0, errs = 0;
+  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [], quizOk = 0, roleOk = 0, errs = 0, early = 0;
   const cb = (f, a) => { try { f && f(a); } catch (e) { console.warn('script', e); } };
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, ears: mic ? 'own' : SR ? 'browser' : 'none', errs, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
-  const play = (k, text) => new Promise(res => { if (closed) return res();
-    let done = false; const end = () => { if (done) return; done = true; vid.onended = vid.onerror = null; vid.style.opacity = 0; cb(opts.onModeChange, { mode: 'listening' }); res(); };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, ears: mic ? 'own' : SR ? 'browser' : 'none', errs, early, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
+  // one clip. near() is called a moment before its end, once his last word is said: the listening opens there, not after the silence that ends the clip
+  let talking = false, cut = null;
+  const play = (k, text, near) => new Promise(res => { if (closed) return res();
+    let done = false, iv = 0; const fire = () => { if (near) { const f = near; near = null; cb(f); } };
+    const end = () => { if (done) return; done = true; clearInterval(iv); talking = false; cut = null; vid.onended = vid.onerror = null; try { vid.pause(); } catch {} vid.style.opacity = 0; fire(); cb(opts.onModeChange, { mode: 'listening' }); res(); };
     vid.src = SCRIPT.dir + k + '.mp4'; vid.volume = vol; vid.onended = end; vid.onerror = end; vid.defaultPlaybackRate = vid.playbackRate = SCRIPT.rate; try { vid.preservesPitch = true; } catch {}
-    vid.onplaying = () => { vid.style.opacity = 1; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text }); };
+    vid.onplaying = () => { talking = true; cut = end; vid.style.opacity = 1; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text }); };
+    iv = setInterval(() => { if (vid.duration && vid.duration - vid.currentTime <= 0.2) fire(); }, 40);   // after his last word, so that the microphone does not take his voice for the answer
     vid.play().catch(end); setTimeout(end, 15000); });
   // Is what was heard the word expected? The spellings a recogniser gives for the same word count too ("ok" for "Okay").
   const match = (said, target) => { const s = cardKey(said); if (!s) return false;
@@ -2319,32 +2323,42 @@ async function scStart(cfg, opts) {
       noiseT = setInterval(() => { const v = loud(); noise = v < noise ? v : noise * 0.99 + v * 0.01; }, 60);   // the room's own noise: follows a quiet moment at once, a loud one slowly
       return true; } catch (e) { console.warn('mic', e); mic = false; return false; } };
   const micOff = () => { clearInterval(noiseT); try { if (mic) mic.getTracks().forEach(t => t.stop()); if (actx) actx.close(); } catch {} };
+  // one stretch of the learner's voice, cut out by its loudness. While the tutor is speaking, his own voice reaches the microphone a little: more is asked before it counts as an answer.
+  const capture = ms => new Promise(res => { const mr = new MediaRecorder(mic), parts = [], t0 = Date.now(); let from = 0, quiet = 0, done = false, iv = 0, over = false;
+    mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+    const finish = async heard => { if (done) return; done = true; clearInterval(iv); ear = null;
+      const stopped = new Promise(r => { mr.onstop = r; }); try { mr.stop(); } catch { return res({ heard: false }); } await stopped;
+      res({ heard: heard && !closed, over, blob: new Blob(parts, { type: mr.mimeType || 'audio/webm' }) }); };
+    try { mr.start(); } catch { return res({ heard: false }); }
+    iv = setInterval(() => { const v = loud(), now = Date.now(), thr = talking ? Math.max(0.035, noise * 5) : Math.max(0.012, noise * 3); if (closed) return finish(false);
+      if (v > thr) { if (!from) from = now; quiet = 0; if (talking) over = true; }
+      else if (from) { quiet = quiet || now; if (now - quiet > 420) { if (quiet - from > 110) return finish(true); from = 0; quiet = 0; over = false; } }   // a click or a cough is not an answer
+      if (from && now - from > 4500) return finish(true);
+      if (!from && now - t0 > ms) return finish(false); }, 30);
+    ear = { stop: () => finish(false) }; });
+  const written = async blob => { try { const b64 = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
+      const r = await fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ listen: b64, mime: blob.type, lang: SCRIPT.lang.slice(0, 2) }) });
+      if (r.ok) return String((await r.json()).text || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').trim(); errs++; } catch (e) { errs++; console.warn('listen', e); } return ''; };
+  // The answer may come while he is still speaking: it is taken at once and he stops. What the microphone catches of his own voice, or a noise, is not an answer: the listening simply goes on.
   const listen = async (target, ms) => { while (muted && !closed) await new Promise(r => setTimeout(r, 300)); if (closed) return { text: '', ok: false };
     if (!(await micOn())) return listenSR(target, ms);
-    return new Promise(res => { const mr = new MediaRecorder(mic), parts = [], t0 = Date.now(); let from = 0, quiet = 0, done = false, iv = 0;
-      mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
-      const finish = async heard => { if (done) return; done = true; clearInterval(iv); ear = null; const tEnd = Date.now();
-        const stopped = new Promise(r => { mr.onstop = r; }); try { mr.stop(); } catch { return res({ text: '', ok: false }); } await stopped;
-        if (!heard || closed) return res({ text: '', ok: false });
-        let text = ''; try { const blob = new Blob(parts, { type: mr.mimeType || 'audio/webm' }), b64 = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
-          const r = await fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ listen: b64, mime: blob.type, lang: SCRIPT.lang.slice(0, 2) }) });
-          if (r.ok) text = String((await r.json()).text || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').trim(); else errs++; } catch (e) { errs++; console.warn('listen', e); }
-        if (waitMs.length < 40) waitMs.push(Date.now() - tEnd);
-        res({ text, ok: match(text, target) }); };
-      try { mr.start(); } catch { return res({ text: '', ok: false }); }
-      iv = setInterval(() => { const v = loud(), now = Date.now(), thr = Math.max(0.012, noise * 3); if (closed) return finish(false);
-        if (v > thr) { if (!from) from = now; quiet = 0; }
-        else if (from) { quiet = quiet || now; if (now - quiet > 450) { if (quiet - from > 110) return finish(true); from = 0; quiet = 0; } }   // a click or a cough is not an answer
-        if (from && now - from > 4500) return finish(true);
-        if (!from && now - t0 > ms) return finish(false); }, 30);
-      ear = { stop: () => finish(false) }; }); };
-  const pick = (list, n) => list[n % list.length], tell = (k, text) => play(k, text === undefined ? SCRIPT.say[k] : text);
+    for (const t0 = Date.now(); !closed;) { const left = ms - (Date.now() - t0); if (left < 600) break;
+      const seg = await capture(left); if (!seg.heard) break;
+      const tEnd = Date.now(), text = await written(seg.blob); if (waitMs.length < 40) waitMs.push(Date.now() - tEnd);
+      if (match(text, target)) { if (cut) { early++; cut(); } return { text, ok: true }; }
+      if (text && !seg.over) return { text, ok: false }; }
+    return { text: '', ok: false }; };
+  const pick = (list, n) => list[n % list.length], tell = (k, text, near) => play(k, text === undefined ? SCRIPT.say[k] : text, near);
   let nGo = 0, nOk = 0, nNo = 0;
   const praise = () => tell(pick(['ok1', 'ok2', 'ok4', 'ok3'], nOk++)), handOver = () => tell(pick(['go1', 'go2', 'go3', 'go4'], nGo++));
   // one answer: what was heard is written down, and counted
   const answer = async target => { tries++; const got = await listen(target, 9000); if (heardLog.length < 40) heardLog.push(target + ' <- ' + got.text);
     if (!got.text) unheard++; else cb(opts.onMessage, { source: 'user', message: got.text }); return got; };
-  const teach = async w => { await tell('t' + w[0].slice(1), w[3]); if (!closed) await handOver(); };
+  // He says the word, and the listening opens with it: the learner may answer over his "À toi", which then stops.
+  const ask = async (w, show) => { let lp = null, got = null; const open = () => { if (closed || lp) return; if (show) cb(tools.show_phrase, { dutch: w[1], french: w[2] }); lp = answer(w[1]).then(g => (got = g)); };
+    await tell('t' + w[0].slice(1), w[3], open); open(); if (!got && !closed) await handOver(); return (await lp) || { text: '', ok: false }; };
+  // a question or a line of the scene, the answer listened to from its last word
+  const put = async (k, w) => { let lp = null; const open = () => { if (!closed && !lp) lp = answer(w[1]); }; await tell(k, undefined, open); open(); return (await lp) || { text: '', ok: false }; };
   (async () => {
     for (const k of ['t1', 'go1', 'ok1', 'ok2', 'retry', 'retry3', 'go2', 't2']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {});
     micOn(); await tell('intro');
@@ -2353,23 +2367,19 @@ async function scStart(cfg, opts) {
       if (SCRIPT.words[n + 1]) fetch(SCRIPT.dir + 't' + SCRIPT.words[n + 1][0].slice(1) + '.mp4').catch(() => {});
       for (let t = 0, got = null; t < 3 && !ok && !closed; t++) {
         if (t) await tell(got && !got.text ? 'retry3' : pick(['retry', 'retry2'], nNo++));   // not heard, or not the word: he does not say the same thing
-        await teach(w); if (closed) break;
-        if (!t) cb(tools.show_phrase, { dutch: target, french: w[2] });   // the word is shown once he has said it
-        got = await answer(target); ok = got.ok; }
+        got = await ask(w, !t); ok = got.ok; }
       if (closed) break;
       if (ok) { good++; await praise(); } else { missed++; await tell('skip'); }
     }
     // 2. a short quiz: the word in the learner's language, to be said in the language learned
     if (!closed) { for (const k of ['quiz', 'q2', 'q6', 'q5', 'q7', 'qno']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {}); await tell('quiz'); }
-    for (const [k, n] of SCRIPT.quiz) { if (closed) break; const w = SCRIPT.words[n]; await tell(k); if (closed) break;
-      let got = await answer(w[1]);
-      if (!got.ok && !closed) { await tell('qno'); if (closed) break; await teach(w); if (closed) break; got = await answer(w[1]); }
+    for (const [k, n] of SCRIPT.quiz) { if (closed) break; const w = SCRIPT.words[n]; let got = await put(k, w);
+      if (!got.ok && !closed) { await tell('qno'); if (closed) break; got = await ask(w); }
       if (closed) break; if (got.ok) { quizOk++; await praise(); } else await tell('skip'); }
     // 3. a small role play: he plays someone, in the language learned, and the learner answers with the words of the lesson
     if (!closed) { for (const k of ['role', 'r1', 'r2', 'r3', 'r4', 'rhint', 'outro2']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {}); await tell('role'); }
-    for (const [k, n] of SCRIPT.role) { if (closed) break; const w = SCRIPT.words[n]; await tell(k); if (closed) break;
-      let got = await answer(w[1]);
-      if (!got.ok && !closed) { cb(tools.show_phrase, { dutch: w[1], french: w[2] }); await tell('rhint'); if (closed) break; got = await answer(w[1]); }
+    for (const [k, n] of SCRIPT.role) { if (closed) break; const w = SCRIPT.words[n]; let got = await put(k, w);
+      if (!got.ok && !closed) { cb(tools.show_phrase, { dutch: w[1], french: w[2] }); got = await put('rhint', w); }
       if (got.ok) roleOk++; }
     if (closed) return;
     await tell('outro2'); if (closed) return;
