@@ -2778,19 +2778,23 @@ function finish() {
 
 /* ---------- review ---------- */
 const GAP = [0, 1, 2, 4, 8, 16, 30];
-let R = null;
+let R = null, VF = '';   // VF: what the list and the review show: everything, the words only, or the phrases only
+// a word or a short piece ("a coffee"), as opposed to a phrase: up to two words, or a few characters in the languages written without spaces
+const isWord = c => { const k = cardKey(c.t), n = k.split(' ').length; return /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(k) ? k.replace(/\s/g, '').length <= 4 : n <= 2; };
+const shown = cards => VF === 'w' ? cards.filter(isWord) : VF === 'p' ? cards.filter(c => !isWord(c)) : cards;
 function renderReview() {
   paintLangs();
-  const cards = cardsNow(), due = cards.filter(c => c.due <= Date.now()), body = $('#reviewBody');
+  const all = cardsNow(), cards = shown(all), due = cards.filter(c => c.due <= Date.now()), body = $('#reviewBody');
   $('#dueTag').textContent = `${due.length} à revoir`;
   if (!R) {          // the vocabulary itself: numbers, phrase of the day, and the whole list
-    if (!cards.length) return body.innerHTML = `<div class="empty"><p>Tes phrases apparaîtront ici dès ton premier appel.</p></div>`;
-    const known = cards.filter(c => (c.box || 0) >= 3).length, pick = cards[Math.floor(Date.now() / 864e5) % cards.length];
+    if (!all.length) return body.innerHTML = `<div class="empty"><p>Tes phrases apparaîtront ici dès ton premier appel.</p></div>`;
+    const known = cards.filter(c => (c.box || 0) >= 3).length, pick = (cards.length ? cards : all)[Math.floor(Date.now() / 864e5) % (cards.length || all.length)];
+    const tabs = `<div class="mylangs" style="margin:0 0 12px">${[['', 'Tout', all.length], ['w', 'Mots', all.filter(isWord).length], ['p', 'Phrases', all.filter(c => !isWord(c)).length]].map(([k, l, n]) => `<button data-vf="${k}" class="${VF === k ? 'sel' : ''}">${l} <span style="opacity:.6;font-weight:600">${n}</span></button>`).join('')}</div>`;
     const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
-    body.innerHTML = `<div class="tiles">${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(due.length, 'à revoir')}</div>
-      <button class="btn block" id="revStart" style="margin-top:14px">${due.length ? 'Réviser maintenant' : 'M\'entraîner quand même'}</button>
-      <div class="card wod"><small>Phrase du jour</small><b>${esc(pick.t)}</b><span>${esc(pick.n)}</span><button class="play" data-vsay="${cards.indexOf(pick)}" aria-label="Écouter">${ICON.spk}</button></div>
-      <div class="card" style="margin-top:14px;padding:6px 14px">${cards.slice().reverse().map(c => `<div class="vrow"><i class="lv${Math.min(3, c.box || 0)}"></i><div><b>${esc(c.t)}</b><span>${esc(c.n)}</span></div><button class="play" data-vsay="${cards.indexOf(c)}" aria-label="Écouter">${ICON.spk}</button><button class="del" data-vdel="${cards.indexOf(c)}" aria-label="Retirer">✕</button></div>`).join('')}</div>`;
+    body.innerHTML = `${tabs}<div class="tiles">${tile(cards.length, 'phrases apprises')}${tile(known, 'phrases maîtrisées')}${tile(due.length, 'à revoir')}</div>
+      <button class="btn block" id="revStart" style="margin-top:14px"${cards.length ? '' : ' disabled'}>${due.length ? 'Réviser maintenant' : 'M\'entraîner quand même'}</button>
+      <div class="card wod"><small>Phrase du jour</small><b>${esc(pick.t)}</b><span>${esc(pick.n)}</span><button class="play" data-vsay="${all.indexOf(pick)}" aria-label="Écouter">${ICON.spk}</button></div>
+      <div class="card" style="margin-top:14px;padding:6px 14px">${cards.slice().reverse().map(c => `<div class="vrow"><i class="lv${Math.min(3, c.box || 0)}"></i><div><b>${esc(c.t)}</b><span>${esc(c.n)}</span></div><button class="play" data-vsay="${all.indexOf(c)}" aria-label="Écouter">${ICON.spk}</button><button class="del" data-vdel="${all.indexOf(c)}" aria-label="Retirer">✕</button></div>`).join('')}</div>`;
     return;
   }
   if (!R.q.length) { R = null; return renderReview(); }
@@ -2805,7 +2809,8 @@ function renderReview() {
 }
 $('#reviewBody').addEventListener('click', e => {
   const cards = cardsNow();
-  if (e.target.closest('#revStart')) { const due = cards.filter(c => c.due <= Date.now()); R = { q: (due.length ? due : cards).slice().sort(() => Math.random() - .5).slice(0, 20), open: false }; R.n = R.q.length; return renderReview(); }
+  const vf = e.target.closest('[data-vf]'); if (vf) { VF = vf.dataset.vf; return renderReview(); }
+  if (e.target.closest('#revStart')) { const mine = shown(cards), due = mine.filter(c => c.due <= Date.now()); if (!mine.length) return; R = { q: (due.length ? due : mine).slice().sort(() => Math.random() - .5).slice(0, 20), open: false }; R.n = R.q.length; return renderReview(); }
   if (e.target.closest('#revQuit')) { R = null; return renderReview(); }
   const sy = e.target.closest('[data-vsay]'); if (sy) { unlockAudio(); return speak([{ lang: 'target', text: cards[+sy.dataset.vsay].t }]); }
   const dl = e.target.closest('[data-vdel]'); if (dl) { const c = cards[+dl.dataset.vdel]; S.cards.splice(S.cards.indexOf(c), 1); save(); return renderReview(); }
