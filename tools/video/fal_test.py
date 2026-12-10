@@ -24,7 +24,8 @@ def call(url, key, body=None):
 
 
 def main():
-    key = getpass.getpass('Colle ta clé fal.ai puis Entrée (elle ne s\'affiche pas) : ').strip()
+    # the key is read from the file fal_key.txt of the current folder when it exists (never saved to the repository), asked for otherwise
+    key = open('fal_key.txt').read().strip() if os.path.exists('fal_key.txt') else getpass.getpass('Colle ta clé fal.ai puis Entrée (elle ne s\'affiche pas) : ').strip()
     if not key:
         sys.exit('Aucune clé saisie.')
     os.makedirs('essais', exist_ok=True)
