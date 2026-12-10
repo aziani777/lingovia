@@ -242,7 +242,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .wodbig small{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 .wodbig #wodOut{margin-top:14px;min-height:64px}
 .wodbig .btn{display:flex;align-items:center;justify-content:center;gap:8px}
-.wodbig .btn svg{width:20px;height:20px}
+.wodbig .btn svg{width:20px;height:20px}.btn>svg{width:18px;height:18px;flex:none;vertical-align:-3px}
 .wodbig .btn.live{background:#e5382b}
 .storeb{background:#111;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
 .kept{display:flex;flex-wrap:wrap;gap:6px}
@@ -325,7 +325,7 @@ input[type=range]{width:120px;accent-color:var(--accent)}
 .mylangs button.sel{border-color:var(--accent);background:var(--accent-soft)}
 .mylangs #addLang{border-style:dashed;color:var(--muted)}
 .langbar{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;flex:none}.langbar:empty{display:none}
-.fl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;overflow:hidden;vertical-align:middle;background:var(--line);flex:none}.fl i{font-style:normal;font-size:34px;line-height:1}
+.fl{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;overflow:hidden;vertical-align:middle;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);flex:none}.fl i{font-style:normal;font-size:17px;line-height:28px;height:28px;display:block}
 .pair{display:inline-flex;align-items:center;gap:6px}
 .langbar button{display:inline-flex;align-items:center;gap:7px;flex:none;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .langbar button.sel{border-color:var(--accent);background:var(--accent-soft)}
@@ -598,8 +598,11 @@ const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch { return
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); S.set = Object.assign({}, DEF.set, S.set); }
 catch { S = structuredClone(DEF); }
+const LEFT = { ma: 'ar' };   // a language no longer offered: its learners and speakers are moved to the nearest one
 const save = () => { S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} if (typeof acct !== 'undefined') acct.queue(); };
 const LANGS = window.LANGS, LEVELS = window.LEVELS;
+if (LEFT[S.native]) S.native = LEFT[S.native];
+if (!LANGS[S.target]) S.target = Object.keys(S.plans || {}).find(k => LANGS[k] && k !== S.native) || (S.native === 'en' ? 'fr' : 'en');
 // The current course: the language being learned and the learner's own language (names are given in the learner's language).
 // Languages added after the first six bring their own names for every language (i18n/extra-<code>.json).
 // A language can be chosen as the learner's own as soon as the interface exists in it.
@@ -624,10 +627,10 @@ const levelIdx = () => Math.max(0, Math.min(LEVELS.length - 1, (S.profile && S.p
 // The four lessons of a theme, in order: its words, its phrases, a real situation, then a challenge that brings it all back
 const KINDS = [['words', 'Mots', 'vocab'], ['phrases', 'Phrases', 'speak'], ['scene', 'Situation', 'meet'], ['challenge', 'Défi', 'exam']];
 const kindOf = li => KINDS[li % KINDS.length];
-const KIND_NOTE = { words: ' Lesson type: WORDS. The items are single words or very short ones. Go through them briskly, two or three at a time, the learner repeating each, then quiz them out of order. Keep the role play to two or three lines.',
-  phrases: '', scene: ' Lesson type: SITUATION. Go through the phrases quickly, then spend most of the call in the role play, played twice if time allows, the second time with a small change.',
-  challenge: ' Lesson type: CHALLENGE, the review of the whole theme. No new teaching: start with the quiz straight away ("how do you say ... ?"), then a role play that mixes everything, and help only when the learner is stuck.' };
-const PLAN_V = 3;   // raised when the rules for vocabulary by level change: older plans are written again
+const KIND_NOTE = { words: ' Lesson type: BUILDING BLOCKS. The items are words and short pieces. Go through them briskly, the learner repeating each, then have them put two pieces together to make a first phrase, then quiz them out of order. Keep the role play to two or three lines.',
+  phrases: ' Lesson type: PHRASES. Build each phrase in steps, the learner saying each step, then change one element and let them say the new phrase alone.', scene: ' Lesson type: SITUATION. Go through the phrases quickly, then spend most of the call in the role play, played twice if time allows, the second time with a small change.',
+  challenge: ' Lesson type: CHALLENGE, the review of the whole theme. No new teaching: start with the quiz straight away ("how do you say ... ?"), then a role play that mixes everything, played twice, and help only when the learner is stuck: give the start of the phrase before the whole phrase.' };
+const PLAN_V = 4;   // raised when the rules for vocabulary by level change: older plans are written again
 const PLAN = () => { const pl = (S.plans || {})[S.target]; if (!pl) return null;
   if (pl.level !== LEVELS[levelIdx()] || (pl.v || 1) < PLAN_V) { stalePast[S.target] = (pl.past || 0) + lessonsOf(pl).filter(x => x.l.done).length; delete S.plans[S.target]; return null; }   // written for another level or under older rules: a new one is made, the lessons done still count
   return pl; };
@@ -671,7 +674,8 @@ async function openAt(ti, li, trial) {
   if (!l.phrases) {
     toast('Préparation de la leçon…');
     try {
-      const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'lesson', kind: kindOf(li)[0], theme: pl.themes[ti].title, title: l.title, focus: l.focus, known: pl.themes[ti].lessons.slice(0, li).flatMap(x => (x.phrases || []).map(p => p.target)).slice(0, 24).join(' | ') }) });
+      const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'lesson', kind: kindOf(li)[0], theme: pl.themes[ti].title, title: l.title, focus: l.focus, known: pl.themes[ti].lessons.slice(0, li).flatMap(x => (x.phrases || []).map(p => p.target)).slice(0, 24).join(' | '),
+        ...(kindOf(li)[0] === 'challenge' ? { past: pl.themes.slice(0, ti).flatMap(t => t.lessons.flatMap(x => (x.phrases || []).filter(p => String(p.target).split(/\s+/).length > 1).map(p => p.target))).slice(-10).join(' | ') } : {}) }) });   // the challenge brings back phrases of earlier themes: said again weeks later, they stay
       if (r.ok) { const d = await r.json(); l.scenario = d.scenario; l.intro = d.intro; l.phrases = d.phrases; save(); }
     } catch {}
   }
