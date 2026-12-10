@@ -66,10 +66,13 @@ export default async function handler(req, res) {
     if (!voiceId) return res.status(400).json({ error: 'no_voice' });
     try {
       const r = await fetch('https://api.inworld.ai/tts/v1/voice', { method: 'POST', headers: { Authorization: `Basic ${ik}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: raw, voiceId, modelId: 'inworld-tts-2', audioConfig: { audioEncoding: 'MP3', speakingRate: Math.max(0.7, Math.min(1.3, +req.body.speed || 1)) } }) });
+        body: JSON.stringify({ text: raw, voiceId, modelId: 'inworld-tts-2', audioConfig: { audioEncoding: 'MP3', speakingRate: Math.max(0.7, Math.min(1.3, +req.body.speed || 1)) }, ...(req.body.lips ? { lipsyncConfig: {} } : {}) }) });
       if (!r.ok) return res.status(502).json({ error: `inworld ${r.status}`, detail: (await r.text()).slice(0, 200) });
-      res.setHeader('Content-Type', 'audio/mpeg'); res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).send(Buffer.from((await r.json()).audioContent || '', 'base64'));
+      const d = await r.json(); res.setHeader('Cache-Control', 'no-store');
+      // lips: the mouth shapes of the sentence and their times come back with the sound, so that a drawn mouth can follow them exactly
+      if (req.body.lips) { const la = (d.timestampInfo || {}).lipsyncAlignment || {}; return res.status(200).json({ audio: d.audioContent || '', vis: { v: la.visemes || [], s: la.visemeStartTimeSeconds || [], e: la.visemeEndTimeSeconds || [] } }); }
+      res.setHeader('Content-Type', 'audio/mpeg');
+      return res.status(200).send(Buffer.from(d.audioContent || '', 'base64'));
     } catch (e) { return res.status(500).json({ error: e.message }); }
   }
   const key = process.env.ELEVENLABS_API_KEY;

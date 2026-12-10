@@ -1488,7 +1488,7 @@ const face = (() => {
       CW = meta.w; CH = meta.h; cv.width = CW; cv.height = CH; tmp.width = meta.mouth.w; tmp.height = meta.mouth.h;
       base = img(v.dir + 'base.jpg'); mouth = img(v.dir + 'mouth.webp'); blink = img(v.dir + 'blink.jpg');
       M = meta.mouth; B = meta.blink; track = meta.track || null; fps = meta.fps || 24; loaded = a.id;
-      talkClips = new URLSearchParams(location.search).get('lips') === 'draw' ? [] : (v.talk || []).map(f => v.dir + f); talkAt = 0;   // ?lips=draw: the mouth is drawn from the sound itself (it opens with each syllable), instead of the filmed talking loop
+      talkClips = ['draw', 'iw'].includes(new URLSearchParams(location.search).get('lips')) ? [] : (v.talk || []).map(f => v.dir + f); talkAt = 0;   // ?lips=draw: the mouth is drawn from the sound itself (it opens with each syllable), instead of the filmed talking loop
       stage.classList.toggle('hastalk', talkClips.length > 0); stage.classList.remove('voiced');
       live = !talkClips.length && v.live && meta.live ? meta.live : null;
       const lv = $('#vLive'); stage.classList.toggle('haslive', !!live);
@@ -1515,7 +1515,10 @@ const face = (() => {
   const VIS = { viseme_sil: [1, 0], viseme_PP: [1, 0], viseme_FF: [1, 0.7], viseme_TH: [1, 1.2], viseme_DD: [1, 1.5], viseme_kk: [1, 1.8],
     viseme_nn: [1, 1.4], viseme_RR: [0.3, 1.6], viseme_CH: [0, 1.5], viseme_SS: [2, 1.1], viseme_aa: [1, 4.2], viseme_E: [2, 2.7],
     viseme_I: [2, 1.7], viseme_O: [0, 3.1], viseme_U: [0, 1.7] };
-  const heads = new Map(); let HA = null, head = null, vOpen = 0, vShape = 1;
+  const heads = new Map(); let HA = null, head = null, vOpen = 0, vShape = 1, TL = null;
+  // The voice can come with its own mouth shapes and their times (computed from its sound by the voice service): the mouth then follows them exactly.
+  const NAMED = { sil: 'viseme_sil', PP: 'viseme_PP', FF: 'viseme_FF', TH: 'viseme_TH', DD: 'viseme_DD', kk: 'viseme_kk', CH: 'viseme_CH', SS: 'viseme_SS', nn: 'viseme_nn', RR: 'viseme_RR', aa: 'viseme_aa', E: 'viseme_E', ih: 'viseme_I', oh: 'viseme_O', ou: 'viseme_U' };
+  api.timeline = (vis, delayMs) => { TL = vis && vis.v && vis.v.length ? { t0: performance.now() + (delayMs || 0), v: vis.v, s: vis.s, e: vis.e, i: 0 } : null; };
   let srcAn = null, tbuf = null, env = 0; const line = [];
   // loudness of the voice right now (last 20 ms), read from the raw signal so it has no smoothing delay
   function rms() {
@@ -1552,6 +1555,10 @@ const face = (() => {
   }
   // blends the active sounds into one target; returns false while no sound is recognised
   function visemes(dt) {
+    if (TL) { const x = (performance.now() - TL.t0) / 1000, n = TL.v.length;
+      if (x > TL.e[n - 1] + 0.12) TL = null;
+      else { while (TL.i < n - 1 && x >= TL.e[TL.i]) TL.i++; const m = x < 0 ? VIS.viseme_sil : VIS[NAMED[TL.v[TL.i]]] || VIS.viseme_sil;
+        vOpen += (m[1] - vOpen) * 0.5; vShape += (m[0] - vShape) * 0.35; return 'tl'; } }
     if (!head) return false;
     try { head.node.update(dt); } catch { return false; }
     let sum = 0, r = 0, k = 0;
@@ -1628,10 +1635,12 @@ const face = (() => {
     peak = Math.max(now, peak * 0.9992, 0.02);
     let target = env < peak * 0.07 ? 0 : Math.pow(Math.min(1, (env / peak - 0.07) / 0.6), 0.85);
     if (!talking && L && L.conv) target = 0;
+    if (heard === 'tl') { target = Math.min(1, vOpen / 3.4); open += (target - open) * 0.55; }   // the mouth shapes given with the voice say how open it is, at their own times
     const step = target - open;
-    if (Math.abs(step) > 0.06) open += Math.max(-dt * k / 210, Math.min(dt * k / 150, step));   // at speed 1: 150 ms to open fully, 210 ms to close
+    if (heard !== 'tl' && Math.abs(step) > 0.06) open += Math.max(-dt * k / 210, Math.min(dt * k / 150, step));   // at speed 1: 150 ms to open fully, 210 ms to close
     // lip shape (rounded, neutral, stretched) comes from the recognised sound, and changes gently
-    if (heard) shapeTo = vShape;
+    if (heard === 'tl') shape = shapeTo = vShape;
+    else if (heard) shapeTo = vShape;
     else if (open > 0.18 && !wasOpen) shapeTo = Math.random() * 2;
     wasOpen = open > 0.18;
     shape += (shapeTo - shape) * 0.08 * k;
@@ -1798,7 +1807,7 @@ const simli = {
   // Opens the Simli session. Called while the call is still connecting, so the live face is ready for the first sentence.
   async prepare(mine) {
     const id = new URLSearchParams(location.search).get('simli') || AV().simli;
-    if (ENGINE() === 'script' || (ENGINE() === 'livekit' && new URLSearchParams(location.search).get('face') !== 'live')) return false;   // the economical engine keeps to the face drawn in the app; ?face=live brings the live one back to compare
+    if (ENGINE() === 'script' || ['draw', 'iw'].includes(new URLSearchParams(location.search).get('lips')) || (ENGINE() === 'livekit' && new URLSearchParams(location.search).get('face') !== 'live')) return false;   // the economical engine keeps to the face drawn in the app; ?face=live brings the live one back to compare
     if (!id || S.set.audioOnly || this.cl || (IOS && S.set.liveIOS === false && !new URLSearchParams(location.search).get('simli'))) return false;   // on iPhone and iPad the live face can be switched off in the settings
     try {
       const [ok, r] = await Promise.all([this.load(), fetch('/api/simli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ faceId: id }) })]);
@@ -2005,7 +2014,7 @@ async function iwStart(cfg, opts) {
   let ctx = null, an = null, buf = null, closed = false, speaking = false, heard = false, quietT = null, said = '', poll = null;
   const seen = {}, errs = [], t00 = Date.now(), lat = [], wait = []; let reported = false, cutT = null, cuts = 0, tStop = 0, tCommit = 0, toolOnly = 0, think = 0, silent = 0, started = false, mid = false, busy = false, lost = 0, over = 0, tagged = 0, steered = 0;
   // what happened on the line, for us: counts of each kind of event and any error, never what was said
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, tts: koko ? kprov : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, gap: gm.gaps, fast, toolOnly, think, silent, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, secs: Math.round((Date.now() - t00) / 1000), voice: cfg.voice, model: cfg.model, vis: nVis, tts: koko ? kprov : flash ? 'flash' : '2', klat, ios: IOS, lat, wait, gap: gm.gaps, fast, toolOnly, think, silent, cuts, lost, over, tagged, steered, seen, errs } }) }).catch(() => {}); } catch {} };
   // No answer about three seconds after the tutor has finished: the tutor invites again, twice at most, then waits
   let nudgeT = null, nudges = 0, micOff = false;
   const nudge = on => { clearTimeout(nudgeT); if (!on || closed || micOff || nudges >= 2) return;
@@ -2019,16 +2028,18 @@ async function iwStart(cfg, opts) {
   const kprov = { kokoro: 'kokoro', el: 'el', iw: 'iw', gemini: 'gm', geminilite: 'gml', rt: '', flash: '', steer: '' }[TTSV() || 'iw'] ?? 'iw', kgem = kprov === 'gm' || kprov === 'gml', koko = !!kprov, kNat = (cfg.nat || '').slice(0, 2), kTar = cfg.tl || 'en';
   let kq = Promise.resolve(), kgen = 0, kleft = 0, kcur = null, kpend = '', klang = null, kgain = null, kFirst = 0; const klat = [], kmem = new Map();
   // parts: [[text, lang], ...] said in one go. With the Inworld voice, a phrase in the language being learned is made in the same go as the sentence before it, so the voice does not change between the two.
+  const kLips = kprov === 'iw' && new URLSearchParams(location.search).get('lips') === 'iw'; let nVis = 0;   // ?lips=iw: the mouth is drawn from the shapes Inworld gives with the voice
   const kSay = parts => { parts = parts.map(([t, l]) => [String(t).replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(), l]).filter(([t]) => /[\p{L}\p{N}]/u.test(t)); if (!parts.length) return;
     const text = parts.map(x => x[0]).join(' '), lang = parts[0][1], key = JSON.stringify(parts), g = kgen, t0 = Date.now();
-    const body = kprov === 'el' ? { text, lang, voice: cfg.elVoice, speed: cfg.speed || 1, live: 1 } : kgem ? { gtts: 1, lite: kprov === 'gml' ? 1 : 0, text, voice: new URLSearchParams(location.search).get('gv') || '', nat: kNat, tl: kTar } : kprov === 'iw' ? { iwtts: 1, parts: parts.map(([t, l]) => ({ t, n: l === kNat ? 1 : 0 })), voice: cfg.voice, nat: cfg.nat, speed: cfg.speed || 1 } : { kokoro: 1, text, lang, speed: cfg.speed || 1 };
+    const body = kprov === 'el' ? { text, lang, voice: cfg.elVoice, speed: cfg.speed || 1, live: 1 } : kgem ? { gtts: 1, lite: kprov === 'gml' ? 1 : 0, text, voice: new URLSearchParams(location.search).get('gv') || '', nat: kNat, tl: kTar } : kprov === 'iw' ? { iwtts: 1, parts: parts.map(([t, l]) => ({ t, n: l === kNat ? 1 : 0 })), voice: cfg.voice, nat: cfg.nat, speed: cfg.speed || 1, ...(kLips ? { lips: 1 } : {}) } : { kokoro: 1, text, lang, speed: cfg.speed || 1 };
     const au = kmem.get(key) || fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? ctx.decodeAudioData(b) : null).then(b => { if (klat.length < 40) klat.push(Date.now() - t0); return b; }).catch(() => null);
+      .then(async r => { if (!r.ok) return null; if (!kLips) return [await r.arrayBuffer(), null]; const j = await r.json(), bin = atob(j.audio || ''), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return [u.buffer, j.vis]; })
+      .then(x => x ? ctx.decodeAudioData(x[0]).then(b => { b.__vis = x[1]; if (x[1]) nVis++; return b; }) : null).then(b => { if (klat.length < 40) klat.push(Date.now() - t0); return b; }).catch(() => null);
     if (text.length < 60 && kmem.size < 80) kmem.set(key, au);
     kleft++; mode(true);
     kq = kq.then(() => au).then(b => new Promise(done => { if (!b || g !== kgen || closed) return done();
       if (kFirst) { if (lat.length < 40) lat.push(Date.now() - kFirst); kFirst = 0; }
-      const src = ctx.createBufferSource(); src.buffer = b; src.connect(an); kcur = src; src.onended = done; src.start(); }))
+      const src = ctx.createBufferSource(); src.buffer = b; src.connect(an); kcur = src; src.onended = done; src.start(); if (b.__vis) { try { face.timeline(b.__vis, ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000); } catch {} } }))
       .then(() => { kleft = Math.max(0, kleft - 1); if (!kleft && !busy) mode(false); }); };
   let khold = [];
   const kFlush = () => { if (khold.length) { kSay(khold); khold = []; } };
