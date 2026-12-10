@@ -11,7 +11,7 @@
           "focus": "Les briques pour raconter ton week-end",
           "items": [
             { "en": "last weekend", "fr": "le week-end dernier" },
-            { "en": "I went to", "fr": "je suis allé à" },
+            { "en": "I went to", "fr": "je suis allé à", "fr_f": "je suis allée à" },
             { "en": "it was raining", "fr": "il pleuvait" },
             { "en": "it was great", "fr": "c'était super" },
             { "en": "we stayed at home", "fr": "on est restés à la maison" },
@@ -26,7 +26,7 @@
           "focus": "Raconter dans l'ordre ce qui s'est passé",
           "items": [
             { "en": "What did you do last weekend?", "fr": "Qu'est-ce que tu as fait le week-end dernier ?" },
-            { "en": "I went to the beach with my friends.", "fr": "Je suis allé à la plage avec mes amis." },
+            { "en": "I went to the beach with my friends.", "fr": "Je suis allé à la plage avec mes amis.", "fr_f": "Je suis allée à la plage avec mes amis." },
             { "en": "It was raining, so we stayed at home.", "fr": "Il pleuvait, alors on est restés à la maison." },
             { "en": "We were having dinner when it started to rain.", "fr": "On était en train de dîner quand il s'est mis à pleuvoir." },
             { "en": "First we went to the beach, then we had dinner.", "fr": "D'abord on est allés à la plage, ensuite on a dîné." }
@@ -37,17 +37,17 @@
           "title": "Lundi matin entre collègues",
           "focus": "Raconter ton week-end et relancer",
           "scenario": "Le tuteur joue un collègue que tu croises lundi matin devant la machine à café. Tu dois lui raconter ton week-end et lui demander ce qu'il a fait.",
-          "change": "Cette fois, il a plu tout le week-end : tu es resté à la maison.",
+          "change": "Cette fois, il a plu tout le week-end : tu as passé le week-end à la maison.",
           "dialogue": [
-            { "tutor": "Hi! So, what did you do last weekend?", "learner": "I went to the beach with my friends.", "fr": "Je suis allé à la plage avec mes amis." },
+            { "tutor": "Hi! So, what did you do last weekend?", "learner": "I went to the beach with my friends.", "fr": "Je suis allé à la plage avec mes amis.", "fr_f": "Je suis allée à la plage avec mes amis." },
             { "tutor": "Nice! And how was it?", "learner": "It was great, but the beach was really crowded.", "fr": "C'était super, mais il y avait vraiment trop de monde sur la plage." },
-            { "tutor": "And what did you do on Saturday night?", "learner": "First we had dinner, then we saw a film.", "fr": "D'abord on a dîné, ensuite on a vu un film." },
-            { "tutor": "Lovely! I didn't do much this weekend.", "learner": "Really? What did you do on Sunday?", "fr": "Ah bon ? Qu'est-ce que tu as fait dimanche ?" }
+            { "tutor": "And what did you do on Saturday night?", "learner": "First we had dinner, then we saw a movie.", "fr": "D'abord on a dîné, ensuite on a vu un film." },
+            { "tutor": "Sounds fun! I didn't do much this weekend.", "learner": "Really? What did you do on Sunday?", "fr": "Ah bon ? Qu'est-ce que tu as fait dimanche ?" }
           ],
           "dialogue2": [
             { "tutor": "Hello! Did you have a good weekend?", "learner": "Not really, we stayed at home all weekend.", "fr": "Pas vraiment, on est restés à la maison tout le week-end." },
             { "tutor": "Oh no! Why did you stay at home?", "learner": "Because it was raining on Saturday and Sunday.", "fr": "Parce qu'il pleuvait samedi et dimanche." },
-            { "tutor": "And did anything nice happen?", "learner": "Yes! I was watching a film when my sister arrived.", "fr": "Oui ! Je regardais un film quand ma sœur est arrivée." },
+            { "tutor": "And did anything nice happen?", "learner": "Yes! I was watching a movie when my sister arrived.", "fr": "Oui ! Je regardais un film quand ma sœur est arrivée." },
             { "tutor": "That's nice. I went to the mountains.", "learner": "Great! And what did you do there?", "fr": "Super ! Et qu'est-ce que tu as fait là-bas ?" }
           ]
         },
@@ -57,9 +57,9 @@
           "focus": "Mélanger les phrases du week-end",
           "items": [
             { "en": "What did you do on Saturday night?", "fr": "Qu'est-ce que tu as fait samedi soir ?", "from": "theme" },
-            { "en": "We went to the cinema and it was great.", "fr": "On est allés au cinéma et c'était super.", "from": "theme" },
+            { "en": "We went to the movies and it was great.", "fr": "On est allés au cinéma et c'était super.", "from": "theme" },
             { "en": "We were walking home when it started to rain.", "fr": "On rentrait à pied quand il s'est mis à pleuvoir.", "from": "theme" },
-            { "en": "I like the beach, so I went there yesterday.", "fr": "J'aime bien la plage, alors j'y suis allé hier.", "from": "niveau précédent" },
+            { "en": "I like the beach, so I went there yesterday.", "fr": "J'aime bien la plage, alors j'y suis allé hier.", "fr_f": "J'aime bien la plage, alors j'y suis allée hier.", "from": "niveau précédent" },
             { "en": "There were a lot of people at the market.", "fr": "Il y avait beaucoup de monde au marché.", "from": "niveau précédent" }
           ]
         }
@@ -92,8 +92,8 @@
             { "en": "I'm going to have a party on Saturday.", "fr": "Je vais faire une fête samedi." },
             { "en": "Would you like to come to my party?", "fr": "Tu veux venir à ma fête ?" },
             { "en": "If you're free, we can meet on Friday.", "fr": "Si tu es libre, on peut se voir vendredi." },
-            { "en": "If it rains, we'll stay in and watch a film.", "fr": "S'il pleut, on restera à la maison regarder un film." },
-            { "en": "Sorry, I have to work on Saturday, maybe next week.", "fr": "Désolé, je dois travailler samedi, peut-être la semaine prochaine." }
+            { "en": "If it rains, we'll stay in and watch a movie.", "fr": "S'il pleut, on restera à la maison regarder un film." },
+            { "en": "Sorry, I have to work on Saturday, maybe next week.", "fr": "Désolé, je dois travailler samedi, peut-être la semaine prochaine.", "fr_f": "Désolée, je dois travailler samedi, peut-être la semaine prochaine." }
           ]
         },
         {
@@ -109,8 +109,8 @@
             { "tutor": "Great. Do I have to bring something?", "learner": "You don't have to, but you can bring a drink.", "fr": "Tu n'es pas obligé, mais tu peux apporter une boisson." }
           ],
           "dialogue2": [
-            { "tutor": "Would you like to come for dinner on Friday?", "learner": "I'm so sorry, I'm seeing my parents on Friday.", "fr": "Je suis vraiment désolé, je vois mes parents vendredi." },
-            { "tutor": "Oh, that's a pity. And on Saturday?", "learner": "I have to work on Saturday. Maybe next week?", "fr": "Je dois travailler samedi. Peut-être la semaine prochaine ?" },
+            { "tutor": "Would you like to come for dinner on Friday?", "learner": "I'm so sorry, I'm seeing my parents on Friday.", "fr": "Je suis vraiment désolé, je vois mes parents vendredi.", "fr_f": "Je suis vraiment désolée, je vois mes parents vendredi." },
+            { "tutor": "Oh, that's too bad. And on Saturday?", "learner": "I have to work on Saturday. Maybe next week?", "fr": "Je dois travailler samedi. Peut-être la semaine prochaine ?" },
             { "tutor": "OK. Are you free next Tuesday?", "learner": "Yes, Tuesday sounds good. Let's meet at seven.", "fr": "Oui, mardi ça me va. On se retrouve à sept heures." },
             { "tutor": "Perfect. At the Italian restaurant near my place?", "learner": "Sounds good! If you want, I'll book a table.", "fr": "Ça me va ! Si tu veux, je réserve une table." }
           ]
@@ -120,7 +120,7 @@
           "title": "Organiser ta semaine",
           "focus": "Mélanger projets, invitations et week-end",
           "items": [
-            { "en": "Would you like to come to the cinema tonight?", "fr": "Tu veux venir au cinéma ce soir ?", "from": "theme" },
+            { "en": "Would you like to come to the movies tonight?", "fr": "Tu veux venir au cinéma ce soir ?", "from": "theme" },
             { "en": "I have to study tonight, but maybe tomorrow night.", "fr": "Je dois réviser ce soir, mais peut-être demain soir.", "from": "theme" },
             { "en": "I'm going to visit my sister next week.", "fr": "Je vais aller voir ma sœur la semaine prochaine.", "from": "theme" },
             { "en": "It was great last weekend, let's meet again on Saturday.", "fr": "C'était super le week-end dernier, on se revoit samedi.", "from": "Le week-end dernier" },
@@ -153,7 +153,7 @@
           "title": "Commander un repas complet",
           "focus": "Réserver, choisir le meilleur plat, signaler une erreur",
           "items": [
-            { "en": "Could we have the bill, please?", "fr": "On pourrait avoir l'addition, s'il vous plaît ?" },
+            { "en": "Could we have the check, please?", "fr": "On pourrait avoir l'addition, s'il vous plaît ?" },
             { "en": "What's the best dish on the menu?", "fr": "C'est quoi, le meilleur plat de la carte ?" },
             { "en": "I'd like to book a table for two.", "fr": "Je voudrais réserver une table pour deux." },
             { "en": "Could we have a quiet table near the window?", "fr": "On pourrait avoir une table au calme près de la fenêtre ?" },
@@ -167,15 +167,15 @@
           "scenario": "Le tuteur joue le serveur d'un restaurant à Londres où tu arrives sans réservation. Tu dois obtenir une table, commander une entrée et un plat, puis demander l'addition.",
           "change": "Cette fois, rien ne va : la soupe est trop salée et le serveur se trompe de plat.",
           "dialogue": [
-            { "tutor": "Good evening! Do you have a reservation?", "learner": "No, sorry. Could we have a quiet table for two?", "fr": "Non, désolé. On pourrait avoir une table au calme pour deux ?" },
-            { "tutor": "Of course. Here is the menu.", "learner": "Thank you. What do you recommend as a starter?", "fr": "Merci. Qu'est-ce que vous me conseillez en entrée ?" },
+            { "tutor": "Good evening! Do you have a reservation?", "learner": "No, sorry. Could we have a quiet table for two?", "fr": "Non, désolé. On pourrait avoir une table au calme pour deux ?", "fr_f": "Non, désolée. On pourrait avoir une table au calme pour deux ?" },
+            { "tutor": "Of course. Here is the menu.", "learner": "Thank you. What do you recommend as an appetizer?", "fr": "Merci. Qu'est-ce que vous me conseillez en entrée ?" },
             { "tutor": "The tomato soup is very good tonight.", "learner": "Could I have the soup and then the fish?", "fr": "Je pourrais avoir la soupe et ensuite le poisson ?" },
-            { "tutor": "Was everything all right with your meal?", "learner": "It was delicious. Could we have the bill, please?", "fr": "C'était délicieux. On pourrait avoir l'addition, s'il vous plaît ?" }
+            { "tutor": "Was everything all right with your meal?", "learner": "It was delicious. Could we have the check, please?", "fr": "C'était délicieux. On pourrait avoir l'addition, s'il vous plaît ?" }
           ],
           "dialogue2": [
             { "tutor": "Good evening! A table for two?", "learner": "Yes, please. It's too crowded here, could we sit outside?", "fr": "Oui, s'il vous plaît. Il y a trop de monde ici, on pourrait s'installer dehors ?" },
-            { "tutor": "Here is your soup. Enjoy your meal!", "learner": "Excuse me, I'm sorry, but it's too salty.", "fr": "Excusez-moi, je suis désolé, mais c'est trop salé." },
-            { "tutor": "Oh, I'm so sorry. And here is your steak.", "learner": "I'm sorry, but I ordered the fish, not the steak.", "fr": "Je suis désolé, mais j'ai commandé le poisson, pas le steak." },
+            { "tutor": "Here is your soup. Enjoy your meal!", "learner": "Excuse me, I'm sorry, but it's too salty.", "fr": "Excusez-moi, je suis désolé, mais c'est trop salé.", "fr_f": "Excusez-moi, je suis désolée, mais c'est trop salé." },
+            { "tutor": "Oh, I'm so sorry. And here is your steak.", "learner": "I'm sorry, but I ordered the fish, not the steak.", "fr": "Je suis désolé, mais j'ai commandé le poisson, pas le steak.", "fr_f": "Je suis désolée, mais j'ai commandé le poisson, pas le steak." },
             { "tutor": "My mistake! I'll bring the fish right away.", "learner": "Thank you. And could I have some bread, please?", "fr": "Merci. Et je pourrais avoir du pain, s'il vous plaît ?" }
           ]
         },
@@ -185,9 +185,9 @@
           "focus": "Mélanger restaurant, week-end et projets",
           "items": [
             { "en": "What do you recommend for the main course?", "fr": "Qu'est-ce que vous me conseillez en plat ?", "from": "theme" },
-            { "en": "I ordered a starter, but it's too salty.", "fr": "J'ai commandé une entrée, mais c'est trop salé.", "from": "theme" },
+            { "en": "I ordered an appetizer, but it's too salty.", "fr": "J'ai commandé une entrée, mais c'est trop salé.", "from": "theme" },
             { "en": "The fish was delicious, it's the best dish here.", "fr": "Le poisson était délicieux, c'est le meilleur plat ici.", "from": "theme" },
-            { "en": "I went to the best restaurant in town last weekend.", "fr": "Je suis allé dans le meilleur restaurant de la ville le week-end dernier.", "from": "Le week-end dernier" },
+            { "en": "I went to the best restaurant in town last weekend.", "fr": "Je suis allé dans le meilleur restaurant de la ville le week-end dernier.", "fr_f": "Je suis allée dans le meilleur restaurant de la ville le week-end dernier.", "from": "Le week-end dernier" },
             { "en": "If you're free tonight, I'll book a table for two.", "fr": "Si tu es libre ce soir, je réserve une table pour deux.", "from": "Projets et invitations" }
           ]
         }
@@ -221,7 +221,7 @@
             { "en": "I have a reservation for a double room.", "fr": "J'ai une réservation pour une chambre double." },
             { "en": "What's the cheapest room you have for tonight?", "fr": "C'est quoi, votre chambre la moins chère pour ce soir ?" },
             { "en": "My flight was delayed, so I had to wait.", "fr": "Mon vol avait du retard, alors j'ai dû attendre." },
-            { "en": "I was waiting at the gate when they called me.", "fr": "J'attendais à la porte d'embarquement quand on m'a appelé." }
+            { "en": "I was waiting at the gate when they called me.", "fr": "J'attendais à la porte d'embarquement quand on m'a appelé.", "fr_f": "J'attendais à la porte d'embarquement quand on m'a appelée." }
           ]
         },
         {
@@ -234,7 +234,7 @@
             { "tutor": "Good evening, welcome. How can I help you?", "learner": "Hello, I have a reservation for three nights.", "fr": "Bonjour, j'ai une réservation pour trois nuits." },
             { "tutor": "Let me see. Is it a single room?", "learner": "No, I booked a double room, a quiet one.", "fr": "Non, j'ai réservé une chambre double, au calme." },
             { "tutor": "Ah yes, here it is. Room twelve.", "learner": "Thank you. Is breakfast included in the price?", "fr": "Merci. Le petit-déjeuner est compris dans le prix ?" },
-            { "tutor": "Yes, it is, from seven to ten.", "learner": "Perfect. Sorry I'm late, I had to wait for hours.", "fr": "Parfait. Désolé pour le retard, j'ai dû attendre des heures." }
+            { "tutor": "Yes, it is, from seven to ten.", "learner": "Perfect. Sorry I'm late, I had to wait for hours.", "fr": "Parfait. Désolé pour le retard, j'ai dû attendre des heures.", "fr_f": "Parfait. Désolée pour le retard, j'ai dû attendre des heures." }
           ],
           "dialogue2": [
             { "tutor": "Hello. Can I see your boarding pass, please?", "learner": "Here's my boarding pass. Is my flight delayed?", "fr": "Voilà ma carte d'embarquement. Mon vol est en retard ?" },
@@ -295,13 +295,13 @@
           "scenario": "Le tuteur joue un nouveau collègue qui arrive dans ton entreprise et te pose des questions à la pause. Tu dois lui expliquer ton poste, ton rôle et depuis quand tu es là.",
           "change": "Cette fois, ton chef te demande un coup de main, mais tu as une réunion.",
           "dialogue": [
-            { "tutor": "Hi, I'm new here. What do you do?", "learner": "I work as a designer in the web team.", "fr": "Je travaille comme designer dans l'équipe web." },
+            { "tutor": "Hi, I'm new here. What do you do?", "learner": "I work as a designer on the web team.", "fr": "Je travaille comme designer dans l'équipe web." },
             { "tutor": "Nice! And what do you do exactly?", "learner": "I'm in charge of the website and the photos.", "fr": "Je m'occupe du site et des photos." },
             { "tutor": "How long have you been here?", "learner": "I've been working here for almost three years.", "fr": "Ça fait presque trois ans que je travaille ici." },
             { "tutor": "And do you like it?", "learner": "Yes, I enjoy working with my colleagues, they're friendly.", "fr": "Oui, j'aime travailler avec mes collègues, ils sont sympas." }
           ],
           "dialogue2": [
-            { "tutor": "Do you have a minute? I need some help.", "learner": "I'm sorry, I have to go to a meeting.", "fr": "Je suis désolé, je dois aller en réunion." },
+            { "tutor": "Do you have a minute? I need some help.", "learner": "I'm sorry, I have to go to a meeting.", "fr": "Je suis désolé, je dois aller en réunion.", "fr_f": "Je suis désolée, je dois aller en réunion." },
             { "tutor": "Oh, what is the meeting about?", "learner": "It's about the new website, with my colleagues.", "fr": "C'est au sujet du nouveau site, avec mes collègues." },
             { "tutor": "I see. Who is in charge of it?", "learner": "I'm in charge of it, with two colleagues.", "fr": "C'est moi qui m'en occupe, avec deux collègues." },
             { "tutor": "OK. Can you help me after the meeting?", "learner": "Yes, if you can wait, I'm free after eleven.", "fr": "Oui, si tu peux attendre, je suis libre après onze heures." }
@@ -316,7 +316,7 @@
             { "en": "I work as a teacher and I love helping students.", "fr": "Je suis prof et j'adore aider les élèves.", "from": "theme" },
             { "en": "My colleagues have been working here for ten years.", "fr": "Mes collègues travaillent ici depuis dix ans.", "from": "theme" },
             { "en": "I had to wait at the airport, so I'm late.", "fr": "J'ai dû attendre à l'aéroport, du coup je suis en retard.", "from": "En voyage" },
-            { "en": "I went to a meeting in London last week.", "fr": "Je suis allé à une réunion à Londres la semaine dernière.", "from": "Le week-end dernier" }
+            { "en": "I went to a meeting in London last week.", "fr": "Je suis allé à une réunion à Londres la semaine dernière.", "fr_f": "Je suis allée à une réunion à Londres la semaine dernière.", "from": "Le week-end dernier" }
           ]
         }
       ]
@@ -366,8 +366,8 @@
           ],
           "dialogue2": [
             { "tutor": "Hello again! How do you feel today?", "learner": "I feel better, thank you. My throat is fine.", "fr": "Je me sens mieux, merci. Ma gorge va bien." },
-            { "tutor": "Good. So why are you here today?", "learner": "It hurts here, in my back, when I sit.", "fr": "Ça fait mal ici, dans le dos, quand je suis assis." },
-            { "tutor": "I see. You should rest for a few days.", "learner": "But I'm busy. Do I have to stay at home?", "fr": "Mais je suis occupé. Je suis obligé de rester à la maison ?" },
+            { "tutor": "Good. So why are you here today?", "learner": "It hurts here, in my back, when I sit.", "fr": "Ça fait mal ici, dans le dos, quand je suis assis.", "fr_f": "Ça fait mal ici, dans le dos, quand je suis assise." },
+            { "tutor": "I see. You should rest for a few days.", "learner": "But I'm busy. Do I have to stay at home?", "fr": "Mais je suis occupé. Je suis obligé de rester à la maison ?", "fr_f": "Mais je suis occupée. Je suis obligée de rester à la maison ?" },
             { "tutor": "Yes, and take this twice a day.", "learner": "Twice a day, OK. And when should I come back?", "fr": "Deux fois par jour, d'accord. Et je dois revenir quand ?" }
           ]
         },
@@ -380,7 +380,7 @@
             { "en": "You should rest and take this twice a day.", "fr": "Tu devrais te reposer et prendre ça deux fois par jour.", "from": "theme" },
             { "en": "It hurts here, but I feel better than yesterday.", "fr": "Ça fait mal ici, mais je me sens mieux qu'hier.", "from": "theme" },
             { "en": "I have to finish my work, but I should rest.", "fr": "Je dois finir mon travail, mais je devrais me reposer.", "from": "Mon travail" },
-            { "en": "I'm sorry, I can't come, I have a sore throat.", "fr": "Je suis désolé, je ne peux pas venir, j'ai mal à la gorge.", "from": "Projets et invitations" }
+            { "en": "I'm sorry, I can't come, I have a sore throat.", "fr": "Je suis désolé, je ne peux pas venir, j'ai mal à la gorge.", "fr_f": "Je suis désolée, je ne peux pas venir, j'ai mal à la gorge.", "from": "Projets et invitations" }
           ]
         }
       ]
@@ -413,7 +413,7 @@
             { "en": "Do you have this in a bigger size?", "fr": "Vous l'avez dans la taille au-dessus ?" },
             { "en": "This jacket is cheaper than the black one.", "fr": "Cette veste est moins chère que la noire." },
             { "en": "I prefer the blue one, it's the most comfortable.", "fr": "Je préfère la bleue, c'est la plus confortable." },
-            { "en": "The black one is the most expensive in the shop.", "fr": "La noire est la plus chère du magasin." }
+            { "en": "The black one is the most expensive in the store.", "fr": "La noire est la plus chère du magasin." }
           ]
         },
         {
@@ -429,7 +429,7 @@
             { "tutor": "The blue one is eighty euros.", "learner": "Oh, it's more expensive than the black one!", "fr": "Oh, elle est plus chère que la noire !" }
           ],
           "dialogue2": [
-            { "tutor": "Look at this red dress! What do you think?", "learner": "It's lovely, but I prefer the blue one.", "fr": "Elle est très jolie, mais je préfère la bleue." },
+            { "tutor": "Look at this red dress! What do you think?", "learner": "It's beautiful, but I prefer the blue one.", "fr": "Elle est très jolie, mais je préfère la bleue." },
             { "tutor": "Really? The blue one is ninety euros.", "learner": "True, it's the most expensive, but it's the best.", "fr": "C'est vrai, c'est la plus chère, mais c'est la mieux." },
             { "tutor": "OK, let me try the blue one. So?", "learner": "Wow, it suits you! And it looks really comfortable.", "fr": "Waouh, elle te va bien ! Et elle a l'air vraiment confortable." },
             { "tutor": "Thanks! And you, do you want anything?", "learner": "Yes, I need this shirt in a bigger size.", "fr": "Oui, il me faut cette chemise dans la taille au-dessus." }
@@ -444,7 +444,7 @@
             { "en": "Can I try it on in a bigger size?", "fr": "Je peux l'essayer dans la taille au-dessus ?", "from": "theme" },
             { "en": "It suits you, and it's cheaper than the other one.", "fr": "Ça te va bien, et c'est moins cher que l'autre.", "from": "theme" },
             { "en": "You should try a bigger size, it's too small.", "fr": "Tu devrais essayer la taille au-dessus, c'est trop petit.", "from": "Chez le médecin" },
-            { "en": "I saw a lovely jacket, but the shop was crowded.", "fr": "J'ai vu une très jolie veste, mais il y avait un monde fou dans le magasin.", "from": "Le week-end dernier" }
+            { "en": "I saw a beautiful jacket, but the store was crowded.", "fr": "J'ai vu une très jolie veste, mais il y avait un monde fou dans le magasin.", "from": "Le week-end dernier" }
           ]
         }
       ]
@@ -461,7 +461,7 @@
             { "en": "can I speak to", "fr": "je peux parler à" },
             { "en": "I'm calling about", "fr": "j'appelle au sujet de" },
             { "en": "could you call me back", "fr": "tu pourrais me rappeler" },
-            { "en": "sorry to bother you", "fr": "désolé de te déranger" },
+            { "en": "sorry to bother you", "fr": "désolé de vous déranger", "fr_f": "désolée de vous déranger" },
             { "en": "hold on", "fr": "ne quitte pas" },
             { "en": "leave a message", "fr": "laisser un message" },
             { "en": "I missed your call", "fr": "j'ai raté ton appel" },
@@ -475,8 +475,8 @@
           "items": [
             { "en": "Hello, can I speak to Anna, please?", "fr": "Bonjour, je peux parler à Anna, s'il vous plaît ?" },
             { "en": "I'm calling about the English course I saw online.", "fr": "J'appelle au sujet du cours d'anglais que j'ai vu en ligne." },
-            { "en": "I'm sorry I missed your call this morning.", "fr": "Désolé, j'ai raté ton appel ce matin." },
-            { "en": "Sorry to bother you, could you call me back?", "fr": "Désolé de vous déranger, vous pourriez me rappeler ?" },
+            { "en": "I'm sorry I missed your call this morning.", "fr": "Désolé, j'ai raté ton appel ce matin.", "fr_f": "Désolée, j'ai raté ton appel ce matin." },
+            { "en": "Sorry to bother you, could you call me back?", "fr": "Désolé de vous déranger, vous pourriez me rappeler ?", "fr_f": "Désolée de vous déranger, vous pourriez me rappeler ?" },
             { "en": "If she's busy, I can leave a message for her.", "fr": "Si elle est occupée, je peux lui laisser un message." }
           ]
         },
@@ -484,17 +484,17 @@
           "kind": "scene",
           "title": "Appeler pour une offre d'emploi",
           "focus": "Joindre la bonne personne ou laisser un message",
-          "scenario": "Le tuteur joue le standardiste d'une entreprise où tu as vu une offre d'emploi. Tu dois demander à parler à la responsable, Mme Clark (« Ms Clark »), et obtenir qu'elle te rappelle.",
+          "scenario": "Le tuteur joue le standardiste d'une entreprise où tu as vu une offre d'emploi. Tu dois demander à parler à la responsable, Mme Clark (« Ms. Clark »), et obtenir qu'elle te rappelle.",
           "change": "Cette fois, tu appelles un ami : la ligne est mauvaise et il est au volant.",
           "dialogue": [
-            { "tutor": "Good morning, Clark and Sons. Can I help you?", "learner": "Sorry to bother you, can I speak to Ms Clark?", "fr": "Désolé de vous déranger, je peux parler à Mme Clark ?" },
+            { "tutor": "Good morning, Clark and Sons. Can I help you?", "learner": "Sorry to bother you, can I speak to Ms. Clark?", "fr": "Désolé de vous déranger, je peux parler à Mme Clark ?", "fr_f": "Désolée de vous déranger, je peux parler à Mme Clark ?" },
             { "tutor": "Hold on, please. What is it about?", "learner": "I'm calling about the job I saw online.", "fr": "J'appelle au sujet de l'offre d'emploi que j'ai vue en ligne." },
             { "tutor": "I'm sorry, she's in a meeting right now.", "learner": "OK. Could she call me back this afternoon?", "fr": "D'accord. Elle pourrait me rappeler cet après-midi ?" },
             { "tutor": "Of course. Does she have your number?", "learner": "No. Can I leave a message with my number?", "fr": "Non. Je peux laisser un message avec mon numéro ?" }
           ],
           "dialogue2": [
-            { "tutor": "Hello? Hello? Who is it?", "learner": "Hi, it's me! Hold on, I can't hear you.", "fr": "Salut, c'est moi ! Attends, je ne t'entends pas." },
-            { "tutor": "Is that better? I'm in the car.", "learner": "That's better. I'm sorry I missed your call yesterday.", "fr": "C'est mieux. Désolé, j'ai raté ton appel hier." },
+            { "tutor": "Hello? Hello? Who is this?", "learner": "Hi, it's me! Hold on, I can't hear you.", "fr": "Salut, c'est moi ! Attends, je ne t'entends pas." },
+            { "tutor": "Is that better? I'm in the car.", "learner": "That's better. I'm sorry I missed your call yesterday.", "fr": "C'est mieux. Désolé, j'ai raté ton appel hier.", "fr_f": "C'est mieux. Désolée, j'ai raté ton appel hier." },
             { "tutor": "Oh, sorry, I'm driving. Can we talk later?", "learner": "No problem. Could you call me back tonight?", "fr": "Pas de problème. Tu pourrais me rappeler ce soir ?" },
             { "tutor": "Sure, around eight. Is that OK?", "learner": "Perfect. If I don't answer, I'll call you back.", "fr": "Parfait. Si je ne réponds pas, je te rappelle." }
           ]
@@ -504,9 +504,9 @@
           "title": "Tout régler par téléphone",
           "focus": "Mélanger appels, voyage et travail",
           "items": [
-            { "en": "Can I leave a message for Ms Clark, please?", "fr": "Je peux laisser un message pour Mme Clark, s'il vous plaît ?", "from": "theme" },
+            { "en": "Can I leave a message for Ms. Clark, please?", "fr": "Je peux laisser un message pour Mme Clark, s'il vous plaît ?", "from": "theme" },
             { "en": "Hold on, I'll call you back in five minutes.", "fr": "Ne quitte pas, je te rappelle dans cinq minutes.", "from": "theme" },
-            { "en": "I'm sorry I missed your call, I was driving.", "fr": "Désolé, j'ai raté ton appel, j'étais au volant.", "from": "theme" },
+            { "en": "I'm sorry I missed your call, I was driving.", "fr": "Désolé, j'ai raté ton appel, j'étais au volant.", "fr_f": "Désolée, j'ai raté ton appel, j'étais au volant.", "from": "theme" },
             { "en": "I'm calling about the bag I lost at the airport.", "fr": "J'appelle au sujet du sac que j'ai perdu à l'aéroport.", "from": "En voyage" },
             { "en": "I'm in a meeting, could you call me back later?", "fr": "Je suis en réunion, tu pourrais me rappeler plus tard ?", "from": "Mon travail" }
           ]
