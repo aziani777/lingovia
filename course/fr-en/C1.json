@@ -14,7 +14,7 @@
             { "en": "that rests on the assumption that", "fr": "ça part du principe que" },
             { "en": "by the same token", "fr": "dans la même logique" },
             { "en": "it doesn't follow that", "fr": "ça ne veut pas dire pour autant que" },
-            { "en": "a sweeping generalisation", "fr": "une généralisation abusive" },
+            { "en": "a sweeping generalization", "fr": "une généralisation abusive" },
             { "en": "to conflate the two", "fr": "faire l'amalgame entre les deux" },
             { "en": "the burden of proof lies with", "fr": "c'est à... d'apporter la preuve" },
             { "en": "not only does it..., it also", "fr": "non seulement ça..., mais en plus" }
@@ -63,7 +63,7 @@
           "dialogue2": [
             {
               "tutor": "Have you seen that study everyone's quoting? Sixty companies, productivity up in every single one. I'd say that settles the debate once and for all.",
-              "learner": "Granted, it's a serious study; nevertheless, the companies volunteered, so it would be a sweeping generalisation to apply it to everyone.",
+              "learner": "Granted, it's a serious study; nevertheless, the companies volunteered, so it would be a sweeping generalization to apply it to everyone.",
               "fr": "Certes, c'est une étude sérieuse ; il n'en reste pas moins que les entreprises étaient volontaires, donc l'appliquer à tout le monde serait une généralisation abusive."
             },
             {
@@ -72,8 +72,8 @@
               "fr": "Je crois que tu fais l'amalgame entre les deux : un chiffre d'affaires stable sur six mois, ça ne veut pas dire que c'est grâce à la semaine plus courte."
             },
             {
-              "tutor": "All right, I'll give you that it's not watertight. But surely the onus is on the sceptics to show it does harm?",
-              "learner": "I'd put it the other way round: the burden of proof lies with those who want to change how the whole company works.",
+              "tutor": "All right, I'll give you that it's not airtight. But surely the onus is on the skeptics to show it does harm?",
+              "learner": "I'd put it the other way around: the burden of proof lies with those who want to change how the whole company works.",
               "fr": "Je dirais plutôt l'inverse : c'est à ceux qui veulent changer le fonctionnement de toute l'entreprise d'apporter la preuve."
             },
             {
@@ -91,8 +91,8 @@
             { "en": "Granted, the figures are up; nevertheless, your conclusion rests on the assumption that nothing else changed over the same period.", "fr": "Certes, les chiffres sont en hausse ; il n'en reste pas moins que ta conclusion part du principe que rien d'autre n'a changé sur la même période.", "from": "theme" },
             { "en": "Granted, not only did morale improve, output held up too; even so, it doesn't follow that the shorter week caused either.", "fr": "Certes, non seulement le moral s'est amélioré, mais la production a tenu aussi ; ça ne veut pas dire pour autant que la semaine plus courte y soit pour quelque chose.", "from": "theme" },
             { "en": "If the burden of proof lies with us, then by the same token you should be able to back up your figures.", "fr": "Si c'est à nous d'apporter la preuve, alors, dans la même logique, tu devrais pouvoir justifier tes chiffres.", "from": "theme" },
-            { "en": "I take your point about morale, but it's a sweeping generalisation to say that everyone would welcome a shorter week.", "fr": "Je comprends ton argument sur le moral, mais dire que tout le monde serait ravi d'une semaine plus courte, c'est une généralisation abusive.", "from": "niveau précédent" },
-            { "en": "To some extent I agree with you; nevertheless, I'm not entirely convinced that the pilot study tells the whole story.", "fr": "Dans une certaine mesure, je suis d'accord avec toi ; il n'en reste pas moins que je ne suis pas tout à fait sûr que l'étude pilote dise tout.", "from": "niveau précédent" }
+            { "en": "I take your point about morale, but it's a sweeping generalization to say that everyone would welcome a shorter week.", "fr": "Je comprends ton argument sur le moral, mais dire que tout le monde serait ravi d'une semaine plus courte, c'est une généralisation abusive.", "from": "niveau précédent" },
+            { "en": "To some extent I agree with you; nevertheless, I'm not entirely convinced that the pilot study tells the whole story.", "fr": "Dans une certaine mesure, je suis d'accord avec toi ; il n'en reste pas moins que je ne suis pas tout à fait sûr que l'étude pilote dise tout.", "fr_f": "Dans une certaine mesure, je suis d'accord avec toi ; il n'en reste pas moins que je ne suis pas tout à fait sûre que l'étude pilote dise tout.", "from": "niveau précédent" }
           ]
         }
       ]
@@ -104,9 +104,9 @@
         {
           "kind": "words",
           "title": "Les outils de l'orateur",
-          "focus": "Guider son auditoire vers l'essentiel",
+          "focus": "Guider ton auditoire vers l'essentiel",
           "items": [
-            { "en": "let me walk you through", "fr": "je te propose de passer en revue" },
+            { "en": "let me walk you through", "fr": "je vous propose de passer en revue" },
             { "en": "the takeaway here is", "fr": "ce qu'il faut retenir, c'est" },
             { "en": "what this boils down to in practice", "fr": "concrètement, ça revient à" },
             { "en": "to make a compelling case for", "fr": "plaider de façon convaincante pour" },
@@ -121,10 +121,10 @@
           "title": "Dérouler une démonstration chiffrée",
           "focus": "Annoncer, résumer, traduire en concret",
           "items": [
-            { "en": "The takeaway here is that subscriptions give us a recurring revenue stream, which one-off sales, however strong, never will.", "fr": "Ce qu'il faut retenir, c'est que les abonnements nous assurent une source de revenus récurrents, ce que les ventes à l'unité, même excellentes, n'offriront jamais." },
-            { "en": "Let me walk you through the three scenarios we modelled, since only one of them pays for itself within two years.", "fr": "Je te propose de passer en revue les trois scénarios qu'on a modélisés, puisqu'un seul est rentabilisé en deux ans." },
-            { "en": "Let me walk you through the figures, because rarely have I seen a forecast change so much in a single year.", "fr": "Je te propose de passer en revue les chiffres, parce que j'ai rarement vu des prévisions changer autant en une seule année." },
-            { "en": "What this boils down to in practice is that we'd earn less in year one and considerably more from year two onwards.", "fr": "Concrètement, ça revient à gagner moins la première année et nettement plus à partir de la deuxième." },
+            { "en": "The takeaway here is that subscriptions give us a recurring revenue stream, which one-time sales, however strong, never will.", "fr": "Ce qu'il faut retenir, c'est que les abonnements nous assurent une source de revenus récurrents, ce que les ventes à l'unité, même excellentes, n'offriront jamais." },
+            { "en": "Let me walk you through the three scenarios we modeled, since only one of them pays for itself within two years.", "fr": "Je vous propose de passer en revue les trois scénarios qu'on a modélisés, puisqu'un seul est rentabilisé en deux ans." },
+            { "en": "Let me walk you through the figures, because rarely have I seen a forecast change so much in a single year.", "fr": "Je vous propose de passer en revue les chiffres, parce que j'ai rarement vu des prévisions changer autant en une seule année." },
+            { "en": "What this boils down to in practice is that we'd earn less in year one and considerably more from year two onward.", "fr": "Concrètement, ça revient à gagner moins la première année et nettement plus à partir de la deuxième." },
             { "en": "What really matters is that the figures make a compelling case for switching now, even once you factor in the customers we're bound to lose.", "fr": "Ce qui compte vraiment, c'est que les chiffres plaident clairement pour un changement dès maintenant, même en tenant compte des clients qu'on perdra forcément." }
           ]
         },
@@ -136,17 +136,17 @@
           "change": "Cette fois, Priya s'inquiète surtout de la réaction des clients de longue date.",
           "dialogue": [
             {
-              "tutor": "Right, you've got ten minutes. I'll be honest: the last time someone proposed subscriptions, the numbers fell apart by slide three. Convince me.",
+              "tutor": "All right, you've got ten minutes. I'll be honest: the last time someone proposed subscriptions, the numbers fell apart by slide three. Convince me.",
               "learner": "Then let me walk you through the numbers first, because rarely have I seen a forecast as solid as this one.",
-              "fr": "Alors je te propose de commencer par passer en revue les chiffres, parce que j'ai rarement vu des prévisions aussi solides que celles-ci."
+              "fr": "Alors je vous propose de commencer par passer en revue les chiffres, parce que j'ai rarement vu des prévisions aussi solides que celles-ci."
             },
             {
-              "tutor": "Go on, then. What I see is a revenue dip of nearly a fifth in the first year. That's not a detail, that's a hole in my budget.",
+              "tutor": "Go ahead, then. What I see is a revenue dip of nearly a fifth in the first year. That's not a detail, that's a hole in my budget.",
               "learner": "It is a dip, but what this boils down to in practice is one lean year followed by a recurring revenue stream.",
               "fr": "C'est un creux, oui, mais concrètement ça revient à une année de vaches maigres suivie d'une source de revenus récurrents."
             },
             {
-              "tutor": "Assuming customers stay. Subscriptions make it awfully easy to walk away. Have you allowed for that?",
+              "tutor": "Assuming customers stay. Subscriptions make it awfully easy to walk away. Have you accounted for that?",
               "learner": "We have: even once you factor in losing one customer in ten, the switch pays for itself within eighteen months.",
               "fr": "Oui : même en tenant compte de la perte d'un client sur dix, le changement est rentabilisé en dix-huit mois."
             },
@@ -160,7 +160,7 @@
             {
               "tutor": "Before you start: I've had two of our oldest clients on the phone this week, and they are not thrilled about paying every month. So?",
               "learner": "I understand, so let me walk you through what we're offering long-standing clients, which I think makes a compelling case for staying.",
-              "fr": "Je comprends, alors je te propose de passer en revue ce qu'on offre aux clients de longue date : à mon avis, ça leur donne de très bonnes raisons de rester."
+              "fr": "Je comprends, alors je vous propose de passer en revue ce qu'on offre aux clients de longue date : à mon avis, ça leur donne de très bonnes raisons de rester."
             },
             {
               "tutor": "A discount, I suppose. Discounts are easy to promise and expensive to keep. What does it actually cost us?",
@@ -184,11 +184,11 @@
           "title": "Emporter l'adhésion d'un comité",
           "focus": "Présenter tout en répondant aux objections",
           "items": [
-            { "en": "Let me walk you through the pilot, because the takeaway here is that the product pays for itself within a year.", "fr": "Je te propose de passer en revue le test, parce que ce qu'il faut retenir, c'est que le produit est rentabilisé en un an.", "from": "theme" },
+            { "en": "Let me walk you through the pilot, because the takeaway here is that the product pays for itself within a year.", "fr": "Je vous propose de passer en revue le test, parce que ce qu'il faut retenir, c'est que le produit est rentabilisé en un an.", "from": "theme" },
             { "en": "The plan looks risky on paper; what it boils down to in practice, though, is one difficult year.", "fr": "Sur le papier, le projet a l'air risqué ; concrètement, pourtant, ça revient à une seule année difficile.", "from": "theme" },
             { "en": "Had we switched two years ago, we would be in a far stronger position today, which makes a compelling case for moving now.", "fr": "Si on avait franchi le pas il y a deux ans, on serait aujourd'hui en bien meilleure posture, et c'est une excellente raison de bouger maintenant.", "from": "theme" },
             { "en": "Granted, the first year looks lean; nevertheless, the takeaway here is that the model pays for itself by year two.", "fr": "Certes, la première année s'annonce maigre ; il n'en reste pas moins que, ce qu'il faut retenir, c'est que le modèle est rentabilisé dès la deuxième.", "from": "Argumenter avec finesse" },
-            { "en": "Not only does your forecast rest on the assumption that nobody cancels, it also ignores what happens if one in five does.", "fr": "Non seulement ta prévision part du principe que personne ne résilie, mais en plus elle oublie ce qui se passe si un client sur cinq le fait.", "from": "Argumenter avec finesse" }
+            { "en": "Not only does your forecast rest on the assumption that nobody cancels, it also ignores what happens if one in five does.", "fr": "Non seulement votre prévision part du principe que personne ne résilie, mais en plus elle oublie ce qui se passe si un client sur cinq le fait.", "from": "Argumenter avec finesse" }
           ]
         }
       ]
@@ -207,18 +207,18 @@
             { "en": "to get off on the wrong foot", "fr": "partir du mauvais pied" },
             { "en": "to find common ground", "fr": "trouver un terrain d'entente" },
             { "en": "without assigning blame", "fr": "sans chercher de coupable" },
-            { "en": "to feel sidelined", "fr": "se sentir mis sur la touche" },
+            { "en": "to feel sidelined", "fr": "se sentir mis sur la touche", "fr_f": "se sentir mise sur la touche" },
             { "en": "to let things fester", "fr": "laisser la situation s'envenimer" },
-            { "en": "it needn't have come to this", "fr": "on n'était pas obligés d'en arriver là" }
+            { "en": "it didn't have to come to this", "fr": "on n'était pas obligés d'en arriver là" }
           ]
         },
         {
           "kind": "phrases",
           "title": "Mettre les choses à plat",
-          "focus": "Dire son ressenti, regretter sans accuser",
+          "focus": "Dire ton ressenti, regretter sans accuser",
           "items": [
             { "en": "I'd like to clear the air, because I think we got off on the wrong foot last month.", "fr": "J'aimerais qu'on mette les choses à plat, parce que je crois qu'on est partis du mauvais pied le mois dernier." },
-            { "en": "I'd like to clear the air, because it needn't have come to this and I wish we had spoken up sooner.", "fr": "J'aimerais qu'on mette les choses à plat, parce qu'on n'était pas obligés d'en arriver là et je regrette qu'on n'ait pas parlé plus tôt." },
+            { "en": "I'd like to clear the air, because it didn't have to come to this and I wish we had spoken up sooner.", "fr": "J'aimerais qu'on mette les choses à plat, parce qu'on n'était pas obligés d'en arriver là et je regrette qu'on n'ait pas parlé plus tôt." },
             { "en": "When you rewrote my report without telling me, that came across as a lack of trust, whether or not you meant it.", "fr": "Quand tu as réécrit mon rapport sans me prévenir, je l'ai pris comme un manque de confiance, que ce soit voulu ou non." },
             { "en": "If we had agreed at the outset on who decides what, we wouldn't still be avoiding each other in every meeting today.", "fr": "Si on s'était mis d'accord dès le départ sur qui décide quoi, on n'en serait pas encore à s'éviter à chaque réunion." },
             { "en": "Without assigning blame, I'd like us to find common ground on who decides what from now on, so that nobody feels sidelined again.", "fr": "Sans chercher de coupable, j'aimerais qu'on trouve un terrain d'entente sur qui décide quoi désormais, pour que plus personne ne se sente mis sur la touche." }
@@ -256,21 +256,22 @@
             {
               "tutor": "Since we're being frank: you presented our results to the director without me last week. I found out from the minutes. How do you think that felt?",
               "learner": "I can see that came across as going behind your back; I should have told you beforehand, and I'm genuinely sorry.",
-              "fr": "Je vois bien que ça a été perçu comme un coup dans ton dos ; j'aurais dû te prévenir avant, et j'en suis sincèrement désolé."
+              "fr": "Je vois bien que ça a été perçu comme un coup dans ton dos ; j'aurais dû te prévenir avant, et j'en suis sincèrement désolé.",
+              "fr_f": "Je vois bien que ça a été perçu comme un coup dans ton dos ; j'aurais dû te prévenir avant, et j'en suis sincèrement désolée."
             },
             {
-              "tutor": "Intended or not, I looked like a spare part. It's not the first time I've felt sidelined on this project, you know.",
-              "learner": "I didn't realise you'd felt sidelined before; if only we had talked about it at the time, it needn't have come to this.",
+              "tutor": "Intended or not, I looked like a fifth wheel. It's not the first time I've felt sidelined on this project, you know.",
+              "learner": "I didn't realize you'd felt sidelined before; if only we had talked about it at the time, it didn't have to come to this.",
               "fr": "Je ne savais pas que tu t'étais déjà senti mis sur la touche ; si seulement on en avait parlé à ce moment-là, on n'en serait pas arrivés là."
             },
             {
-              "tutor": "Well, I appreciate you saying so. I probably overreacted with the schedule business, too. I was getting my own back a bit.",
+              "tutor": "Well, I appreciate you saying so. I probably overreacted with the schedule business, too. I was getting back at you a little.",
               "learner": "Then neither of us handled it well; without assigning blame, could we agree that anything going to the director goes through both of us?",
               "fr": "Alors on s'y est mal pris tous les deux ; sans chercher de coupable, est-ce qu'on peut convenir que tout ce qui part chez le directeur passe par nous deux ?"
             },
             {
               "tutor": "I can live with that. And the schedule? I'd rather not reopen it with the client, to be honest.",
-              "learner": "Neither would I; let's keep your dates, and find common ground on the testing phase, which is where I'm genuinely short of time.",
+              "learner": "Neither would I; let's keep your dates, and find common ground on the testing phase, which is where I'm genuinely short on time.",
               "fr": "Moi non plus ; gardons tes dates, et trouvons un terrain d'entente sur la phase de tests, parce que c'est là que je manque vraiment de temps."
             }
           ]
@@ -282,7 +283,7 @@
           "items": [
             { "en": "I'd like to clear the air without assigning blame, because I suspect we simply got off on the wrong foot.", "fr": "J'aimerais qu'on mette les choses à plat sans chercher de coupable, parce que j'ai l'impression qu'on est tout simplement partis du mauvais pied.", "from": "theme" },
             { "en": "If we had cleared the air back in March, we wouldn't be letting things fester now, so let's find common ground.", "fr": "Si on avait mis les choses à plat dès le mois de mars, on ne serait pas en train de laisser la situation s'envenimer, alors trouvons un terrain d'entente.", "from": "theme" },
-            { "en": "I felt sidelined when the decision was taken without me, although I accept that I should have said so at the time.", "fr": "Je me suis senti mis sur la touche quand la décision a été prise sans moi, même si je reconnais que j'aurais dû le dire sur le moment.", "from": "theme" },
+            { "en": "I felt sidelined when the decision was made without me, although I accept that I should have said so at the time.", "fr": "Je me suis senti mis sur la touche quand la décision a été prise sans moi, même si je reconnais que j'aurais dû le dire sur le moment.", "fr_f": "Je me suis sentie mise sur la touche quand la décision a été prise sans moi, même si je reconnais que j'aurais dû le dire sur le moment.", "from": "theme" },
             { "en": "Granted, you were under pressure from the client; nevertheless, the way it was announced came across as dismissive of my team.", "fr": "Certes, le client te mettait la pression ; il n'en reste pas moins que la façon de l'annoncer a été perçue comme du mépris pour mon équipe.", "from": "Argumenter avec finesse" },
             { "en": "Let me walk you through what happened from my side, so that we can find common ground instead of trading accusations.", "fr": "Je te propose de reprendre ce qui s'est passé de mon point de vue, pour qu'on trouve un terrain d'entente au lieu de se renvoyer la balle.", "from": "Présenter et convaincre" }
           ]
@@ -328,7 +329,7 @@
           "change": "Cette fois, l'entreprise propose de payer l'hôpital pour obtenir les dossiers.",
           "dialogue": [
             {
-              "tutor": "Let's not be naive. This algorithm could spot tumours months earlier. If a few million anonymised records make that possible, I struggle to see the objection.",
+              "tutor": "Let's not be naive. This algorithm could spot tumors months earlier. If a few million anonymized records make that possible, I struggle to see the objection.",
               "learner": "I don't dispute the benefit; what worries me is that handing over records without informed consent sets a dangerous precedent for everything that follows.",
               "fr": "Je ne conteste pas le bénéfice ; ce qui m'inquiète, c'est que céder des dossiers sans consentement éclairé crée un précédent dangereux pour tout ce qui suivra."
             },
@@ -351,7 +352,7 @@
           "dialogue2": [
             {
               "tutor": "Here's the new offer: they pay us two million for the records, and that money goes straight into the children's ward. Hard to refuse, isn't it?",
-              "learner": "It's tempting, but once a hospital accepts payment for records, we're on a slippery slope towards treating patients as a resource.",
+              "learner": "It's tempting, but once a hospital accepts payment for records, we're on a slippery slope toward treating patients as a resource.",
               "fr": "C'est tentant, mais dès qu'un hôpital se fait payer pour des dossiers, c'est la porte ouverte aux dérives : on finit par voir les patients comme une ressource."
             },
             {
@@ -413,7 +414,7 @@
             { "en": "I regret to inform you that we are not in a position to renew your contract beyond December.", "fr": "J'ai le regret de vous informer que nous ne sommes pas en mesure de renouveler votre contrat au-delà du mois de décembre." },
             { "en": "I regret to inform you that, owing to budgetary constraints, the board has decided to postpone the project indefinitely.", "fr": "J'ai le regret de vous informer qu'en raison de contraintes budgétaires, le conseil a décidé de reporter le projet sine die." },
             { "en": "To put it bluntly, the report reads sort of like a complaint, and I'd tone it down before anyone senior sees it.", "fr": "Pour dire les choses sans détour, ce rapport ressemble un peu à une réclamation, et je l'adoucirais avant qu'il arrive sous les yeux de la direction." },
-            { "en": "Should you require further details regarding this decision, please do not hesitate to contact me, and I shall respond at the earliest opportunity.", "fr": "Pour tout renseignement complémentaire concernant cette décision, n'hésitez pas à me contacter ; je vous répondrai dans les meilleurs délais." }
+            { "en": "Should you require further details regarding this decision, please do not hesitate to contact me, and I will respond at the earliest opportunity.", "fr": "Pour tout renseignement complémentaire concernant cette décision, n'hésitez pas à me contacter ; je vous répondrai dans les meilleurs délais." }
           ]
         },
         {
@@ -424,12 +425,12 @@
           "change": "Cette fois, il faut annoncer un refus de financement à un chercheur réputé et susceptible.",
           "dialogue": [
             {
-              "tutor": "So the partnership's dead. The letter to their chief executive has to go out today, and it needs to sound impeccable. How would you open it?",
+              "tutor": "So the partnership's dead. The letter to their CEO has to go out today, and it needs to sound impeccable. How would you open it?",
               "learner": "I regret to inform you that, following a review of our priorities, we are not in a position to pursue the partnership.",
               "fr": "J'ai le regret de vous informer qu'à l'issue d'un réexamen de nos priorités, nous ne sommes pas en mesure de poursuivre ce partenariat."
             },
             {
-              "tutor": "Very proper. Now the team: they've put eight months into this, and they'll smell corporate waffle a mile off. What do you tell them on Monday?",
+              "tutor": "Very proper. Now the team: they've put eight months into this, and they'll smell corporate doublespeak a mile away. What do you tell them on Monday?",
               "learner": "I'm afraid the partnership won't be going ahead; I know how much work you've put in, and none of it reflects on you.",
               "fr": "Malheureusement, le partenariat ne se fera pas ; je sais tout le travail que vous avez fourni, et vous n'y êtes absolument pour rien."
             },
@@ -446,7 +447,7 @@
           ],
           "dialogue2": [
             {
-              "tutor": "Different headache today: we're turning down Dr Okafor's funding request. He's eminent, he's touchy, and the letter goes out under your name. First line?",
+              "tutor": "Different headache today: we're turning down Dr. Okafor's funding request. He's eminent, he's touchy, and the letter goes out under your name. First line?",
               "learner": "I regret to inform you that, despite the evident quality of your proposal, the committee is not in a position to fund it.",
               "fr": "J'ai le regret de vous informer que, malgré la qualité évidente de votre projet, le comité n'est pas en mesure de le financer."
             },
@@ -476,7 +477,7 @@
             { "en": "Bad news, I'm afraid: the trip's a no-go, and I wanted to give you a heads-up before the others hear.", "fr": "Mauvaise nouvelle, malheureusement : le voyage, c'est mort, et je voulais te prévenir avant que les autres l'apprennent.", "from": "theme" },
             { "en": "To put it bluntly, your email sounds furious, so I'd tone it down unless you actually want a fight.", "fr": "Pour dire les choses sans détour, ton mail a l'air furieux, alors je l'adoucirais, sauf si tu cherches vraiment la bagarre.", "from": "theme" },
             { "en": "To put it bluntly, I draw the line at telling clients we are 'not in a position' to help when we simply won't.", "fr": "Pour dire les choses sans détour, je refuse d'aller jusqu'à dire aux clients que nous ne sommes « pas en mesure » de les aider alors qu'on ne veut tout simplement pas.", "from": "Sujets abstraits et éthique" },
-            { "en": "If my message came across as cold, I'm sorry; I'd rewritten it so often to tone it down that it lost all warmth.", "fr": "Si mon message t'a paru froid, j'en suis désolé ; je l'avais tellement réécrit pour l'adoucir qu'il en a perdu toute chaleur.", "from": "Gérer un conflit au travail" }
+            { "en": "If my message came across as cold, I'm sorry; I'd rewritten it so often to tone it down that it lost all warmth.", "fr": "Si mon message t'a paru froid, j'en suis désolé ; je l'avais tellement réécrit pour l'adoucir qu'il en a perdu toute chaleur.", "fr_f": "Si mon message t'a paru froid, j'en suis désolée ; je l'avais tellement réécrit pour l'adoucir qu'il en a perdu toute chaleur.", "from": "Gérer un conflit au travail" }
           ]
         }
       ]
@@ -509,13 +510,13 @@
             { "en": "We're at a crossroads, and reading between the lines, I don't think the bank will wait much longer.", "fr": "On est à la croisée des chemins et, si je lis entre les lignes, je ne crois pas que la banque attendra encore très longtemps." },
             { "en": "Reading between the lines of the review, I'd say the author bit off more than she could chew with this novel.", "fr": "En lisant la critique entre les lignes, je dirais que l'autrice a eu les yeux plus gros que le ventre avec ce roman." },
             { "en": "Reading between the lines of her email, I'd say the writing is on the wall and we ought to cut our losses.", "fr": "En lisant son mail entre les lignes, je dirais que l'issue ne fait plus de doute et qu'on ferait mieux d'arrêter les frais." },
-            { "en": "Whatever we decide, I'd ask you to keep me in the loop, because finding out afterwards is what nearly sank us last time.", "fr": "Quoi qu'on décide, je te demande de me tenir au courant, parce que l'apprendre après coup, c'est ce qui a failli nous couler la dernière fois." }
+            { "en": "Whatever we decide, I'd ask you to keep me in the loop, because finding out afterward is what nearly sank us last time.", "fr": "Quoi qu'on décide, je te demande de me tenir au courant, parce que l'apprendre après coup, c'est ce qui a failli nous couler la dernière fois." }
           ]
         },
         {
           "kind": "scene",
           "title": "Renoncer à un gros contrat",
-          "focus": "Convaincre son associé d'arrêter les frais",
+          "focus": "Convaincre ton associé d'arrêter les frais",
           "scenario": "Ton tuteur joue Marcus, ton associé dans une agence de design, qui vient encore de dire oui à un très gros client. Tu dois le convaincre que l'agence ne peut pas tout mener de front et qu'il faut renoncer à quelque chose.",
           "change": "Cette fois, Marcus a déjà signé une extension du contrat sans te prévenir.",
           "dialogue": [
@@ -525,7 +526,7 @@
               "fr": "J'admire ton assurance, mais avec une équipe déjà sur tous les fronts, je crois qu'on a eu les yeux plus gros que le ventre."
             },
             {
-              "tutor": "We've been stretched before and pulled through. Besides, turning Brandt down now would look dreadful. They've hinted at bigger things next year.",
+              "tutor": "We've been stretched before and pulled through. Besides, turning Brandt down now would look terrible. They've hinted at bigger things next year.",
               "learner": "Have they? Reading between the lines of their emails, I'd say they're already sounding out other agencies in case we slip.",
               "fr": "Ah bon ? En lisant leurs mails entre les lignes, je dirais qu'ils sondent déjà d'autres agences au cas où on prendrait du retard."
             },
@@ -535,7 +536,7 @@
               "fr": "Justement, l'issue ne fait plus de doute, et je préfère arrêter les frais maintenant plutôt que de perdre deux clients d'ici le printemps."
             },
             {
-              "tutor": "Walking away from our biggest contract. You realise how that sounds? What on earth do we tell the team?",
+              "tutor": "Walking away from our biggest contract. You realize how that sounds? What on earth do we tell the team?",
               "learner": "That we're at a crossroads, and that giving up Brandt may prove a blessing in disguise if it lets us do the rest properly.",
               "fr": "Qu'on est à la croisée des chemins, et que renoncer à Brandt sera peut-être un mal pour un bien si ça nous permet de bien faire tout le reste."
             }
@@ -553,11 +554,11 @@
             },
             {
               "tutor": "All right, I may have jumped the gun. But it's signed. We can hardly un-sign it. What do you suggest?",
-              "learner": "Since we can't undo it, let's cut our losses elsewhere and drop the exhibition catalogue and the film poster, which barely cover their costs.",
+              "learner": "Since we can't undo it, let's cut our losses elsewhere and drop the exhibition catalog and the movie poster, which barely cover their costs.",
               "fr": "Puisqu'on ne peut pas revenir en arrière, arrêtons les frais ailleurs et laissons tomber le catalogue de l'exposition et l'affiche du film, qui couvrent à peine leurs coûts."
             },
             {
-              "tutor": "Drop the exhibition catalogue? That's the one piece of work I actually enjoy. But... yes. I see the logic.",
+              "tutor": "Drop the exhibition catalog? That's the one piece of work I actually enjoy. But... yes. I see the logic.",
               "learner": "It might even be a blessing in disguise: we're at a crossroads anyway, and this forces us to choose what kind of agency we are.",
               "fr": "C'est peut-être même un mal pour un bien : on est de toute façon à la croisée des chemins, et ça nous oblige à choisir quel genre d'agence on veut être."
             }
@@ -587,10 +588,10 @@
           "focus": "Décrire une mesure et ses effets",
           "items": [
             { "en": "to curb inflation", "fr": "juguler l'inflation" },
-            { "en": "a knock-on effect", "fr": "un effet en cascade" },
+            { "en": "a ripple effect", "fr": "un effet en cascade" },
             { "en": "to be at odds with", "fr": "être en contradiction avec" },
             { "en": "across the board", "fr": "pour tout le monde, sans distinction" },
-            { "en": "a short-sighted policy", "fr": "une politique à courte vue" },
+            { "en": "a shortsighted policy", "fr": "une politique à courte vue" },
             { "en": "to weigh on", "fr": "peser sur" },
             { "en": "to bear the brunt of", "fr": "subir de plein fouet" },
             { "en": "a stopgap measure", "fr": "une solution de fortune" }
@@ -601,9 +602,9 @@
           "title": "Critiquer une mesure économique",
           "focus": "Relier une décision à ses conséquences",
           "items": [
-            { "en": "Cutting fuel tax across the board is a short-sighted policy that mostly benefits those who drive most.", "fr": "Baisser les taxes sur le carburant pour tout le monde, c'est une politique à courte vue qui profite surtout à ceux qui roulent le plus." },
+            { "en": "Cutting the gas tax across the board is a shortsighted policy that mostly benefits those who drive most.", "fr": "Baisser les taxes sur le carburant pour tout le monde, c'est une politique à courte vue qui profite surtout à ceux qui roulent le plus." },
             { "en": "Raising interest rates may curb inflation, but it also weighs on the very households that are already struggling.", "fr": "Relever les taux d'intérêt peut juguler l'inflation, mais ça pèse aussi sur les ménages qui sont justement déjà en difficulté." },
-            { "en": "Raising interest rates may curb inflation, but the knock-on effect on mortgages means that young buyers bear the brunt of it.", "fr": "Relever les taux d'intérêt peut juguler l'inflation, mais par ricochet sur les crédits immobiliers, ce sont les jeunes acheteurs qui le subissent de plein fouet." },
+            { "en": "Raising interest rates may curb inflation, but the ripple effect on mortgages means that young buyers bear the brunt of it.", "fr": "Relever les taux d'intérêt peut juguler l'inflation, mais par ricochet sur les crédits immobiliers, ce sont les jeunes acheteurs qui le subissent de plein fouet." },
             { "en": "Had we invested in insulation a decade ago, we wouldn't be relying on a stopgap measure like a price cap this winter.", "fr": "Si on avait investi dans l'isolation il y a dix ans, on n'en serait pas à compter cet hiver sur une solution de fortune comme le plafonnement des prix." },
             { "en": "Unless wages rise across the board, the effort to curb inflation will keep weighing on consumer spending and, by extension, on growth itself.", "fr": "Tant que les salaires n'augmenteront pas pour tout le monde, la lutte contre l'inflation continuera de peser sur la consommation et, par extension, sur la croissance elle-même." }
           ]
@@ -617,17 +618,17 @@
           "dialogue": [
             {
               "tutor": "People can't heat their homes. Capping energy prices across the board is the only measure that's quick, simple and fair. I really don't see the controversy.",
-              "learner": "It's quick, certainly, but a cap across the board is a short-sighted policy, since it subsidises large houses as generously as small flats.",
+              "learner": "It's quick, certainly, but a cap across the board is a shortsighted policy, since it subsidizes large houses as generously as small apartments.",
               "fr": "C'est rapide, c'est sûr, mais un plafonnement pour tout le monde est une politique à courte vue, puisqu'il subventionne autant les grandes maisons que les petits appartements."
             },
             {
               "tutor": "Perhaps, but targeting takes months to set up, and winter won't wait. Isn't a blunt tool better than no tool?",
-              "learner": "As a stopgap measure, yes, though targeting should have been set up years ago; my concern is the knock-on effect on public finances.",
+              "learner": "As a stopgap measure, yes, though targeting should have been set up years ago; my concern is the ripple effect on public finances.",
               "fr": "Comme solution de fortune, oui, même si le ciblage aurait dû être mis en place depuis des années ; ce qui m'inquiète, c'est l'effet en cascade sur les finances publiques."
             },
             {
               "tutor": "The alternative is letting prices rip, and then the central bank steps in with higher rates. You'd prefer that?",
-              "learner": "Hardly, given that higher rates curb inflation only by weighing on investment, and it's low earners who bear the brunt of that too.",
+              "learner": "Hardly, given that higher rates curb inflation only by weighing on investment, and it's low-wage workers who bear the brunt of that too.",
               "fr": "Pas vraiment, puisque des taux plus élevés ne jugulent l'inflation qu'en pesant sur l'investissement, et que là encore ce sont les bas salaires qui le subissent de plein fouet."
             },
             {
@@ -644,7 +645,7 @@
             },
             {
               "tutor": "That's the textbook answer. In the real world, families are being squeezed, and high taxes weigh on them every single month.",
-              "learner": "They do weigh on families, but so would the knock-on effect of higher borrowing, which the next generation would bear the brunt of.",
+              "learner": "They do weigh on families, but so would the ripple effect of higher borrowing, which the next generation would bear the brunt of.",
               "fr": "C'est vrai que ça pèse sur les familles, mais l'effet en cascade d'un endettement plus lourd pèserait tout autant, et c'est la génération suivante qui le subirait de plein fouet."
             },
             {
@@ -654,7 +655,7 @@
             },
             {
               "tutor": "So no relief at all? That's a hard message to sell to someone choosing between heating and eating.",
-              "learner": "Relief, yes, but targeted: a temporary cut for low earners is a stopgap measure I'd support, unlike a permanent cut for everyone.",
+              "learner": "Relief, yes, but targeted: a temporary cut for low-wage workers is a stopgap measure I'd support, unlike a permanent cut for everyone.",
               "fr": "Un coup de pouce, oui, mais ciblé : une baisse temporaire pour les bas salaires est une solution de fortune que je soutiendrais, contrairement à une baisse définitive pour tous."
             }
           ]
@@ -664,11 +665,11 @@
           "title": "Analyser un choix politique",
           "focus": "Croiser économie, images et éthique",
           "items": [
-            { "en": "Not only do efforts to curb inflation weigh on borrowers first, but the knock-on effect on housing is felt across the board.", "fr": "Non seulement la lutte contre l'inflation pèse d'abord sur les emprunteurs, mais l'effet en cascade sur le logement touche tout le monde, sans distinction.", "from": "theme" },
-            { "en": "It's a short-sighted policy, at odds with the government's own targets, and pensioners will bear the brunt of it.", "fr": "C'est une politique à courte vue, en contradiction avec les objectifs du gouvernement lui-même, et ce sont les retraités qui la subiront de plein fouet.", "from": "theme" },
+            { "en": "Not only do efforts to curb inflation weigh on borrowers first, but the ripple effect on housing is felt across the board.", "fr": "Non seulement la lutte contre l'inflation pèse d'abord sur les emprunteurs, mais l'effet en cascade sur le logement touche tout le monde, sans distinction.", "from": "theme" },
+            { "en": "It's a shortsighted policy, at odds with the government's own targets, and retirees will bear the brunt of it.", "fr": "C'est une politique à courte vue, en contradiction avec les objectifs du gouvernement lui-même, et ce sont les retraités qui la subiront de plein fouet.", "from": "theme" },
             { "en": "What was sold as a stopgap measure has been weighing on public finances for a decade; little did we know how long it would last.", "fr": "Ce qu'on nous a vendu comme une solution de fortune pèse sur les finances publiques depuis dix ans ; on était loin de se douter que ça durerait aussi longtemps.", "from": "theme" },
             { "en": "Reading between the lines of the budget, the government is at a crossroads: curb inflation or protect growth, but not both.", "fr": "Si on lit le budget entre les lignes, le gouvernement est à la croisée des chemins : juguler l'inflation ou protéger la croissance, mais pas les deux.", "from": "Expressions idiomatiques en contexte" },
-            { "en": "Raising rates may be the lesser of two evils, but it sets a dangerous precedent if low earners always bear the brunt.", "fr": "Relever les taux est peut-être le moindre mal, mais ça crée un précédent dangereux si ce sont toujours les bas salaires qui trinquent.", "from": "Sujets abstraits et éthique" }
+            { "en": "Raising rates may be the lesser of two evils, but it sets a dangerous precedent if low-wage workers always bear the brunt.", "fr": "Relever les taux est peut-être le moindre mal, mais ça crée un précédent dangereux si ce sont toujours les bas salaires qui trinquent.", "from": "Sujets abstraits et éthique" }
           ]
         }
       ]
@@ -686,7 +687,7 @@
             { "en": "let me put it another way", "fr": "je vais le formuler autrement" },
             { "en": "off the top of my head", "fr": "comme ça, de tête" },
             { "en": "I hadn't thought of it that way", "fr": "je n'avais pas vu ça sous cet angle" },
-            { "en": "bear with me", "fr": "laisse-moi un instant" },
+            { "en": "bear with me", "fr": "laissez-moi un instant" },
             { "en": "to go out on a limb", "fr": "s'avancer beaucoup" },
             { "en": "don't quote me on that", "fr": "je ne le jurerais pas" },
             { "en": "give or take", "fr": "à quelque chose près" }
@@ -695,12 +696,12 @@
         {
           "kind": "phrases",
           "title": "Répondre sans avoir préparé",
-          "focus": "Temporiser, reformuler, admettre ses limites",
+          "focus": "Temporiser, reformuler, admettre tes limites",
           "items": [
-            { "en": "That's a tricky one; bear with me while I work out where I actually stand on it.", "fr": "C'est une question épineuse ; laisse-moi un instant, le temps de savoir ce que j'en pense vraiment." },
-            { "en": "That's a tricky one, and off the top of my head I couldn't give you a figure I'd stand by.", "fr": "C'est une question épineuse et, comme ça, de tête, je ne pourrais pas te donner un chiffre que j'assumerais." },
+            { "en": "That's a tricky one; bear with me while I work out where I actually stand on it.", "fr": "C'est une question épineuse ; laissez-moi un instant, le temps de savoir ce que j'en pense vraiment." },
+            { "en": "That's a tricky one, and off the top of my head I couldn't give you a figure I'd stand by.", "fr": "C'est une question épineuse et, comme ça, de tête, je ne pourrais pas vous donner un chiffre que j'assumerais." },
             { "en": "Off the top of my head I'd say roughly a third, give or take, though don't quote me on that.", "fr": "Comme ça, de tête, je dirais en gros un tiers, à quelque chose près, mais je ne le jurerais pas." },
-            { "en": "I hadn't thought of it that way, and if you're right, it rather undermines the point I was making a moment ago.", "fr": "Je n'avais pas vu ça sous cet angle et, si tu as raison, ça fragilise pas mal ce que je disais il y a un instant." },
+            { "en": "I hadn't thought of it that way, and if you're right, it somewhat undermines the point I was making a moment ago.", "fr": "Je n'avais pas vu ça sous cet angle et, si vous avez raison, ça fragilise pas mal ce que je disais il y a un instant." },
             { "en": "Let me put it another way, since I've clearly lost my train of thought: what matters is less the tool than who controls it.", "fr": "Je vais le formuler autrement, puisque j'ai manifestement perdu le fil : ce qui compte, c'est moins l'outil que celui qui le contrôle." }
           ]
         },
@@ -712,7 +713,7 @@
           "change": "Cette fois, Laura cite un de tes anciens articles qui dit exactement le contraire.",
           "dialogue": [
             {
-              "tutor": "You've argued that every pupil should have an AI tutor. Here's something you didn't mention: what happens to the teachers? Are you quietly proposing to replace them?",
+              "tutor": "You've argued that every student should have an AI tutor. Here's something you didn't mention: what happens to the teachers? Are you quietly proposing to replace them?",
               "learner": "That's a tricky one, because I'd be going out on a limb if I claimed to know how teaching will look in ten years.",
               "fr": "C'est une question épineuse, parce que je m'avancerais beaucoup en prétendant savoir à quoi ressemblera l'enseignement dans dix ans."
             },
@@ -724,7 +725,7 @@
             {
               "tutor": "Fine. A teacher in the third row puts it this way: a machine that never loses patience teaches children that patience costs nothing. Your reaction?",
               "learner": "I hadn't thought of it that way; bear with me a second, because that deserves better than a ready-made answer.",
-              "fr": "Je n'avais pas vu ça sous cet angle ; laisse-moi une seconde, parce que ça mérite mieux qu'une réponse toute faite."
+              "fr": "Je n'avais pas vu ça sous cet angle ; laissez-moi une seconde, parce que ça mérite mieux qu'une réponse toute faite."
             },
             {
               "tutor": "Take your time. We'd all rather hear you think than hear you recite.",
@@ -734,12 +735,12 @@
           ],
           "dialogue2": [
             {
-              "tutor": "I've been reading your back catalogue. Five years ago you wrote, and I quote, 'screens have no place in a classroom'. So which of you should we believe?",
+              "tutor": "I've been reading your back catalog. Five years ago you wrote, and I quote, 'screens have no place in a classroom'. So which of you should we believe?",
               "learner": "You've put me on the spot there; bear with me, because I'd rather explain the change than pretend I never wrote it.",
-              "fr": "Là, tu me prends au dépourvu ; laisse-moi un instant, parce que je préfère expliquer ce revirement plutôt que de faire comme si je n'avais jamais écrit ça."
+              "fr": "Là, vous me prenez au dépourvu ; laissez-moi un instant, parce que je préfère expliquer ce revirement plutôt que de faire comme si je n'avais jamais écrit ça."
             },
             {
-              "tutor": "Please do. Because from here it looks rather like a conversion that coincided with a consultancy contract.",
+              "tutor": "Please do. Because from here it looks a lot like a conversion that coincided with a consulting contract.",
               "learner": "That's a tricky one to answer without sounding defensive, so let me put it another way: the evidence changed, and I followed it.",
               "fr": "Difficile de répondre à ça sans avoir l'air sur la défensive, alors je vais le formuler autrement : les données ont changé, et je les ai suivies."
             },
@@ -749,7 +750,7 @@
               "fr": "La grande étude sur le tutorat, il y a deux ans à peu près : je militais contre les écrans quand elle est sortie, et je n'avais jamais vu de tels résultats."
             },
             {
-              "tutor": "I'll let you off. Last one: isn't changing your mind in public a risky thing for an expert to do?",
+              "tutor": "I'll let you off the hook. Last one: isn't changing your mind in public a risky thing for an expert to do?",
               "learner": "I hadn't thought of it that way; I'd have said the real risk lies in going out on a limb and never coming back.",
               "fr": "Je n'avais pas vu ça sous cet angle ; j'aurais plutôt dit que le vrai risque, c'est de s'avancer beaucoup et de ne jamais revenir en arrière."
             }
@@ -757,13 +758,13 @@
         },
         {
           "kind": "challenge",
-          "title": "Retomber sur ses pieds",
+          "title": "Retomber sur tes pieds",
           "focus": "Improviser en mobilisant tout le niveau",
           "items": [
             { "en": "That's a tricky one; off the top of my head I'd say two years, give or take, but I'd be going out on a limb.", "fr": "C'est une question épineuse ; comme ça, de tête, je dirais deux ans, à quelque chose près, mais je m'avancerais beaucoup.", "from": "theme" },
-            { "en": "Bear with me, I've lost my train of thought; let me put it another way and start from the example.", "fr": "Laisse-moi un instant, j'ai perdu le fil ; je vais le formuler autrement et repartir de l'exemple.", "from": "theme" },
-            { "en": "You've put me on the spot, but I hadn't thought of it that way, and I suspect you're onto something.", "fr": "Tu me prends au dépourvu, mais je n'avais pas vu ça sous cet angle, et j'ai l'impression que tu tiens quelque chose.", "from": "theme" },
-            { "en": "Off the top of my head, I'd say the knock-on effect on jobs would be felt across the board, but don't quote me on that.", "fr": "Comme ça, de tête, je dirais que l'effet en cascade sur l'emploi toucherait tout le monde, mais je ne le jurerais pas.", "from": "Économie et politique" },
+            { "en": "Bear with me, I've lost my train of thought; let me put it another way and start from the example.", "fr": "Laissez-moi un instant, j'ai perdu le fil ; je vais le formuler autrement et repartir de l'exemple.", "from": "theme" },
+            { "en": "You've put me on the spot, but I hadn't thought of it that way, and I suspect you're onto something.", "fr": "Vous me prenez au dépourvu, mais je n'avais pas vu ça sous cet angle, et j'ai l'impression que vous tenez quelque chose.", "from": "theme" },
+            { "en": "Off the top of my head, I'd say the ripple effect on jobs would be felt across the board, but don't quote me on that.", "fr": "Comme ça, de tête, je dirais que l'effet en cascade sur l'emploi toucherait tout le monde, mais je ne le jurerais pas.", "from": "Économie et politique" },
             { "en": "Let me put it another way: to put it bluntly, the plan won't work, and no amount of toning it down will change that.", "fr": "Je vais le formuler autrement : pour dire les choses sans détour, ce projet ne marchera pas, et on aura beau l'adoucir, ça n'y changera rien.", "from": "Changer de registre" }
           ]
         }
