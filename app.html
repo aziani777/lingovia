@@ -2285,9 +2285,9 @@ const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US', rate: 0.92
 async function scStart(cfg, opts) {
   const t00 = Date.now(), stage = $('#stage'), vid = document.createElement('video'), tools = opts.clientTools || {};
   vid.id = 'vScript'; vid.playsInline = true; vid.preload = 'auto'; vid.style.cssText = 'z-index:2;opacity:0;transition:opacity .18s'; stage.insertBefore(vid, $('#vReact'));
-  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [], quizOk = 0, roleOk = 0;
+  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [], quizOk = 0, roleOk = 0, errs = 0;
   const cb = (f, a) => { try { f && f(a); } catch (e) { console.warn('script', e); } };
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, sr: !!SR, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, ears: mic ? 'own' : SR ? 'browser' : 'none', errs, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
   const play = (k, text) => new Promise(res => { if (closed) return res();
     let done = false; const end = () => { if (done) return; done = true; vid.onended = vid.onerror = null; vid.style.opacity = 0; cb(opts.onModeChange, { mode: 'listening' }); res(); };
     vid.src = SCRIPT.dir + k + '.mp4'; vid.volume = vol; vid.onended = end; vid.onerror = end; vid.defaultPlaybackRate = vid.playbackRate = SCRIPT.rate; try { vid.preservesPitch = true; } catch {}
@@ -2298,7 +2298,7 @@ async function scStart(cfg, opts) {
     return [target, ...(SCRIPT.alt[target] || [])].map(cardKey).some(a => a && (s === a || ` ${s} `.includes(` ${a} `) || closeness(s, a) >= 0.7 || s.split(' ').some(w => closeness(w, a) >= 0.75))); };
   // Listens for the word. The answer is taken the moment it is recognised, while the learner is still finishing it: waiting for the
   // recogniser to close its sentence took so long that the learner said the word again.
-  const listen = async (target, ms) => { while (muted && !closed) await new Promise(r => setTimeout(r, 300)); if (closed) return { text: '', ok: false };
+  const listenSR = async (target, ms) => {
     if (!SR) { try { const g = await hearOnce(SCRIPT.lang), text = g && g.text ? g.text.trim() : ''; return { text, ok: match(text, target) }; } catch (e) { console.warn('listen', e); return { text: '', ok: false }; } }
     return new Promise(res => { const r = new SR(), t0 = Date.now(); let last = '', done = false;
       r.lang = SCRIPT.lang; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3;
@@ -2308,6 +2308,36 @@ async function scStart(cfg, opts) {
         if (x.isFinal && last) return end(false); } };   // a whole sentence heard and it is not the word: he says so at once
       r.onerror = () => {}; r.onend = () => { if (done) return; if (!last && Date.now() - t0 < ms - 800) { try { r.start(); return; } catch {} } end(false); };   // the recogniser gives up by itself after a few silent seconds: it is started again until the time is up
       const t = setTimeout(() => end(false), ms); ear = { stop: () => end(false) }; try { r.start(); } catch { end(false); } }); };
+  // The listening. The microphone stays open for the whole lesson, so that not a syllable is lost when the learner answers at once
+  // (the browser's own recogniser took one to five seconds to wake up each time, and the learner had to say the word three or four times).
+  // The answer is cut out by its loudness, then sent to be written down: about a second after the last syllable, he reacts.
+  let mic = null, actx = null, an = null, tbuf = null, noise = 0.004, noiseT = 0;
+  const loud = () => { an.getFloatTimeDomainData(tbuf); let q = 0; for (let i = 0; i < tbuf.length; i++) q += tbuf[i] * tbuf[i]; return Math.sqrt(q / tbuf.length); };
+  const micOn = async () => { if (mic) return true; if (mic === false || !window.MediaRecorder) return false;
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      actx = new (window.AudioContext || window.webkitAudioContext)(); an = actx.createAnalyser(); an.fftSize = 1024; actx.createMediaStreamSource(mic).connect(an); tbuf = new Float32Array(an.fftSize);
+      noiseT = setInterval(() => { const v = loud(); noise = v < noise ? v : noise * 0.99 + v * 0.01; }, 60);   // the room's own noise: follows a quiet moment at once, a loud one slowly
+      return true; } catch (e) { console.warn('mic', e); mic = false; return false; } };
+  const micOff = () => { clearInterval(noiseT); try { if (mic) mic.getTracks().forEach(t => t.stop()); if (actx) actx.close(); } catch {} };
+  const listen = async (target, ms) => { while (muted && !closed) await new Promise(r => setTimeout(r, 300)); if (closed) return { text: '', ok: false };
+    if (!(await micOn())) return listenSR(target, ms);
+    return new Promise(res => { const mr = new MediaRecorder(mic), parts = [], t0 = Date.now(); let from = 0, quiet = 0, done = false, iv = 0;
+      mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+      const finish = async heard => { if (done) return; done = true; clearInterval(iv); ear = null; const tEnd = Date.now();
+        const stopped = new Promise(r => { mr.onstop = r; }); try { mr.stop(); } catch { return res({ text: '', ok: false }); } await stopped;
+        if (!heard || closed) return res({ text: '', ok: false });
+        let text = ''; try { const blob = new Blob(parts, { type: mr.mimeType || 'audio/webm' }), b64 = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
+          const r = await fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ listen: b64, mime: blob.type, lang: SCRIPT.lang.slice(0, 2) }) });
+          if (r.ok) text = String((await r.json()).text || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').trim(); else errs++; } catch (e) { errs++; console.warn('listen', e); }
+        if (waitMs.length < 40) waitMs.push(Date.now() - tEnd);
+        res({ text, ok: match(text, target) }); };
+      try { mr.start(); } catch { return res({ text: '', ok: false }); }
+      iv = setInterval(() => { const v = loud(), now = Date.now(), thr = Math.max(0.012, noise * 3); if (closed) return finish(false);
+        if (v > thr) { if (!from) from = now; quiet = 0; }
+        else if (from) { quiet = quiet || now; if (now - quiet > 450) { if (quiet - from > 110) return finish(true); from = 0; quiet = 0; } }   // a click or a cough is not an answer
+        if (from && now - from > 4500) return finish(true);
+        if (!from && now - t0 > ms) return finish(false); }, 30);
+      ear = { stop: () => finish(false) }; }); };
   const pick = (list, n) => list[n % list.length], tell = (k, text) => play(k, text === undefined ? SCRIPT.say[k] : text);
   let nGo = 0, nOk = 0, nNo = 0;
   const praise = () => tell(pick(['ok1', 'ok2', 'ok4', 'ok3'], nOk++)), handOver = () => tell(pick(['go1', 'go2', 'go3', 'go4'], nGo++));
@@ -2317,7 +2347,7 @@ async function scStart(cfg, opts) {
   const teach = async w => { await tell('t' + w[0].slice(1), w[3]); if (!closed) await handOver(); };
   (async () => {
     for (const k of ['t1', 'go1', 'ok1', 'ok2', 'retry', 'retry3', 'go2', 't2']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {});
-    await tell('intro');
+    micOn(); await tell('intro');
     // 1. the words, one at a time
     for (let n = 0; n < SCRIPT.words.length && !closed; n++) { const w = SCRIPT.words[n], target = w[1]; let ok = false;
       if (SCRIPT.words[n + 1]) fetch(SCRIPT.dir + 't' + SCRIPT.words[n + 1][0].slice(1) + '.mp4').catch(() => {});
@@ -2352,7 +2382,7 @@ async function scStart(cfg, opts) {
     getOutputVolume: () => 0, getOutputByteFrequencyData: () => new Uint8Array(0),
     setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); vid.volume = vol; },
     setMicMuted: m => { muted = !!m; }, sendUserMessage: () => {}, sendContextualUpdate: () => {},
-    endSession: async () => { report('end'); closed = true; try { if (ear) ear.stop(); vid.pause(); vid.remove(); } catch {} },
+    endSession: async () => { report('end'); closed = true; try { if (ear) ear.stop(); vid.pause(); vid.remove(); } catch {} micOff(); },
   };
 }
 
