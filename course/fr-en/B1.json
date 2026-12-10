@@ -10,7 +10,7 @@
           "title": "Les étapes d'une histoire",
           "focus": "Les expressions qui font avancer un récit",
           "items": [
-            { "en": "I had never", "fr": "je n'avais jamais" },
+            { "en": "I'd never", "fr": "je n'avais jamais" },
             { "en": "while I was", "fr": "pendant que je" },
             { "en": "suddenly", "fr": "tout à coup" },
             { "en": "it turned out that", "fr": "en fait, il s'est avéré que" },
@@ -26,10 +26,10 @@
           "focus": "Enchaîner les moments d'une histoire",
           "items": [
             { "en": "By the way, did I tell you about that night?", "fr": "Au fait, je t'ai raconté cette soirée ?" },
-            { "en": "I had never been so scared in my whole life.", "fr": "Je n'avais jamais eu aussi peur de toute ma vie." },
-            { "en": "I had never seen anything like it in my whole life.", "fr": "Je n'avais jamais rien vu de pareil de toute ma vie." },
+            { "en": "I'd never been so scared in my whole life.", "fr": "Je n'avais jamais eu aussi peur de toute ma vie." },
+            { "en": "I'd never seen anything like it in my whole life.", "fr": "Je n'avais jamais rien vu de pareil de toute ma vie." },
             { "en": "While I was walking home, I suddenly heard someone shouting my name.", "fr": "Pendant que je rentrais à pied, j'ai tout à coup entendu quelqu'un crier mon nom." },
-            { "en": "It turned out that it was an old friend I hadn't seen for years.", "fr": "En fait, c'était un vieil ami que je n'avais pas vu depuis des années." }
+            { "en": "It turned out that it was an old friend I hadn't seen in years.", "fr": "En fait, c'était un vieil ami que je n'avais pas vu depuis des années." }
           ]
         },
         {
@@ -39,13 +39,13 @@
           "scenario": "Ton tuteur joue un ami curieux, un soir chez lui. Tu dois lui raconter ton premier week-end de randonnée en montagne, avec ses surprises.",
           "change": "Cette fois, c'est un collègue qui t'écoute, et tu racontes ton premier voyage en solo à l'étranger.",
           "dialogue": [
-            { "tutor": "So, tell me about that hiking trip. Had you done anything like it before?", "learner": "No, I had never slept in the mountains before that weekend.", "fr": "Non, je n'avais jamais dormi en montagne avant ce week-end." },
+            { "tutor": "So, tell me about that hiking trip. Had you done anything like it before?", "learner": "No, I'd never slept in the mountains before that weekend.", "fr": "Non, je n'avais jamais dormi en montagne avant ce week-end." },
             { "tutor": "And how did it go? Was the weather on your side?", "learner": "While we were walking up, it suddenly started to rain really hard.", "fr": "Pendant qu'on montait, il s'est mis à pleuvoir très fort tout à coup." },
             { "tutor": "Oh no! So what did you do? Did you turn back?", "learner": "We kept going, and it turned out that the hut was very close.", "fr": "On a continué, et en fait le refuge était tout près." },
             { "tutor": "Lucky you! And looking back, are you glad you went?", "learner": "In the end the best part was the sunrise. By the way, you should come!", "fr": "Finalement, le meilleur, c'était le lever du soleil. Au fait, tu devrais venir !" }
           ],
           "dialogue2": [
-            { "tutor": "I heard you travelled alone last summer. Was that your first time?", "learner": "Yes, I had never been abroad on my own, so I was nervous.", "fr": "Oui, je n'avais jamais voyagé en solo à l'étranger, alors ça me stressait un peu." },
+            { "tutor": "I heard you traveled alone last summer. Was that your first time?", "learner": "Yes, I'd never been abroad on my own, so I was nervous.", "fr": "Oui, je n'avais jamais voyagé en solo à l'étranger, alors ça me stressait un peu." },
             { "tutor": "I can imagine. Did anything unexpected happen on the way?", "learner": "While I was waiting for my train, I suddenly noticed my bag was gone.", "fr": "Pendant que j'attendais mon train, j'ai soudain remarqué que mon sac avait disparu." },
             { "tutor": "That's awful! Did you ever get it back?", "learner": "Yes, it turned out that a woman had picked it up by mistake.", "fr": "Oui, en fait, une dame l'avait pris par erreur." },
             { "tutor": "What a relief. So, would you do it again?", "learner": "Definitely. As soon as I got home, I started planning the next trip.", "fr": "Carrément. Dès mon retour, j'ai commencé à préparer le prochain voyage." }
@@ -56,11 +56,11 @@
           "title": "Mélanger récits et surprises",
           "focus": "Recombiner les expressions du récit",
           "items": [
-            { "en": "By the way, I had never felt so proud as when I finished that race.", "fr": "Au fait, je n'avais jamais ressenti une telle fierté qu'en terminant cette course.", "from": "theme" },
+            { "en": "By the way, I'd never felt so proud as when I finished that race.", "fr": "Au fait, je n'avais jamais ressenti une telle fierté qu'en terminant cette course.", "from": "theme" },
             { "en": "While I was cooking dinner, I suddenly noticed we had no gas left.", "fr": "Pendant que je préparais le dîner, j'ai soudain remarqué qu'on n'avait plus de gaz.", "from": "theme" },
-            { "en": "In the end we got lost, but the best part was the view.", "fr": "Finalement, on s'est perdus, mais le meilleur, c'était la vue.", "from": "theme" },
+            { "en": "In the end we got lost, but the best part was the view.", "fr": "Finalement, on s'est perdus, mais le meilleur, c'était la vue.", "fr_f": "Finalement, on s'est perdues, mais le meilleur, c'était la vue.", "from": "theme" },
             { "en": "Last year I went to Spain, and it turned out that I loved it.", "fr": "L'an dernier, j'ai fait un voyage en Espagne, et en fait j'ai adoré.", "from": "niveau précédent" },
-            { "en": "It was harder than I expected, although I had prepared everything for weeks.", "fr": "C'était plus dur que prévu, même si j'avais tout préparé pendant des semaines.", "from": "niveau précédent" }
+            { "en": "It was harder than I expected, even though I'd prepared everything for weeks.", "fr": "C'était plus dur que prévu, même si j'avais tout préparé pendant des semaines.", "from": "niveau précédent" }
           ]
         }
       ]
@@ -81,7 +81,7 @@
             { "en": "I'm not convinced", "fr": "ça ne me convainc pas" },
             { "en": "so you're saying that", "fr": "donc, d'après toi" },
             { "en": "do you see what I mean?", "fr": "tu vois ce que je veux dire ?" },
-            { "en": "sorry to interrupt, but", "fr": "désolé de te couper, mais" }
+            { "en": "sorry to interrupt, but", "fr": "désolé de te couper, mais", "fr_f": "désolée de te couper, mais" }
           ]
         },
         {
@@ -91,7 +91,7 @@
           "items": [
             { "en": "So you're saying that everyone should go back to the office?", "fr": "Donc, d'après toi, tout le monde devrait retourner au bureau ?" },
             { "en": "I'd say that working from home is better for most people.", "fr": "Je dirais que le télétravail convient mieux à la plupart des gens." },
-            { "en": "Sorry to interrupt, but the main reason is that I save time.", "fr": "Désolé de te couper, mais la raison principale, c'est que je gagne du temps." },
+            { "en": "Sorry to interrupt, but the main reason is that I save time.", "fr": "Désolé de te couper, mais la raison principale, c'est que je gagne du temps.", "fr_f": "Désolée de te couper, mais la raison principale, c'est que je gagne du temps." },
             { "en": "I'd say that it depends on the job. Do you see what I mean?", "fr": "Je dirais que ça dépend du métier. Tu vois ce que je veux dire ?" },
             { "en": "Going back to what you said, I see your point, but I'm not convinced.", "fr": "Pour revenir à ce que tu disais, je vois l'idée, mais ça ne me convainc pas." }
           ]
@@ -106,13 +106,13 @@
             { "tutor": "Honestly, I think everyone should come back to the office full time. Don't you?", "learner": "So you're saying that even people who live far away should come in?", "fr": "Donc, d'après toi, même ceux qui habitent loin devraient venir ?" },
             { "tutor": "Well, yes. Don't you miss seeing your colleagues every day?", "learner": "As far as I'm concerned, two days at the office is more than enough.", "fr": "En ce qui me concerne, deux jours au bureau, c'est largement suffisant." },
             { "tutor": "Really? Why do you like working from home so much?", "learner": "The main reason is that I don't waste two hours on the train.", "fr": "La raison principale, c'est que je ne perds pas deux heures dans le train." },
-            { "tutor": "Fair enough. But people work less at home, they just watch series and...", "learner": "Sorry to interrupt, but I'm not convinced. I get much more done at home.", "fr": "Désolé de te couper, mais ça ne me convainc pas. J'avance beaucoup plus chez moi." }
+            { "tutor": "Fair enough. But people work less at home, they just watch TV and...", "learner": "Sorry to interrupt, but I'm not convinced. I get much more done at home.", "fr": "Désolé de te couper, mais ça ne me convainc pas. J'avance beaucoup plus chez moi.", "fr_f": "Désolée de te couper, mais ça ne me convainc pas. J'avance beaucoup plus chez moi." }
           ],
           "dialogue2": [
-            { "tutor": "I think phones should be banned in schools completely. What's your view?", "learner": "I'd say that it depends on how old the children are.", "fr": "Je dirais que ça dépend de l'âge des enfants." },
+            { "tutor": "I think phones should be banned in schools completely. What do you think?", "learner": "I'd say that it depends on how old the kids are.", "fr": "Je dirais que ça dépend de l'âge des enfants." },
             { "tutor": "But they can't concentrate with a phone in their pocket, can they?", "learner": "They need to learn self-control at some point. Do you see what I mean?", "fr": "Il faut bien qu'ils apprennent à se maîtriser un jour. Tu vois ce que je veux dire ?" },
-            { "tutor": "Hmm. So you'd let teenagers keep them in class?", "learner": "As far as I'm concerned, they should stay in the bag during lessons.", "fr": "En ce qui me concerne, ils devraient rester dans le sac pendant les cours." },
-            { "tutor": "And why not simply ban them? It would be easier.", "learner": "Going back to what you said, banning things rarely works with teenagers.", "fr": "Pour revenir à ce que tu disais, interdire, ça marche rarement avec les ados." }
+            { "tutor": "Hmm. So you'd let teenagers keep them in class?", "learner": "As far as I'm concerned, they should stay in their bags during class.", "fr": "En ce qui me concerne, ils devraient rester dans les sacs pendant les cours." },
+            { "tutor": "And why not just ban them? It would be easier.", "learner": "Going back to what you said, banning things rarely works with teenagers.", "fr": "Pour revenir à ce que tu disais, interdire, ça marche rarement avec les ados." }
           ]
         },
         {
@@ -123,7 +123,7 @@
             { "en": "I'd say that it depends on how much free time you have.", "fr": "Je dirais que ça dépend du temps libre qu'on a.", "from": "theme" },
             { "en": "Can I just add something? The main reason is the cost of living.", "fr": "Je peux ajouter quelque chose ? La raison principale, c'est le coût de la vie.", "from": "theme" },
             { "en": "I see your point, but I'm still not convinced. Does that make sense?", "fr": "Je vois ce que tu veux dire, mais ça ne me convainc toujours pas. Tu me suis ?", "from": "theme" },
-            { "en": "I had never thought about it, but I'd say that you're right.", "fr": "Je n'y avais jamais réfléchi, mais je dirais que tu as raison.", "from": "Raconter une expérience" },
+            { "en": "I'd never thought about it, but I'd say that you're right.", "fr": "Je n'y avais jamais réfléchi, mais je dirais que tu as raison.", "from": "Raconter une expérience" },
             { "en": "I used to think the opposite, but in the end I changed my mind.", "fr": "Avant, je pensais le contraire, mais finalement j'ai changé d'avis.", "from": "Raconter une expérience" }
           ]
         }
@@ -157,7 +157,7 @@
             { "en": "I'm used to working under pressure and meeting very tight deadlines.", "fr": "J'ai l'habitude de travailler sous pression et de respecter des délais très serrés." },
             { "en": "I'm used to working as part of a team on big projects.", "fr": "J'ai l'habitude de travailler en équipe sur de gros projets." },
             { "en": "What I enjoyed most in my last job was dealing with customers directly.", "fr": "Ce que j'ai préféré dans mon dernier poste, c'était le contact direct avec les clients." },
-            { "en": "I'm good at organising my work, but I'd like to develop my management skills.", "fr": "Je sais bien organiser mon travail, mais j'aimerais développer mes compétences en management." }
+            { "en": "I'm good at organizing my work, but I'd like to develop my management skills.", "fr": "Je sais bien organiser mon travail, mais j'aimerais développer mes compétences en management." }
           ]
         },
         {
@@ -169,11 +169,11 @@
           "dialogue": [
             { "tutor": "Thanks for coming in. Could you tell me a bit about your background?", "learner": "Of course. I've been working in sales for six years, mostly with small companies.", "fr": "Bien sûr. Je travaille dans la vente depuis six ans, surtout avec des petites entreprises." },
             { "tutor": "Interesting. And what did you like best about your last position?", "learner": "What I enjoyed most was building a real relationship with my customers.", "fr": "Ce que j'ai préféré, c'était construire une vraie relation avec mes clients." },
-            { "tutor": "This job can be stressful. How do you cope with that?", "learner": "I'm used to working under pressure, as long as the goals are clear.", "fr": "J'ai l'habitude de travailler sous pression, du moment que les objectifs sont clairs." },
+            { "tutor": "This job can be stressful. How do you handle that?", "learner": "I'm used to working under pressure, as long as the goals are clear.", "fr": "J'ai l'habitude de travailler sous pression, du moment que les objectifs sont clairs." },
             { "tutor": "Good. And where do you see room for improvement?", "learner": "I'm good at selling. However, I'd like to develop my management skills.", "fr": "Je suis à l'aise dans la vente. En revanche, j'aimerais développer mes compétences en management." }
           ],
           "dialogue2": [
-            { "tutor": "So, what have you been doing over the last few years?", "learner": "I've been working in event planning ever since I finished my studies.", "fr": "Je travaille dans l'événementiel depuis la fin de mes études." },
+            { "tutor": "So, what have you been doing over the last few years?", "learner": "I've been working in event planning ever since I finished school.", "fr": "Je travaille dans l'événementiel depuis la fin de mes études." },
             { "tutor": "And what was the highlight of that experience for you?", "learner": "What I enjoyed most was working as part of a very mixed team.", "fr": "Ce que j'ai préféré, c'était travailler au sein d'une équipe très variée." },
             { "tutor": "We often have several projects at once. Is that a problem?", "learner": "Not at all, I'm used to meeting deadlines on several projects at once.", "fr": "Pas du tout, j'ai l'habitude de respecter les délais sur plusieurs projets à la fois." },
             { "tutor": "Great. And where do you see yourself in a few years?", "learner": "I think I'll be running bigger projects, so I'd like to develop my fundraising skills.", "fr": "Je pense que je piloterai de plus gros projets, alors j'aimerais progresser en collecte de fonds." }
@@ -184,10 +184,10 @@
           "title": "Répondre aux questions pièges",
           "focus": "Associer parcours, récit et opinion",
           "items": [
-            { "en": "I used to work alone, but now I'm used to working in a team.", "fr": "Avant, je travaillais seul, mais maintenant j'ai l'habitude de travailler en équipe.", "from": "theme" },
+            { "en": "I used to work alone, but now I'm used to working in a team.", "fr": "Avant, je travaillais seul, mais maintenant j'ai l'habitude de travailler en équipe.", "fr_f": "Avant, je travaillais seule, mais maintenant j'ai l'habitude de travailler en équipe.", "from": "theme" },
             { "en": "What I enjoyed most was learning something new almost every single week.", "fr": "Ce que j'ai préféré, c'était apprendre quelque chose de nouveau presque chaque semaine.", "from": "theme" },
             { "en": "I've been working in marketing for years, and now I'd like to develop new skills.", "fr": "Je travaille dans le marketing depuis des années, et maintenant j'aimerais développer de nouvelles compétences.", "from": "theme" },
-            { "en": "I had never managed a team before, but in the end it went well.", "fr": "Je n'avais jamais dirigé d'équipe, mais finalement ça s'est bien passé.", "from": "Raconter une expérience" },
+            { "en": "I'd never managed a team before, but in the end it went well.", "fr": "Je n'avais jamais dirigé d'équipe, mais finalement ça s'est bien passé.", "from": "Raconter une expérience" },
             { "en": "As far as I'm concerned, the main reason I'm applying is your reputation.", "fr": "En ce qui me concerne, si je postule, c'est avant tout pour votre réputation.", "from": "Donner mon avis" }
           ]
         }
@@ -202,7 +202,7 @@
           "title": "Les mots de la réclamation",
           "focus": "Les expressions pour signaler un souci",
           "items": [
-            { "en": "I'd like to make a complaint", "fr": "je voudrais faire une réclamation" },
+            { "en": "I'd like to file a complaint", "fr": "je voudrais faire une réclamation" },
             { "en": "it doesn't work properly", "fr": "ça ne fonctionne pas correctement" },
             { "en": "it keeps breaking down", "fr": "ça tombe sans arrêt en panne" },
             { "en": "I was told that", "fr": "on m'a dit que" },
@@ -217,10 +217,10 @@
           "title": "Expliquer ce qui cloche",
           "focus": "Décrire le problème et réclamer",
           "items": [
-            { "en": "The heating doesn't work properly, and it keeps breaking down.", "fr": "Le chauffage ne fonctionne pas correctement, et il tombe sans arrêt en panne." },
-            { "en": "I'd like to make a complaint about the laptop I bought here.", "fr": "Je voudrais faire une réclamation au sujet de l'ordinateur portable que j'ai acheté ici." },
+            { "en": "The heater doesn't work properly, and it keeps breaking down.", "fr": "Le chauffage ne fonctionne pas correctement, et il tombe sans arrêt en panne." },
+            { "en": "I'd like to file a complaint about the laptop I bought here.", "fr": "Je voudrais faire une réclamation au sujet de l'ordinateur portable que j'ai acheté ici." },
             { "en": "I was told that it was free, so there must be a mistake.", "fr": "On m'a dit que c'était gratuit, donc il doit y avoir une erreur." },
-            { "en": "I was told that the problem would be sorted out within a week.", "fr": "On m'a dit que le problème serait réglé en une semaine." },
+            { "en": "I was told that the problem would be fixed within a week.", "fr": "On m'a dit que le problème serait réglé en une semaine." },
             { "en": "You should have told me it was out of stock. I'd like a full refund.", "fr": "Vous auriez dû me prévenir qu'il était en rupture de stock. Je veux un remboursement intégral." }
           ]
         },
@@ -231,16 +231,16 @@
           "scenario": "Ton tuteur joue le responsable d'un magasin d'électroménager, au téléphone. Tu dois lui expliquer ce qui ne va pas avec ta machine à laver et défendre ta demande.",
           "change": "Cette fois, c'est ta connexion internet qui pose problème, et tu parles à ton fournisseur.",
           "dialogue": [
-            { "tutor": "Good afternoon, this is the manager speaking. What seems to be the problem?", "learner": "I'd like to make a complaint about a washing machine I bought recently.", "fr": "Je voudrais faire une réclamation au sujet d'une machine à laver que j'ai achetée récemment." },
+            { "tutor": "Good afternoon, this is the manager speaking. What seems to be the problem?", "learner": "I'd like to file a complaint about a washing machine I bought recently.", "fr": "Je voudrais faire une réclamation au sujet d'une machine à laver que j'ai achetée récemment." },
             { "tutor": "I'm sorry to hear that. What exactly is wrong with it?", "learner": "It keeps breaking down, so there must be something wrong with the motor.", "fr": "Elle tombe sans arrêt en panne, donc il doit y avoir un souci avec le moteur." },
-            { "tutor": "I see. Has anyone from our team contacted you about it?", "learner": "Yes, I was told that someone would come, but nobody turned up.", "fr": "Oui, on m'a dit que quelqu'un passerait, mais personne n'est venu." },
+            { "tutor": "I see. Has anyone from our team contacted you about it?", "learner": "Yes, I was told that someone would come, but nobody showed up.", "fr": "Oui, on m'a dit que quelqu'un passerait, mais personne n'est venu." },
             { "tutor": "That's not acceptable, I agree. What would you like us to do?", "learner": "Could you look into it today? Otherwise I'd like a full refund.", "fr": "Pourriez-vous vous en occuper aujourd'hui ? Sinon, je souhaite un remboursement intégral." }
           ],
           "dialogue2": [
-            { "tutor": "Technical support, good morning. Tell me what's going on.", "learner": "My connection doesn't work properly, although the router is brand new.", "fr": "Ma connexion ne fonctionne pas correctement, alors que la box est toute neuve." },
-            { "tutor": "I understand. Did you report this to us before?", "learner": "Yes, twice. I was told that it would be sorted out last week.", "fr": "Oui, deux fois. On m'a dit que ce serait réglé la semaine dernière." },
-            { "tutor": "I apologise for that. Perhaps the problem comes from your router?", "learner": "It can't be the router, because it was replaced only last month.", "fr": "Ça ne peut pas venir de la box, elle a été remplacée le mois dernier." },
-            { "tutor": "I see. Then we can send a technician next month.", "learner": "That's too late. You should have sent someone weeks ago, so I'd like a refund.", "fr": "C'est trop tard. Vous auriez dû envoyer quelqu'un il y a des semaines, donc je veux être remboursé." }
+            { "tutor": "Technical support, good morning. Tell me what's going on.", "learner": "My connection doesn't work properly, even though the router is brand new.", "fr": "Ma connexion ne fonctionne pas correctement, alors que la box est toute neuve." },
+            { "tutor": "I understand. Did you report this to us before?", "learner": "Yes, twice. I was told that it would be fixed last week.", "fr": "Oui, deux fois. On m'a dit que ce serait réglé la semaine dernière." },
+            { "tutor": "I apologize for that. Maybe the problem comes from your router?", "learner": "It can't be the router, because it was replaced only last month.", "fr": "Ça ne peut pas venir de la box, elle a été remplacée le mois dernier." },
+            { "tutor": "I see. Then we can send a technician next month.", "learner": "That's too late. You should have sent someone weeks ago, so I'd like a refund.", "fr": "C'est trop tard. Vous auriez dû envoyer quelqu'un il y a des semaines, donc je veux être remboursé.", "fr_f": "C'est trop tard. Vous auriez dû envoyer quelqu'un il y a des semaines, donc je veux être remboursée." }
           ]
         },
         {
@@ -248,10 +248,10 @@
           "title": "Tenir bon face au refus",
           "focus": "Combiner réclamation, discussion et habitudes",
           "items": [
-            { "en": "There must be a mistake on my bill, because I was charged twice.", "fr": "Il doit y avoir une erreur sur ma facture, parce qu'on m'a débité deux fois.", "from": "theme" },
+            { "en": "There must be a mistake on my bill, because I was charged twice.", "fr": "Il doit y avoir une erreur sur ma facture, parce qu'on m'a débité deux fois.", "fr_f": "Il doit y avoir une erreur sur ma facture, parce qu'on m'a débitée deux fois.", "from": "theme" },
             { "en": "It keeps breaking down, so could you look into it as soon as possible?", "fr": "Ça tombe sans arrêt en panne, alors pourriez-vous vous en occuper au plus vite ?", "from": "theme" },
-            { "en": "I'd like to make a complaint, because nobody has sorted it out yet.", "fr": "Je voudrais faire une réclamation, parce que personne n'a encore réglé le problème.", "from": "theme" },
-            { "en": "Sorry to interrupt, but I was told that delivery was free.", "fr": "Désolé de vous couper, mais on m'avait dit que la livraison était gratuite.", "from": "Donner mon avis" },
+            { "en": "I'd like to file a complaint, because nobody has fixed it yet.", "fr": "Je voudrais faire une réclamation, parce que personne n'a encore réglé le problème.", "from": "theme" },
+            { "en": "Sorry to interrupt, but I was told that delivery was free.", "fr": "Désolé de vous couper, mais on m'avait dit que la livraison était gratuite.", "fr_f": "Désolée de vous couper, mais on m'avait dit que la livraison était gratuite.", "from": "Donner mon avis" },
             { "en": "I'm used to waiting, but I've been calling you for three weeks now.", "fr": "J'ai l'habitude d'attendre, mais ça fait maintenant trois semaines que je vous appelle.", "from": "L'entretien d'embauche" }
           ]
         }
@@ -284,7 +284,7 @@
             { "en": "If I had more time, I'd learn to play the piano.", "fr": "Si j'avais plus de temps, j'apprendrais à jouer du piano." },
             { "en": "If I had more money, I'd love to take a year off.", "fr": "Si j'avais plus d'argent, j'adorerais prendre une année sabbatique." },
             { "en": "I'm thinking of setting up my own business in a few years.", "fr": "J'envisage de monter ma propre entreprise d'ici quelques années." },
-            { "en": "I might move abroad, because it would allow me to start again.", "fr": "Je vais peut-être partir vivre à l'étranger, parce que ça me permettrait de repartir de zéro." },
+            { "en": "I might move abroad, because it would allow me to start over.", "fr": "Je vais peut-être partir vivre à l'étranger, parce que ça me permettrait de repartir de zéro." },
             { "en": "This time next year, I'll be living abroad and running my own business.", "fr": "Dans un an, à la même époque, je vivrai à l'étranger et je dirigerai ma propre boîte." }
           ]
         },
@@ -296,15 +296,15 @@
           "change": "Cette fois, ton rêve est de partir un an faire le tour du monde.",
           "dialogue": [
             { "tutor": "You look thoughtful tonight. Is there something you'd really like to change?", "learner": "Well, I'm thinking of leaving my job and setting up my own business.", "fr": "Eh bien, j'envisage de quitter mon travail et de monter ma propre entreprise." },
-            { "tutor": "Wow, that's a big step! What kind of business would it be?", "learner": "I'd love to open a small bookshop with a café in my hometown.", "fr": "J'adorerais ouvrir une petite librairie avec un café dans ma ville natale." },
-            { "tutor": "That sounds lovely. But isn't it a big risk?", "learner": "It might be, but if I had more savings, I'd do it tomorrow.", "fr": "Peut-être, mais si j'avais plus d'économies, je le ferais dès demain." },
-            { "tutor": "And do you think it will really happen one day?", "learner": "This time next year, I'll be selling books instead of sitting in meetings.", "fr": "Dans un an, à la même époque, je vendrai des livres au lieu d'être en réunion." }
+            { "tutor": "Wow, that's a big step! What kind of business would it be?", "learner": "I'd love to open a small bookstore with a café in my hometown.", "fr": "J'adorerais ouvrir une petite librairie avec un café dans ma ville natale." },
+            { "tutor": "That sounds great. But isn't it a big risk?", "learner": "It might be, but if I had more savings, I'd do it tomorrow.", "fr": "Peut-être, mais si j'avais plus d'économies, je le ferais dès demain." },
+            { "tutor": "And do you think it'll really happen one day?", "learner": "This time next year, I'll be selling books instead of sitting in meetings.", "fr": "Dans un an, à la même époque, je vendrai des livres au lieu d'être en réunion." }
           ],
           "dialogue2": [
             { "tutor": "So what's this big plan you keep mentioning?", "learner": "I'm thinking of taking a year off to travel around the world.", "fr": "J'envisage de prendre une année sabbatique pour faire le tour du monde." },
             { "tutor": "A whole year? What would you get out of it?", "learner": "It would allow me to slow down and discover other ways of living.", "fr": "Ça me permettrait de ralentir et de découvrir d'autres façons de vivre." },
             { "tutor": "I get that. Would you go alone, or with someone?", "learner": "I might go with my sister, unless she can't leave her job.", "fr": "Je vais peut-être partir avec ma sœur, sauf si elle ne peut pas quitter son travail." },
-            { "tutor": "And when do you think it will actually happen?", "learner": "Probably next spring. This time next year, I'll be travelling somewhere in Asia.", "fr": "Sans doute au printemps prochain. Dans un an, à la même époque, je serai en voyage quelque part en Asie." }
+            { "tutor": "And when do you think it'll actually happen?", "learner": "Probably next spring. This time next year, I'll be traveling somewhere in Asia.", "fr": "Sans doute au printemps prochain. Dans un an, à la même époque, je serai en voyage quelque part en Asie." }
           ]
         },
         {
@@ -335,7 +335,7 @@
             { "en": "I couldn't stop watching", "fr": "je n'arrivais pas à décrocher" },
             { "en": "it's worth watching", "fr": "ça vaut le coup de regarder" },
             { "en": "you've seen it, haven't you?", "fr": "tu l'as vu, non ?" },
-            { "en": "I came across", "fr": "je suis tombé sur" },
+            { "en": "I came across", "fr": "je suis tombé sur", "fr_f": "je suis tombée sur" },
             { "en": "I read that", "fr": "j'ai lu que" },
             { "en": "it's all over the news", "fr": "on ne parle que de ça" }
           ]
@@ -346,8 +346,8 @@
           "focus": "Résumer, commenter, deviner la suite",
           "items": [
             { "en": "You've seen the last episode, haven't you? I couldn't stop watching.", "fr": "Tu as vu le dernier épisode, non ? Je n'arrivais pas à décrocher." },
-            { "en": "It's about a detective who goes back to her home town.", "fr": "Ça parle d'une enquêtrice qui retourne dans sa ville natale." },
-            { "en": "I read that the series was cancelled, but I bet it'll come back.", "fr": "J'ai lu que la série avait été annulée, mais je parie qu'elle reviendra." },
+            { "en": "It's about a detective who goes back to her hometown.", "fr": "Ça parle d'une enquêtrice qui retourne dans sa ville natale." },
+            { "en": "I read that the series was canceled, but I bet it'll come back.", "fr": "J'ai lu que la série avait été annulée, mais je parie qu'elle reviendra." },
             { "en": "I read that prices are rising again, and I think it'll get worse.", "fr": "J'ai lu que les prix repartaient à la hausse, et je pense que ça va empirer." },
             { "en": "The plot is a bit slow at first, but it's worth watching, isn't it?", "fr": "L'intrigue est un peu lente au début, mais ça vaut le coup, non ?" }
           ]
@@ -359,16 +359,16 @@
           "scenario": "Ton tuteur joue un ami qui cherche une nouvelle série à regarder. Tu dois lui parler de celle que tu viens de finir et le convaincre de s'y mettre.",
           "change": "Cette fois, ton ami n'a pas suivi la grève des trains dont tout le monde parle : tu lui expliques et tu lui dis comment ça va tourner.",
           "dialogue": [
-            { "tutor": "I need a new series to watch. Have you seen anything good lately?", "learner": "Yes, I came across a Danish series last week, and I loved it.", "fr": "Oui, je suis tombé sur une série danoise la semaine dernière, et j'ai adoré." },
+            { "tutor": "I need a new series to watch. Have you seen anything good lately?", "learner": "Yes, I came across a Danish series last week, and I loved it.", "fr": "Oui, je suis tombé sur une série danoise la semaine dernière, et j'ai adoré.", "fr_f": "Oui, je suis tombée sur une série danoise la semaine dernière, et j'ai adoré." },
             { "tutor": "Oh, what's it about? No spoilers, please!", "learner": "It's about a journalist who looks into the death of her brother.", "fr": "Ça parle d'une journaliste qui enquête sur la mort de son frère." },
-            { "tutor": "Sounds dark. Isn't it a bit slow, like most crime series?", "learner": "Not at all, the plot is so gripping that I couldn't stop watching.", "fr": "Pas du tout, l'intrigue est tellement prenante que je n'arrivais pas à décrocher." },
+            { "tutor": "Sounds dark. Isn't it a bit slow, like most crime shows?", "learner": "Not at all, the plot is so gripping that I couldn't stop watching.", "fr": "Pas du tout, l'intrigue est tellement prenante que je n'arrivais pas à décrocher." },
             { "tutor": "All right, you've almost convinced me. Is it really that good?", "learner": "It's really worth watching. You like crime stories, don't you? I bet you'll love it.", "fr": "Ça vaut vraiment le coup. Tu aimes les polars, non ? Je parie que tu vas adorer." }
           ],
           "dialogue2": [
             { "tutor": "Have you heard about this train strike? I haven't followed it at all.", "learner": "Yes, it's all over the news. I read that it started on Monday.", "fr": "Oui, on ne parle que de ça. J'ai lu que ça avait commencé lundi." },
-            { "tutor": "Really? And why are the drivers so angry this time?", "learner": "I came across an article saying that their pay hasn't changed for years.", "fr": "Je suis tombé sur un article qui disait que leur salaire n'avait pas bougé depuis des années." },
-            { "tutor": "I'm supposed to travel on Friday. Do you think it will be over by then?", "learner": "I doubt it'll be over. I bet they're going to cancel your train.", "fr": "Ça m'étonnerait que ce soit fini. Je parie qu'ils vont annuler ton train." },
-            { "tutor": "Oh no. So what would you do if you were me?", "learner": "If I were you, I'd book a coach now. That's safer, isn't it?", "fr": "À ta place, je réserverais un car tout de suite. C'est plus sûr, non ?" }
+            { "tutor": "Really? And why are the drivers so angry this time?", "learner": "I came across an article saying that their pay hasn't changed in years.", "fr": "Je suis tombé sur un article qui disait que leur salaire n'avait pas bougé depuis des années.", "fr_f": "Je suis tombée sur un article qui disait que leur salaire n'avait pas bougé depuis des années." },
+            { "tutor": "I'm supposed to travel on Friday. Do you think it'll be over by then?", "learner": "I doubt it'll be over. I bet they're going to cancel your train.", "fr": "Ça m'étonnerait que ce soit fini. Je parie qu'ils vont annuler ton train." },
+            { "tutor": "Oh no. So what would you do if you were me?", "learner": "If I were you, I'd book a bus ticket now. That's safer, isn't it?", "fr": "À ta place, je réserverais un billet de car tout de suite. C'est plus sûr, non ?" }
           ]
         },
         {
@@ -377,9 +377,9 @@
           "focus": "Mêler critiques, infos, avis et envies",
           "items": [
             { "en": "It's about two sisters, and I couldn't stop watching until the last episode.", "fr": "Ça parle de deux sœurs, et je n'ai pas décroché jusqu'au dernier épisode.", "from": "theme" },
-            { "en": "I came across this podcast about the news, and it's worth listening to, isn't it?", "fr": "Je suis tombé sur ce podcast sur l'actualité, et il vaut le coup, non ?", "from": "theme" },
+            { "en": "I came across this podcast about the news, and it's worth listening to, isn't it?", "fr": "Je suis tombé sur ce podcast sur l'actualité, et il vaut le coup, non ?", "fr_f": "Je suis tombée sur ce podcast sur l'actualité, et il vaut le coup, non ?", "from": "theme" },
             { "en": "I read that they're making a second season, and I think it'll be even better.", "fr": "J'ai lu qu'ils préparaient une deuxième saison, et je pense qu'elle sera encore meilleure.", "from": "theme" },
-            { "en": "I'd say that the book is better, although the film is worth watching.", "fr": "Je dirais que le livre est meilleur, même si le film vaut le coup.", "from": "Donner mon avis" },
+            { "en": "I'd say that the book is better, although the movie is worth watching.", "fr": "Je dirais que le livre est meilleur, même si le film vaut le coup.", "from": "Donner mon avis" },
             { "en": "If I had more time, I'd watch the whole series again from the start.", "fr": "Si j'avais plus de temps, je regarderais toute la série à nouveau depuis le début.", "from": "Projets et rêves" }
           ]
         }
@@ -411,8 +411,8 @@
           "items": [
             { "en": "We should have left earlier, because we missed our connection.", "fr": "On aurait dû partir plus tôt, parce qu'on a raté notre correspondance." },
             { "en": "Luckily, we managed to find a room at the last minute.", "fr": "Heureusement, on a réussi à trouver une chambre à la dernière minute." },
-            { "en": "If I had checked the timetable, we wouldn't have missed our connection.", "fr": "Si j'avais vérifié les horaires, on n'aurait pas raté notre correspondance." },
-            { "en": "They must have lost our booking, so we ended up sleeping at the airport.", "fr": "Ils ont dû perdre notre réservation, alors on a fini par dormir à l'aéroport." },
+            { "en": "If I had checked the schedule, we wouldn't have missed our connection.", "fr": "Si j'avais vérifié les horaires, on n'aurait pas raté notre correspondance." },
+            { "en": "They must have lost our reservation, so we ended up sleeping at the airport.", "fr": "Ils ont dû perdre notre réservation, alors on a fini par dormir à l'aéroport." },
             { "en": "It was supposed to take two hours, but we ended up driving all night.", "fr": "Ça devait prendre deux heures, mais on a fini par rouler toute la nuit." }
           ]
         },
@@ -420,19 +420,19 @@
           "kind": "scene",
           "title": "Raconter des vacances mouvementées",
           "focus": "Raconter les galères avec humour",
-          "scenario": "Ton tuteur joue une collègue qui te retrouve à ton retour d'Italie. Tu dois lui raconter tout ce qui ne s'est pas passé comme prévu, et comment vous vous en êtes sortis.",
+          "scenario": "Ton tuteur joue une collègue qui te retrouve à ton retour d'Italie. Tu dois lui raconter tout ce qui ne s'est pas passé comme prévu, et comment ça s'est arrangé.",
           "change": "Cette fois, tu reviens du Portugal, où tu avais oublié ton permis de conduire.",
           "dialogue": [
             { "tutor": "Welcome back! How was Italy? I want to hear everything.", "learner": "Well, it was supposed to be relaxing, but nothing went as planned.", "fr": "Disons que ça devait être reposant, mais rien ne s'est passé comme prévu." },
-            { "tutor": "Oh dear. What went wrong first?", "learner": "Our train was cancelled because of a strike, so we had to hire a car.", "fr": "Notre train a été annulé à cause d'une grève, alors on a dû louer une voiture." },
+            { "tutor": "Uh-oh. What went wrong first?", "learner": "Our train was canceled because of a strike, so we had to rent a car.", "fr": "Notre train a été annulé à cause d'une grève, alors on a dû louer une voiture." },
             { "tutor": "What a nightmare. Did you at least get to the hotel?", "learner": "We managed to get there, but they must have given our room to someone else.", "fr": "On a réussi à arriver, mais ils ont dû donner notre chambre à quelqu'un d'autre." },
             { "tutor": "Oh no! So where did you sleep in the end?", "learner": "Luckily, they found us another room. We could have ended up sleeping in the car!", "fr": "Heureusement, ils nous ont trouvé une autre chambre. On aurait pu finir par dormir dans la voiture !" }
           ],
           "dialogue2": [
-            { "tutor": "So, how was your trip to Portugal? You look exhausted!", "learner": "It was supposed to be a road trip, but I forgot my driving licence.", "fr": "Ça devait être un road trip, mais j'ai oublié mon permis de conduire." },
-            { "tutor": "No way! So how did you get around?", "learner": "By bus! If I had brought my licence, we would have hired a car.", "fr": "En bus ! Si j'avais pris mon permis, on aurait loué une voiture." },
+            { "tutor": "So, how was your trip to Portugal? You look exhausted!", "learner": "It was supposed to be a road trip, but I forgot my driver's license.", "fr": "Ça devait être un road trip, mais j'ai oublié mon permis de conduire." },
+            { "tutor": "No way! So how did you get around?", "learner": "By bus! If I had brought my license, we would have rented a car.", "fr": "En bus ! Si j'avais pris mon permis, on aurait loué une voiture." },
             { "tutor": "That must have been frustrating. Did you still see what you wanted?", "learner": "Luckily, we managed to see the coast, and we ended up loving the bus rides.", "fr": "Heureusement, on a réussi à voir la côte, et on a fini par adorer les trajets en bus." },
-            { "tutor": "Ha! So, any lessons for next time?", "learner": "I should have checked my bag twice. My licence must have been on my desk.", "fr": "J'aurais dû vérifier mon sac deux fois. Mon permis a dû rester sur mon bureau." }
+            { "tutor": "Ha! So, any lessons for next time?", "learner": "I should have checked my bag twice. My license must have been on my desk.", "fr": "J'aurais dû vérifier mon sac deux fois. Mon permis a dû rester sur mon bureau." }
           ]
         },
         {
@@ -458,12 +458,12 @@
           "title": "Les mots des relations",
           "focus": "Dire ce qu'on ressent, lancer, conclure",
           "items": [
-            { "en": "I get on well with", "fr": "je m'entends bien avec" },
+            { "en": "I get along well with", "fr": "je m'entends bien avec" },
             { "en": "it bothers me when", "fr": "ça me dérange quand" },
-            { "en": "we fell out", "fr": "on s'est brouillés" },
+            { "en": "we had a falling-out", "fr": "on s'est brouillés", "fr_f": "on s'est brouillées" },
             { "en": "to make up", "fr": "se réconcilier" },
             { "en": "I'm fed up with", "fr": "j'en ai marre de" },
-            { "en": "I felt relieved", "fr": "ça m'a soulagé" },
+            { "en": "I felt relieved", "fr": "ça m'a soulagé", "fr_f": "ça m'a soulagée" },
             { "en": "speaking of", "fr": "en parlant de" },
             { "en": "anyway, I'd better be going", "fr": "bon, il faut que j'y aille" }
           ]
@@ -473,10 +473,10 @@
           "title": "Parler d'une dispute",
           "focus": "Dire une gêne, l'apaisement, puis conclure",
           "items": [
-            { "en": "I get on well with my sister, although we're very different.", "fr": "Je m'entends bien avec ma sœur, même si on a des caractères très différents." },
-            { "en": "It bothers me when people cancel at the last minute without apologising.", "fr": "Ça me dérange quand les gens annulent à la dernière minute sans s'excuser." },
+            { "en": "I get along well with my sister, although we're very different.", "fr": "Je m'entends bien avec ma sœur, même si on a des caractères très différents." },
+            { "en": "It bothers me when people cancel at the last minute without apologizing.", "fr": "Ça me dérange quand les gens annulent à la dernière minute sans s'excuser." },
             { "en": "Speaking of your brother, it bothers me when he takes everything personally.", "fr": "En parlant de ton frère, ça me dérange quand il prend tout personnellement." },
-            { "en": "We fell out over something silly, but we made up a few weeks later.", "fr": "On s'est brouillés pour une bêtise, mais on s'est réconciliés quelques semaines plus tard." },
+            { "en": "We had a falling-out over something silly, but we made up a few weeks later.", "fr": "On s'est brouillés pour une bêtise, mais on s'est réconciliés quelques semaines plus tard.", "fr_f": "On s'est brouillées pour une bêtise, mais on s'est réconciliées quelques semaines plus tard." },
             { "en": "Anyway, I'd better be going now. It was great talking to you, as always.", "fr": "Bon, il faut que j'y aille. Ça m'a fait plaisir de discuter avec toi, comme toujours." }
           ]
         },
@@ -487,16 +487,16 @@
           "scenario": "Ton tuteur joue un ami proche qui remarque que tu n'as pas le moral. Tu dois lui expliquer ta brouille avec ton amie Léa et ce que tu ressens.",
           "change": "Cette fois, tu viens de faire la paix avec ton frère après une longue brouille.",
           "dialogue": [
-            { "tutor": "You seem a bit down today. Has something happened with Léa?", "learner": "Yes, we fell out last week because she let me down again.", "fr": "Oui, on s'est brouillés la semaine dernière parce qu'elle m'a encore laissé tomber." },
-            { "tutor": "Oh no. I thought you two were really close.", "learner": "We are. I usually get on well with her, which makes it harder.", "fr": "On l'est. D'habitude je m'entends bien avec elle, et c'est ça qui rend les choses plus dures." },
+            { "tutor": "You seem a bit down today. Did something happen with Léa?", "learner": "Yes, we had a falling-out last week because she let me down again.", "fr": "Oui, on s'est brouillés la semaine dernière parce qu'elle m'a encore laissé tomber.", "fr_f": "Oui, on s'est brouillées la semaine dernière parce qu'elle m'a encore laissé tomber." },
+            { "tutor": "Oh no. I thought you two were really close.", "learner": "We are. I usually get along well with her, which makes it harder.", "fr": "On l'est. D'habitude je m'entends bien avec elle, et c'est ça qui rend les choses plus dures." },
             { "tutor": "So what exactly did she do this time?", "learner": "She said she was busy, but it bothers me when she cancels like that.", "fr": "Elle a dit qu'elle était occupée, mais ça me dérange quand elle annule comme ça." },
-            { "tutor": "I understand. Do you think you two will sort it out?", "learner": "I think we'll make up soon. Anyway, I'd better be going. Thanks for listening.", "fr": "Je pense qu'on va vite se réconcilier. Bon, il faut que j'y aille. Merci de m'avoir écouté." }
+            { "tutor": "I understand. Do you think you two will work it out?", "learner": "I think we'll make up soon. Anyway, I'd better be going. Thanks for listening.", "fr": "Je pense qu'on va vite se réconcilier. Bon, il faut que j'y aille. Merci de m'avoir écouté.", "fr_f": "Je pense qu'on va vite se réconcilier. Bon, il faut que j'y aille. Merci de m'avoir écoutée." }
           ],
           "dialogue2": [
-            { "tutor": "You look much happier than last time. I saw your brother yesterday, by the way.", "learner": "Speaking of my brother, we finally made up last night. I felt so relieved.", "fr": "En parlant de mon frère, on s'est enfin réconciliés hier soir. Ça m'a tellement soulagé." },
-            { "tutor": "That's wonderful! Remind me, why had you fallen out?", "learner": "We fell out because he took a silly comment of mine too personally.", "fr": "On s'est brouillés parce qu'il a pris trop personnellement une remarque idiote de ma part." },
-            { "tutor": "Families, eh? And who made the first move?", "learner": "I did. I was fed up with not speaking to him, so I called.", "fr": "C'est moi. J'en avais marre de ne plus lui parler, alors j'ai appelé." },
-            { "tutor": "Good for you. And how are things between you now?", "learner": "We get on well again. Anyway, I'd better be going. It was great seeing you!", "fr": "On s'entend bien à nouveau. Bon, il faut que j'y aille. Ça m'a fait plaisir de te voir !" }
+            { "tutor": "You look much happier than last time. I saw your brother yesterday, by the way.", "learner": "Speaking of my brother, we finally made up last night. I felt so relieved.", "fr": "En parlant de mon frère, on s'est enfin réconciliés hier soir. Ça m'a tellement soulagé.", "fr_f": "En parlant de mon frère, on s'est enfin réconciliés hier soir. Ça m'a tellement soulagée." },
+            { "tutor": "That's wonderful! Remind me, what was the falling-out about?", "learner": "We had a falling-out because he took a silly comment of mine too personally.", "fr": "On s'est brouillés parce qu'il a pris trop personnellement une remarque idiote de ma part." },
+            { "tutor": "Families, huh? And who made the first move?", "learner": "I did. I was fed up with not speaking to him, so I called.", "fr": "C'est moi. J'en avais marre de ne plus lui parler, alors j'ai appelé." },
+            { "tutor": "Good for you. And how are things between you now?", "learner": "We get along well again. Anyway, I'd better be going. It was great seeing you!", "fr": "On s'entend bien à nouveau. Bon, il faut que j'y aille. Ça m'a fait plaisir de te voir !" }
           ]
         },
         {
@@ -504,11 +504,11 @@
           "title": "Dire ses regrets et ses souhaits",
           "focus": "Relier émotions, regrets et suppositions",
           "items": [
-            { "en": "I'm fed up with falling out with people I usually get on well with.", "fr": "J'en ai marre de me brouiller avec des gens avec qui je m'entends bien d'habitude.", "from": "theme" },
+            { "en": "I'm fed up with arguing with people I usually get along well with.", "fr": "J'en ai marre de me disputer avec des gens avec qui je m'entends bien d'habitude.", "from": "theme" },
             { "en": "It bothers me when friends let me down, but I always try to make up.", "fr": "Ça me dérange quand des amis me laissent tomber, mais j'essaie toujours de me réconcilier.", "from": "theme" },
-            { "en": "I felt relieved when she said she hadn't taken it personally.", "fr": "Ça m'a soulagé quand elle a dit qu'elle ne l'avait pas pris personnellement.", "from": "theme" },
-            { "en": "I should have called her earlier, instead of waiting for her to apologise.", "fr": "J'aurais dû l'appeler plus tôt, au lieu d'attendre qu'elle s'excuse.", "from": "Voyages et imprévus" },
-            { "en": "If I had been more patient, we wouldn't have fallen out in the first place.", "fr": "Si j'avais été plus patient, on ne se serait jamais brouillés.", "from": "Voyages et imprévus" }
+            { "en": "I felt relieved when she said she hadn't taken it personally.", "fr": "Ça m'a soulagé quand elle a dit qu'elle ne l'avait pas pris personnellement.", "fr_f": "Ça m'a soulagée quand elle a dit qu'elle ne l'avait pas pris personnellement.", "from": "theme" },
+            { "en": "I should have called her earlier, instead of waiting for her to apologize.", "fr": "J'aurais dû l'appeler plus tôt, au lieu d'attendre qu'elle s'excuse.", "from": "Voyages et imprévus" },
+            { "en": "If I had been more patient, we wouldn't have had a falling-out in the first place.", "fr": "Si j'avais été plus patient, on ne se serait jamais brouillés.", "fr_f": "Si j'avais été plus patiente, on ne se serait jamais brouillées.", "from": "Voyages et imprévus" }
           ]
         }
       ]
