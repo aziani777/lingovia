@@ -13,8 +13,8 @@ def main(path):
     d = json.load(open(path, encoding='utf-8'))
     lv, bad, seen = d['level'], [], {}
     lo, hi = LEN[lv]
-    if len(d['themes']) != 8:
-        bad.append(f"{len(d['themes'])} themes instead of 8")
+    if not 8 <= len(d['themes']) <= 10:
+        bad.append(f"{len(d['themes'])} themes instead of 8 to 10")
     for ti, t in enumerate(d['themes']):
         where = f"theme {ti + 1} ({t.get('title')})"
         kinds = [l.get('kind') for l in t.get('lessons', [])]

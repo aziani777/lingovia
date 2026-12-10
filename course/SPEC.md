@@ -19,7 +19,7 @@ never grammar rules. No grammar terms anywhere (no "verb", "tense", "conjugation
       ] } ] }
 ```
 
-- Exactly 8 themes per level, in the order given to you. Exactly 4 lessons per theme, in this order: words, phrases, scene, challenge.
+- 8 to 10 themes per level, in the order given to you. Exactly 4 lessons per theme, in this order: words, phrases, scene, challenge.
 - `title`, `focus`, `scenario`, `change`, `fr`: in French, informal "tu". `title` 3 to 6 words, concrete ("Commander un café", never "Leçon 1"). `focus` at most 8 words. No English in titles or focus.
 - `en`, `tutor`, `learner`: natural spoken English (neutral international English, contractions as people really speak).
 - `fr` is the natural French meaning of the English, what a French person would actually say, not a word for word translation.
@@ -47,7 +47,7 @@ never grammar rules. No grammar terms anywhere (no "verb", "tense", "conjugation
 | Level | Learner phrase length | What the learner does |
 |---|---|---|
 | A0 | 1 to 4 words | names, greets, asks for one thing |
-| A1 | 4 to 7 words, present only | simple questions and answers about daily life |
+| A1 | 4 to 7 words: the present, then first steps in the past (was, were, went, did) and "going to" | simple questions and answers about daily life, time, numbers and prices |
 | A2 | 6 to 10 words | tells what happened, makes plans, compares |
 | B1 | 9 to 15 words | tells a story, gives an opinion with a reason, solves a problem |
 | B2 | 12 to 20 words, with a reason, a contrast or a condition | debates, negotiates, nuances |
@@ -68,3 +68,10 @@ Difficulty rises inside a level too: theme 8 is harder than theme 1.
 - Everything must sound like something people really say. No textbook sentences ("The pen is on the table").
 - No repeated phrase across themes of the level, except in challenges where it is the point.
 - The file must be valid JSON, UTF-8, and nothing else (no comments, no markdown fences).
+
+## Official syllabus
+
+The course follows the British Council / EAQUALS Core Inventory for General English (functions, grammar, discourse markers and topics
+from A1 to C1). Lingovia's A0 and A1 together cover the official A1. `python3 course/official.py course/fr-en` lists the points of the
+inventory that the learner never says, level by level: a level is complete when nothing is MISSING. The points are taught through
+phrases the learner says, never as rules, and never named.
