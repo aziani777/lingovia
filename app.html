@@ -632,7 +632,7 @@ const KIND_NOTE = { words: ' Lesson type: BUILDING BLOCKS. The items are words a
   challenge: ' Lesson type: CHALLENGE, the review of the whole theme. No new teaching: start with the quiz straight away ("how do you say ... ?"), then a role play that mixes everything, played twice, and help only when the learner is stuck: give the start of the phrase before the whole phrase.' };
 const PLAN_V = 4;   // raised when the rules for vocabulary by level change: older plans are written again
 const PLAN = () => { const pl = (S.plans || {})[S.target]; if (!pl) return null;
-  if (pl.level !== LEVELS[levelIdx()] || (pl.v || 1) < PLAN_V) { stalePast[S.target] = (pl.past || 0) + lessonsOf(pl).filter(x => x.l.done).length; delete S.plans[S.target]; return null; }   // written for another level or under older rules: a new one is made, the lessons done still count
+  if (pl.level !== LEVELS[levelIdx()] || (pl.v || 1) < PLAN_V || (courseKey() && pl.course !== COURSE_V)) { stalePast[S.target] = (pl.past || 0) + lessonsOf(pl).filter(x => x.l.done).length; delete S.plans[S.target]; return null; }   // written for another level or under older rules: a new one is made, the lessons done still count
   return pl; };
 const stalePast = {};
 const lessonsOf = pl => pl.themes.flatMap((t, ti) => t.lessons.map((l, li) => ({ t, l, ti, li })));
@@ -651,11 +651,32 @@ const planBody = extra => { const p = S.profile || {}, o = OB(), pick = (list, i
   const goal = (o.goals.find(g => g.id === p.goal) || {}).en;
   return JSON.stringify({ native: S.native, target: S.target, level: LEVELS[levelIdx()], variant: p.variant, goal: [goal, pick(o.places[p.goal] || [], p.places)].filter(Boolean).join(': '),
     skills: pick(o.skills, p.skills), interests: pick(o.interests, p.interests), ...extra }); };
+// ---------- Courses written in advance ----------
+// For these pairs of languages the lessons are not written on demand: they come from a course written once, checked against the official
+// syllabus by level (course/SPEC.md), the same for every learner. COURSE_V is raised when the course changes: plans are then read again.
+const COURSES = { 'fr-en': 1 }, COURSE_V = 1;
+const courseKey = () => COURSES[S.native + '-' + S.target] ? S.native + '-' + S.target : '';
+// one line of the course as the app shows it: the meaning in the feminine for a woman, and the learner's own first name where the course leaves a blank
+const courseLine = x => { const p = S.profile || {}, nm = (p.name || '').trim() || '…', put = t => String(t || '').replace(/\{name\}/g, nm);
+  return { target: put(x.en || x.learner), native: put(p.gender === 'f' && x.fr_f ? x.fr_f : x.fr) }; };
+function coursePlan(d, past) {
+  const say = dl => dl.map((x, i) => `${i + 1}. You: "${x.tutor}" Learner: "${courseLine(x).target}"`).join(' ');
+  return { level: d.level, v: PLAN_V, course: COURSE_V, made: Date.now(), past: past || stalePast[S.target] || 0,
+    themes: d.themes.map(t => ({ emoji: t.emoji, title: t.title, lessons: t.lessons.map(l => l.kind === 'scene'
+      ? { title: l.title, focus: l.focus, intro: l.focus, phrases: l.dialogue.map(courseLine),
+          scenario: `The scene, as told to the learner: ${l.scenario} Play it by following this script, one exchange per turn: you say your line, then you wait for the learner's line (help them find it if they are stuck). ${say(l.dialogue)} Then play the scene a second time, with this change: ${l.change} Second run: ${say(l.dialogue2)}` }
+      : { title: l.title, focus: l.focus, intro: l.focus, phrases: l.items.map(courseLine),
+          scenario: `Teach exactly the phrases listed below, in this order, then play a very short everyday scene that needs them. Lesson: "${l.title}" (${l.focus}), in the theme "${t.title}".` }) })) };
+}
 let planBusy = null;
 function makePlan(avoid, past) {
   return planBusy || (planBusy = (async () => {
     try {
       const asked = S.target + LEVELS[levelIdx()];
+      if (courseKey()) {   // a course written in advance exists for this pair: the plan is read from it
+        const c = await fetch(`/assets/course/${courseKey()}/${LEVELS[levelIdx()]}.json`).then(x => x.ok ? x.json() : null).catch(() => null);
+        if (c && c.themes && asked === S.target + LEVELS[levelIdx()]) { S.plans = S.plans || {}; S.plans[S.target] = coursePlan(c, past); save(); return; }
+      }
       let r = null;   // the plan is written on demand and can fail once in a while: try a second time before giving up
       for (let n = 0; n < 2 && !(r && r.ok); n++) { if (n) await new Promise(w => setTimeout(w, 1500)); r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: planBody({ do: 'outline', avoid: avoid || '' }) }).catch(() => null); }
       if (!r || !r.ok) throw new Error('plan');
