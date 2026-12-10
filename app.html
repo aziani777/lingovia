@@ -2270,19 +2270,24 @@ async function glStart(cfg, opts) {
 // listened to and compared with the word expected: no model thinks, no voice is made, no face is drawn during the lesson, so a minute costs almost nothing.
 const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US', rate: 0.92,   // played a little slower than recorded: the voice keeps its pitch and the lips stay on the sound
   alt: { Okay: ['ok', 'o k', 'okey'], Goodbye: ['good bye', 'bye', 'bye bye'], 'Thank you': ['thanks', 'thank u'], 'Excuse me': ['excuse'], Sorry: ['sorry sorry'], Hello: ['hallo', 'hullo', 'hi'], Please: ['pleas'] },
-  say: { intro: "Hello ! C'est Youssef. Aujourd'hui, on apprend les mots de base. Je dis le mot, et tu le répètes. On y va !", ok1: 'Bien joué !', ok2: 'Parfait !', ok3: "Super, c'est ça !",
-    retry: 'Presque. Écoute bien, et essaie encore une fois.', skip: 'Pas grave, on y reviendra. On continue.', outro: 'Bravo ! Tu connais maintenant sept mots en anglais. À la prochaine !' },
-  words: [['w1', 'Hello', 'Bonjour', 'Pour dire bonjour, on dit Hello. À toi !'], ['w2', 'Thank you', 'Merci', 'Pour dire merci, on dit Thank you. Vas-y !'],
-    ['w3', 'Excuse me', 'Pardon', "Pour attirer l'attention de quelqu'un, on dit Excuse me. À toi !"], ['w4', 'Okay', "D'accord", "Pour dire d'accord, on dit Okay. À toi !"],
-    ['w5', 'Sorry', 'Désolé', "Pour s'excuser, on dit Sorry. Vas-y !"], ['w6', 'Please', "S'il te plaît", "Pour dire s'il te plaît, on dit Please. À toi !"],
-    ['w7', 'Goodbye', 'Au revoir', 'Et pour dire au revoir, on dit Goodbye. À toi !']] };
+  say: { intro: "Hello ! C'est Youssef. Aujourd'hui, on apprend les mots de base. Je dis le mot, et tu le répètes. On y va !", ok1: 'Bien joué !', ok2: 'Parfait !', ok3: "Super, c'est ça !", ok4: "Oui, c'est ça !",
+    go1: 'À toi !', go2: 'Vas-y !', go3: 'À ton tour !', go4: 'Tu peux essayer.',
+    retry: 'Presque. Écoute bien, et essaie encore une fois.', retry2: 'Pas tout à fait. Réécoute bien.', retry3: "Je n'ai pas bien entendu. Tu peux répéter ?", skip: 'Pas grave, on y reviendra. On continue.',
+    quiz: 'Maintenant, un petit quiz. Je dis le mot en français, et tu me le dis en anglais.', q2: 'Comment on dit merci ?', q6: "Comment on dit s'il te plaît ?", q5: 'Comment on dit désolé ?', q7: 'Et comment on dit au revoir ?', qno: "Ce n'est pas tout à fait ça. Écoute.",
+    role: 'Et maintenant, un petit jeu de rôle. Tu es dans un café à Londres, et je suis le serveur. Réponds-moi en anglais !',
+    r1: 'Hello! Welcome to the café.', r2: 'Here is your coffee.', r3: 'Oh, sorry! I forgot your sugar. One moment.', r4: 'Goodbye! Have a nice day!', rhint: "Regarde l'écran, et lis la réponse.",
+    outro2: 'Bravo ! Tu connais sept mots en anglais, et tu as réussi ton premier jeu de rôle. À la prochaine !' },
+  quiz: [['q2', 1], ['q6', 5], ['q5', 4], ['q7', 6]], role: [['r1', 0], ['r2', 1], ['r3', 3], ['r4', 6]],   // the clip, and the word of the lesson that answers it
+  words: [['w1', 'Hello', 'Bonjour', 'Pour dire bonjour, on dit Hello.'], ['w2', 'Thank you', 'Merci', 'Pour dire merci, on dit Thank you.'],
+    ['w3', 'Excuse me', 'Pardon', "Pour attirer l'attention de quelqu'un, on dit Excuse me."], ['w4', 'Okay', "D'accord", "Pour dire d'accord, on dit Okay."],
+    ['w5', 'Sorry', 'Désolé', "Pour s'excuser, on dit Sorry."], ['w6', 'Please', "S'il te plaît", "Pour dire s'il te plaît, on dit Please."],
+    ['w7', 'Goodbye', 'Au revoir', 'Et pour dire au revoir, on dit Goodbye.']] };
 async function scStart(cfg, opts) {
   const t00 = Date.now(), stage = $('#stage'), vid = document.createElement('video'), tools = opts.clientTools || {};
   vid.id = 'vScript'; vid.playsInline = true; vid.preload = 'auto'; vid.style.cssText = 'z-index:2;opacity:0;transition:opacity .18s'; stage.insertBefore(vid, $('#vReact'));
-  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [];
+  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [], quizOk = 0, roleOk = 0;
   const cb = (f, a) => { try { f && f(a); } catch (e) { console.warn('script', e); } };
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, sr: !!SR, good, missed, unheard, tries, wait: waitMs.slice(0, 30), heard: heardLog.slice(0, 30) } }) }).catch(() => {}); } catch {} };
-  for (const k of ['w1', 'ok1', 'ok2', 'ok3', 'retry']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {});   // the next clips are fetched ahead, so that they start at once
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, sr: !!SR, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
   const play = (k, text) => new Promise(res => { if (closed) return res();
     let done = false; const end = () => { if (done) return; done = true; vid.onended = vid.onerror = null; vid.style.opacity = 0; cb(opts.onModeChange, { mode: 'listening' }); res(); };
     vid.src = SCRIPT.dir + k + '.mp4'; vid.volume = vol; vid.onended = end; vid.onerror = end; vid.defaultPlaybackRate = vid.playbackRate = SCRIPT.rate; try { vid.preservesPitch = true; } catch {}
@@ -2297,31 +2302,47 @@ async function scStart(cfg, opts) {
     if (!SR) { try { const g = await hearOnce(SCRIPT.lang), text = g && g.text ? g.text.trim() : ''; return { text, ok: match(text, target) }; } catch (e) { console.warn('listen', e); return { text: '', ok: false }; } }
     return new Promise(res => { const r = new SR(), t0 = Date.now(); let last = '', done = false;
       r.lang = SCRIPT.lang; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3;
-      const end = ok => { if (done) return; done = true; clearTimeout(t); ear = null; try { r.onresult = r.onend = r.onerror = null; r.stop(); } catch {} if (last && waitMs.length < 30) waitMs.push(Date.now() - t0); res({ text: last, ok }); };
+      const end = ok => { if (done) return; done = true; clearTimeout(t); ear = null; try { r.onresult = r.onend = r.onerror = null; r.stop(); } catch {} if (last && waitMs.length < 40) waitMs.push(Date.now() - t0); res({ text: last, ok }); };
       r.onresult = e => { for (let i = e.resultIndex || 0; i < e.results.length; i++) { const x = e.results[i];
         for (let j = 0; j < x.length; j++) { const tx = String(x[j].transcript || '').trim(); if (!j && tx) last = tx; if (match(tx, target)) return end(true); }
         if (x.isFinal && last) return end(false); } };   // a whole sentence heard and it is not the word: he says so at once
       r.onerror = () => {}; r.onend = () => { if (done) return; if (!last && Date.now() - t0 < ms - 800) { try { r.start(); return; } catch {} } end(false); };   // the recogniser gives up by itself after a few silent seconds: it is started again until the time is up
       const t = setTimeout(() => end(false), ms); ear = { stop: () => end(false) }; try { r.start(); } catch { end(false); } }); };
+  const pick = (list, n) => list[n % list.length], tell = (k, text) => play(k, text === undefined ? SCRIPT.say[k] : text);
+  let nGo = 0, nOk = 0, nNo = 0;
+  const praise = () => tell(pick(['ok1', 'ok2', 'ok4', 'ok3'], nOk++)), handOver = () => tell(pick(['go1', 'go2', 'go3', 'go4'], nGo++));
+  // one answer: what was heard is written down, and counted
+  const answer = async target => { tries++; const got = await listen(target, 9000); if (heardLog.length < 40) heardLog.push(target + ' <- ' + got.text);
+    if (!got.text) unheard++; else cb(opts.onMessage, { source: 'user', message: got.text }); return got; };
+  const teach = async w => { await tell('t' + w[0].slice(1), w[3]); if (!closed) await handOver(); };
   (async () => {
-    await play('intro', SCRIPT.say.intro);
-    for (let n = 0; n < SCRIPT.words.length && !closed; n++) { const [k, target, native, line] = SCRIPT.words[n]; let ok = false;
-      if (SCRIPT.words[n + 1]) fetch(SCRIPT.dir + SCRIPT.words[n + 1][0] + '.mp4').catch(() => {});
-      for (let t = 0; t < 3 && !ok && !closed; t++) {
-        if (t) await play('retry', SCRIPT.say.retry);
-        await play(k, line); if (closed) break;
-        if (!t) cb(tools.show_phrase, { dutch: target, french: native });   // the word is shown once he has said it
-        tries++; const got = await listen(target, 9000); if (closed) break;
-        const said = got.text; if (heardLog.length < 30) heardLog.push(target + ' <- ' + said);
-        if (!said) { unheard++; continue; }
-        cb(opts.onMessage, { source: 'user', message: said });
-        ok = got.ok;
-      }
+    for (const k of ['t1', 'go1', 'ok1', 'ok2', 'retry', 'retry3', 'go2', 't2']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {});
+    await tell('intro');
+    // 1. the words, one at a time
+    for (let n = 0; n < SCRIPT.words.length && !closed; n++) { const w = SCRIPT.words[n], target = w[1]; let ok = false;
+      if (SCRIPT.words[n + 1]) fetch(SCRIPT.dir + 't' + SCRIPT.words[n + 1][0].slice(1) + '.mp4').catch(() => {});
+      for (let t = 0, got = null; t < 3 && !ok && !closed; t++) {
+        if (t) await tell(got && !got.text ? 'retry3' : pick(['retry', 'retry2'], nNo++));   // not heard, or not the word: he does not say the same thing
+        await teach(w); if (closed) break;
+        if (!t) cb(tools.show_phrase, { dutch: target, french: w[2] });   // the word is shown once he has said it
+        got = await answer(target); ok = got.ok; }
       if (closed) break;
-      if (ok) { good++; const p = 'ok' + (good % 3 + 1); await play(p, SCRIPT.say[p]); } else { missed++; await play('skip', SCRIPT.say.skip); }
+      if (ok) { good++; await praise(); } else { missed++; await tell('skip'); }
     }
+    // 2. a short quiz: the word in the learner's language, to be said in the language learned
+    if (!closed) { for (const k of ['quiz', 'q2', 'q6', 'q5', 'q7', 'qno']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {}); await tell('quiz'); }
+    for (const [k, n] of SCRIPT.quiz) { if (closed) break; const w = SCRIPT.words[n]; await tell(k); if (closed) break;
+      let got = await answer(w[1]);
+      if (!got.ok && !closed) { await tell('qno'); if (closed) break; await teach(w); if (closed) break; got = await answer(w[1]); }
+      if (closed) break; if (got.ok) { quizOk++; await praise(); } else await tell('skip'); }
+    // 3. a small role play: he plays someone, in the language learned, and the learner answers with the words of the lesson
+    if (!closed) { for (const k of ['role', 'r1', 'r2', 'r3', 'r4', 'rhint', 'outro2']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {}); await tell('role'); }
+    for (const [k, n] of SCRIPT.role) { if (closed) break; const w = SCRIPT.words[n]; await tell(k); if (closed) break;
+      let got = await answer(w[1]);
+      if (!got.ok && !closed) { cb(tools.show_phrase, { dutch: w[1], french: w[2] }); await tell('rhint'); if (closed) break; got = await answer(w[1]); }
+      if (got.ok) roleOk++; }
     if (closed) return;
-    await play('outro', SCRIPT.say.outro); if (closed) return;
+    await tell('outro2'); if (closed) return;
     cb(tools.lesson_done, { praise: good >= 6 ? 'Tu as répété presque tous les mots du premier coup.' : 'Tu as découvert les mots de base.' }); cb(tools.hang_up, {});
     cb(opts.onModeChange, { mode: 'speaking' }); cb(opts.onModeChange, { mode: 'listening' });
   })();
