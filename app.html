@@ -2287,20 +2287,27 @@ const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US', rate: 0.92
     ['w5', 'Sorry', 'Désolé', "Pour s'excuser, on dit Sorry."], ['w6', 'Please', "S'il te plaît", "Pour dire s'il te plaît, on dit Please."],
     ['w7', 'Goodbye', 'Au revoir', 'Et pour dire au revoir, on dit Goodbye.']] };
 async function scStart(cfg, opts) {
-  const t00 = Date.now(), stage = $('#stage'), vid = document.createElement('video'), tools = opts.clientTools || {};
-  vid.id = 'vScript'; vid.playsInline = true; vid.preload = 'auto'; vid.style.cssText = 'z-index:2;opacity:0;transition:opacity .18s'; stage.insertBefore(vid, $('#vReact'));
+  const t00 = Date.now(), stage = $('#stage'), tools = opts.clientTools || {};
+  // Two pictures, one over the other: the next clip is made ready under cover, then takes the place of the one on screen in a short fade.
+  // Every clip starts and ends on the very same picture, and so does the loop played while the learner answers: nothing jumps between them.
+  const mk = () => { const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.style.cssText = 'z-index:2;opacity:0;transition:opacity .12s linear'; stage.insertBefore(v, $('#vReact')); return v; };
+  let seen = mk(), spare = mk(), zTop = 2;
+  const show = (k, loop) => new Promise(res => { const v = spare; let ok = false;
+    v.onended = null; v.loop = !!loop; v.muted = !!loop; v.src = SCRIPT.dir + k + '.mp4'; v.volume = vol; v.defaultPlaybackRate = v.playbackRate = loop ? 1 : SCRIPT.rate; try { v.preservesPitch = true; } catch {}
+    v.onplaying = () => { if (ok) return; ok = true; v.onplaying = null; const old = seen; seen = v; spare = old; v.style.zIndex = ++zTop; v.style.opacity = 1;
+      setTimeout(() => { if (seen !== old) { old.style.opacity = 0; try { old.pause(); } catch {} } }, 150); res(v); };
+    v.onerror = () => { if (!ok) { ok = true; res(null); } }; v.play().catch(() => { if (!ok) { ok = true; res(null); } }); });
   let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [], quizOk = 0, roleOk = 0, errs = 0, early = 0;
   const cb = (f, a) => { try { f && f(a); } catch (e) { console.warn('script', e); } };
   const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, ears: mic ? 'own' : SR ? 'browser' : 'none', errs, early, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
   // one clip. near() is called a moment before its end, once his last word is said: the listening opens there, not after the silence that ends the clip
   let talking = false, cut = null;
-  const play = (k, text, near) => new Promise(res => { if (closed) return res();
-    let done = false, iv = 0; const fire = () => { if (near) { const f = near; near = null; cb(f); } };
-    const end = () => { if (done) return; done = true; clearInterval(iv); talking = false; cut = null; vid.onended = vid.onerror = null; try { vid.pause(); } catch {} vid.style.opacity = 0; fire(); cb(opts.onModeChange, { mode: 'listening' }); res(); };
-    vid.src = SCRIPT.dir + k + '.mp4'; vid.volume = vol; vid.onended = end; vid.onerror = end; vid.defaultPlaybackRate = vid.playbackRate = SCRIPT.rate; try { vid.preservesPitch = true; } catch {}
-    vid.onplaying = () => { talking = true; cut = end; vid.style.opacity = 1; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text }); };
-    iv = setInterval(() => { if (vid.duration && vid.duration - vid.currentTime <= 0.2) fire(); }, 40);   // after his last word, so that the microphone does not take his voice for the answer
-    vid.play().catch(end); setTimeout(end, 15000); });
+  const play = async (k, text, near) => { const fire = () => { if (near) { const f = near; near = null; cb(f); } };
+    if (closed) return; const vid = await show(k); if (!vid || closed) return fire();
+    await new Promise(res => { let done = false, iv = 0;
+      const end = () => { if (done) return; done = true; clearInterval(iv); clearTimeout(cap); talking = false; cut = null; vid.onended = null; try { vid.pause(); } catch {} fire(); cb(opts.onModeChange, { mode: 'listening' }); if (!closed) show('idle', true); res(); };
+      const cap = setTimeout(end, 15000); talking = true; cut = end; vid.onended = end; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text });
+      iv = setInterval(() => { if (vid.ended) return end(); if (vid.duration && vid.duration - vid.currentTime <= 0.2) fire(); }, 40); }); };   // the listening opens after his last word, so that the microphone does not take his voice for the answer
   // Is what was heard the word expected? The spellings a recogniser gives for the same word count too ("ok" for "Okay").
   const match = (said, target) => { const s = cardKey(said); if (!s) return false;
     return [target, ...(SCRIPT.alt[target] || [])].map(cardKey).some(a => a && (s === a || ` ${s} `.includes(` ${a} `) || closeness(s, a) >= 0.7 || s.split(' ').some(w => closeness(w, a) >= 0.75))); };
@@ -2394,9 +2401,9 @@ async function scStart(cfg, opts) {
     engine: 'script', connection: { outputFormat: { sampleRate: 24000 } }, getId: () => '',
     output: { getAnalyser: () => null, analyser: null, context: null },
     getOutputVolume: () => 0, getOutputByteFrequencyData: () => new Uint8Array(0),
-    setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); vid.volume = vol; },
+    setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); seen.volume = spare.volume = vol; },
     setMicMuted: m => { muted = !!m; }, sendUserMessage: () => {}, sendContextualUpdate: () => {},
-    endSession: async () => { report('end'); closed = true; try { if (ear) ear.stop(); vid.pause(); vid.remove(); } catch {} micOff(); },
+    endSession: async () => { report('end'); closed = true; try { if (ear) ear.stop(); for (const v of [seen, spare]) { v.pause(); v.remove(); } } catch {} micOff(); },
   };
 }
 
