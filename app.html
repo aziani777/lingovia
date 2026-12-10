@@ -2293,34 +2293,27 @@ async function glStart(cfg, opts) {
 // ---------- A lesson played from clips made in advance (test) ----------
 // The tutor's lines are filmed once, with his voice and his lips, and played one after the other. Between two clips the learner's answer is
 // listened to and compared with the word expected: no model thinks, no voice is made, no face is drawn during the lesson, so a minute costs almost nothing.
-const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US', rate: 0.92,   // played a little slower than recorded: the voice keeps its pitch and the lips stay on the sound
-  alt: { Okay: ['ok', 'o k', 'okey'], Goodbye: ['good bye', 'bye', 'bye bye'], 'Thank you': ['thanks', 'thank u'], 'Excuse me': ['excuse'], Sorry: ['sorry sorry'], Hello: ['hallo', 'hullo', 'hi'], Please: ['pleas'] },
-  say: { intro: "Hello ! C'est Youssef. Aujourd'hui, on apprend les mots de base. Je dis le mot, et tu le répètes. On y va !", ok1: 'Bien joué !', ok2: 'Parfait !', ok3: "Super, c'est ça !", ok4: "Oui, c'est ça !",
-    go1: 'À toi !', go2: 'Vas-y !', go3: 'À ton tour !', go4: 'Tu peux essayer.',
-    retry: 'Presque. Écoute bien, et essaie encore une fois.', retry2: 'Pas tout à fait. Réécoute bien.', retry3: "Je n'ai pas bien entendu. Tu peux répéter ?", skip: 'Pas grave, on y reviendra. On continue.',
-    quiz: 'Maintenant, un petit quiz. Je dis le mot en français, et tu me le dis en anglais.', q2: 'Comment on dit merci ?', q6: "Comment on dit s'il te plaît ?", q5: 'Comment on dit désolé ?', q7: 'Et comment on dit au revoir ?', qno: "Ce n'est pas tout à fait ça. Écoute.",
-    role: 'Et maintenant, un petit jeu de rôle. Tu es dans un café à Londres, et je suis le serveur. Réponds-moi en anglais !',
-    r1: 'Hello! Welcome to the café.', r2: 'Here is your coffee.', r3: 'Oh, sorry! I forgot your sugar. One moment.', r4: 'Goodbye! Have a nice day!', rhint: "Regarde l'écran, et lis la réponse.",
-    outro2: 'Bravo ! Tu connais sept mots en anglais, et tu as réussi ton premier jeu de rôle. À la prochaine !' },
-  quiz: [['q2', 1], ['q6', 5], ['q5', 4], ['q7', 6]], role: [['r1', 0], ['r2', 1], ['r3', 3], ['r4', 6]],   // the clip, and the word of the lesson that answers it
-  words: [['w1', 'Hello', 'Bonjour', 'Pour dire bonjour, on dit Hello.'], ['w2', 'Thank you', 'Merci', 'Pour dire merci, on dit Thank you.'],
-    ['w3', 'Excuse me', 'Pardon', "Pour attirer l'attention de quelqu'un, on dit Excuse me."], ['w4', 'Okay', "D'accord", "Pour dire d'accord, on dit Okay."],
-    ['w5', 'Sorry', 'Désolé', "Pour s'excuser, on dit Sorry."], ['w6', 'Please', "S'il te plaît", "Pour dire s'il te plaît, on dit Please."],
-    ['w7', 'Goodbye', 'Au revoir', 'Et pour dire au revoir, on dit Goodbye.']] };
+// The script of the theme being studied, when its lessons have been filmed for this tutor (tools/scripted.py); null otherwise.
+async function scriptFor(i) { if (!i || i.free || i.ti == null || !courseKey()) return null;
+  const dir = `/assets/lessons/${AV().id}/${courseKey()}/${i.level}-${i.ti + 1}/`;
+  try { const r = await fetch(dir + 'script.json'); if (!r.ok) return null; const sc = await r.json(); return sc.lessons && sc.lessons[i.li] ? { ...sc, dir, lesson: sc.lessons[i.li] } : null; } catch { return null; } }
 async function scStart(cfg, opts) {
+  const SCRIPT = cfg.script, LS = SCRIPT.lesson, who = S.profile || {}, nm = (who.name || '').trim();
+  // a clip: the lines shared by all lessons are filmed once per tutor, the others belong to the theme
+  const src = k => (k === 'idle' ? `/assets/lessons/${SCRIPT.tutor}/` : k.startsWith('g_') ? `/assets/lessons/${SCRIPT.tutor}/${SCRIPT.pair.split('-')[0]}/` : SCRIPT.dir) + k + '.mp4';
   const t00 = Date.now(), stage = $('#stage'), tools = opts.clientTools || {};
   // Two pictures, one over the other: the next clip is made ready under cover, then takes the place of the one on screen in a short fade.
   // Every clip starts and ends on the very same picture, and so does the loop played while the learner answers: nothing jumps between them.
   const mk = () => { const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.style.cssText = 'z-index:2;opacity:0;transition:opacity .12s linear'; stage.insertBefore(v, $('#vReact')); return v; };
   let seen = mk(), spare = mk(), zTop = 2;
   const show = (k, loop) => new Promise(res => { const v = spare; let ok = false;
-    v.onended = null; v.loop = !!loop; v.muted = !!loop; v.src = SCRIPT.dir + k + '.mp4'; v.volume = vol; v.defaultPlaybackRate = v.playbackRate = loop ? 1 : SCRIPT.rate; try { v.preservesPitch = true; } catch {}
+    v.onended = null; v.loop = !!loop; v.muted = !!loop; v.src = src(k); v.volume = vol; v.defaultPlaybackRate = v.playbackRate = loop ? 1 : SCRIPT.rate; try { v.preservesPitch = true; } catch {}
     v.onplaying = () => { if (ok) return; ok = true; v.onplaying = null; const old = seen; seen = v; spare = old; v.style.zIndex = ++zTop; v.style.opacity = 1;
       setTimeout(() => { if (seen !== old) { old.style.opacity = 0; try { old.pause(); } catch {} } }, 150); res(v); };
     v.onerror = () => { if (!ok) { ok = true; res(null); } }; v.play().catch(() => { if (!ok) { ok = true; res(null); } }); });
   let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [], quizOk = 0, roleOk = 0, errs = 0, early = 0;
   const cb = (f, a) => { try { f && f(a); } catch (e) { console.warn('script', e); } };
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, ears: mic ? 'own' : SR ? 'browser' : 'none', errs, early, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), lesson: SCRIPT.level + '-' + SCRIPT.theme + '-' + LS.kind, ios: IOS, ears: mic ? 'own' : SR ? 'browser' : 'none', errs, early, good, missed, unheard, tries, quizOk, roleOk, wait: waitMs.slice(0, 40), heard: heardLog.slice(0, 40) } }) }).catch(() => {}); } catch {} };
   // one clip. near() is called a moment before its end, once his last word is said: the listening opens there, not after the silence that ends the clip
   let talking = false, cut = null;
   const play = async (k, text, near) => { const fire = () => { if (near) { const f = near; near = null; cb(f); } };
@@ -2330,8 +2323,9 @@ async function scStart(cfg, opts) {
       const cap = setTimeout(end, 15000); talking = true; cut = end; vid.onended = end; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text });
       iv = setInterval(() => { if (vid.ended) return end(); if (vid.duration && vid.duration - vid.currentTime <= 0.2) fire(); }, 40); }); };   // the listening opens after his last word, so that the microphone does not take his voice for the answer
   // Is what was heard the word expected? The spellings a recogniser gives for the same word count too ("ok" for "Okay").
-  const match = (said, target) => { const s = cardKey(said); if (!s) return false;
-    return [target, ...(SCRIPT.alt[target] || [])].map(cardKey).some(a => a && (s === a || ` ${s} `.includes(` ${a} `) || closeness(s, a) >= 0.7 || s.split(' ').some(w => closeness(w, a) >= 0.75))); };
+  const same = t => cardKey(t).replace(/\b(okay|okey|o k)\b/g, 'ok').replace(/\bgood bye\b/g, 'goodbye').replace(/\bthank u\b/g, 'thank you').replace(/\b(hallo|hullo)\b/g, 'hello').replace(/\bthanks\b/g, 'thank you');
+  const match = (said, target) => { const x = same(said), a = same(String(target).replace(/\{name\}/g, ' ')); if (!x || !a) return false;
+    return x === a || ` ${x} `.includes(` ${a} `) || closeness(x, a) >= 0.7 || (a.split(' ').length === 1 && x.split(' ').some(w => closeness(w, a) >= 0.75)); };
   // Listens for the word. The answer is taken the moment it is recognised, while the learner is still finishing it: waiting for the
   // recogniser to close its sentence took so long that the learner said the word again.
   const listenSR = async (target, ms) => {
@@ -2382,40 +2376,39 @@ async function scStart(cfg, opts) {
     return { text: '', ok: false }; };
   const pick = (list, n) => list[n % list.length], tell = (k, text, near) => play(k, text === undefined ? SCRIPT.say[k] : text, near);
   let nGo = 0, nOk = 0, nNo = 0;
-  const praise = () => tell(pick(['ok1', 'ok2', 'ok4', 'ok3'], nOk++)), handOver = () => tell(pick(['go1', 'go2', 'go3', 'go4'], nGo++));
+  const praise = () => tell(pick(['g_ok1', 'g_ok2', 'g_ok4', 'g_ok3'], nOk++)), handOver = () => tell(pick(['g_go1', 'g_go2', 'g_go3', 'g_go4'], nGo++));
+  const shown = x => ({ dutch: String(x.en).replace(/\{name\}/g, nm || '…'), french: String(who.gender === 'f' && x.fr_f ? x.fr_f : x.fr).replace(/\{name\}/g, nm || '…') });
+  const card = x => cb(tools.show_phrase, shown(x));
   // one answer: what was heard is written down, and counted
-  const answer = async target => { tries++; const got = await listen(target, 9000); if (heardLog.length < 40) heardLog.push(target + ' <- ' + got.text);
+  const answer = async x => { tries++; const got = await listen(x.en, 9000); if (heardLog.length < 40) heardLog.push(x.en + ' <- ' + got.text);
     if (!got.text) unheard++; else cb(opts.onMessage, { source: 'user', message: got.text }); return got; };
-  // He says the word, and the listening opens with it: the learner may answer over his "À toi", which then stops.
-  const ask = async (w, show) => { let lp = null, got = null; const open = () => { if (closed || lp) return; if (show) cb(tools.show_phrase, { dutch: w[1], french: w[2] }); lp = answer(w[1]).then(g => (got = g)); };
-    await tell('t' + w[0].slice(1), w[3], open); open(); if (!got && !closed) await handOver(); return (await lp) || { text: '', ok: false }; };
+  // He says the phrase, and the listening opens with it: the learner may answer over his "À toi", which then stops.
+  const ask = async (x, show) => { let lp = null, got = null; const open = () => { if (closed || lp) return; if (show) card(x); lp = answer(x).then(g => (got = g)); };
+    await tell(x.teach, undefined, open); open(); if (!got && !closed) await handOver(); return (await lp) || { text: '', ok: false }; };
   // a question or a line of the scene, the answer listened to from its last word
-  const put = async (k, w) => { let lp = null; const open = () => { if (!closed && !lp) lp = answer(w[1]); }; await tell(k, undefined, open); open(); return (await lp) || { text: '', ok: false }; };
+  const put = async (k, x) => { let lp = null; const open = () => { if (!closed && !lp) lp = answer(x); }; await tell(k, undefined, open); open(); return (await lp) || { text: '', ok: false }; };
+  // a phrase taught: said, repeated, up to three tries
+  const learnIt = async x => { let ok = false;
+    for (let t = 0, got = null; t < 3 && !ok && !closed; t++) { if (t) await tell(got && !got.text ? 'g_retry3' : pick(['g_retry', 'g_retry2'], nNo++)); got = await ask(x, !t); ok = got.ok; }   // not heard, or not the phrase: he does not say the same thing
+    if (closed) return; if (ok) { good++; await praise(); } else { missed++; await tell('g_skip'); } };
+  // a question: on a miss he gives the phrase again when it was filmed, or shows it, and the learner has a second go
+  const quizIt = async x => { let got = await put(x.q, x);
+    if (!got.ok && !closed) { await tell('g_qno'); if (closed) return; if (x.teach) got = await ask(x, true); else { card(x); got = await put('g_hint', x); } }
+    if (closed) return; if (got.ok) { quizOk++; await praise(); } else await tell('g_skip'); };
+  const sceneRun = async run => { for (const x of run) { if (closed) return; let got = await put(x.clip, x); if (!got.ok && !closed) { card(x); got = await put('g_hint', x); } if (got.ok) roleOk++; } };
   (async () => {
-    for (const k of ['t1', 'go1', 'ok1', 'ok2', 'retry', 'retry3', 'go2', 't2']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {});
-    micOn(); await tell('intro');
-    // 1. the words, one at a time
-    for (let n = 0; n < SCRIPT.words.length && !closed; n++) { const w = SCRIPT.words[n], target = w[1]; let ok = false;
-      if (SCRIPT.words[n + 1]) fetch(SCRIPT.dir + 't' + SCRIPT.words[n + 1][0].slice(1) + '.mp4').catch(() => {});
-      for (let t = 0, got = null; t < 3 && !ok && !closed; t++) {
-        if (t) await tell(got && !got.text ? 'retry3' : pick(['retry', 'retry2'], nNo++));   // not heard, or not the word: he does not say the same thing
-        got = await ask(w, !t); ok = got.ok; }
-      if (closed) break;
-      if (ok) { good++; await praise(); } else { missed++; await tell('skip'); }
-    }
-    // 2. a short quiz: the word in the learner's language, to be said in the language learned
-    if (!closed) { for (const k of ['quiz', 'q2', 'q6', 'q5', 'q7', 'qno']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {}); await tell('quiz'); }
-    for (const [k, n] of SCRIPT.quiz) { if (closed) break; const w = SCRIPT.words[n]; let got = await put(k, w);
-      if (!got.ok && !closed) { await tell('qno'); if (closed) break; got = await ask(w); }
-      if (closed) break; if (got.ok) { quizOk++; await praise(); } else await tell('skip'); }
-    // 3. a small role play: he plays someone, in the language learned, and the learner answers with the words of the lesson
-    if (!closed) { for (const k of ['role', 'r1', 'r2', 'r3', 'r4', 'rhint', 'outro2']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {}); await tell('role'); }
-    for (const [k, n] of SCRIPT.role) { if (closed) break; const w = SCRIPT.words[n]; let got = await put(k, w);
-      if (!got.ok && !closed) { cb(tools.show_phrase, { dutch: w[1], french: w[2] }); got = await put('rhint', w); }
-      if (got.ok) roleOk++; }
+    const mine = [...new Set(JSON.stringify(LS).match(/"(t_|q_|s_|s\d_)[a-z0-9_]*"/g) || [])].map(x => x.slice(1, -1));
+    (async () => { for (const k of ['idle', 'g_go1', 'g_ok1', ...mine, 'g_go2', 'g_go3', 'g_go4', 'g_ok2', 'g_ok3', 'g_ok4', 'g_retry', 'g_retry2', 'g_retry3', 'g_skip', 'g_qno', 'g_hint']) { if (closed) return; await fetch(src(k)).then(r => r.blob()).catch(() => {}); } })();   // the clips are fetched ahead, in the order they come, so that each starts at once
+    micOn();
+    if (LS.kind === 'words' || LS.kind === 'phrases') { await tell(LS.kind === 'words' ? 'g_in_words' : 'g_in_phrases');
+      for (const x of LS.items) { if (closed) break; await learnIt(x); }
+      if (!closed && LS.quiz && LS.quiz.length) { await tell('g_in_quiz'); for (const x of LS.quiz) { if (closed) break; await quizIt(x); } } }
+    else if (LS.kind === 'scene') { await tell('g_in_scene'); if (!closed) await tell(LS.intro); if (!closed) await tell('g_in_go'); await sceneRun(LS.run1);
+      if (!closed) { await tell('g_in_again'); if (!closed) await tell(LS.change); if (!closed) await tell('g_in_go'); await sceneRun(LS.run2); } }
+    else { await tell('g_in_challenge'); for (const x of LS.items) { if (closed) break; await quizIt(x); } }
     if (closed) return;
-    await tell('outro2'); if (closed) return;
-    cb(tools.lesson_done, { praise: good >= 6 ? 'Tu as répété presque tous les mots du premier coup.' : 'Tu as découvert les mots de base.' }); cb(tools.hang_up, {});
+    await tell(LS.kind === 'scene' ? 'g_out2' : 'g_out1'); if (closed) return;
+    cb(tools.lesson_done, { praise: missed ? 'Tu as bien avancé sur cette leçon.' : 'Tu as tout réussi du premier coup ou presque.' }); cb(tools.hang_up, {});
     cb(opts.onModeChange, { mode: 'speaking' }); cb(opts.onModeChange, { mode: 'listening' });
   })();
   return {
@@ -2438,7 +2431,8 @@ async function startCall0(resume) {
   const tk = await acct.token();
   if (acct.on && !tk && S.trialDone) { gate('auth', 'Ton appel découverte est terminé. Crée ton compte pour continuer : 10 minutes d\'appel sont offertes.'); throw Object.assign(new Error('gate'), { gate: true }); }
   // a lesson played from clips made in advance needs no line and no server: nothing is asked
-  const [ok, r] = ENGINE() === 'script' ? [true, { status: 200, ok: true, json: async () => ({ engine: 'script', maxSeconds: 900 }) }] : await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk, ...(ENGINE() ? { engine: ENGINE(), ...(BRAIN() ? { brain: BRAIN() } : {}) } : {}) }) })]);
+  const script = ENGINE() === 'script' ? await scriptFor(i) : null;   // filmed when this lesson has been filmed for this tutor; the usual call otherwise
+  const [ok, r] = script ? [true, { status: 200, ok: true, json: async () => ({ engine: 'script', maxSeconds: 900, script }) }] : await Promise.all([loadSDK(), fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ trial: !tk, ...(ENGINE() ? { engine: ENGINE(), ...(BRAIN() ? { brain: BRAIN() } : {}) } : {}) }) })]);
   if (r.status === 401) { gate('auth'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (r.status === 402) { await acct.refresh(); gate('plans', 'Tu as utilisé toutes tes minutes'); throw Object.assign(new Error('gate'), { gate: true }); }
   if (!ok || !r.ok) throw new Error('unavailable');
