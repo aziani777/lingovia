@@ -2268,7 +2268,8 @@ async function glStart(cfg, opts) {
 // ---------- A lesson played from clips made in advance (test) ----------
 // The tutor's lines are filmed once, with his voice and his lips, and played one after the other. Between two clips the learner's answer is
 // listened to and compared with the word expected: no model thinks, no voice is made, no face is drawn during the lesson, so a minute costs almost nothing.
-const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US',
+const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US', rate: 0.92,   // played a little slower than recorded: the voice keeps its pitch and the lips stay on the sound
+  alt: { Okay: ['ok', 'o k', 'okey'], Goodbye: ['good bye', 'bye', 'bye bye'], 'Thank you': ['thanks', 'thank u'], 'Excuse me': ['excuse'], Sorry: ['sorry sorry'], Hello: ['hallo', 'hullo', 'hi'], Please: ['pleas'] },
   say: { intro: "Hello ! C'est Youssef. Aujourd'hui, on apprend les mots de base. Je dis le mot, et tu le répètes. On y va !", ok1: 'Bien joué !', ok2: 'Parfait !', ok3: "Super, c'est ça !",
     retry: 'Presque. Écoute bien, et essaie encore une fois.', skip: 'Pas grave, on y reviendra. On continue.', outro: 'Bravo ! Tu connais maintenant sept mots en anglais. À la prochaine !' },
   words: [['w1', 'Hello', 'Bonjour', 'Pour dire bonjour, on dit Hello. À toi !'], ['w2', 'Thank you', 'Merci', 'Pour dire merci, on dit Thank you. Vas-y !'],
@@ -2278,16 +2279,30 @@ const SCRIPT = { dir: '/assets/lessons/youssef-en-1/', lang: 'en-US',
 async function scStart(cfg, opts) {
   const t00 = Date.now(), stage = $('#stage'), vid = document.createElement('video'), tools = opts.clientTools || {};
   vid.id = 'vScript'; vid.playsInline = true; vid.preload = 'auto'; vid.style.cssText = 'z-index:2;opacity:0;transition:opacity .18s'; stage.insertBefore(vid, $('#vReact'));
-  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [];
+  let closed = false, muted = false, vol = 1, reported = false, good = 0, missed = 0, unheard = 0, tries = 0, heardLog = [], ear = null, waitMs = [];
   const cb = (f, a) => { try { f && f(a); } catch (e) { console.warn('script', e); } };
-  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, sr: !!SR, good, missed, unheard, tries, heard: heardLog.slice(0, 30) } }) }).catch(() => {}); } catch {} };
+  const report = why => { if (reported) return; reported = true; try { fetch('/api/session', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: { why, engine: 'script', secs: Math.round((Date.now() - t00) / 1000), ios: IOS, sr: !!SR, good, missed, unheard, tries, wait: waitMs.slice(0, 30), heard: heardLog.slice(0, 30) } }) }).catch(() => {}); } catch {} };
   for (const k of ['w1', 'ok1', 'ok2', 'ok3', 'retry']) fetch(SCRIPT.dir + k + '.mp4').catch(() => {});   // the next clips are fetched ahead, so that they start at once
   const play = (k, text) => new Promise(res => { if (closed) return res();
     let done = false; const end = () => { if (done) return; done = true; vid.onended = vid.onerror = null; vid.style.opacity = 0; cb(opts.onModeChange, { mode: 'listening' }); res(); };
-    vid.src = SCRIPT.dir + k + '.mp4'; vid.volume = vol; vid.onended = end; vid.onerror = end;
+    vid.src = SCRIPT.dir + k + '.mp4'; vid.volume = vol; vid.onended = end; vid.onerror = end; vid.defaultPlaybackRate = vid.playbackRate = SCRIPT.rate; try { vid.preservesPitch = true; } catch {}
     vid.onplaying = () => { vid.style.opacity = 1; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text }); };
     vid.play().catch(end); setTimeout(end, 15000); });
-  const listen = async () => { while (muted && !closed) await new Promise(r => setTimeout(r, 300)); if (closed) return null; try { return await hearOnce(SCRIPT.lang); } catch (e) { console.warn('listen', e); return null; } };
+  // Is what was heard the word expected? The spellings a recogniser gives for the same word count too ("ok" for "Okay").
+  const match = (said, target) => { const s = cardKey(said); if (!s) return false;
+    return [target, ...(SCRIPT.alt[target] || [])].map(cardKey).some(a => a && (s === a || ` ${s} `.includes(` ${a} `) || closeness(s, a) >= 0.7 || s.split(' ').some(w => closeness(w, a) >= 0.75))); };
+  // Listens for the word. The answer is taken the moment it is recognised, while the learner is still finishing it: waiting for the
+  // recogniser to close its sentence took so long that the learner said the word again.
+  const listen = async (target, ms) => { while (muted && !closed) await new Promise(r => setTimeout(r, 300)); if (closed) return { text: '', ok: false };
+    if (!SR) { try { const g = await hearOnce(SCRIPT.lang), text = g && g.text ? g.text.trim() : ''; return { text, ok: match(text, target) }; } catch (e) { console.warn('listen', e); return { text: '', ok: false }; } }
+    return new Promise(res => { const r = new SR(), t0 = Date.now(); let last = '', done = false;
+      r.lang = SCRIPT.lang; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3;
+      const end = ok => { if (done) return; done = true; clearTimeout(t); ear = null; try { r.onresult = r.onend = r.onerror = null; r.stop(); } catch {} if (last && waitMs.length < 30) waitMs.push(Date.now() - t0); res({ text: last, ok }); };
+      r.onresult = e => { for (let i = e.resultIndex || 0; i < e.results.length; i++) { const x = e.results[i];
+        for (let j = 0; j < x.length; j++) { const tx = String(x[j].transcript || '').trim(); if (!j && tx) last = tx; if (match(tx, target)) return end(true); }
+        if (x.isFinal && last) return end(false); } };   // a whole sentence heard and it is not the word: he says so at once
+      r.onerror = () => {}; r.onend = () => { if (done) return; if (!last && Date.now() - t0 < ms - 800) { try { r.start(); return; } catch {} } end(false); };   // the recogniser gives up by itself after a few silent seconds: it is started again until the time is up
+      const t = setTimeout(() => end(false), ms); ear = { stop: () => end(false) }; try { r.start(); } catch { end(false); } }); };
   (async () => {
     await play('intro', SCRIPT.say.intro);
     for (let n = 0; n < SCRIPT.words.length && !closed; n++) { const [k, target, native, line] = SCRIPT.words[n]; let ok = false;
@@ -2296,11 +2311,11 @@ async function scStart(cfg, opts) {
         if (t) await play('retry', SCRIPT.say.retry);
         await play(k, line); if (closed) break;
         if (!t) cb(tools.show_phrase, { dutch: target, french: native });   // the word is shown once he has said it
-        tries++; const got = await listen(); if (closed) break;
-        const said = got && got.text ? got.text.trim() : ''; if (heardLog.length < 30) heardLog.push(target + ' <- ' + said);
+        tries++; const got = await listen(target, 9000); if (closed) break;
+        const said = got.text; if (heardLog.length < 30) heardLog.push(target + ' <- ' + said);
         if (!said) { unheard++; continue; }
         cb(opts.onMessage, { source: 'user', message: said });
-        ok = closeness(said, target) >= 0.6 || said.toLowerCase().split(/\s+/).some(w => closeness(w, target) >= 0.75);
+        ok = got.ok;
       }
       if (closed) break;
       if (ok) { good++; const p = 'ok' + (good % 3 + 1); await play(p, SCRIPT.say[p]); } else { missed++; await play('skip', SCRIPT.say.skip); }
@@ -2316,7 +2331,7 @@ async function scStart(cfg, opts) {
     getOutputVolume: () => 0, getOutputByteFrequencyData: () => new Uint8Array(0),
     setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); vid.volume = vol; },
     setMicMuted: m => { muted = !!m; }, sendUserMessage: () => {}, sendContextualUpdate: () => {},
-    endSession: async () => { report('end'); closed = true; try { vid.pause(); vid.remove(); } catch {} },
+    endSession: async () => { report('end'); closed = true; try { if (ear) ear.stop(); vid.pause(); vid.remove(); } catch {} },
   };
 }
 
