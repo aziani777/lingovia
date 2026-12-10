@@ -38,7 +38,7 @@ _Premier passage_
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
 | Honestly, I don't see why we still pay for an office. Everyone gets more done at home, and nobody misses the commute. | **I take your point, yet the real issue is how new people learn the job.** | Je comprends ton argument, pourtant le vrai problème, c'est la façon dont les nouveaux apprennent le métier. |
-| Come on, they can learn everything on a video call. We've got shared documents, chat, the lot. | **Go on, I'd love to hear how, because nobody ever answers their messages as it is.** | Vas-y, j'aimerais bien savoir comment, parce que déjà, personne ne répond jamais à ses messages. |
+| Come on, they can learn everything on a video call. We've got shared docs, chat, everything. | **Go on, I'd love to hear how, because nobody ever answers their messages as it is.** | Vas-y, j'aimerais bien savoir comment, parce que déjà, personne ne répond jamais à ses messages. |
 | Fine, but you're asking people to waste two hours a day on a train just to sit in the same room. | **It boils down to balance, because two days together are enough to keep the team close.** | C'est une question d'équilibre, parce que deux jours ensemble suffisent à garder l'équipe soudée. |
 | Two days... I could live with that, I suppose. Tuesdays and Thursdays, or would you rather each team picked its own days? | **I don't mind either way; on balance, the pros outweigh the cons, as long as we still meet.** | L'un ou l'autre, ça m'est égal ; tout bien pesé, les avantages l'emportent sur les inconvénients, tant qu'on continue à se voir. |
 
@@ -58,7 +58,7 @@ _Second passage : Cette fois, Mark défend l'inverse : il veut tout le monde au 
 | **The real issue is cost, although I take your point about quality of life.** | Le vrai problème, c'est le coût, même si je comprends ton argument sur la qualité de vie. | ce thème |
 | **On balance I agree, but go on, what do you make of the small companies that can't afford it?** | Tout bien pesé, je suis d'accord, mais vas-y, que penses-tu des petites entreprises qui n'en ont pas les moyens ? | ce thème |
 | **Fair enough, that's a fair argument, but it boils down to who decides, not where we sit.** | Soit, c'est un argument valable, mais tout se résume à savoir qui décide, pas à l'endroit où on s'installe. | ce thème |
-| **If I had the choice, I would work from home, yet I take your point about loneliness.** | Si j'avais le choix, je travaillerais de chez moi, pourtant je comprends ton argument sur la solitude. | niveau précédent |
+| **If I had the choice, I'd work from home, yet I take your point about loneliness.** | Si j'avais le choix, je travaillerais de chez moi, pourtant je comprends ton argument sur la solitude. | niveau précédent |
 | **In my opinion it's a good idea, but on balance the real issue is how we do it.** | À mon avis, c'est une bonne idée, mais tout bien pesé, le vrai problème, c'est la manière de le faire. | niveau précédent |
 
 ### B2 · Thème 2 : 🤝 Négocier
@@ -67,7 +67,7 @@ _Second passage : Cette fois, Mark défend l'inverse : il veut tout le monde au 
 
 | Anglais | Français |
 |---|---|
-| **I'd be willing to** | je serais prêt à |
+| **I'd be willing to** | je serais prêt à _(au féminin : je serais prête à)_ |
 | **provided that** | à condition que |
 | **a deal-breaker** | un point rédhibitoire |
 | **to meet halfway** | couper la poire en deux |
@@ -80,9 +80,9 @@ _Second passage : Cette fois, Mark défend l'inverse : il veut tout le monde au 
 
 | Anglais | Français |
 |---|---|
-| **That's a deal-breaker for us, unless you can guarantee the delivery date.** | Pour nous, c'est rédhibitoire, sauf si tu peux garantir la date de livraison. |
-| **I'd be willing to sign today, provided that you cover the delivery costs.** | Je serais prêt à signer aujourd'hui, à condition que tu prennes en charge les frais de livraison. |
-| **I'd be willing to pay upfront, provided that you take ten percent off the price.** | Je serais prêt à payer d'avance, à condition que tu baisses le prix de dix pour cent. |
+| **That's a deal-breaker for us, unless you can guarantee the delivery date.** | Pour nous, c'est rédhibitoire, sauf si vous pouvez garantir la date de livraison. |
+| **I'd be willing to sign today, provided that you cover the delivery costs.** | Je serais prêt à signer aujourd'hui, à condition que vous preniez en charge les frais de livraison. _(au féminin : Je serais prête à signer aujourd'hui, à condition que vous preniez en charge les frais de livraison.)_ |
+| **I'd be willing to pay upfront, provided that you take ten percent off the price.** | Je serais prêt à payer d'avance, à condition que vous baissiez le prix de dix pour cent. _(au féminin : Je serais prête à payer d'avance, à condition que vous baissiez le prix de dix pour cent.)_ |
 | **My aim is to meet halfway, although I wish we had more wiggle room on the price.** | Mon objectif, c'est de couper la poire en deux, même si j'aimerais qu'on ait plus de marge sur le prix. |
 | **If we had signed last year, we wouldn't be arguing now, but I can't go any lower.** | Si on avait signé l'an dernier, on ne serait pas en train de se disputer, mais je ne peux pas descendre plus bas. |
 
@@ -95,28 +95,28 @@ _Premier passage_
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
 | So, the new contract. I've got to be straight with you: our costs have gone up, so we're looking at fifteen percent more this year. | **Fifteen percent is a deal-breaker for us, unless the price includes full technical support.** | Quinze pour cent, pour nous c'est rédhibitoire, sauf si le prix comprend toute l'assistance technique. |
-| Full support is a separate package, I'm afraid. But tell me what you had in mind, and I'll see what I can do. | **My aim is to sign for two years, provided that you keep last year's price.** | Mon objectif, c'est de signer pour deux ans, à condition que tu gardes le prix de l'an dernier. |
+| Full support is a separate package, I'm afraid. But tell me what you had in mind, and I'll see what I can do. | **My aim is to sign for two years, provided that you keep last year's price.** | Mon objectif, c'est de signer pour deux ans, à condition que vous gardiez le prix de l'an dernier. |
 | Last year's price? My boss would never let that through. I've got very little wiggle room here. | **I wish we had more time, but what if we met halfway: seven percent, support included?** | J'aimerais qu'on ait plus de temps, mais si on coupait la poire en deux : sept pour cent, assistance comprise ? |
-| Seven, with support... That's tight. Honestly, you should have taken the three-year deal back when I offered it. Could you at least pay the whole year upfront? | **I should have listened, I admit, so I'd be willing to pay upfront this time.** | J'aurais dû t'écouter, je le reconnais, alors je serais prêt à payer d'avance cette fois-ci. |
+| Seven, with support... That's tight. Honestly, you should have taken the three-year deal back when I offered it. Could you at least pay the whole year upfront? | **I should've listened, I admit, so I'd be willing to pay upfront this time.** | J'aurais dû vous écouter, je le reconnais, alors je serais prêt à payer d'avance cette fois-ci. _(au féminin : J'aurais dû vous écouter, je le reconnais, alors je serais prête à payer d'avance cette fois-ci.)_ |
 
 _Second passage : Cette fois, c'est toi qui vends : Dana veut acheter tes journées de conseil et trouve ton tarif trop élevé._
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
 | I love your proposal, I really do, but the day rate is way over our budget. Can you drop it by a third? | **A third is a deal-breaker, because at that rate I'd be working at a loss.** | Un tiers, c'est rédhibitoire, parce qu'à ce tarif-là je travaillerais à perte. |
-| Okay, fair enough. But I do need to show my director that I got something out of you. | **I'd be willing to move a little, provided that you book at least twenty days.** | Je serais prêt à faire un geste, à condition que tu réserves au moins vingt jours. |
-| Twenty days is a lot to commit to. We only booked five last time, and frankly that was plenty. | **If you had booked twenty days last time, you would be paying ten percent less today.** | Si tu avais réservé vingt jours la dernière fois, tu paierais dix pour cent de moins aujourd'hui. |
-| So ten percent off for twenty days... Could you stretch to fifteen? Then I can get it signed this week. | **I can't go any lower, although there's some wiggle room on the start date.** | Je ne peux pas descendre plus bas, même si j'ai un peu de marge sur la date de début. |
+| Okay, fair enough. But I do need to show my director that I got something out of you. | **I'd be willing to move a little, provided that you book at least twenty days.** | Je serais prêt à faire un geste, à condition que vous réserviez au moins vingt jours. _(au féminin : Je serais prête à faire un geste, à condition que vous réserviez au moins vingt jours.)_ |
+| Twenty days is a lot to commit to. We only booked five last time, and frankly that was plenty. | **If you'd booked twenty days last time, you'd be paying ten percent less today.** | Si vous aviez réservé vingt jours la dernière fois, vous paieriez dix pour cent de moins aujourd'hui. |
+| So ten percent off for twenty days... Could you go to fifteen? Then I can get it signed this week. | **I can't go any lower, although there's some wiggle room on the start date.** | Je ne peux pas descendre plus bas, même si j'ai un peu de marge sur la date de début. |
 
 **Leçon 4 · Le défi : Trouver un terrain d'entente** (Marchander avec des arguments)
 
 | Anglais | Français | Vient de |
 |---|---|---|
-| **I can't go any lower, unless you'd be willing to commit to a longer contract.** | Je ne peux pas descendre plus bas, sauf si tu es prêt à t'engager sur un contrat plus long. | ce thème |
-| **I'm determined to meet halfway, provided that this isn't a deal-breaker for your director.** | Je tiens vraiment à couper la poire en deux, à condition que ce ne soit pas rédhibitoire pour ton directeur. | ce thème |
-| **If only we had met halfway sooner, we needn't have wasted three weeks arguing over the price.** | Si seulement on avait coupé la poire en deux plus tôt, on n'aurait pas eu besoin de perdre trois semaines à se disputer sur le prix. | ce thème |
-| **I take your point about costs, yet that price is still a deal-breaker for us.** | Je comprends ton argument sur les coûts, pourtant ce prix reste rédhibitoire pour nous. | Débattre d'une idée |
-| **It boils down to trust, so I'd be willing to pay upfront if you deliver early.** | Tout se résume à la confiance, donc je serais prêt à payer d'avance si tu livres plus tôt. | Débattre d'une idée |
+| **I can't go any lower, unless you'd be willing to commit to a longer contract.** | Je ne peux pas descendre plus bas, sauf si vous acceptez de vous engager sur un contrat plus long. | ce thème |
+| **I'm determined to meet halfway, provided that this isn't a deal-breaker for your director.** | Je tiens vraiment à couper la poire en deux, à condition que ce ne soit pas rédhibitoire pour votre directeur. | ce thème |
+| **If only we'd met halfway sooner, we wouldn't have wasted three weeks arguing over the price.** | Si seulement on avait coupé la poire en deux plus tôt, on n'aurait pas perdu trois semaines à se disputer sur le prix. | ce thème |
+| **I take your point about costs, yet that price is still a deal-breaker for us.** | Je comprends votre argument sur les coûts, pourtant ce prix reste rédhibitoire pour nous. | Débattre d'une idée |
+| **It boils down to trust, so I'd be willing to pay upfront if you deliver early.** | Tout se résume à la confiance, donc je serais prêt à payer d'avance si vous livrez plus tôt. _(au féminin : Tout se résume à la confiance, donc je serais prête à payer d'avance si vous livrez plus tôt.)_ | Débattre d'une idée |
 
 ### B2 · Thème 3 : 📊 En réunion
 
@@ -151,7 +151,7 @@ _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Right, everyone, the launch is still set for the third of May. Unless anyone has anything to add, let's move on to marketing. | **Before we move on, I'd like to flag a risk, because testing is behind schedule.** | Avant de passer à la suite, j'aimerais signaler un risque, parce que les tests sont en retard sur le planning. |
+| Okay, everyone, the launch is still set for May third. Unless anyone has anything to add, let's move on to marketing. | **Before we move on, I'd like to flag a risk, because testing is behind schedule.** | Avant de passer à la suite, j'aimerais signaler un risque, parce que les tests sont en retard sur le planning. |
 | Behind by how much? Last week I was told everything was on track, so this is news to me. | **About ten days; I was told that the bugs were being fixed, yet nothing was done.** | Une dizaine de jours ; on m'a dit que les bugs étaient en cours de correction, pourtant rien n'a été fait. |
 | That's frustrating. But the client is expecting May, and I really don't want to go back on our word. | **The bottom line is that we can't launch safely unless we push back the deadline.** | En clair, on ne peut pas lancer sans risque à moins de repousser l'échéance. |
 | Hmm. I'd need to see the numbers before I call the client. Can we talk about it after the marketing update? | **Sure, let's circle back to it at the end, as long as we decide today.** | D'accord, revenons dessus à la fin, du moment qu'on décide aujourd'hui. |
@@ -160,10 +160,10 @@ _Second passage : Cette fois, le problème vient du budget : il manque de quoi p
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Okay, the launch date is fine, testing is fine. Shall we wrap up early for once? | **Not quite; to begin with, we're two developers short, and what's more, nobody has been hired.** | Pas tout à fait ; pour commencer, il nous manque deux développeurs, et en plus, personne n'a été embauché. |
-| I thought finance had signed that off weeks ago. Did nobody get back to you? | **No; I was told that it was being discussed, but I never got a clear answer.** | Non ; on m'a dit que c'était en cours de discussion, mais je n'ai jamais eu de réponse claire. |
-| Right. Well, I can't magic up the money. What exactly are you asking me for? | **I just want us to be on the same page, because without them we'll fall behind schedule.** | Je veux juste qu'on soit sur la même longueur d'onde, parce que sans eux on va prendre du retard sur le planning. |
-| Understood. I'll raise it with the director this afternoon. Anything else, or can we close? | **The bottom line is simple: if we don't hire by June, the deadline has to move.** | L'essentiel est simple : si on n'embauche pas d'ici juin, il faudra décaler l'échéance. |
+| Okay, the launch date is fine, testing is fine. Should we wrap up early for once? | **Not quite; to begin with, we're two developers short, and what's more, nobody has been hired.** | Pas tout à fait ; pour commencer, il nous manque deux développeurs, et en plus, personne n'a été embauché. |
+| I thought finance had signed off on that weeks ago. Didn't anybody get back to you? | **No; I was told that it was being discussed, but I never got a clear answer.** | Non ; on m'a dit que c'était en cours de discussion, mais je n'ai jamais eu de réponse claire. |
+| Okay. Well, I can't pull the money out of thin air. What exactly are you asking me for? | **I just want us to be on the same page, because without them we'll fall behind schedule.** | Je veux juste qu'on soit sur la même longueur d'onde, parce que sans eux on va prendre du retard sur le planning. |
+| Understood. I'll bring it up with the director this afternoon. Anything else, or can we close? | **The bottom line is simple: if we don't hire by June, the deadline has to move.** | L'essentiel est simple : si on n'embauche pas d'ici juin, il faudra décaler l'échéance. |
 
 **Leçon 4 · Le défi : Garder le cap en réunion** (Recadrer, relancer, conclure)
 
@@ -172,7 +172,7 @@ _Second passage : Cette fois, le problème vient du budget : il manque de quoi p
 | **I'd like to flag that we're not on the same page, although we all read the report.** | J'aimerais signaler qu'on n'est pas sur la même longueur d'onde, alors qu'on a tous lu le rapport. | ce thème |
 | **Let's circle back to the budget, because the bottom line is that we're behind schedule.** | Revenons sur le budget, parce que ce qu'il faut retenir, c'est qu'on est en retard sur le planning. | ce thème |
 | **To begin with, the client was told nothing about the delay, so somebody has to call them today.** | Pour commencer, on n'a rien dit au client à propos du retard, donc il faut que quelqu'un l'appelle aujourd'hui. | ce thème |
-| **I'd be willing to push back the deadline, provided that we're all on the same page.** | Je serais prêt à repousser l'échéance, à condition qu'on soit tous sur la même longueur d'onde. | Négocier |
+| **I'd be willing to push back the deadline, provided that we're all on the same page.** | Je serais prêt à repousser l'échéance, à condition qu'on soit tous sur la même longueur d'onde. _(au féminin : Je serais prête à repousser l'échéance, à condition qu'on soit tous sur la même longueur d'onde.)_ | Négocier |
 | **That's a fair argument, but let's circle back to it once we've seen the figures.** | C'est un argument valable, mais revenons dessus une fois qu'on aura vu les chiffres. | Débattre d'une idée |
 
 ### B2 · Thème 4 : 📰 Actualité et société
@@ -208,18 +208,18 @@ _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Have you seen the news? The council wants to ban holiday rentals in the old town. It's my flat, I should be able to do what I like with it! | **I understand, but there's growing concern about rents, because locals can't afford to live there anymore.** | Je comprends, mais on s'inquiète de plus en plus des loyers, parce que les habitants n'ont plus les moyens d'y vivre. |
-| And that's my fault? One little flat isn't going to change the housing market, is it? | **Not yours alone, but the council pointed out that a third of the old town is rented to tourists.** | Pas seulement la tienne, mais la mairie a fait remarquer qu'un tiers de la vieille ville est loué à des touristes. |
+| Did you see the news? The city council wants to ban vacation rentals in the old town. It's my apartment, I should be able to do what I want with it! | **I understand, but there's growing concern about rents, because locals can't afford to live there anymore.** | Je comprends, mais on s'inquiète de plus en plus des loyers, parce que les habitants n'ont plus les moyens d'y vivre. |
+| And that's my fault? One little apartment isn't going to change the housing market, is it? | **Not yours alone, but the city council pointed out that a third of the old town is rented to tourists.** | Pas seulement la tienne, mais la mairie a fait remarquer qu'un tiers de la vieille ville est loué à des touristes. |
 | Tourists bring money, though. Restaurants, shops, jobs... Take them away and the whole place goes quiet. | **On the one hand, yes; on the other hand, the gap between owners and tenants keeps widening.** | D'un côté, oui ; d'un autre côté, l'écart entre propriétaires et locataires ne cesse de se creuser. |
-| So what, I just sell up? That flat is basically my pension. | **No, a ban is only a short-term fix, whereas affordable housing helps everyone in the long run.** | Non, une interdiction n'est qu'un pansement, alors que des logements abordables aident tout le monde à long terme. |
+| So what, I just sell? That apartment is basically my retirement plan. | **No, a ban is only a short-term fix, whereas affordable housing helps everyone in the long run.** | Non, une interdiction n'est qu'un pansement, alors que des logements abordables aident tout le monde à long terme. |
 
 _Second passage : Cette fois, Elena s'indigne d'une autre nouvelle : la fermeture de la ligne de train qui dessert le village de ses parents._
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| And now they're closing the railway line to my parents' village. Apparently it loses money. Well, of course it does! | **There's growing concern about that, because people there were told nothing before the decision was made.** | On s'en inquiète de plus en plus, parce qu'on n'a rien dit aux gens de là-bas avant que la décision soit prise. |
+| And now they're closing the train line to my parents' village. Apparently it loses money. Well, of course it does! | **There's growing concern about that, because people there were told nothing before the decision was made.** | On s'en inquiète de plus en plus, parce qu'on n'a rien dit aux gens de là-bas avant que la décision soit prise. |
 | Exactly! But the government says it can't keep paying for empty trains. I sort of see their point. | **It raises the question of what we owe small towns, even if the trains are half empty.** | Ça pose la question de ce qu'on doit aux petites villes, même si les trains sont à moitié vides. |
-| They're promising a bus instead. Twice a day. Is that really so bad? | **The minister admitted that a bus is a short-term fix; what's more, villages keep losing out.** | Le ministre a reconnu qu'un bus, c'est un pansement ; en plus, ce sont toujours les villages qui y perdent. |
+| They're promising a bus instead. Twice a day. Is that really so bad? | **The governor admitted that a bus is a short-term fix; what's more, villages keep losing out.** | Le gouverneur a reconnu qu'un bus, c'est un pansement ; en plus, ce sont toujours les villages qui y perdent. |
 | So you'd keep the line open whatever it costs? | **I would, because in the long run it's cheaper than tackling the problem once the villages are empty.** | Oui, parce qu'à long terme ça coûte moins cher que de s'attaquer au problème une fois les villages vidés. |
 
 **Leçon 4 · Le défi : Analyser l'actualité avec recul** (Relier causes, enjeux et solutions)
@@ -245,7 +245,7 @@ _Second passage : Cette fois, Elena s'indigne d'une autre nouvelle : la fermetur
 | **little did I know** | j'étais loin de me douter |
 | **to keep a straight face** | garder son sérieux |
 | **I had been waiting for** | ça faisait (une heure) que j'attendais |
-| **he would always** | il avait l'habitude de, il (faisait) toujours |
+| **he'd always** | il avait l'habitude de, il (faisait) toujours |
 
 **Leçon 2 · Les phrases : Tenir ton auditoire en haleine** (Lancer, relancer et conclure une histoire)
 
@@ -253,9 +253,9 @@ _Second passage : Cette fois, Elena s'indigne d'une autre nouvelle : la fermetur
 |---|---|
 | **You won't believe what happened, even though I'd planned everything so carefully.** | Tu ne vas pas croire ce qui s'est passé, alors que j'avais tout prévu avec tant de soin. |
 | **You won't believe what my boss said, although I managed to keep a straight face.** | Tu ne vas pas croire ce que mon chef a dit, même si j'ai réussi à garder mon sérieux. |
-| **My uncle would always turn up out of the blue, although nobody had ever invited him.** | Mon oncle débarquait toujours sans crier gare, alors que personne ne l'avait jamais invité. |
-| **I had been waiting for an hour when it dawned on me that I was at the wrong wedding.** | Ça faisait une heure que j'attendais quand j'ai soudain réalisé que je m'étais trompé de mariage. |
-| **To cut a long story short, he claimed we used to be neighbours, but little did I know the truth.** | Bref, il a prétendu qu'on avait été voisins autrefois, mais j'étais loin de me douter de la vérité. |
+| **My uncle would always show up out of the blue, although nobody had ever invited him.** | Mon oncle débarquait toujours sans crier gare, alors que personne ne l'avait jamais invité. |
+| **I'd been waiting for an hour when it dawned on me that I was at the wrong wedding.** | Ça faisait une heure que j'attendais quand j'ai soudain réalisé que je m'étais trompé de mariage. _(au féminin : Ça faisait une heure que j'attendais quand j'ai soudain réalisé que je m'étais trompée de mariage.)_ |
+| **To cut a long story short, he claimed we used to be neighbors, but little did I know the truth.** | Bref, il a prétendu qu'on avait été voisins autrefois, mais j'étais loin de me douter de la vérité. |
 
 **Leçon 3 · La situation : Convaincre un ami sceptique** (Raconter une histoire incroyable mais vraie)
 
@@ -265,17 +265,17 @@ _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| You look like you've got a story to tell. Go on, what have you done this time? | **You won't believe what happened on Saturday, even though I'd checked the address twice.** | Tu ne vas pas croire ce qui s'est passé samedi, alors que j'avais vérifié l'adresse deux fois. |
-| Oh no. Don't tell me you got lost on the way to your cousin's wedding. That would be so typical of you. | **Worse: I had been sitting there for an hour when it dawned on me that it was the wrong wedding.** | Pire : ça faisait une heure que j'étais assis là quand j'ai soudain réalisé que ce n'était pas le bon mariage. |
-| No way. You're making this up. Surely somebody noticed a complete stranger eating their cake? | **Nobody did; out of the blue the bride's uncle hugged me and said that we used to play football together.** | Personne ; sans crier gare, l'oncle de la mariée m'a serré dans ses bras en disant qu'on jouait au foot ensemble autrefois. |
-| I'm sorry, I still don't buy it. So what did you do, just walk out in the middle of the meal? | **To cut a long story short, I stayed for dinner, although I could barely keep a straight face.** | Bref, je suis resté dîner, même si j'avais un mal fou à garder mon sérieux. |
+| You look like you've got a story to tell. Go on, what did you do this time? | **You won't believe what happened on Saturday, even though I'd checked the address twice.** | Tu ne vas pas croire ce qui s'est passé samedi, alors que j'avais vérifié l'adresse deux fois. |
+| Oh no. Don't tell me you got lost on the way to your cousin's wedding. That would be so typical of you. | **Worse: I'd been sitting there for an hour when it dawned on me that it was the wrong wedding.** | Pire : ça faisait une heure que j'étais assis là quand j'ai soudain réalisé que ce n'était pas le bon mariage. _(au féminin : Pire : ça faisait une heure que j'étais assise là quand j'ai soudain réalisé que ce n'était pas le bon mariage.)_ |
+| No way. You're making this up. Surely somebody noticed a complete stranger eating their cake? | **Nobody did; out of the blue the bride's uncle hugged me and said that we used to play soccer together.** | Personne ; sans crier gare, l'oncle de la mariée m'a serré dans ses bras en disant qu'on jouait au foot ensemble autrefois. _(au féminin : Personne ; sans crier gare, l'oncle de la mariée m'a serrée dans ses bras en disant qu'on jouait au foot ensemble autrefois.)_ |
+| I'm sorry, I still don't buy it. So what did you do, just walk out in the middle of the meal? | **To cut a long story short, I stayed for dinner, although I could barely keep a straight face.** | Bref, je suis resté dîner, même si j'avais un mal fou à garder mon sérieux. _(au féminin : Bref, je suis restée dîner, même si j'avais un mal fou à garder mon sérieux.)_ |
 
 _Second passage : Cette fois, tu racontes une autre histoire à Sam : un inconnu t'a proposé un travail dans le train._
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Right, what's this I hear about a new job? Last time we spoke, you weren't even looking. | **You won't believe what happened on the train, although I had been working quietly the whole way.** | Tu ne vas pas croire ce qui s'est passé dans le train, alors que je travaillais tranquillement depuis le départ. |
-| On the train? Come on. People don't hand out jobs on trains. What's the catch? | **Out of the blue, the man opposite said he had been reading my screen, then offered me a job.** | Sans crier gare, l'homme en face de moi m'a dit qu'il lisait mon écran depuis un moment, puis il m'a proposé un travail. |
+| So, what's this I hear about a new job? Last time we talked, you weren't even looking. | **You won't believe what happened on the train, although I'd been working quietly the whole way.** | Tu ne vas pas croire ce qui s'est passé dans le train, alors que je travaillais tranquillement depuis le départ. |
+| On the train? Come on. People don't hand out jobs on trains. What's the catch? | **Out of the blue, the man across from me said he had been reading my screen, then offered me a job.** | Sans crier gare, l'homme en face de moi m'a dit qu'il lisait mon écran depuis un moment, puis il m'a proposé un travail. |
 | And you just said yes to a total stranger? He could have been anybody! | **I could barely keep a straight face, but little did I know that he ran a design studio.** | J'avais un mal fou à garder mon sérieux, mais j'étais loin de me douter qu'il dirigeait un studio de design. |
 | Hmm. I'll believe it when I see the contract. So, are you actually going to take it? | **To cut a long story short, I start in May, although I used to swear I'd never change jobs.** | Bref, je commence en mai, alors qu'avant je jurais que je ne changerais jamais de travail. |
 
@@ -295,13 +295,13 @@ _Second passage : Cette fois, tu racontes une autre histoire à Sam : un inconnu
 
 | Anglais | Français |
 |---|---|
-| **I'm not entirely convinced** | je ne suis pas tout à fait convaincu |
-| **with all due respect** | avec tout le respect que je te dois |
+| **I'm not entirely convinced** | je ne suis pas tout à fait convaincu _(au féminin : je ne suis pas tout à fait convaincue)_ |
+| **with all due respect** | avec tout le respect que je vous dois |
 | **I may be wrong, but** | je me trompe peut-être, mais |
 | **I wish I had** | j'aurais aimé, si seulement j'avais |
 | **I'd rather not** | je préférerais éviter |
 | **I have reservations about** | j'ai des réserves sur |
-| **don't get me wrong** | comprends-moi bien |
+| **don't get me wrong** | comprenez-moi bien |
 | **to put it mildly** | c'est le moins qu'on puisse dire |
 
 **Leçon 2 · Les phrases : Exprimer un désaccord poli** (Contredire sans blesser)
@@ -309,10 +309,10 @@ _Second passage : Cette fois, tu racontes une autre histoire à Sam : un inconnu
 | Anglais | Français |
 |---|---|
 | **I'd rather not comment yet, because I haven't read the whole report.** | Je préférerais ne pas me prononcer tout de suite, parce que je n'ai pas lu tout le rapport. |
-| **I'm not entirely convinced, although I can see why the idea appeals to you.** | Je ne suis pas tout à fait convaincu, même si je vois bien pourquoi l'idée te plaît. |
-| **I may be wrong, but I'm not entirely convinced that the figures support that conclusion.** | Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que les chiffres confirment cette conclusion. |
-| **With all due respect, I wish I had been asked earlier, since half the team is away.** | Avec tout le respect que je te dois, j'aurais aimé qu'on me pose la question plus tôt, puisque la moitié de l'équipe est absente. |
-| **Don't get me wrong, they can't have known about the delay, but I have serious reservations about the timing.** | Comprends-moi bien, ils ne pouvaient pas être au courant du retard, mais j'ai de sérieuses réserves sur le calendrier. |
+| **I'm not entirely convinced, although I can see why the idea appeals to you.** | Je ne suis pas tout à fait convaincu, même si je vois bien pourquoi l'idée vous plaît. _(au féminin : Je ne suis pas tout à fait convaincue, même si je vois bien pourquoi l'idée vous plaît.)_ |
+| **I may be wrong, but I'm not entirely convinced that the figures support that conclusion.** | Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que les chiffres confirment cette conclusion. _(au féminin : Je me trompe peut-être, mais je ne suis pas tout à fait convaincue que les chiffres confirment cette conclusion.)_ |
+| **With all due respect, I wish I'd been asked earlier, since half the team is out.** | Avec tout le respect que je vous dois, j'aurais aimé qu'on me pose la question plus tôt, puisque la moitié de l'équipe est absente. |
+| **Don't get me wrong, they can't have known about the delay, but I have serious reservations about the timing.** | Comprenez-moi bien, ils ne pouvaient pas être au courant du retard, mais j'ai de sérieuses réserves sur le calendrier. |
 
 **Leçon 3 · La situation : Critiquer sans vexer** (Dire non à quelqu'un de susceptible)
 
@@ -322,27 +322,27 @@ _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| So, you've read my plan. Merging the two teams by September. Brilliant, isn't it? Be honest, I can take it. | **It's ambitious, to put it mildly, although I can see why the idea appeals to you.** | C'est ambitieux, c'est le moins qu'on puisse dire, même si je vois bien pourquoi l'idée te plaît. |
-| Ambitious? I'll take that as a compliment. But I can hear a 'but' coming. What's bothering you? | **I may be wrong, but I'm not entirely convinced that September is realistic.** | Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que septembre soit réaliste. |
-| I've run projects like this for twenty years. Believe me, if you give people too much time, nothing ever happens. | **With all due respect, if we had hired last spring, we wouldn't be so stretched thin today.** | Avec tout le respect que je te dois, si on avait embauché au printemps dernier, on ne serait pas aussi débordés aujourd'hui. |
-| Hmm. Nobody else has said that to my face. So what are you suggesting, that we drop the whole thing? | **Don't get me wrong, I like it; I just wish we had more time to do it properly.** | Comprends-moi bien, ça me plaît ; j'aimerais juste qu'on ait plus de temps pour bien faire les choses. |
+| So, you've read my plan. Merging the two teams by September. Genius, isn't it? Be honest, I can take it. | **It's ambitious, to put it mildly, although I can see why the idea appeals to you.** | C'est ambitieux, c'est le moins qu'on puisse dire, même si je vois bien pourquoi l'idée vous plaît. |
+| Ambitious? I'll take that as a compliment. But I can hear a 'but' coming. What's bothering you? | **I may be wrong, but I'm not entirely convinced that September is realistic.** | Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que septembre soit réaliste. _(au féminin : Je me trompe peut-être, mais je ne suis pas tout à fait convaincue que septembre soit réaliste.)_ |
+| I've run projects like this for twenty years. Believe me, if you give people too much time, nothing ever happens. | **With all due respect, if we'd hired last spring, we wouldn't be so stretched thin today.** | Avec tout le respect que je vous dois, si on avait embauché au printemps dernier, on ne serait pas aussi débordés aujourd'hui. |
+| Hmm. Nobody else has said that to my face. So what are you suggesting, that we drop the whole thing? | **Don't get me wrong, I like it; I just wish we had more time to do it properly.** | Comprenez-moi bien, ça me plaît ; j'aimerais juste qu'on ait plus de temps pour bien faire les choses. |
 
 _Second passage : Cette fois, Victor te demande de présenter son projet à sa place devant la direction, et tu dois refuser avec tact._
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Good news: I want you to present the plan to the board on Friday. They like you, and frankly you're better with slides than I am. | **I'm flattered, but I'd rather not, because I have reservations about the plan itself.** | Je suis flatté, mais je préférerais éviter, parce que j'ai des réserves sur le projet lui-même. |
-| Reservations? You said last week it was ambitious. I thought that meant you were on board. | **I should have been clearer, I admit, although I'm not entirely convinced the board will like it.** | J'aurais dû être plus clair, je le reconnais, même si je ne suis pas tout à fait convaincu que ça plaira à la direction. |
-| So you'd let me walk in there alone? That's not very loyal, to put it mildly. | **Don't get me wrong, I intend to help you prepare, provided that you present it yourself.** | Comprends-moi bien, j'ai bien l'intention de t'aider à préparer, à condition que tu le présentes toi-même. |
-| And if they tear it apart? You'd just sit there and watch? | **I may be wrong, but if you had fixed the timing first, you wouldn't be worrying now.** | Je me trompe peut-être, mais si tu avais d'abord revu le calendrier, tu ne serais pas en train de t'inquiéter. |
+| Good news: I want you to present the plan to the board on Friday. They like you, and frankly you're better with slides than I am. | **I'm flattered, but I'd rather not, because I have reservations about the plan itself.** | Je suis flatté, mais je préférerais éviter, parce que j'ai des réserves sur le projet lui-même. _(au féminin : Je suis flattée, mais je préférerais éviter, parce que j'ai des réserves sur le projet lui-même.)_ |
+| Reservations? You said last week it was ambitious. I thought that meant you were on board. | **I should have been clearer, I admit, although I'm not entirely convinced the board will like it.** | J'aurais dû être plus clair, je le reconnais, même si je ne suis pas tout à fait convaincu que ça plaira à la direction. _(au féminin : J'aurais dû être plus claire, je le reconnais, même si je ne suis pas tout à fait convaincue que ça plaira à la direction.)_ |
+| So you'd let me walk in there alone? That's not very loyal, to put it mildly. | **Don't get me wrong, I intend to help you prepare, provided that you present it yourself.** | Comprenez-moi bien, j'ai bien l'intention de vous aider à préparer, à condition que vous le présentiez vous-même. |
+| And if they tear it apart? You'd just sit there and watch? | **I may be wrong, but if you had fixed the timing first, you wouldn't be worrying now.** | Je me trompe peut-être, mais si vous aviez d'abord revu le calendrier, vous ne seriez pas en train de vous inquiéter. |
 
 **Leçon 4 · Le défi : Dire non avec tact** (Nuancer, refuser, ménager l'autre)
 
 | Anglais | Français | Vient de |
 |---|---|---|
 | **I may be wrong, but that's optimistic, to put it mildly, given how little time we have.** | Je me trompe peut-être, mais c'est optimiste, c'est le moins qu'on puisse dire, vu le peu de temps qu'on a. | ce thème |
-| **With all due respect, I'd rather not answer, since I only agree to some extent.** | Avec tout le respect que je te dois, je préférerais ne pas répondre, puisque je ne suis d'accord que dans une certaine mesure. | ce thème |
-| **Don't get me wrong, nobody is to blame, yet if only they had listened to the warnings.** | Comprends-moi bien, ce n'est la faute de personne, pourtant si seulement ils avaient écouté les avertissements. | ce thème |
+| **With all due respect, I'd rather not answer, since I only agree to some extent.** | Avec tout le respect que je vous dois, je préférerais ne pas répondre, puisque je ne suis d'accord que dans une certaine mesure. | ce thème |
+| **Don't get me wrong, nobody is to blame, yet if only they had listened to the warnings.** | Comprenez-moi bien, ce n'est la faute de personne, pourtant si seulement ils avaient écouté les avertissements. | ce thème |
 | **I'd rather not go into details, but to cut a long story short, he resigned out of the blue.** | Je préférerais ne pas entrer dans les détails, mais bref, il a démissionné sans crier gare. | Raconter avec style |
 | **I have reservations about the price, although I wouldn't call it a deal-breaker just yet.** | J'ai des réserves sur le prix, même si je n'irais pas jusqu'à dire que c'est rédhibitoire. | Négocier |
 
@@ -380,7 +380,7 @@ _Premier passage_
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
 | I've run the numbers. This chatbot answers in three seconds, never sleeps, and costs a tenth of what the team does. It's a no-brainer. | **It's a game changer for simple questions, although the downside is that angry customers hate it.** | Ça change la donne pour les questions simples, même si le revers de la médaille, c'est que les clients en colère détestent ça. |
-| They'll get used to it. All our competitors are doing the same thing. If we don't move, we'll be left behind. | **It's bound to happen sooner or later, but in a year we'll be apologising for its mistakes.** | Ça va forcément arriver tôt ou tard, mais dans un an on sera en train de s'excuser pour ses erreurs. |
+| They'll get used to it. All our competitors are doing the same thing. If we don't move, we'll be left behind. | **It's bound to happen sooner or later, but in a year we'll be apologizing for its mistakes.** | Ça va forcément arriver tôt ou tard, mais dans un an on sera en train de s'excuser pour ses erreurs. |
 | A mistake? The thing is right ninety-five percent of the time. That's better than some of our staff on a Monday morning. | **Maybe, but it's likely to replace routine answers, whereas refunds still need a human being.** | Peut-être, mais ça va sans doute remplacer les réponses répétitives, alors que les remboursements ont encore besoin d'un être humain. |
 | So you want me to keep paying twelve salaries, just in case? | **Not twelve; by next year the chatbot will have taken over the simple calls, so four would do.** | Pas douze ; d'ici l'an prochain, le chatbot aura repris les appels simples, donc quatre suffiraient. |
 
@@ -388,8 +388,8 @@ _Second passage : Cette fois, c'est Greg qui a peur : il refuse toute automatisa
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| I've been thinking, and I've gone right off the idea. Robots talking to our customers? We'd look cheap. Let's forget the whole thing. | **I wouldn't drop it, because by 2030 our whole system will have become obsolete.** | Moi, je n'abandonnerais pas, parce que d'ici 2030 tout notre système sera devenu obsolète. |
-| Our system works fine. People phone, somebody picks up. What's obsolete about that? | **The downside is the wait: customers won't stay loyal if we can't keep up with demand.** | Le revers de la médaille, c'est l'attente : les clients ne resteront pas fidèles si on n'arrive pas à suivre la demande. |
+| I've been thinking, and I've changed my mind completely. Robots talking to our customers? We'd look cheap. Let's forget the whole thing. | **I wouldn't drop it, because by 2030 our whole system will have become obsolete.** | Moi, je n'abandonnerais pas, parce que d'ici 2030 tout notre système sera devenu obsolète. |
+| Our system works fine. People call, somebody picks up. What's obsolete about that? | **The downside is the wait: customers won't stay loyal if we can't keep up with demand.** | Le revers de la médaille, c'est l'attente : les clients ne resteront pas fidèles si on n'arrive pas à suivre la demande. |
 | And what if the machine says something stupid and it ends up all over social media? | **We can't rule that out, yet it's less likely if a person checks the difficult cases.** | On ne peut pas l'exclure, pourtant c'est moins probable si quelqu'un vérifie les cas délicats. |
 | Hmm. So it wouldn't take over completely? I might be able to get behind that. | **Exactly: in five years we'll be wondering why we waited, provided that it supports the team.** | Exactement : dans cinq ans, on se demandera pourquoi on a attendu, à condition que ça soutienne l'équipe. |
 
@@ -416,17 +416,17 @@ _Second passage : Cette fois, c'est Greg qui a peur : il refuse toute automatisa
 | **over the top** | exagéré, trop |
 | **I'm hoping to** | j'espère bien |
 | **to take it at face value** | le prendre au premier degré |
-| **to fall flat** | tomber à plat |
+| **didn't land** | est tombé à plat |
 
 **Leçon 2 · Les phrases : Expliquer pourquoi c'est drôle** (Commenter une blague ou un spectacle)
 
 | Anglais | Français |
 |---|---|
-| **What do you make of his humour, since half the jokes are tongue in cheek?** | Que penses-tu de son humour, puisque la moitié des blagues sont au second degré ? |
+| **What do you make of his humor, since half the jokes are tongue in cheek?** | Que penses-tu de son humour, puisque la moitié des blagues sont au second degré ? |
 | **What do you make of the ending? Go on, I couldn't care less about spoilers.** | Que penses-tu de la fin ? Vas-y, je me fiche complètement qu'on me la raconte. |
 | **It's an acquired taste, so don't take it at face value if he sounds rude.** | On n'accroche pas du premier coup, alors ne le prends pas au premier degré s'il a l'air grossier. |
 | **I'm hoping to see him live, although I admit some of his sketches are frankly over the top.** | J'espère bien le voir sur scène, même si je reconnais que certains de ses sketchs sont franchement exagérés. |
-| **He pokes fun at everyone, himself included, which is why it never falls flat, even when it's over the top.** | Il se moque de tout le monde, lui compris, et c'est pour ça que ça ne tombe jamais à plat, même quand c'est exagéré. |
+| **He pokes fun at everyone, himself included, which is why it always lands, even when it's over the top.** | Il se moque de tout le monde, lui compris, et c'est pour ça que ça fait toujours mouche, même quand c'est exagéré. |
 
 **Leçon 3 · La situation : Une série qui divise** (Défendre tes goûts avec finesse)
 
@@ -436,8 +436,8 @@ _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| So? Isn't it the funniest thing you've ever seen? I noticed you didn't laugh much, mind you. | **Honestly, half the time I didn't get the joke, because the acting is so deadpan.** | Franchement, une fois sur deux je n'ai pas compris la blague, parce que les acteurs jouent de façon tellement pince-sans-rire. |
-| But that's the whole point! Nobody winks at the camera. You're supposed to work it out for yourself. | **I see that it's tongue in cheek, yet I took the boss's speech at face value.** | Je vois bien que c'est du second degré, pourtant j'ai pris le discours du patron au premier degré. |
+| So? Isn't it the funniest thing you've ever seen? I noticed you didn't laugh much, though. | **Honestly, half the time I didn't get the joke, because the acting is so deadpan.** | Franchement, une fois sur deux je n'ai pas compris la blague, parce que les acteurs jouent de façon tellement pince-sans-rire. |
+| But that's the whole point! Nobody winks at the camera. You're supposed to figure it out for yourself. | **I see that it's tongue in cheek, yet I took the boss's speech at face value.** | Je vois bien que c'est du second degré, pourtant j'ai pris le discours du patron au premier degré. |
 | You thought he meant it? Oh, that's priceless. He's poking fun at every awful manager we've ever had. | **Go on, tell me more, because the dinner scene just seemed over the top to me.** | Vas-y, dis-m'en plus, parce que la scène du dîner m'a juste paru exagérée. |
 | Over the top? It's the best scene in the series! Honestly, I'm starting to think you just don't find British comedy funny. | **It's an acquired taste, so I'm hoping to enjoy the next episode if you explain the references.** | On n'accroche pas du premier coup, alors j'espère bien apprécier le prochain épisode si tu m'expliques les références. |
 
@@ -445,17 +445,17 @@ _Second passage : Cette fois, les rôles s'inversent : tu as fait découvrir à 
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Okay, I watched that French comedian you sent me. I'm sorry, but he just shouts and waves his arms around. Is that it? | **He's over the top on purpose, because he's poking fun at people who complain all the time.** | Il en fait trop exprès, parce qu'il se moque des gens qui râlent tout le temps. |
-| Really? It looked to me as if he was simply being rude about waiters. The audience loved it, but I felt a bit lost. | **Don't take it at face value; it's tongue in cheek, although the subtitles don't show it.** | Ne le prends pas au premier degré ; c'est du second degré, même si les sous-titres ne le montrent pas. |
-| Then the joke about the baker fell completely flat for me. What was so funny about bread? | **Fair enough, it fell flat because it's a play on words, which is almost impossible to translate.** | Je comprends, c'est tombé à plat parce que c'est un jeu de mots, et c'est presque impossible à traduire. |
-| All right. So, should I give his new show a go, or start with the old stuff? Or is he simply a lost cause for foreigners? | **I don't mind either way, but I'd love to hear what you make of his early sketches.** | L'un ou l'autre, ça m'est égal, mais j'aimerais beaucoup savoir ce que tu penses de ses premiers sketchs. |
+| Okay, I watched that French comedian you sent me. I'm sorry, but he just yells and waves his arms around. Is that it? | **He's over the top on purpose, because he's poking fun at people who complain all the time.** | Il en fait trop exprès, parce qu'il se moque des gens qui râlent tout le temps. |
+| Really? It looked to me like he was simply insulting waiters. The audience loved it, but I felt a bit lost. | **Don't take it at face value; it's tongue in cheek, although the subtitles don't show it.** | Ne le prends pas au premier degré ; c'est du second degré, même si les sous-titres ne le montrent pas. |
+| Then the joke about the baker didn't land at all for me. What was so funny about bread? | **Fair enough, it didn't land because it's a play on words, which is almost impossible to translate.** | Je comprends, c'est tombé à plat parce que c'est un jeu de mots, et c'est presque impossible à traduire. |
+| All right. So, should I give his new show a try, or start with the old stuff? Or is he simply a lost cause for foreigners? | **I don't mind either way, but I'd love to hear what you make of his early sketches.** | L'un ou l'autre, ça m'est égal, mais j'aimerais beaucoup savoir ce que tu penses de ses premiers sketchs. |
 
 **Leçon 4 · Le défi : Rire dans une autre langue** (Parler d'humour avec précision)
 
 | Anglais | Français | Vient de |
 |---|---|---|
 | **The review was tongue in cheek, yet half the readers took it at face value.** | La critique était au second degré, pourtant la moitié des lecteurs l'ont prise au premier degré. | ce thème |
-| **His speech fell flat, because poking fun at the bride was a little over the top.** | Son discours est tombé à plat, parce que se moquer de la mariée, c'était un peu trop. | ce thème |
+| **His speech didn't land, because poking fun at the bride was a little over the top.** | Son discours est tombé à plat, parce que se moquer de la mariée, c'était un peu trop. | ce thème |
 | **What do you make of deadpan comedy? It's an acquired taste, so I'm hoping you'll give it time.** | Que penses-tu de l'humour pince-sans-rire ? On n'accroche pas du premier coup, alors j'espère que tu lui laisseras du temps. | ce thème |
-| **I may be wrong, but I'm not entirely convinced it was meant to be tongue in cheek.** | Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que c'était censé être du second degré. | Nuancer et rester diplomate |
-| **Sooner or later a robot is bound to do stand-up, though we can't rule out that it'll fall flat.** | Tôt ou tard, un robot va forcément faire du stand-up, même si on ne peut pas exclure que ça tombe à plat. | Technologie et avenir |
+| **I may be wrong, but I'm not entirely convinced it was meant to be tongue in cheek.** | Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que c'était censé être du second degré. _(au féminin : Je me trompe peut-être, mais je ne suis pas tout à fait convaincue que c'était censé être du second degré.)_ | Nuancer et rester diplomate |
+| **Sooner or later a robot is bound to do stand-up, though we can't rule out that it won't land.** | Tôt ou tard, un robot va forcément faire du stand-up, même si on ne peut pas exclure que ça tombe à plat. | Technologie et avenir |

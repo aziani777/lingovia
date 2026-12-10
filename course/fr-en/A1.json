@@ -356,7 +356,7 @@
           "kind": "scene",
           "title": "Un ami au téléphone",
           "focus": "Dire le temps et le jour",
-          "scenario": "Ton tuteur joue un ami de Londres qui t'appelle. Tu dois lui dire quel temps il fait chez toi et quel jour tu ne travailles pas.",
+          "scenario": "Ton tuteur joue un ami de New York qui t'appelle. Tu dois lui dire quel temps il fait chez toi et quel jour tu ne travailles pas.",
           "change": "Cette fois, on est dimanche, en juillet, et il fait beau chez toi.",
           "dialogue": [
             { "tutor": "Hi! How's the weather today?", "learner": "It's very cold today.", "fr": "Il fait très froid aujourd'hui." },
@@ -413,25 +413,25 @@
             { "en": "How long does it take?", "fr": "Ça prend combien de temps ?" },
             { "en": "What time does the train leave?", "fr": "À quelle heure part le train ?" },
             { "en": "Take the next bus to the station.", "fr": "Prends le prochain bus pour la gare." },
-            { "en": "Can I have a ticket to London?", "fr": "Je peux avoir un billet pour Londres ?" }
+            { "en": "Can I have a ticket to New York?", "fr": "Je peux avoir un billet pour New York ?" }
           ]
         },
         {
           "kind": "scene",
           "title": "Au guichet de la gare",
           "focus": "Acheter un billet et s'informer",
-          "scenario": "Ton tuteur joue l'employé du guichet à la gare. Tu dois acheter un billet pour Brighton et connaître l'heure du départ.",
+          "scenario": "Ton tuteur joue l'employé du guichet à la gare. Tu dois acheter un billet pour Boston et connaître l'heure du départ.",
           "change": "Cette fois, le train est complet : tu dois prendre le bus et trouver l'arrêt.",
           "dialogue": [
-            { "tutor": "Hello! Where are you going?", "learner": "Can I have a ticket to Brighton?", "fr": "Je peux avoir un billet pour Brighton ?" },
+            { "tutor": "Hello! Where are you going?", "learner": "Can I have a ticket to Boston?", "fr": "Je peux avoir un billet pour Boston ?" },
             { "tutor": "By train or by bus?", "learner": "By train. How long does it take?", "fr": "En train. Ça prend combien de temps ?" },
             { "tutor": "It takes one hour.", "learner": "What time does the train leave?", "fr": "À quelle heure part le train ?" },
-            { "tutor": "At ten fifteen. That's eighteen pounds.", "learner": "Great, I'll take it. Thank you.", "fr": "Super, je le prends. Merci." }
+            { "tutor": "At ten fifteen. That's eighteen dollars.", "learner": "Great, I'll take it. Thank you.", "fr": "Super, je le prends. Merci." }
           ],
           "dialogue2": [
-            { "tutor": "Sorry, the train to Brighton is full.", "learner": "Can I take the next bus?", "fr": "Je peux prendre le prochain bus ?" },
+            { "tutor": "Sorry, the train to Boston is full.", "learner": "Can I take the next bus?", "fr": "Je peux prendre le prochain bus ?" },
             { "tutor": "Yes. It leaves at eleven.", "learner": "How long does it take by bus?", "fr": "Ça prend combien de temps en bus ?" },
-            { "tutor": "Two hours. It's nine pounds.", "learner": "OK. Can I have a ticket, please?", "fr": "D'accord. Je peux avoir un billet, s'il vous plaît ?" },
+            { "tutor": "Two hours. It's nine dollars.", "learner": "OK. Can I have a ticket, please?", "fr": "D'accord. Je peux avoir un billet, s'il vous plaît ?" },
             { "tutor": "Here you are. Turn left for the bus stop.", "learner": "Turn left? OK, thank you!", "fr": "Je tourne à gauche ? D'accord, merci !" }
           ]
         },
@@ -443,7 +443,7 @@
             { "en": "Don't worry, take the next train.", "fr": "Ne t'inquiète pas, prends le prochain train.", "from": "theme" },
             { "en": "It takes two hours by bus.", "fr": "Ça prend deux heures en bus.", "from": "theme" },
             { "en": "Turn left, the bus stop is there.", "fr": "Tourne à gauche, l'arrêt de bus est là.", "from": "theme" },
-            { "en": "How much is a ticket to London?", "fr": "Combien coûte un billet pour Londres ?", "from": "Faire les courses" },
+            { "en": "How much is a ticket to New York?", "fr": "Combien coûte un billet pour New York ?", "from": "Faire les courses" },
             { "en": "The train leaves at half past nine.", "fr": "Le train part à neuf heures et demie.", "from": "Les nombres et l'heure" }
           ]
         }
@@ -603,7 +603,7 @@
           "items": [
             { "en": "What did you do yesterday?", "fr": "Qu'est-ce que tu as fait hier ?" },
             { "en": "I was at home yesterday evening.", "fr": "J'étais à la maison hier soir." },
-            { "en": "I went to London last weekend.", "fr": "Je suis allé à Londres le week-end dernier.", "fr_f": "Je suis allée à Londres le week-end dernier." },
+            { "en": "I went to New York last weekend.", "fr": "Je suis allé à New York le week-end dernier.", "fr_f": "Je suis allée à New York le week-end dernier." },
             { "en": "I didn't go because we were tired.", "fr": "Je n'y suis pas allé parce qu'on était fatigués.", "fr_f": "Je n'y suis pas allée parce qu'on était fatigués." },
             { "en": "I'm going to visit my sister tomorrow.", "fr": "Je vais aller voir ma sœur demain." }
           ]

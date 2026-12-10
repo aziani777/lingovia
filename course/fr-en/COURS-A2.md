@@ -11,7 +11,7 @@ _élémentaire : raconter, prévoir, comparer, en 6 à 10 mots_
 | Anglais | Français |
 |---|---|
 | **last weekend** | le week-end dernier |
-| **I went to** | je suis allé à |
+| **I went to** | je suis allé à _(au féminin : je suis allée à)_ |
 | **it was raining** | il pleuvait |
 | **it was great** | c'était super |
 | **we stayed at home** | on est restés à la maison |
@@ -24,7 +24,7 @@ _élémentaire : raconter, prévoir, comparer, en 6 à 10 mots_
 | Anglais | Français |
 |---|---|
 | **What did you do last weekend?** | Qu'est-ce que tu as fait le week-end dernier ? |
-| **I went to the beach with my friends.** | Je suis allé à la plage avec mes amis. |
+| **I went to the beach with my friends.** | Je suis allé à la plage avec mes amis. _(au féminin : Je suis allée à la plage avec mes amis.)_ |
 | **It was raining, so we stayed at home.** | Il pleuvait, alors on est restés à la maison. |
 | **We were having dinner when it started to rain.** | On était en train de dîner quand il s'est mis à pleuvoir. |
 | **First we went to the beach, then we had dinner.** | D'abord on est allés à la plage, ensuite on a dîné. |
@@ -37,18 +37,18 @@ _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Hi! So, what did you do last weekend? | **I went to the beach with my friends.** | Je suis allé à la plage avec mes amis. |
+| Hi! So, what did you do last weekend? | **I went to the beach with my friends.** | Je suis allé à la plage avec mes amis. _(au féminin : Je suis allée à la plage avec mes amis.)_ |
 | Nice! And how was it? | **It was great, but the beach was really crowded.** | C'était super, mais il y avait vraiment trop de monde sur la plage. |
-| And what did you do on Saturday night? | **First we had dinner, then we saw a film.** | D'abord on a dîné, ensuite on a vu un film. |
-| Lovely! I didn't do much this weekend. | **Really? What did you do on Sunday?** | Ah bon ? Qu'est-ce que tu as fait dimanche ? |
+| And what did you do on Saturday night? | **First we had dinner, then we saw a movie.** | D'abord on a dîné, ensuite on a vu un film. |
+| Sounds fun! I didn't do much this weekend. | **Really? What did you do on Sunday?** | Ah bon ? Qu'est-ce que tu as fait dimanche ? |
 
-_Second passage : Cette fois, il a plu tout le week-end : tu es resté à la maison._
+_Second passage : Cette fois, il a plu tout le week-end : tu as passé le week-end à la maison._
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
 | Hello! Did you have a good weekend? | **Not really, we stayed at home all weekend.** | Pas vraiment, on est restés à la maison tout le week-end. |
 | Oh no! Why did you stay at home? | **Because it was raining on Saturday and Sunday.** | Parce qu'il pleuvait samedi et dimanche. |
-| And did anything nice happen? | **Yes! I was watching a film when my sister arrived.** | Oui ! Je regardais un film quand ma sœur est arrivée. |
+| And did anything nice happen? | **Yes! I was watching a movie when my sister arrived.** | Oui ! Je regardais un film quand ma sœur est arrivée. |
 | That's nice. I went to the mountains. | **Great! And what did you do there?** | Super ! Et qu'est-ce que tu as fait là-bas ? |
 
 **Leçon 4 · Le défi : Ton week-end en cinq phrases** (Mélanger les phrases du week-end)
@@ -56,9 +56,9 @@ _Second passage : Cette fois, il a plu tout le week-end : tu es resté à la mai
 | Anglais | Français | Vient de |
 |---|---|---|
 | **What did you do on Saturday night?** | Qu'est-ce que tu as fait samedi soir ? | ce thème |
-| **We went to the cinema and it was great.** | On est allés au cinéma et c'était super. | ce thème |
+| **We went to the movies and it was great.** | On est allés au cinéma et c'était super. | ce thème |
 | **We were walking home when it started to rain.** | On rentrait à pied quand il s'est mis à pleuvoir. | ce thème |
-| **I like the beach, so I went there yesterday.** | J'aime bien la plage, alors j'y suis allé hier. | niveau précédent |
+| **I like the beach, so I went there yesterday.** | J'aime bien la plage, alors j'y suis allé hier. _(au féminin : J'aime bien la plage, alors j'y suis allée hier.)_ | niveau précédent |
 | **There were a lot of people at the market.** | Il y avait beaucoup de monde au marché. | niveau précédent |
 
 ### A2 · Thème 2 : 🎉 Projets et invitations
@@ -83,8 +83,8 @@ _Second passage : Cette fois, il a plu tout le week-end : tu es resté à la mai
 | **I'm going to have a party on Saturday.** | Je vais faire une fête samedi. |
 | **Would you like to come to my party?** | Tu veux venir à ma fête ? |
 | **If you're free, we can meet on Friday.** | Si tu es libre, on peut se voir vendredi. |
-| **If it rains, we'll stay in and watch a film.** | S'il pleut, on restera à la maison regarder un film. |
-| **Sorry, I have to work on Saturday, maybe next week.** | Désolé, je dois travailler samedi, peut-être la semaine prochaine. |
+| **If it rains, we'll stay in and watch a movie.** | S'il pleut, on restera à la maison regarder un film. |
+| **Sorry, I have to work on Saturday, maybe next week.** | Désolé, je dois travailler samedi, peut-être la semaine prochaine. _(au féminin : Désolée, je dois travailler samedi, peut-être la semaine prochaine.)_ |
 
 **Leçon 3 · La situation : Inviter un ami à ta fête** (Inviter et fixer l'heure du rendez-vous)
 
@@ -103,8 +103,8 @@ _Second passage : Cette fois, c'est ton ami qui t'invite à dîner, mais tu n'es
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Would you like to come for dinner on Friday? | **I'm so sorry, I'm seeing my parents on Friday.** | Je suis vraiment désolé, je vois mes parents vendredi. |
-| Oh, that's a pity. And on Saturday? | **I have to work on Saturday. Maybe next week?** | Je dois travailler samedi. Peut-être la semaine prochaine ? |
+| Would you like to come for dinner on Friday? | **I'm so sorry, I'm seeing my parents on Friday.** | Je suis vraiment désolé, je vois mes parents vendredi. _(au féminin : Je suis vraiment désolée, je vois mes parents vendredi.)_ |
+| Oh, that's too bad. And on Saturday? | **I have to work on Saturday. Maybe next week?** | Je dois travailler samedi. Peut-être la semaine prochaine ? |
 | OK. Are you free next Tuesday? | **Yes, Tuesday sounds good. Let's meet at seven.** | Oui, mardi ça me va. On se retrouve à sept heures. |
 | Perfect. At the Italian restaurant near my place? | **Sounds good! If you want, I'll book a table.** | Ça me va ! Si tu veux, je réserve une table. |
 
@@ -112,7 +112,7 @@ _Second passage : Cette fois, c'est ton ami qui t'invite à dîner, mais tu n'es
 
 | Anglais | Français | Vient de |
 |---|---|---|
-| **Would you like to come to the cinema tonight?** | Tu veux venir au cinéma ce soir ? | ce thème |
+| **Would you like to come to the movies tonight?** | Tu veux venir au cinéma ce soir ? | ce thème |
 | **I have to study tonight, but maybe tomorrow night.** | Je dois réviser ce soir, mais peut-être demain soir. | ce thème |
 | **I'm going to visit my sister next week.** | Je vais aller voir ma sœur la semaine prochaine. | ce thème |
 | **It was great last weekend, let's meet again on Saturday.** | C'était super le week-end dernier, on se revoit samedi. | Le week-end dernier |
@@ -137,7 +137,7 @@ _Second passage : Cette fois, c'est ton ami qui t'invite à dîner, mais tu n'es
 
 | Anglais | Français |
 |---|---|
-| **Could we have the bill, please?** | On pourrait avoir l'addition, s'il vous plaît ? |
+| **Could we have the check, please?** | On pourrait avoir l'addition, s'il vous plaît ? |
 | **What's the best dish on the menu?** | C'est quoi, le meilleur plat de la carte ? |
 | **I'd like to book a table for two.** | Je voudrais réserver une table pour deux. |
 | **Could we have a quiet table near the window?** | On pourrait avoir une table au calme près de la fenêtre ? |
@@ -145,24 +145,24 @@ _Second passage : Cette fois, c'est ton ami qui t'invite à dîner, mais tu n'es
 
 **Leçon 3 · La situation : Dîner sans réservation** (Avoir une table, commander, payer)
 
-Scène : Le tuteur joue le serveur d'un restaurant à Londres où tu arrives sans réservation. Tu dois obtenir une table, commander une entrée et un plat, puis demander l'addition.
+Scène : Le tuteur joue le serveur d'un restaurant à New York où tu arrives sans réservation. Tu dois obtenir une table, commander une entrée et un plat, puis demander l'addition.
 
 _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Good evening! Do you have a reservation? | **No, sorry. Could we have a quiet table for two?** | Non, désolé. On pourrait avoir une table au calme pour deux ? |
-| Of course. Here is the menu. | **Thank you. What do you recommend as a starter?** | Merci. Qu'est-ce que vous me conseillez en entrée ? |
+| Good evening! Do you have a reservation? | **No, sorry. Could we have a quiet table for two?** | Non, désolé. On pourrait avoir une table au calme pour deux ? _(au féminin : Non, désolée. On pourrait avoir une table au calme pour deux ?)_ |
+| Of course. Here is the menu. | **Thank you. What do you recommend as an appetizer?** | Merci. Qu'est-ce que vous me conseillez en entrée ? |
 | The tomato soup is very good tonight. | **Could I have the soup and then the fish?** | Je pourrais avoir la soupe et ensuite le poisson ? |
-| Was everything all right with your meal? | **It was delicious. Could we have the bill, please?** | C'était délicieux. On pourrait avoir l'addition, s'il vous plaît ? |
+| Was everything all right with your meal? | **It was delicious. Could we have the check, please?** | C'était délicieux. On pourrait avoir l'addition, s'il vous plaît ? |
 
 _Second passage : Cette fois, rien ne va : la soupe est trop salée et le serveur se trompe de plat._
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
 | Good evening! A table for two? | **Yes, please. It's too crowded here, could we sit outside?** | Oui, s'il vous plaît. Il y a trop de monde ici, on pourrait s'installer dehors ? |
-| Here is your soup. Enjoy your meal! | **Excuse me, I'm sorry, but it's too salty.** | Excusez-moi, je suis désolé, mais c'est trop salé. |
-| Oh, I'm so sorry. And here is your steak. | **I'm sorry, but I ordered the fish, not the steak.** | Je suis désolé, mais j'ai commandé le poisson, pas le steak. |
+| Here is your soup. Enjoy your meal! | **Excuse me, I'm sorry, but it's too salty.** | Excusez-moi, je suis désolé, mais c'est trop salé. _(au féminin : Excusez-moi, je suis désolée, mais c'est trop salé.)_ |
+| Oh, I'm so sorry. And here is your steak. | **I'm sorry, but I ordered the fish, not the steak.** | Je suis désolé, mais j'ai commandé le poisson, pas le steak. _(au féminin : Je suis désolée, mais j'ai commandé le poisson, pas le steak.)_ |
 | My mistake! I'll bring the fish right away. | **Thank you. And could I have some bread, please?** | Merci. Et je pourrais avoir du pain, s'il vous plaît ? |
 
 **Leçon 4 · Le défi : Du menu à l'addition** (Mélanger restaurant, week-end et projets)
@@ -170,9 +170,9 @@ _Second passage : Cette fois, rien ne va : la soupe est trop salée et le serveu
 | Anglais | Français | Vient de |
 |---|---|---|
 | **What do you recommend for the main course?** | Qu'est-ce que vous me conseillez en plat ? | ce thème |
-| **I ordered a starter, but it's too salty.** | J'ai commandé une entrée, mais c'est trop salé. | ce thème |
+| **I ordered an appetizer, but it's too salty.** | J'ai commandé une entrée, mais c'est trop salé. | ce thème |
 | **The fish was delicious, it's the best dish here.** | Le poisson était délicieux, c'est le meilleur plat ici. | ce thème |
-| **I went to the best restaurant in town last weekend.** | Je suis allé dans le meilleur restaurant de la ville le week-end dernier. | Le week-end dernier |
+| **I went to the best restaurant in town last weekend.** | Je suis allé dans le meilleur restaurant de la ville le week-end dernier. _(au féminin : Je suis allée dans le meilleur restaurant de la ville le week-end dernier.)_ | Le week-end dernier |
 | **If you're free tonight, I'll book a table for two.** | Si tu es libre ce soir, je réserve une table pour deux. | Projets et invitations |
 
 ### A2 · Thème 4 : ✈️ En voyage
@@ -198,11 +198,11 @@ _Second passage : Cette fois, rien ne va : la soupe est trop salée et le serveu
 | **I have a reservation for a double room.** | J'ai une réservation pour une chambre double. |
 | **What's the cheapest room you have for tonight?** | C'est quoi, votre chambre la moins chère pour ce soir ? |
 | **My flight was delayed, so I had to wait.** | Mon vol avait du retard, alors j'ai dû attendre. |
-| **I was waiting at the gate when they called me.** | J'attendais à la porte d'embarquement quand on m'a appelé. |
+| **I was waiting at the gate when they called me.** | J'attendais à la porte d'embarquement quand on m'a appelé. _(au féminin : J'attendais à la porte d'embarquement quand on m'a appelée.)_ |
 
 **Leçon 3 · La situation : Arriver tard à l'hôtel** (Prendre ta chambre et te renseigner)
 
-Scène : Le tuteur joue le réceptionniste d'un hôtel à Dublin où tu arrives tard le soir. Tu dois récupérer ta chambre et savoir si le petit-déjeuner est compris.
+Scène : Le tuteur joue le réceptionniste d'un hôtel à Chicago où tu arrives tard le soir. Tu dois récupérer ta chambre et savoir si le petit-déjeuner est compris.
 
 _Premier passage_
 
@@ -211,7 +211,7 @@ _Premier passage_
 | Good evening, welcome. How can I help you? | **Hello, I have a reservation for three nights.** | Bonjour, j'ai une réservation pour trois nuits. |
 | Let me see. Is it a single room? | **No, I booked a double room, a quiet one.** | Non, j'ai réservé une chambre double, au calme. |
 | Ah yes, here it is. Room twelve. | **Thank you. Is breakfast included in the price?** | Merci. Le petit-déjeuner est compris dans le prix ? |
-| Yes, it is, from seven to ten. | **Perfect. Sorry I'm late, I had to wait for hours.** | Parfait. Désolé pour le retard, j'ai dû attendre des heures. |
+| Yes, it is, from seven to ten. | **Perfect. Sorry I'm late, I had to wait for hours.** | Parfait. Désolé pour le retard, j'ai dû attendre des heures. _(au féminin : Parfait. Désolée pour le retard, j'ai dû attendre des heures.)_ |
 
 _Second passage : Cette fois, tu es à l'aéroport face à un agent : ton vol a du retard et tu as perdu ton sac._
 
@@ -265,7 +265,7 @@ _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Hi, I'm new here. What do you do? | **I work as a designer in the web team.** | Je travaille comme designer dans l'équipe web. |
+| Hi, I'm new here. What do you do? | **I work as a designer on the web team.** | Je travaille comme designer dans l'équipe web. |
 | Nice! And what do you do exactly? | **I'm in charge of the website and the photos.** | Je m'occupe du site et des photos. |
 | How long have you been here? | **I've been working here for almost three years.** | Ça fait presque trois ans que je travaille ici. |
 | And do you like it? | **Yes, I enjoy working with my colleagues, they're friendly.** | Oui, j'aime travailler avec mes collègues, ils sont sympas. |
@@ -274,7 +274,7 @@ _Second passage : Cette fois, ton chef te demande un coup de main, mais tu as un
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Do you have a minute? I need some help. | **I'm sorry, I have to go to a meeting.** | Je suis désolé, je dois aller en réunion. |
+| Do you have a minute? I need some help. | **I'm sorry, I have to go to a meeting.** | Je suis désolé, je dois aller en réunion. _(au féminin : Je suis désolée, je dois aller en réunion.)_ |
 | Oh, what is the meeting about? | **It's about the new website, with my colleagues.** | C'est au sujet du nouveau site, avec mes collègues. |
 | I see. Who is in charge of it? | **I'm in charge of it, with two colleagues.** | C'est moi qui m'en occupe, avec deux collègues. |
 | OK. Can you help me after the meeting? | **Yes, if you can wait, I'm free after eleven.** | Oui, si tu peux attendre, je suis libre après onze heures. |
@@ -287,7 +287,7 @@ _Second passage : Cette fois, ton chef te demande un coup de main, mais tu as un
 | **I work as a teacher and I love helping students.** | Je suis prof et j'adore aider les élèves. | ce thème |
 | **My colleagues have been working here for ten years.** | Mes collègues travaillent ici depuis dix ans. | ce thème |
 | **I had to wait at the airport, so I'm late.** | J'ai dû attendre à l'aéroport, du coup je suis en retard. | En voyage |
-| **I went to a meeting in London last week.** | Je suis allé à une réunion à Londres la semaine dernière. | Le week-end dernier |
+| **I went to a meeting in New York last week.** | Je suis allé à une réunion à New York la semaine dernière. _(au féminin : Je suis allée à une réunion à New York la semaine dernière.)_ | Le week-end dernier |
 
 ### A2 · Thème 6 : 🤒 Chez le médecin
 
@@ -332,8 +332,8 @@ _Second passage : Cette fois, tu reviens une semaine plus tard : la gorge va mie
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
 | Hello again! How do you feel today? | **I feel better, thank you. My throat is fine.** | Je me sens mieux, merci. Ma gorge va bien. |
-| Good. So why are you here today? | **It hurts here, in my back, when I sit.** | Ça fait mal ici, dans le dos, quand je suis assis. |
-| I see. You should rest for a few days. | **But I'm busy. Do I have to stay at home?** | Mais je suis occupé. Je suis obligé de rester à la maison ? |
+| Good. So why are you here today? | **It hurts here, in my back, when I sit.** | Ça fait mal ici, dans le dos, quand je suis assis. _(au féminin : Ça fait mal ici, dans le dos, quand je suis assise.)_ |
+| I see. You should rest for a few days. | **But I'm busy. Do I have to stay at home?** | Mais je suis occupé. Je suis obligé de rester à la maison ? _(au féminin : Mais je suis occupée. Je suis obligée de rester à la maison ?)_ |
 | Yes, and take this twice a day. | **Twice a day, OK. And when should I come back?** | Deux fois par jour, d'accord. Et je dois revenir quand ? |
 
 **Leçon 4 · Le défi : Malade en pleine semaine** (Mélanger santé, travail et invitations)
@@ -344,7 +344,7 @@ _Second passage : Cette fois, tu reviens une semaine plus tard : la gorge va mie
 | **You should rest and take this twice a day.** | Tu devrais te reposer et prendre ça deux fois par jour. | ce thème |
 | **It hurts here, but I feel better than yesterday.** | Ça fait mal ici, mais je me sens mieux qu'hier. | ce thème |
 | **I have to finish my work, but I should rest.** | Je dois finir mon travail, mais je devrais me reposer. | Mon travail |
-| **I'm sorry, I can't come, I have a sore throat.** | Je suis désolé, je ne peux pas venir, j'ai mal à la gorge. | Projets et invitations |
+| **I'm sorry, I can't come, I have a sore throat.** | Je suis désolé, je ne peux pas venir, j'ai mal à la gorge. _(au féminin : Je suis désolée, je ne peux pas venir, j'ai mal à la gorge.)_ | Projets et invitations |
 
 ### A2 · Thème 7 : 👕 Acheter des vêtements
 
@@ -369,7 +369,7 @@ _Second passage : Cette fois, tu reviens une semaine plus tard : la gorge va mie
 | **Do you have this in a bigger size?** | Vous l'avez dans la taille au-dessus ? |
 | **This jacket is cheaper than the black one.** | Cette veste est moins chère que la noire. |
 | **I prefer the blue one, it's the most comfortable.** | Je préfère la bleue, c'est la plus confortable. |
-| **The black one is the most expensive in the shop.** | La noire est la plus chère du magasin. |
+| **The black one is the most expensive in the store.** | La noire est la plus chère du magasin. |
 
 **Leçon 3 · La situation : Trouver la bonne veste** (Essayer, changer de taille, comparer les prix)
 
@@ -388,7 +388,7 @@ _Second passage : Cette fois, tu fais les magasins avec une amie et tu l'aides �
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Look at this red dress! What do you think? | **It's lovely, but I prefer the blue one.** | Elle est très jolie, mais je préfère la bleue. |
+| Look at this red dress! What do you think? | **It's beautiful, but I prefer the blue one.** | Elle est très jolie, mais je préfère la bleue. |
 | Really? The blue one is ninety euros. | **True, it's the most expensive, but it's the best.** | C'est vrai, c'est la plus chère, mais c'est la mieux. |
 | OK, let me try the blue one. So? | **Wow, it suits you! And it looks really comfortable.** | Waouh, elle te va bien ! Et elle a l'air vraiment confortable. |
 | Thanks! And you, do you want anything? | **Yes, I need this shirt in a bigger size.** | Oui, il me faut cette chemise dans la taille au-dessus. |
@@ -401,7 +401,7 @@ _Second passage : Cette fois, tu fais les magasins avec une amie et tu l'aides �
 | **Can I try it on in a bigger size?** | Je peux l'essayer dans la taille au-dessus ? | ce thème |
 | **It suits you, and it's cheaper than the other one.** | Ça te va bien, et c'est moins cher que l'autre. | ce thème |
 | **You should try a bigger size, it's too small.** | Tu devrais essayer la taille au-dessus, c'est trop petit. | Chez le médecin |
-| **I saw a lovely jacket, but the shop was crowded.** | J'ai vu une très jolie veste, mais il y avait un monde fou dans le magasin. | Le week-end dernier |
+| **I saw a beautiful jacket, but the store was crowded.** | J'ai vu une très jolie veste, mais il y avait un monde fou dans le magasin. | Le week-end dernier |
 
 ### A2 · Thème 8 : 📞 Au téléphone
 
@@ -412,7 +412,7 @@ _Second passage : Cette fois, tu fais les magasins avec une amie et tu l'aides �
 | **can I speak to** | je peux parler à |
 | **I'm calling about** | j'appelle au sujet de |
 | **could you call me back** | tu pourrais me rappeler |
-| **sorry to bother you** | désolé de te déranger |
+| **sorry to bother you** | désolé de vous déranger _(au féminin : désolée de vous déranger)_ |
 | **hold on** | ne quitte pas |
 | **leave a message** | laisser un message |
 | **I missed your call** | j'ai raté ton appel |
@@ -424,19 +424,19 @@ _Second passage : Cette fois, tu fais les magasins avec une amie et tu l'aides �
 |---|---|
 | **Hello, can I speak to Anna, please?** | Bonjour, je peux parler à Anna, s'il vous plaît ? |
 | **I'm calling about the English course I saw online.** | J'appelle au sujet du cours d'anglais que j'ai vu en ligne. |
-| **I'm sorry I missed your call this morning.** | Désolé, j'ai raté ton appel ce matin. |
-| **Sorry to bother you, could you call me back?** | Désolé de vous déranger, vous pourriez me rappeler ? |
+| **I'm sorry I missed your call this morning.** | Désolé, j'ai raté ton appel ce matin. _(au féminin : Désolée, j'ai raté ton appel ce matin.)_ |
+| **Sorry to bother you, could you call me back?** | Désolé de vous déranger, vous pourriez me rappeler ? _(au féminin : Désolée de vous déranger, vous pourriez me rappeler ?)_ |
 | **If she's busy, I can leave a message for her.** | Si elle est occupée, je peux lui laisser un message. |
 
 **Leçon 3 · La situation : Appeler pour une offre d'emploi** (Joindre la bonne personne ou laisser un message)
 
-Scène : Le tuteur joue le standardiste d'une entreprise où tu as vu une offre d'emploi. Tu dois demander à parler à la responsable, Mme Clark (« Ms Clark »), et obtenir qu'elle te rappelle.
+Scène : Le tuteur joue le standardiste d'une entreprise où tu as vu une offre d'emploi. Tu dois demander à parler à la responsable, Mme Clark (« Ms. Clark »), et obtenir qu'elle te rappelle.
 
 _Premier passage_
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Good morning, Clark and Sons. Can I help you? | **Sorry to bother you, can I speak to Ms Clark?** | Désolé de vous déranger, je peux parler à Mme Clark ? |
+| Good morning, Clark and Sons. Can I help you? | **Sorry to bother you, can I speak to Ms. Clark?** | Désolé de vous déranger, je peux parler à Mme Clark ? _(au féminin : Désolée de vous déranger, je peux parler à Mme Clark ?)_ |
 | Hold on, please. What is it about? | **I'm calling about the job I saw online.** | J'appelle au sujet de l'offre d'emploi que j'ai vue en ligne. |
 | I'm sorry, she's in a meeting right now. | **OK. Could she call me back this afternoon?** | D'accord. Elle pourrait me rappeler cet après-midi ? |
 | Of course. Does she have your number? | **No. Can I leave a message with my number?** | Non. Je peux laisser un message avec mon numéro ? |
@@ -445,8 +445,8 @@ _Second passage : Cette fois, tu appelles un ami : la ligne est mauvaise et il e
 
 | Le tuteur dit | L'élève répond | En français |
 |---|---|---|
-| Hello? Hello? Who is it? | **Hi, it's me! Hold on, I can't hear you.** | Salut, c'est moi ! Attends, je ne t'entends pas. |
-| Is that better? I'm in the car. | **That's better. I'm sorry I missed your call yesterday.** | C'est mieux. Désolé, j'ai raté ton appel hier. |
+| Hello? Hello? Who is this? | **Hi, it's me! Hold on, I can't hear you.** | Salut, c'est moi ! Attends, je ne t'entends pas. |
+| Is that better? I'm in the car. | **That's better. I'm sorry I missed your call yesterday.** | C'est mieux. Désolé, j'ai raté ton appel hier. _(au féminin : C'est mieux. Désolée, j'ai raté ton appel hier.)_ |
 | Oh, sorry, I'm driving. Can we talk later? | **No problem. Could you call me back tonight?** | Pas de problème. Tu pourrais me rappeler ce soir ? |
 | Sure, around eight. Is that OK? | **Perfect. If I don't answer, I'll call you back.** | Parfait. Si je ne réponds pas, je te rappelle. |
 
@@ -454,8 +454,8 @@ _Second passage : Cette fois, tu appelles un ami : la ligne est mauvaise et il e
 
 | Anglais | Français | Vient de |
 |---|---|---|
-| **Can I leave a message for Ms Clark, please?** | Je peux laisser un message pour Mme Clark, s'il vous plaît ? | ce thème |
+| **Can I leave a message for Ms. Clark, please?** | Je peux laisser un message pour Mme Clark, s'il vous plaît ? | ce thème |
 | **Hold on, I'll call you back in five minutes.** | Ne quitte pas, je te rappelle dans cinq minutes. | ce thème |
-| **I'm sorry I missed your call, I was driving.** | Désolé, j'ai raté ton appel, j'étais au volant. | ce thème |
+| **I'm sorry I missed your call, I was driving.** | Désolé, j'ai raté ton appel, j'étais au volant. _(au féminin : Désolée, j'ai raté ton appel, j'étais au volant.)_ | ce thème |
 | **I'm calling about the bag I lost at the airport.** | J'appelle au sujet du sac que j'ai perdu à l'aéroport. | En voyage |
 | **I'm in a meeting, could you call me back later?** | Je suis en réunion, tu pourrais me rappeler plus tard ? | Mon travail |

@@ -35,7 +35,7 @@ def main(path):
                 bad.append(f"{w}: write the feminine in 'fr_f', not in brackets or with a slash")
             if re.search(r"\b(Paul|Marie|Pierre|Sophie)\b", ' '.join(x.get('learner', '') + ' ' + x.get('en', '') for x in rows)):
                 bad.append(f"{w}: the learner's own name must be written {{name}}")
-            if re.search(r"\b(colour|favourite|realise[ds]?|organis\w+|apologise[ds]?|centre|theatre|neighbour\w*|flat|holidays?|at the weekend|the bill|trousers|queue\w*|rubbish|car park|petrol|mobile phone|autumn|licence|programme)\b", ' '.join(x.get('learner', '') + ' ' + x.get('tutor', '') + ' ' + x.get('en', '') for x in rows)):
+            if re.search(r"\b(colour|favourite|realise[ds]?|organis\w+|apologise[ds]?|centre|theatre|neighbour\w*|(a|my|the|his|her|our|their|your|small|big|new) flat|holidays?|at the weekend|the bill|trousers|queue\w*|rubbish|car park|petrol|mobile phone|autumn|licence|programme)\b", ' '.join(x.get('learner', '') + ' ' + x.get('tutor', '') + ' ' + x.get('en', '') for x in rows)):
                 bad.append(f"{w}: British word or spelling (the course is in American English)")
             if k == 'scene':
                 for f in ('scenario', 'change'):

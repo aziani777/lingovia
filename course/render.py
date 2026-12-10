@@ -9,6 +9,11 @@ WHAT = {'A0': 'grand débutant : des mots et des phrases de 1 à 4 mots', 'A1': 
 NAME = {'words': 'Les briques', 'phrases': 'Les phrases', 'scene': 'La situation', 'challenge': 'Le défi'}
 
 
+def fr(x):
+    """The French meaning, with its feminine form when it differs."""
+    return x['fr'] + (f" _(au féminin : {x['fr_f']})_" if x.get('fr_f') else '')
+
+
 def main(folder):
     out, total = ['# Cours d\'anglais pour francophones', ''], 0
     for lv in LEVELS:
@@ -26,11 +31,11 @@ def main(folder):
                     out += [f"Scène : {l['scenario']}", '']
                     for name, key in (('Premier passage', 'dialogue'), ('Second passage : ' + l.get('change', ''), 'dialogue2')):
                         out += [f'_{name}_', '', '| Le tuteur dit | L\'élève répond | En français |', '|---|---|---|']
-                        out += [f"| {x['tutor']} | **{x['learner']}** | {x['fr']} |" for x in l.get(key, [])] + ['']
+                        out += [f"| {x['tutor']} | **{x['learner']}** | {fr(x)} |" for x in l.get(key, [])] + ['']
                 else:
                     back = l['kind'] == 'challenge'
                     out += ['| Anglais | Français |' + (' Vient de |' if back else ''), '|---|---|' + ('---|' if back else '')]
-                    out += [f"| **{x['en']}** | {x['fr']} |" + (f" {'ce thème' if x.get('from') == 'theme' else x.get('from', '')} |" if back else '') for x in l['items']] + ['']
+                    out += [f"| **{x['en']}** | {fr(x)} |" + (f" {'ce thème' if x.get('from') == 'theme' else x.get('from', '')} |" if back else '') for x in l['items']] + ['']
     out.insert(2, f'{total} leçons. Chaque thème suit le même chemin : les briques, les phrases construites avec elles, une situation jouée deux fois, puis un défi qui fait revenir des phrases plus anciennes.\n')
     print('\n'.join(out))
 

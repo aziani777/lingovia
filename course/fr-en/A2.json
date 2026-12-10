@@ -164,7 +164,7 @@
           "kind": "scene",
           "title": "Dîner sans réservation",
           "focus": "Avoir une table, commander, payer",
-          "scenario": "Le tuteur joue le serveur d'un restaurant à Londres où tu arrives sans réservation. Tu dois obtenir une table, commander une entrée et un plat, puis demander l'addition.",
+          "scenario": "Le tuteur joue le serveur d'un restaurant à New York où tu arrives sans réservation. Tu dois obtenir une table, commander une entrée et un plat, puis demander l'addition.",
           "change": "Cette fois, rien ne va : la soupe est trop salée et le serveur se trompe de plat.",
           "dialogue": [
             { "tutor": "Good evening! Do you have a reservation?", "learner": "No, sorry. Could we have a quiet table for two?", "fr": "Non, désolé. On pourrait avoir une table au calme pour deux ?", "fr_f": "Non, désolée. On pourrait avoir une table au calme pour deux ?" },
@@ -228,7 +228,7 @@
           "kind": "scene",
           "title": "Arriver tard à l'hôtel",
           "focus": "Prendre ta chambre et te renseigner",
-          "scenario": "Le tuteur joue le réceptionniste d'un hôtel à Dublin où tu arrives tard le soir. Tu dois récupérer ta chambre et savoir si le petit-déjeuner est compris.",
+          "scenario": "Le tuteur joue le réceptionniste d'un hôtel à Chicago où tu arrives tard le soir. Tu dois récupérer ta chambre et savoir si le petit-déjeuner est compris.",
           "change": "Cette fois, tu es à l'aéroport face à un agent : ton vol a du retard et tu as perdu ton sac.",
           "dialogue": [
             { "tutor": "Good evening, welcome. How can I help you?", "learner": "Hello, I have a reservation for three nights.", "fr": "Bonjour, j'ai une réservation pour trois nuits." },
@@ -316,7 +316,7 @@
             { "en": "I work as a teacher and I love helping students.", "fr": "Je suis prof et j'adore aider les élèves.", "from": "theme" },
             { "en": "My colleagues have been working here for ten years.", "fr": "Mes collègues travaillent ici depuis dix ans.", "from": "theme" },
             { "en": "I had to wait at the airport, so I'm late.", "fr": "J'ai dû attendre à l'aéroport, du coup je suis en retard.", "from": "En voyage" },
-            { "en": "I went to a meeting in London last week.", "fr": "Je suis allé à une réunion à Londres la semaine dernière.", "fr_f": "Je suis allée à une réunion à Londres la semaine dernière.", "from": "Le week-end dernier" }
+            { "en": "I went to a meeting in New York last week.", "fr": "Je suis allé à une réunion à New York la semaine dernière.", "fr_f": "Je suis allée à une réunion à New York la semaine dernière.", "from": "Le week-end dernier" }
           ]
         }
       ]

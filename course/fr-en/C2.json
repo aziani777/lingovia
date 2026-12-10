@@ -425,7 +425,7 @@
           "dialogue": [
             { "tutor": "I've seen your notes on my column. Forty-one corrections! Go ahead, give it to me straight.", "learner": "I won't mince words: it's a fine argument buried under some very careless wording.", "fr": "Je ne vais pas mâcher mes mots : c'est une belle démonstration, enfouie sous des formulations très négligées." },
             { "tutor": "Careless? I wrote that the committee was 'uninterested', and so it was. Scrupulously neutral.", "learner": "Then you mean disinterested, not uninterested; as it stands, you've called them bored.", "fr": "Alors tu veux dire « impartial », pas « indifférent » ; en l'état, tu écris que ça les ennuyait." },
-            { "tutor": "Pedant. And what's wrong with 'the minister inferred that taxes would rise'? He hinted at it quite clearly.", "learner": "He implied it; your readers inferred it. I'm a stickler for that one, I'm afraid.", "fr": "Lui l'a laissé entendre ; tes lecteurs l'ont déduit. Je suis très à cheval là-dessus, j'en ai peur." },
+            { "tutor": "Pedant. And what's wrong with 'the senator inferred that taxes would rise'? He hinted at it quite clearly.", "learner": "He implied it; your readers inferred it. I'm a stickler for that one, I'm afraid.", "fr": "Lui l'a laissé entendre ; tes lecteurs l'ont déduit. Je suis très à cheval là-dessus, j'en ai peur." },
             { "tutor": "Fine. But surely 'streamlining' and 'job cuts' come to the same thing. Why does it matter which I use?", "learner": "Not to put too fine a point on it, 'streamlining' is a weasel word, and you're better than that.", "fr": "Pour dire les choses sans détour, « rationalisation » est un mot creux, et tu vaux mieux que ça." }
           ],
           "dialogue2": [

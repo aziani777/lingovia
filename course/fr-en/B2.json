@@ -39,7 +39,7 @@
           "scenario": "Ton tuteur joue Mark, un collègue persuadé que le télétravail à cent pour cent est l'avenir, pendant un déjeuner d'équipe. Tu dois défendre l'idée de garder des jours au bureau et l'amener à un compromis, sans le braquer.",
           "dialogue": [
             { "tutor": "Honestly, I don't see why we still pay for an office. Everyone gets more done at home, and nobody misses the commute.", "learner": "I take your point, yet the real issue is how new people learn the job.", "fr": "Je comprends ton argument, pourtant le vrai problème, c'est la façon dont les nouveaux apprennent le métier." },
-            { "tutor": "Come on, they can learn everything on a video call. We've got shared documents, chat, the lot.", "learner": "Go on, I'd love to hear how, because nobody ever answers their messages as it is.", "fr": "Vas-y, j'aimerais bien savoir comment, parce que déjà, personne ne répond jamais à ses messages." },
+            { "tutor": "Come on, they can learn everything on a video call. We've got shared docs, chat, everything.", "learner": "Go on, I'd love to hear how, because nobody ever answers their messages as it is.", "fr": "Vas-y, j'aimerais bien savoir comment, parce que déjà, personne ne répond jamais à ses messages." },
             { "tutor": "Fine, but you're asking people to waste two hours a day on a train just to sit in the same room.", "learner": "It boils down to balance, because two days together are enough to keep the team close.", "fr": "C'est une question d'équilibre, parce que deux jours ensemble suffisent à garder l'équipe soudée." },
             { "tutor": "Two days... I could live with that, I suppose. Tuesdays and Thursdays, or would you rather each team picked its own days?", "learner": "I don't mind either way; on balance, the pros outweigh the cons, as long as we still meet.", "fr": "L'un ou l'autre, ça m'est égal ; tout bien pesé, les avantages l'emportent sur les inconvénients, tant qu'on continue à se voir." }
           ],
@@ -59,7 +59,7 @@
             { "en": "The real issue is cost, although I take your point about quality of life.", "fr": "Le vrai problème, c'est le coût, même si je comprends ton argument sur la qualité de vie.", "from": "theme" },
             { "en": "On balance I agree, but go on, what do you make of the small companies that can't afford it?", "fr": "Tout bien pesé, je suis d'accord, mais vas-y, que penses-tu des petites entreprises qui n'en ont pas les moyens ?", "from": "theme" },
             { "en": "Fair enough, that's a fair argument, but it boils down to who decides, not where we sit.", "fr": "Soit, c'est un argument valable, mais tout se résume à savoir qui décide, pas à l'endroit où on s'installe.", "from": "theme" },
-            { "en": "If I had the choice, I would work from home, yet I take your point about loneliness.", "fr": "Si j'avais le choix, je travaillerais de chez moi, pourtant je comprends ton argument sur la solitude.", "from": "niveau précédent" },
+            { "en": "If I had the choice, I'd work from home, yet I take your point about loneliness.", "fr": "Si j'avais le choix, je travaillerais de chez moi, pourtant je comprends ton argument sur la solitude.", "from": "niveau précédent" },
             { "en": "In my opinion it's a good idea, but on balance the real issue is how we do it.", "fr": "À mon avis, c'est une bonne idée, mais tout bien pesé, le vrai problème, c'est la manière de le faire.", "from": "niveau précédent" }
           ]
         }
@@ -74,7 +74,7 @@
           "title": "Les mots du compromis",
           "focus": "Proposer, refuser, faire un geste",
           "items": [
-            { "en": "I'd be willing to", "fr": "je serais prêt à" },
+            { "en": "I'd be willing to", "fr": "je serais prêt à", "fr_f": "je serais prête à" },
             { "en": "provided that", "fr": "à condition que" },
             { "en": "a deal-breaker", "fr": "un point rédhibitoire" },
             { "en": "to meet halfway", "fr": "couper la poire en deux" },
@@ -89,9 +89,9 @@
           "title": "Poser tes conditions",
           "focus": "Accepter, mais pas à n'importe quel prix",
           "items": [
-            { "en": "That's a deal-breaker for us, unless you can guarantee the delivery date.", "fr": "Pour nous, c'est rédhibitoire, sauf si tu peux garantir la date de livraison." },
-            { "en": "I'd be willing to sign today, provided that you cover the delivery costs.", "fr": "Je serais prêt à signer aujourd'hui, à condition que tu prennes en charge les frais de livraison." },
-            { "en": "I'd be willing to pay upfront, provided that you take ten percent off the price.", "fr": "Je serais prêt à payer d'avance, à condition que tu baisses le prix de dix pour cent." },
+            { "en": "That's a deal-breaker for us, unless you can guarantee the delivery date.", "fr": "Pour nous, c'est rédhibitoire, sauf si vous pouvez garantir la date de livraison." },
+            { "en": "I'd be willing to sign today, provided that you cover the delivery costs.", "fr": "Je serais prêt à signer aujourd'hui, à condition que vous preniez en charge les frais de livraison.", "fr_f": "Je serais prête à signer aujourd'hui, à condition que vous preniez en charge les frais de livraison." },
+            { "en": "I'd be willing to pay upfront, provided that you take ten percent off the price.", "fr": "Je serais prêt à payer d'avance, à condition que vous baissiez le prix de dix pour cent.", "fr_f": "Je serais prête à payer d'avance, à condition que vous baissiez le prix de dix pour cent." },
             { "en": "My aim is to meet halfway, although I wish we had more wiggle room on the price.", "fr": "Mon objectif, c'est de couper la poire en deux, même si j'aimerais qu'on ait plus de marge sur le prix." },
             { "en": "If we had signed last year, we wouldn't be arguing now, but I can't go any lower.", "fr": "Si on avait signé l'an dernier, on ne serait pas en train de se disputer, mais je ne peux pas descendre plus bas." }
           ]
@@ -103,16 +103,16 @@
           "scenario": "Ton tuteur joue Dana, la commerciale d'un fournisseur de logiciels avec qui ta société travaille depuis trois ans. Elle annonce une hausse de quinze pour cent : tu dois limiter cette hausse et obtenir l'assistance technique incluse.",
           "dialogue": [
             { "tutor": "So, the new contract. I've got to be straight with you: our costs have gone up, so we're looking at fifteen percent more this year.", "learner": "Fifteen percent is a deal-breaker for us, unless the price includes full technical support.", "fr": "Quinze pour cent, pour nous c'est rédhibitoire, sauf si le prix comprend toute l'assistance technique." },
-            { "tutor": "Full support is a separate package, I'm afraid. But tell me what you had in mind, and I'll see what I can do.", "learner": "My aim is to sign for two years, provided that you keep last year's price.", "fr": "Mon objectif, c'est de signer pour deux ans, à condition que tu gardes le prix de l'an dernier." },
+            { "tutor": "Full support is a separate package, I'm afraid. But tell me what you had in mind, and I'll see what I can do.", "learner": "My aim is to sign for two years, provided that you keep last year's price.", "fr": "Mon objectif, c'est de signer pour deux ans, à condition que vous gardiez le prix de l'an dernier." },
             { "tutor": "Last year's price? My boss would never let that through. I've got very little wiggle room here.", "learner": "I wish we had more time, but what if we met halfway: seven percent, support included?", "fr": "J'aimerais qu'on ait plus de temps, mais si on coupait la poire en deux : sept pour cent, assistance comprise ?" },
-            { "tutor": "Seven, with support... That's tight. Honestly, you should have taken the three-year deal back when I offered it. Could you at least pay the whole year upfront?", "learner": "I should have listened, I admit, so I'd be willing to pay upfront this time.", "fr": "J'aurais dû t'écouter, je le reconnais, alors je serais prêt à payer d'avance cette fois-ci." }
+            { "tutor": "Seven, with support... That's tight. Honestly, you should have taken the three-year deal back when I offered it. Could you at least pay the whole year upfront?", "learner": "I should've listened, I admit, so I'd be willing to pay upfront this time.", "fr": "J'aurais dû vous écouter, je le reconnais, alors je serais prêt à payer d'avance cette fois-ci.", "fr_f": "J'aurais dû vous écouter, je le reconnais, alors je serais prête à payer d'avance cette fois-ci." }
           ],
           "change": "Cette fois, c'est toi qui vends : Dana veut acheter tes journées de conseil et trouve ton tarif trop élevé.",
           "dialogue2": [
             { "tutor": "I love your proposal, I really do, but the day rate is way over our budget. Can you drop it by a third?", "learner": "A third is a deal-breaker, because at that rate I'd be working at a loss.", "fr": "Un tiers, c'est rédhibitoire, parce qu'à ce tarif-là je travaillerais à perte." },
-            { "tutor": "Okay, fair enough. But I do need to show my director that I got something out of you.", "learner": "I'd be willing to move a little, provided that you book at least twenty days.", "fr": "Je serais prêt à faire un geste, à condition que tu réserves au moins vingt jours." },
-            { "tutor": "Twenty days is a lot to commit to. We only booked five last time, and frankly that was plenty.", "learner": "If you had booked twenty days last time, you would be paying ten percent less today.", "fr": "Si tu avais réservé vingt jours la dernière fois, tu paierais dix pour cent de moins aujourd'hui." },
-            { "tutor": "So ten percent off for twenty days... Could you stretch to fifteen? Then I can get it signed this week.", "learner": "I can't go any lower, although there's some wiggle room on the start date.", "fr": "Je ne peux pas descendre plus bas, même si j'ai un peu de marge sur la date de début." }
+            { "tutor": "Okay, fair enough. But I do need to show my director that I got something out of you.", "learner": "I'd be willing to move a little, provided that you book at least twenty days.", "fr": "Je serais prêt à faire un geste, à condition que vous réserviez au moins vingt jours.", "fr_f": "Je serais prête à faire un geste, à condition que vous réserviez au moins vingt jours." },
+            { "tutor": "Twenty days is a lot to commit to. We only booked five last time, and frankly that was plenty.", "learner": "If you'd booked twenty days last time, you'd be paying ten percent less today.", "fr": "Si vous aviez réservé vingt jours la dernière fois, vous paieriez dix pour cent de moins aujourd'hui." },
+            { "tutor": "So ten percent off for twenty days... Could you go to fifteen? Then I can get it signed this week.", "learner": "I can't go any lower, although there's some wiggle room on the start date.", "fr": "Je ne peux pas descendre plus bas, même si j'ai un peu de marge sur la date de début." }
           ]
         },
         {
@@ -120,11 +120,11 @@
           "title": "Trouver un terrain d'entente",
           "focus": "Marchander avec des arguments",
           "items": [
-            { "en": "I can't go any lower, unless you'd be willing to commit to a longer contract.", "fr": "Je ne peux pas descendre plus bas, sauf si tu es prêt à t'engager sur un contrat plus long.", "from": "theme" },
-            { "en": "I'm determined to meet halfway, provided that this isn't a deal-breaker for your director.", "fr": "Je tiens vraiment à couper la poire en deux, à condition que ce ne soit pas rédhibitoire pour ton directeur.", "from": "theme" },
-            { "en": "If only we had met halfway sooner, we needn't have wasted three weeks arguing over the price.", "fr": "Si seulement on avait coupé la poire en deux plus tôt, on n'aurait pas eu besoin de perdre trois semaines à se disputer sur le prix.", "from": "theme" },
-            { "en": "I take your point about costs, yet that price is still a deal-breaker for us.", "fr": "Je comprends ton argument sur les coûts, pourtant ce prix reste rédhibitoire pour nous.", "from": "Débattre d'une idée" },
-            { "en": "It boils down to trust, so I'd be willing to pay upfront if you deliver early.", "fr": "Tout se résume à la confiance, donc je serais prêt à payer d'avance si tu livres plus tôt.", "from": "Débattre d'une idée" }
+            { "en": "I can't go any lower, unless you'd be willing to commit to a longer contract.", "fr": "Je ne peux pas descendre plus bas, sauf si vous acceptez de vous engager sur un contrat plus long.", "from": "theme" },
+            { "en": "I'm determined to meet halfway, provided that this isn't a deal-breaker for your director.", "fr": "Je tiens vraiment à couper la poire en deux, à condition que ce ne soit pas rédhibitoire pour votre directeur.", "from": "theme" },
+            { "en": "If only we'd met halfway sooner, we wouldn't have wasted three weeks arguing over the price.", "fr": "Si seulement on avait coupé la poire en deux plus tôt, on n'aurait pas perdu trois semaines à se disputer sur le prix.", "from": "theme" },
+            { "en": "I take your point about costs, yet that price is still a deal-breaker for us.", "fr": "Je comprends votre argument sur les coûts, pourtant ce prix reste rédhibitoire pour nous.", "from": "Débattre d'une idée" },
+            { "en": "It boils down to trust, so I'd be willing to pay upfront if you deliver early.", "fr": "Tout se résume à la confiance, donc je serais prêt à payer d'avance si vous livrez plus tôt.", "fr_f": "Tout se résume à la confiance, donc je serais prête à payer d'avance si vous livrez plus tôt.", "from": "Débattre d'une idée" }
           ]
         }
       ]
@@ -166,17 +166,17 @@
           "focus": "Annoncer un retard et convaincre",
           "scenario": "Ton tuteur joue Priya, la cheffe de projet, pendant la réunion hebdomadaire de ton équipe. Elle veut tenir la date de lancement coûte que coûte : tu dois lui faire accepter d'en reparler et de la repousser.",
           "dialogue": [
-            { "tutor": "Right, everyone, the launch is still set for the third of May. Unless anyone has anything to add, let's move on to marketing.", "learner": "Before we move on, I'd like to flag a risk, because testing is behind schedule.", "fr": "Avant de passer à la suite, j'aimerais signaler un risque, parce que les tests sont en retard sur le planning." },
+            { "tutor": "Okay, everyone, the launch is still set for May third. Unless anyone has anything to add, let's move on to marketing.", "learner": "Before we move on, I'd like to flag a risk, because testing is behind schedule.", "fr": "Avant de passer à la suite, j'aimerais signaler un risque, parce que les tests sont en retard sur le planning." },
             { "tutor": "Behind by how much? Last week I was told everything was on track, so this is news to me.", "learner": "About ten days; I was told that the bugs were being fixed, yet nothing was done.", "fr": "Une dizaine de jours ; on m'a dit que les bugs étaient en cours de correction, pourtant rien n'a été fait." },
             { "tutor": "That's frustrating. But the client is expecting May, and I really don't want to go back on our word.", "learner": "The bottom line is that we can't launch safely unless we push back the deadline.", "fr": "En clair, on ne peut pas lancer sans risque à moins de repousser l'échéance." },
             { "tutor": "Hmm. I'd need to see the numbers before I call the client. Can we talk about it after the marketing update?", "learner": "Sure, let's circle back to it at the end, as long as we decide today.", "fr": "D'accord, revenons dessus à la fin, du moment qu'on décide aujourd'hui." }
           ],
           "change": "Cette fois, le problème vient du budget : il manque de quoi payer deux développeurs de plus.",
           "dialogue2": [
-            { "tutor": "Okay, the launch date is fine, testing is fine. Shall we wrap up early for once?", "learner": "Not quite; to begin with, we're two developers short, and what's more, nobody has been hired.", "fr": "Pas tout à fait ; pour commencer, il nous manque deux développeurs, et en plus, personne n'a été embauché." },
-            { "tutor": "I thought finance had signed that off weeks ago. Did nobody get back to you?", "learner": "No; I was told that it was being discussed, but I never got a clear answer.", "fr": "Non ; on m'a dit que c'était en cours de discussion, mais je n'ai jamais eu de réponse claire." },
-            { "tutor": "Right. Well, I can't magic up the money. What exactly are you asking me for?", "learner": "I just want us to be on the same page, because without them we'll fall behind schedule.", "fr": "Je veux juste qu'on soit sur la même longueur d'onde, parce que sans eux on va prendre du retard sur le planning." },
-            { "tutor": "Understood. I'll raise it with the director this afternoon. Anything else, or can we close?", "learner": "The bottom line is simple: if we don't hire by June, the deadline has to move.", "fr": "L'essentiel est simple : si on n'embauche pas d'ici juin, il faudra décaler l'échéance." }
+            { "tutor": "Okay, the launch date is fine, testing is fine. Should we wrap up early for once?", "learner": "Not quite; to begin with, we're two developers short, and what's more, nobody has been hired.", "fr": "Pas tout à fait ; pour commencer, il nous manque deux développeurs, et en plus, personne n'a été embauché." },
+            { "tutor": "I thought finance had signed off on that weeks ago. Didn't anybody get back to you?", "learner": "No; I was told that it was being discussed, but I never got a clear answer.", "fr": "Non ; on m'a dit que c'était en cours de discussion, mais je n'ai jamais eu de réponse claire." },
+            { "tutor": "Okay. Well, I can't pull the money out of thin air. What exactly are you asking me for?", "learner": "I just want us to be on the same page, because without them we'll fall behind schedule.", "fr": "Je veux juste qu'on soit sur la même longueur d'onde, parce que sans eux on va prendre du retard sur le planning." },
+            { "tutor": "Understood. I'll bring it up with the director this afternoon. Anything else, or can we close?", "learner": "The bottom line is simple: if we don't hire by June, the deadline has to move.", "fr": "L'essentiel est simple : si on n'embauche pas d'ici juin, il faudra décaler l'échéance." }
           ]
         },
         {
@@ -187,7 +187,7 @@
             { "en": "I'd like to flag that we're not on the same page, although we all read the report.", "fr": "J'aimerais signaler qu'on n'est pas sur la même longueur d'onde, alors qu'on a tous lu le rapport.", "from": "theme" },
             { "en": "Let's circle back to the budget, because the bottom line is that we're behind schedule.", "fr": "Revenons sur le budget, parce que ce qu'il faut retenir, c'est qu'on est en retard sur le planning.", "from": "theme" },
             { "en": "To begin with, the client was told nothing about the delay, so somebody has to call them today.", "fr": "Pour commencer, on n'a rien dit au client à propos du retard, donc il faut que quelqu'un l'appelle aujourd'hui.", "from": "theme" },
-            { "en": "I'd be willing to push back the deadline, provided that we're all on the same page.", "fr": "Je serais prêt à repousser l'échéance, à condition qu'on soit tous sur la même longueur d'onde.", "from": "Négocier" },
+            { "en": "I'd be willing to push back the deadline, provided that we're all on the same page.", "fr": "Je serais prêt à repousser l'échéance, à condition qu'on soit tous sur la même longueur d'onde.", "fr_f": "Je serais prête à repousser l'échéance, à condition qu'on soit tous sur la même longueur d'onde.", "from": "Négocier" },
             { "en": "That's a fair argument, but let's circle back to it once we've seen the figures.", "fr": "C'est un argument valable, mais revenons dessus une fois qu'on aura vu les chiffres.", "from": "Débattre d'une idée" }
           ]
         }
@@ -230,16 +230,16 @@
           "focus": "Discuter d'un sujet qui fâche",
           "scenario": "Ton tuteur joue Elena, une amie qui loue un appartement à des touristes, pendant un dîner. La mairie veut interdire ces locations : tu dois lui montrer que le problème du logement est réel, sans te fâcher avec elle.",
           "dialogue": [
-            { "tutor": "Have you seen the news? The council wants to ban holiday rentals in the old town. It's my flat, I should be able to do what I like with it!", "learner": "I understand, but there's growing concern about rents, because locals can't afford to live there anymore.", "fr": "Je comprends, mais on s'inquiète de plus en plus des loyers, parce que les habitants n'ont plus les moyens d'y vivre." },
-            { "tutor": "And that's my fault? One little flat isn't going to change the housing market, is it?", "learner": "Not yours alone, but the council pointed out that a third of the old town is rented to tourists.", "fr": "Pas seulement la tienne, mais la mairie a fait remarquer qu'un tiers de la vieille ville est loué à des touristes." },
+            { "tutor": "Did you see the news? The city council wants to ban vacation rentals in the old town. It's my apartment, I should be able to do what I want with it!", "learner": "I understand, but there's growing concern about rents, because locals can't afford to live there anymore.", "fr": "Je comprends, mais on s'inquiète de plus en plus des loyers, parce que les habitants n'ont plus les moyens d'y vivre." },
+            { "tutor": "And that's my fault? One little apartment isn't going to change the housing market, is it?", "learner": "Not yours alone, but the city council pointed out that a third of the old town is rented to tourists.", "fr": "Pas seulement la tienne, mais la mairie a fait remarquer qu'un tiers de la vieille ville est loué à des touristes." },
             { "tutor": "Tourists bring money, though. Restaurants, shops, jobs... Take them away and the whole place goes quiet.", "learner": "On the one hand, yes; on the other hand, the gap between owners and tenants keeps widening.", "fr": "D'un côté, oui ; d'un autre côté, l'écart entre propriétaires et locataires ne cesse de se creuser." },
-            { "tutor": "So what, I just sell up? That flat is basically my pension.", "learner": "No, a ban is only a short-term fix, whereas affordable housing helps everyone in the long run.", "fr": "Non, une interdiction n'est qu'un pansement, alors que des logements abordables aident tout le monde à long terme." }
+            { "tutor": "So what, I just sell? That apartment is basically my retirement plan.", "learner": "No, a ban is only a short-term fix, whereas affordable housing helps everyone in the long run.", "fr": "Non, une interdiction n'est qu'un pansement, alors que des logements abordables aident tout le monde à long terme." }
           ],
           "change": "Cette fois, Elena s'indigne d'une autre nouvelle : la fermeture de la ligne de train qui dessert le village de ses parents.",
           "dialogue2": [
-            { "tutor": "And now they're closing the railway line to my parents' village. Apparently it loses money. Well, of course it does!", "learner": "There's growing concern about that, because people there were told nothing before the decision was made.", "fr": "On s'en inquiète de plus en plus, parce qu'on n'a rien dit aux gens de là-bas avant que la décision soit prise." },
+            { "tutor": "And now they're closing the train line to my parents' village. Apparently it loses money. Well, of course it does!", "learner": "There's growing concern about that, because people there were told nothing before the decision was made.", "fr": "On s'en inquiète de plus en plus, parce qu'on n'a rien dit aux gens de là-bas avant que la décision soit prise." },
             { "tutor": "Exactly! But the government says it can't keep paying for empty trains. I sort of see their point.", "learner": "It raises the question of what we owe small towns, even if the trains are half empty.", "fr": "Ça pose la question de ce qu'on doit aux petites villes, même si les trains sont à moitié vides." },
-            { "tutor": "They're promising a bus instead. Twice a day. Is that really so bad?", "learner": "The minister admitted that a bus is a short-term fix; what's more, villages keep losing out.", "fr": "Le ministre a reconnu qu'un bus, c'est un pansement ; en plus, ce sont toujours les villages qui y perdent." },
+            { "tutor": "They're promising a bus instead. Twice a day. Is that really so bad?", "learner": "The governor admitted that a bus is a short-term fix; what's more, villages keep losing out.", "fr": "Le gouverneur a reconnu qu'un bus, c'est un pansement ; en plus, ce sont toujours les villages qui y perdent." },
             { "tutor": "So you'd keep the line open whatever it costs?", "learner": "I would, because in the long run it's cheaper than tackling the problem once the villages are empty.", "fr": "Oui, parce qu'à long terme ça coûte moins cher que de s'attaquer au problème une fois les villages vidés." }
           ]
         },
@@ -273,7 +273,7 @@
             { "en": "little did I know", "fr": "j'étais loin de me douter" },
             { "en": "to keep a straight face", "fr": "garder son sérieux" },
             { "en": "I had been waiting for", "fr": "ça faisait (une heure) que j'attendais" },
-            { "en": "he would always", "fr": "il avait l'habitude de, il (faisait) toujours" }
+            { "en": "he'd always", "fr": "il avait l'habitude de, il (faisait) toujours" }
           ]
         },
         {
@@ -283,9 +283,9 @@
           "items": [
             { "en": "You won't believe what happened, even though I'd planned everything so carefully.", "fr": "Tu ne vas pas croire ce qui s'est passé, alors que j'avais tout prévu avec tant de soin." },
             { "en": "You won't believe what my boss said, although I managed to keep a straight face.", "fr": "Tu ne vas pas croire ce que mon chef a dit, même si j'ai réussi à garder mon sérieux." },
-            { "en": "My uncle would always turn up out of the blue, although nobody had ever invited him.", "fr": "Mon oncle débarquait toujours sans crier gare, alors que personne ne l'avait jamais invité." },
-            { "en": "I had been waiting for an hour when it dawned on me that I was at the wrong wedding.", "fr": "Ça faisait une heure que j'attendais quand j'ai soudain réalisé que je m'étais trompé de mariage." },
-            { "en": "To cut a long story short, he claimed we used to be neighbours, but little did I know the truth.", "fr": "Bref, il a prétendu qu'on avait été voisins autrefois, mais j'étais loin de me douter de la vérité." }
+            { "en": "My uncle would always show up out of the blue, although nobody had ever invited him.", "fr": "Mon oncle débarquait toujours sans crier gare, alors que personne ne l'avait jamais invité." },
+            { "en": "I'd been waiting for an hour when it dawned on me that I was at the wrong wedding.", "fr": "Ça faisait une heure que j'attendais quand j'ai soudain réalisé que je m'étais trompé de mariage.", "fr_f": "Ça faisait une heure que j'attendais quand j'ai soudain réalisé que je m'étais trompée de mariage." },
+            { "en": "To cut a long story short, he claimed we used to be neighbors, but little did I know the truth.", "fr": "Bref, il a prétendu qu'on avait été voisins autrefois, mais j'étais loin de me douter de la vérité." }
           ]
         },
         {
@@ -294,15 +294,15 @@
           "focus": "Raconter une histoire incroyable mais vraie",
           "scenario": "Ton tuteur joue Sam, un vieil ami qui ne croit jamais tes histoires, pendant une soirée. Tu dois lui raconter ta mésaventure à un mariage et le convaincre que tout est vrai, malgré ses objections.",
           "dialogue": [
-            { "tutor": "You look like you've got a story to tell. Go on, what have you done this time?", "learner": "You won't believe what happened on Saturday, even though I'd checked the address twice.", "fr": "Tu ne vas pas croire ce qui s'est passé samedi, alors que j'avais vérifié l'adresse deux fois." },
-            { "tutor": "Oh no. Don't tell me you got lost on the way to your cousin's wedding. That would be so typical of you.", "learner": "Worse: I had been sitting there for an hour when it dawned on me that it was the wrong wedding.", "fr": "Pire : ça faisait une heure que j'étais assis là quand j'ai soudain réalisé que ce n'était pas le bon mariage." },
-            { "tutor": "No way. You're making this up. Surely somebody noticed a complete stranger eating their cake?", "learner": "Nobody did; out of the blue the bride's uncle hugged me and said that we used to play football together.", "fr": "Personne ; sans crier gare, l'oncle de la mariée m'a serré dans ses bras en disant qu'on jouait au foot ensemble autrefois." },
-            { "tutor": "I'm sorry, I still don't buy it. So what did you do, just walk out in the middle of the meal?", "learner": "To cut a long story short, I stayed for dinner, although I could barely keep a straight face.", "fr": "Bref, je suis resté dîner, même si j'avais un mal fou à garder mon sérieux." }
+            { "tutor": "You look like you've got a story to tell. Go on, what did you do this time?", "learner": "You won't believe what happened on Saturday, even though I'd checked the address twice.", "fr": "Tu ne vas pas croire ce qui s'est passé samedi, alors que j'avais vérifié l'adresse deux fois." },
+            { "tutor": "Oh no. Don't tell me you got lost on the way to your cousin's wedding. That would be so typical of you.", "learner": "Worse: I'd been sitting there for an hour when it dawned on me that it was the wrong wedding.", "fr": "Pire : ça faisait une heure que j'étais assis là quand j'ai soudain réalisé que ce n'était pas le bon mariage.", "fr_f": "Pire : ça faisait une heure que j'étais assise là quand j'ai soudain réalisé que ce n'était pas le bon mariage." },
+            { "tutor": "No way. You're making this up. Surely somebody noticed a complete stranger eating their cake?", "learner": "Nobody did; out of the blue the bride's uncle hugged me and said that we used to play soccer together.", "fr": "Personne ; sans crier gare, l'oncle de la mariée m'a serré dans ses bras en disant qu'on jouait au foot ensemble autrefois.", "fr_f": "Personne ; sans crier gare, l'oncle de la mariée m'a serrée dans ses bras en disant qu'on jouait au foot ensemble autrefois." },
+            { "tutor": "I'm sorry, I still don't buy it. So what did you do, just walk out in the middle of the meal?", "learner": "To cut a long story short, I stayed for dinner, although I could barely keep a straight face.", "fr": "Bref, je suis resté dîner, même si j'avais un mal fou à garder mon sérieux.", "fr_f": "Bref, je suis restée dîner, même si j'avais un mal fou à garder mon sérieux." }
           ],
           "change": "Cette fois, tu racontes une autre histoire à Sam : un inconnu t'a proposé un travail dans le train.",
           "dialogue2": [
-            { "tutor": "Right, what's this I hear about a new job? Last time we spoke, you weren't even looking.", "learner": "You won't believe what happened on the train, although I had been working quietly the whole way.", "fr": "Tu ne vas pas croire ce qui s'est passé dans le train, alors que je travaillais tranquillement depuis le départ." },
-            { "tutor": "On the train? Come on. People don't hand out jobs on trains. What's the catch?", "learner": "Out of the blue, the man opposite said he had been reading my screen, then offered me a job.", "fr": "Sans crier gare, l'homme en face de moi m'a dit qu'il lisait mon écran depuis un moment, puis il m'a proposé un travail." },
+            { "tutor": "So, what's this I hear about a new job? Last time we talked, you weren't even looking.", "learner": "You won't believe what happened on the train, although I'd been working quietly the whole way.", "fr": "Tu ne vas pas croire ce qui s'est passé dans le train, alors que je travaillais tranquillement depuis le départ." },
+            { "tutor": "On the train? Come on. People don't hand out jobs on trains. What's the catch?", "learner": "Out of the blue, the man across from me said he had been reading my screen, then offered me a job.", "fr": "Sans crier gare, l'homme en face de moi m'a dit qu'il lisait mon écran depuis un moment, puis il m'a proposé un travail." },
             { "tutor": "And you just said yes to a total stranger? He could have been anybody!", "learner": "I could barely keep a straight face, but little did I know that he ran a design studio.", "fr": "J'avais un mal fou à garder mon sérieux, mais j'étais loin de me douter qu'il dirigeait un studio de design." },
             { "tutor": "Hmm. I'll believe it when I see the contract. So, are you actually going to take it?", "learner": "To cut a long story short, I start in May, although I used to swear I'd never change jobs.", "fr": "Bref, je commence en mai, alors qu'avant je jurais que je ne changerais jamais de travail." }
           ]
@@ -330,13 +330,13 @@
           "title": "Les formules qui adoucissent",
           "focus": "Dire les choses sans brusquer",
           "items": [
-            { "en": "I'm not entirely convinced", "fr": "je ne suis pas tout à fait convaincu" },
-            { "en": "with all due respect", "fr": "avec tout le respect que je te dois" },
+            { "en": "I'm not entirely convinced", "fr": "je ne suis pas tout à fait convaincu", "fr_f": "je ne suis pas tout à fait convaincue" },
+            { "en": "with all due respect", "fr": "avec tout le respect que je vous dois" },
             { "en": "I may be wrong, but", "fr": "je me trompe peut-être, mais" },
             { "en": "I wish I had", "fr": "j'aurais aimé, si seulement j'avais" },
             { "en": "I'd rather not", "fr": "je préférerais éviter" },
             { "en": "I have reservations about", "fr": "j'ai des réserves sur" },
-            { "en": "don't get me wrong", "fr": "comprends-moi bien" },
+            { "en": "don't get me wrong", "fr": "comprenez-moi bien" },
             { "en": "to put it mildly", "fr": "c'est le moins qu'on puisse dire" }
           ]
         },
@@ -346,10 +346,10 @@
           "focus": "Contredire sans blesser",
           "items": [
             { "en": "I'd rather not comment yet, because I haven't read the whole report.", "fr": "Je préférerais ne pas me prononcer tout de suite, parce que je n'ai pas lu tout le rapport." },
-            { "en": "I'm not entirely convinced, although I can see why the idea appeals to you.", "fr": "Je ne suis pas tout à fait convaincu, même si je vois bien pourquoi l'idée te plaît." },
-            { "en": "I may be wrong, but I'm not entirely convinced that the figures support that conclusion.", "fr": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que les chiffres confirment cette conclusion." },
-            { "en": "With all due respect, I wish I had been asked earlier, since half the team is away.", "fr": "Avec tout le respect que je te dois, j'aurais aimé qu'on me pose la question plus tôt, puisque la moitié de l'équipe est absente." },
-            { "en": "Don't get me wrong, they can't have known about the delay, but I have serious reservations about the timing.", "fr": "Comprends-moi bien, ils ne pouvaient pas être au courant du retard, mais j'ai de sérieuses réserves sur le calendrier." }
+            { "en": "I'm not entirely convinced, although I can see why the idea appeals to you.", "fr": "Je ne suis pas tout à fait convaincu, même si je vois bien pourquoi l'idée vous plaît.", "fr_f": "Je ne suis pas tout à fait convaincue, même si je vois bien pourquoi l'idée vous plaît." },
+            { "en": "I may be wrong, but I'm not entirely convinced that the figures support that conclusion.", "fr": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que les chiffres confirment cette conclusion.", "fr_f": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincue que les chiffres confirment cette conclusion." },
+            { "en": "With all due respect, I wish I'd been asked earlier, since half the team is out.", "fr": "Avec tout le respect que je vous dois, j'aurais aimé qu'on me pose la question plus tôt, puisque la moitié de l'équipe est absente." },
+            { "en": "Don't get me wrong, they can't have known about the delay, but I have serious reservations about the timing.", "fr": "Comprenez-moi bien, ils ne pouvaient pas être au courant du retard, mais j'ai de sérieuses réserves sur le calendrier." }
           ]
         },
         {
@@ -358,17 +358,17 @@
           "focus": "Dire non à quelqu'un de susceptible",
           "scenario": "Ton tuteur joue Victor, un collègue plus ancien, très fier de son projet de fusion des deux équipes du service. Tu dois lui faire comprendre que le calendrier ne te convainc pas et qu'il ne faut pas précipiter les choses, sans le vexer.",
           "dialogue": [
-            { "tutor": "So, you've read my plan. Merging the two teams by September. Brilliant, isn't it? Be honest, I can take it.", "learner": "It's ambitious, to put it mildly, although I can see why the idea appeals to you.", "fr": "C'est ambitieux, c'est le moins qu'on puisse dire, même si je vois bien pourquoi l'idée te plaît." },
-            { "tutor": "Ambitious? I'll take that as a compliment. But I can hear a 'but' coming. What's bothering you?", "learner": "I may be wrong, but I'm not entirely convinced that September is realistic.", "fr": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que septembre soit réaliste." },
-            { "tutor": "I've run projects like this for twenty years. Believe me, if you give people too much time, nothing ever happens.", "learner": "With all due respect, if we had hired last spring, we wouldn't be so stretched thin today.", "fr": "Avec tout le respect que je te dois, si on avait embauché au printemps dernier, on ne serait pas aussi débordés aujourd'hui." },
-            { "tutor": "Hmm. Nobody else has said that to my face. So what are you suggesting, that we drop the whole thing?", "learner": "Don't get me wrong, I like it; I just wish we had more time to do it properly.", "fr": "Comprends-moi bien, ça me plaît ; j'aimerais juste qu'on ait plus de temps pour bien faire les choses." }
+            { "tutor": "So, you've read my plan. Merging the two teams by September. Genius, isn't it? Be honest, I can take it.", "learner": "It's ambitious, to put it mildly, although I can see why the idea appeals to you.", "fr": "C'est ambitieux, c'est le moins qu'on puisse dire, même si je vois bien pourquoi l'idée vous plaît." },
+            { "tutor": "Ambitious? I'll take that as a compliment. But I can hear a 'but' coming. What's bothering you?", "learner": "I may be wrong, but I'm not entirely convinced that September is realistic.", "fr": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que septembre soit réaliste.", "fr_f": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincue que septembre soit réaliste." },
+            { "tutor": "I've run projects like this for twenty years. Believe me, if you give people too much time, nothing ever happens.", "learner": "With all due respect, if we'd hired last spring, we wouldn't be so stretched thin today.", "fr": "Avec tout le respect que je vous dois, si on avait embauché au printemps dernier, on ne serait pas aussi débordés aujourd'hui." },
+            { "tutor": "Hmm. Nobody else has said that to my face. So what are you suggesting, that we drop the whole thing?", "learner": "Don't get me wrong, I like it; I just wish we had more time to do it properly.", "fr": "Comprenez-moi bien, ça me plaît ; j'aimerais juste qu'on ait plus de temps pour bien faire les choses." }
           ],
           "change": "Cette fois, Victor te demande de présenter son projet à sa place devant la direction, et tu dois refuser avec tact.",
           "dialogue2": [
-            { "tutor": "Good news: I want you to present the plan to the board on Friday. They like you, and frankly you're better with slides than I am.", "learner": "I'm flattered, but I'd rather not, because I have reservations about the plan itself.", "fr": "Je suis flatté, mais je préférerais éviter, parce que j'ai des réserves sur le projet lui-même." },
-            { "tutor": "Reservations? You said last week it was ambitious. I thought that meant you were on board.", "learner": "I should have been clearer, I admit, although I'm not entirely convinced the board will like it.", "fr": "J'aurais dû être plus clair, je le reconnais, même si je ne suis pas tout à fait convaincu que ça plaira à la direction." },
-            { "tutor": "So you'd let me walk in there alone? That's not very loyal, to put it mildly.", "learner": "Don't get me wrong, I intend to help you prepare, provided that you present it yourself.", "fr": "Comprends-moi bien, j'ai bien l'intention de t'aider à préparer, à condition que tu le présentes toi-même." },
-            { "tutor": "And if they tear it apart? You'd just sit there and watch?", "learner": "I may be wrong, but if you had fixed the timing first, you wouldn't be worrying now.", "fr": "Je me trompe peut-être, mais si tu avais d'abord revu le calendrier, tu ne serais pas en train de t'inquiéter." }
+            { "tutor": "Good news: I want you to present the plan to the board on Friday. They like you, and frankly you're better with slides than I am.", "learner": "I'm flattered, but I'd rather not, because I have reservations about the plan itself.", "fr": "Je suis flatté, mais je préférerais éviter, parce que j'ai des réserves sur le projet lui-même.", "fr_f": "Je suis flattée, mais je préférerais éviter, parce que j'ai des réserves sur le projet lui-même." },
+            { "tutor": "Reservations? You said last week it was ambitious. I thought that meant you were on board.", "learner": "I should have been clearer, I admit, although I'm not entirely convinced the board will like it.", "fr": "J'aurais dû être plus clair, je le reconnais, même si je ne suis pas tout à fait convaincu que ça plaira à la direction.", "fr_f": "J'aurais dû être plus claire, je le reconnais, même si je ne suis pas tout à fait convaincue que ça plaira à la direction." },
+            { "tutor": "So you'd let me walk in there alone? That's not very loyal, to put it mildly.", "learner": "Don't get me wrong, I intend to help you prepare, provided that you present it yourself.", "fr": "Comprenez-moi bien, j'ai bien l'intention de vous aider à préparer, à condition que vous le présentiez vous-même." },
+            { "tutor": "And if they tear it apart? You'd just sit there and watch?", "learner": "I may be wrong, but if you had fixed the timing first, you wouldn't be worrying now.", "fr": "Je me trompe peut-être, mais si vous aviez d'abord revu le calendrier, vous ne seriez pas en train de vous inquiéter." }
           ]
         },
         {
@@ -377,8 +377,8 @@
           "focus": "Nuancer, refuser, ménager l'autre",
           "items": [
             { "en": "I may be wrong, but that's optimistic, to put it mildly, given how little time we have.", "fr": "Je me trompe peut-être, mais c'est optimiste, c'est le moins qu'on puisse dire, vu le peu de temps qu'on a.", "from": "theme" },
-            { "en": "With all due respect, I'd rather not answer, since I only agree to some extent.", "fr": "Avec tout le respect que je te dois, je préférerais ne pas répondre, puisque je ne suis d'accord que dans une certaine mesure.", "from": "theme" },
-            { "en": "Don't get me wrong, nobody is to blame, yet if only they had listened to the warnings.", "fr": "Comprends-moi bien, ce n'est la faute de personne, pourtant si seulement ils avaient écouté les avertissements.", "from": "theme" },
+            { "en": "With all due respect, I'd rather not answer, since I only agree to some extent.", "fr": "Avec tout le respect que je vous dois, je préférerais ne pas répondre, puisque je ne suis d'accord que dans une certaine mesure.", "from": "theme" },
+            { "en": "Don't get me wrong, nobody is to blame, yet if only they had listened to the warnings.", "fr": "Comprenez-moi bien, ce n'est la faute de personne, pourtant si seulement ils avaient écouté les avertissements.", "from": "theme" },
             { "en": "I'd rather not go into details, but to cut a long story short, he resigned out of the blue.", "fr": "Je préférerais ne pas entrer dans les détails, mais bref, il a démissionné sans crier gare.", "from": "Raconter avec style" },
             { "en": "I have reservations about the price, although I wouldn't call it a deal-breaker just yet.", "fr": "J'ai des réserves sur le prix, même si je n'irais pas jusqu'à dire que c'est rédhibitoire.", "from": "Négocier" }
           ]
@@ -423,14 +423,14 @@
           "scenario": "Ton tuteur joue Greg, ton associé, qui veut remplacer tout le service client de votre société par une intelligence artificielle. Tu dois le convaincre de garder une partie de l'équipe pour les cas délicats.",
           "dialogue": [
             { "tutor": "I've run the numbers. This chatbot answers in three seconds, never sleeps, and costs a tenth of what the team does. It's a no-brainer.", "learner": "It's a game changer for simple questions, although the downside is that angry customers hate it.", "fr": "Ça change la donne pour les questions simples, même si le revers de la médaille, c'est que les clients en colère détestent ça." },
-            { "tutor": "They'll get used to it. All our competitors are doing the same thing. If we don't move, we'll be left behind.", "learner": "It's bound to happen sooner or later, but in a year we'll be apologising for its mistakes.", "fr": "Ça va forcément arriver tôt ou tard, mais dans un an on sera en train de s'excuser pour ses erreurs." },
+            { "tutor": "They'll get used to it. All our competitors are doing the same thing. If we don't move, we'll be left behind.", "learner": "It's bound to happen sooner or later, but in a year we'll be apologizing for its mistakes.", "fr": "Ça va forcément arriver tôt ou tard, mais dans un an on sera en train de s'excuser pour ses erreurs." },
             { "tutor": "A mistake? The thing is right ninety-five percent of the time. That's better than some of our staff on a Monday morning.", "learner": "Maybe, but it's likely to replace routine answers, whereas refunds still need a human being.", "fr": "Peut-être, mais ça va sans doute remplacer les réponses répétitives, alors que les remboursements ont encore besoin d'un être humain." },
             { "tutor": "So you want me to keep paying twelve salaries, just in case?", "learner": "Not twelve; by next year the chatbot will have taken over the simple calls, so four would do.", "fr": "Pas douze ; d'ici l'an prochain, le chatbot aura repris les appels simples, donc quatre suffiraient." }
           ],
           "change": "Cette fois, c'est Greg qui a peur : il refuse toute automatisation parce qu'il craint pour l'image de la société.",
           "dialogue2": [
-            { "tutor": "I've been thinking, and I've gone right off the idea. Robots talking to our customers? We'd look cheap. Let's forget the whole thing.", "learner": "I wouldn't drop it, because by 2030 our whole system will have become obsolete.", "fr": "Moi, je n'abandonnerais pas, parce que d'ici 2030 tout notre système sera devenu obsolète." },
-            { "tutor": "Our system works fine. People phone, somebody picks up. What's obsolete about that?", "learner": "The downside is the wait: customers won't stay loyal if we can't keep up with demand.", "fr": "Le revers de la médaille, c'est l'attente : les clients ne resteront pas fidèles si on n'arrive pas à suivre la demande." },
+            { "tutor": "I've been thinking, and I've changed my mind completely. Robots talking to our customers? We'd look cheap. Let's forget the whole thing.", "learner": "I wouldn't drop it, because by 2030 our whole system will have become obsolete.", "fr": "Moi, je n'abandonnerais pas, parce que d'ici 2030 tout notre système sera devenu obsolète." },
+            { "tutor": "Our system works fine. People call, somebody picks up. What's obsolete about that?", "learner": "The downside is the wait: customers won't stay loyal if we can't keep up with demand.", "fr": "Le revers de la médaille, c'est l'attente : les clients ne resteront pas fidèles si on n'arrive pas à suivre la demande." },
             { "tutor": "And what if the machine says something stupid and it ends up all over social media?", "learner": "We can't rule that out, yet it's less likely if a person checks the difficult cases.", "fr": "On ne peut pas l'exclure, pourtant c'est moins probable si quelqu'un vérifie les cas délicats." },
             { "tutor": "Hmm. So it wouldn't take over completely? I might be able to get behind that.", "learner": "Exactly: in five years we'll be wondering why we waited, provided that it supports the team.", "fr": "Exactement : dans cinq ans, on se demandera pourquoi on a attendu, à condition que ça soutienne l'équipe." }
           ]
@@ -465,7 +465,7 @@
             { "en": "over the top", "fr": "exagéré, trop" },
             { "en": "I'm hoping to", "fr": "j'espère bien" },
             { "en": "to take it at face value", "fr": "le prendre au premier degré" },
-            { "en": "to fall flat", "fr": "tomber à plat" }
+            { "en": "didn't land", "fr": "est tombé à plat" }
           ]
         },
         {
@@ -473,11 +473,11 @@
           "title": "Expliquer pourquoi c'est drôle",
           "focus": "Commenter une blague ou un spectacle",
           "items": [
-            { "en": "What do you make of his humour, since half the jokes are tongue in cheek?", "fr": "Que penses-tu de son humour, puisque la moitié des blagues sont au second degré ?" },
+            { "en": "What do you make of his humor, since half the jokes are tongue in cheek?", "fr": "Que penses-tu de son humour, puisque la moitié des blagues sont au second degré ?" },
             { "en": "What do you make of the ending? Go on, I couldn't care less about spoilers.", "fr": "Que penses-tu de la fin ? Vas-y, je me fiche complètement qu'on me la raconte." },
             { "en": "It's an acquired taste, so don't take it at face value if he sounds rude.", "fr": "On n'accroche pas du premier coup, alors ne le prends pas au premier degré s'il a l'air grossier." },
             { "en": "I'm hoping to see him live, although I admit some of his sketches are frankly over the top.", "fr": "J'espère bien le voir sur scène, même si je reconnais que certains de ses sketchs sont franchement exagérés." },
-            { "en": "He pokes fun at everyone, himself included, which is why it never falls flat, even when it's over the top.", "fr": "Il se moque de tout le monde, lui compris, et c'est pour ça que ça ne tombe jamais à plat, même quand c'est exagéré." }
+            { "en": "He pokes fun at everyone, himself included, which is why it always lands, even when it's over the top.", "fr": "Il se moque de tout le monde, lui compris, et c'est pour ça que ça fait toujours mouche, même quand c'est exagéré." }
           ]
         },
         {
@@ -486,17 +486,17 @@
           "focus": "Défendre tes goûts avec finesse",
           "scenario": "Ton tuteur joue Olivia, une amie anglaise qui vient de te montrer sa série comique préférée, alors que tu n'as presque pas ri. Tu dois lui expliquer pourquoi, sans la vexer, tout en reconnaissant ce que la série a de réussi.",
           "dialogue": [
-            { "tutor": "So? Isn't it the funniest thing you've ever seen? I noticed you didn't laugh much, mind you.", "learner": "Honestly, half the time I didn't get the joke, because the acting is so deadpan.", "fr": "Franchement, une fois sur deux je n'ai pas compris la blague, parce que les acteurs jouent de façon tellement pince-sans-rire." },
-            { "tutor": "But that's the whole point! Nobody winks at the camera. You're supposed to work it out for yourself.", "learner": "I see that it's tongue in cheek, yet I took the boss's speech at face value.", "fr": "Je vois bien que c'est du second degré, pourtant j'ai pris le discours du patron au premier degré." },
+            { "tutor": "So? Isn't it the funniest thing you've ever seen? I noticed you didn't laugh much, though.", "learner": "Honestly, half the time I didn't get the joke, because the acting is so deadpan.", "fr": "Franchement, une fois sur deux je n'ai pas compris la blague, parce que les acteurs jouent de façon tellement pince-sans-rire." },
+            { "tutor": "But that's the whole point! Nobody winks at the camera. You're supposed to figure it out for yourself.", "learner": "I see that it's tongue in cheek, yet I took the boss's speech at face value.", "fr": "Je vois bien que c'est du second degré, pourtant j'ai pris le discours du patron au premier degré." },
             { "tutor": "You thought he meant it? Oh, that's priceless. He's poking fun at every awful manager we've ever had.", "learner": "Go on, tell me more, because the dinner scene just seemed over the top to me.", "fr": "Vas-y, dis-m'en plus, parce que la scène du dîner m'a juste paru exagérée." },
             { "tutor": "Over the top? It's the best scene in the series! Honestly, I'm starting to think you just don't find British comedy funny.", "learner": "It's an acquired taste, so I'm hoping to enjoy the next episode if you explain the references.", "fr": "On n'accroche pas du premier coup, alors j'espère bien apprécier le prochain épisode si tu m'expliques les références." }
           ],
           "change": "Cette fois, les rôles s'inversent : tu as fait découvrir à Olivia un humoriste français, et elle n'a pas ri.",
           "dialogue2": [
-            { "tutor": "Okay, I watched that French comedian you sent me. I'm sorry, but he just shouts and waves his arms around. Is that it?", "learner": "He's over the top on purpose, because he's poking fun at people who complain all the time.", "fr": "Il en fait trop exprès, parce qu'il se moque des gens qui râlent tout le temps." },
-            { "tutor": "Really? It looked to me as if he was simply being rude about waiters. The audience loved it, but I felt a bit lost.", "learner": "Don't take it at face value; it's tongue in cheek, although the subtitles don't show it.", "fr": "Ne le prends pas au premier degré ; c'est du second degré, même si les sous-titres ne le montrent pas." },
-            { "tutor": "Then the joke about the baker fell completely flat for me. What was so funny about bread?", "learner": "Fair enough, it fell flat because it's a play on words, which is almost impossible to translate.", "fr": "Je comprends, c'est tombé à plat parce que c'est un jeu de mots, et c'est presque impossible à traduire." },
-            { "tutor": "All right. So, should I give his new show a go, or start with the old stuff? Or is he simply a lost cause for foreigners?", "learner": "I don't mind either way, but I'd love to hear what you make of his early sketches.", "fr": "L'un ou l'autre, ça m'est égal, mais j'aimerais beaucoup savoir ce que tu penses de ses premiers sketchs." }
+            { "tutor": "Okay, I watched that French comedian you sent me. I'm sorry, but he just yells and waves his arms around. Is that it?", "learner": "He's over the top on purpose, because he's poking fun at people who complain all the time.", "fr": "Il en fait trop exprès, parce qu'il se moque des gens qui râlent tout le temps." },
+            { "tutor": "Really? It looked to me like he was simply insulting waiters. The audience loved it, but I felt a bit lost.", "learner": "Don't take it at face value; it's tongue in cheek, although the subtitles don't show it.", "fr": "Ne le prends pas au premier degré ; c'est du second degré, même si les sous-titres ne le montrent pas." },
+            { "tutor": "Then the joke about the baker didn't land at all for me. What was so funny about bread?", "learner": "Fair enough, it didn't land because it's a play on words, which is almost impossible to translate.", "fr": "Je comprends, c'est tombé à plat parce que c'est un jeu de mots, et c'est presque impossible à traduire." },
+            { "tutor": "All right. So, should I give his new show a try, or start with the old stuff? Or is he simply a lost cause for foreigners?", "learner": "I don't mind either way, but I'd love to hear what you make of his early sketches.", "fr": "L'un ou l'autre, ça m'est égal, mais j'aimerais beaucoup savoir ce que tu penses de ses premiers sketchs." }
           ]
         },
         {
@@ -505,10 +505,10 @@
           "focus": "Parler d'humour avec précision",
           "items": [
             { "en": "The review was tongue in cheek, yet half the readers took it at face value.", "fr": "La critique était au second degré, pourtant la moitié des lecteurs l'ont prise au premier degré.", "from": "theme" },
-            { "en": "His speech fell flat, because poking fun at the bride was a little over the top.", "fr": "Son discours est tombé à plat, parce que se moquer de la mariée, c'était un peu trop.", "from": "theme" },
+            { "en": "His speech didn't land, because poking fun at the bride was a little over the top.", "fr": "Son discours est tombé à plat, parce que se moquer de la mariée, c'était un peu trop.", "from": "theme" },
             { "en": "What do you make of deadpan comedy? It's an acquired taste, so I'm hoping you'll give it time.", "fr": "Que penses-tu de l'humour pince-sans-rire ? On n'accroche pas du premier coup, alors j'espère que tu lui laisseras du temps.", "from": "theme" },
-            { "en": "I may be wrong, but I'm not entirely convinced it was meant to be tongue in cheek.", "fr": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que c'était censé être du second degré.", "from": "Nuancer et rester diplomate" },
-            { "en": "Sooner or later a robot is bound to do stand-up, though we can't rule out that it'll fall flat.", "fr": "Tôt ou tard, un robot va forcément faire du stand-up, même si on ne peut pas exclure que ça tombe à plat.", "from": "Technologie et avenir" }
+            { "en": "I may be wrong, but I'm not entirely convinced it was meant to be tongue in cheek.", "fr": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincu que c'était censé être du second degré.", "fr_f": "Je me trompe peut-être, mais je ne suis pas tout à fait convaincue que c'était censé être du second degré.", "from": "Nuancer et rester diplomate" },
+            { "en": "Sooner or later a robot is bound to do stand-up, though we can't rule out that it won't land.", "fr": "Tôt ou tard, un robot va forcément faire du stand-up, même si on ne peut pas exclure que ça tombe à plat.", "from": "Technologie et avenir" }
           ]
         }
       ]
