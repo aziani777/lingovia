@@ -1,0 +1,517 @@
+{
+  "level": "A1",
+  "themes": [
+    {
+      "emoji": "⏰",
+      "title": "Ma journée",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Les moments de ma journée",
+          "focus": "Les morceaux pour raconter ta journée",
+          "items": [
+            { "en": "I get up", "fr": "je me lève" },
+            { "en": "at seven", "fr": "à sept heures" },
+            { "en": "I go to work", "fr": "je vais au travail" },
+            { "en": "I have lunch", "fr": "je déjeune" },
+            { "en": "in the morning", "fr": "le matin" },
+            { "en": "in the evening", "fr": "le soir" },
+            { "en": "every day", "fr": "tous les jours" },
+            { "en": "I go to bed", "fr": "je me couche" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "Raconter ma journée type",
+          "focus": "Dire ce que tu fais et quand",
+          "items": [
+            { "en": "I get up at seven.", "fr": "Je me lève à sept heures." },
+            { "en": "I go to bed at ten.", "fr": "Je me couche à dix heures." },
+            { "en": "I go to work at eight.", "fr": "Je vais au travail à huit heures." },
+            { "en": "I go to work in the morning.", "fr": "Je vais au travail le matin." },
+            { "en": "I have lunch at work every day.", "fr": "Je déjeune au travail tous les jours." }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "Parler de ses horaires",
+          "focus": "Répondre aux questions d'un collègue",
+          "scenario": "Ton tuteur joue un nouveau collègue à la pause. Tu dois lui raconter comment se passe ta journée, du matin au soir.",
+          "change": "Cette fois, tu travailles le soir : tous tes horaires changent.",
+          "dialogue": [
+            { "tutor": "What time do you get up?", "learner": "I get up at seven.", "fr": "Je me lève à sept heures." },
+            { "tutor": "And when do you go to work?", "learner": "I go to work at eight.", "fr": "Je vais au travail à huit heures." },
+            { "tutor": "Where do you have lunch?", "learner": "I have lunch at work.", "fr": "Je déjeune au travail." },
+            { "tutor": "Do you go to bed late?", "learner": "No, I go to bed at ten.", "fr": "Non, je me couche à dix heures." }
+          ],
+          "dialogue2": [
+            { "tutor": "You work in the evening! You get up late?", "learner": "I get up at ten every day.", "fr": "Je me lève à dix heures tous les jours." },
+            { "tutor": "And when do you have lunch?", "learner": "I have lunch at two.", "fr": "Je déjeune à deux heures." },
+            { "tutor": "What time do you go to work?", "learner": "I go to work at five.", "fr": "Je vais au travail à cinq heures." },
+            { "tutor": "And when do you go to bed?", "learner": "I go to bed at one.", "fr": "Je me couche à une heure." }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : ta journée complète",
+          "focus": "Tout mélanger sans aide",
+          "items": [
+            { "en": "Every day, I get up at six.", "fr": "Tous les jours, je me lève à six heures.", "from": "theme" },
+            { "en": "In the morning, I go to work.", "fr": "Le matin, je vais au travail.", "from": "theme" },
+            { "en": "I have lunch at one every day.", "fr": "Je déjeune à une heure tous les jours.", "from": "theme" },
+            { "en": "I have a coffee in the morning.", "fr": "Je prends un café le matin.", "from": "niveau précédent" },
+            { "en": "I have lunch with my mother.", "fr": "Je déjeune avec ma mère.", "from": "niveau précédent" }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "🍝",
+      "title": "Manger et boire",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Dire ce qu'on aime",
+          "focus": "Les morceaux pour parler de tes goûts",
+          "items": [
+            { "en": "I like", "fr": "j'aime" },
+            { "en": "I don't like", "fr": "je n'aime pas" },
+            { "en": "I'd like", "fr": "je voudrais" },
+            { "en": "I'm hungry", "fr": "j'ai faim" },
+            { "en": "do you have", "fr": "est-ce que vous avez" },
+            { "en": "for breakfast", "fr": "au petit-déjeuner" },
+            { "en": "bread and cheese", "fr": "du pain et du fromage" },
+            { "en": "a glass of water", "fr": "un verre d'eau" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "J'aime, je voudrais",
+          "focus": "Dire tes goûts et demander",
+          "items": [
+            { "en": "I don't like cheese.", "fr": "Je n'aime pas le fromage." },
+            { "en": "I like bread and cheese.", "fr": "J'aime le pain et le fromage." },
+            { "en": "I like bread for breakfast.", "fr": "J'aime bien le pain au petit-déjeuner." },
+            { "en": "I'd like a glass of water.", "fr": "Je voudrais un verre d'eau." },
+            { "en": "I'm hungry. Do you have some bread?", "fr": "J'ai faim. Vous avez du pain ?" }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "Le petit-déjeuner à l'hôtel",
+          "focus": "Demander ce que tu veux manger",
+          "scenario": "Ton tuteur joue le patron d'un petit hôtel, le matin. Tu dois obtenir un petit-déjeuner qui te plaît.",
+          "change": "Cette fois, il n'y a plus de fromage : tu dois demander autre chose.",
+          "dialogue": [
+            { "tutor": "Good morning! Are you hungry?", "learner": "Yes, I'm very hungry!", "fr": "Oui, j'ai très faim !" },
+            { "tutor": "What do you like for breakfast?", "learner": "I like bread and cheese.", "fr": "J'aime le pain et le fromage." },
+            { "tutor": "Here you are. Tea or coffee?", "learner": "I'd like a tea, please.", "fr": "Je voudrais un thé, s'il vous plaît." },
+            { "tutor": "Anything else?", "learner": "A glass of water, please.", "fr": "Un verre d'eau, s'il vous plaît." }
+          ],
+          "dialogue2": [
+            { "tutor": "Good morning! Breakfast?", "learner": "Yes, please. I'm hungry.", "fr": "Oui, s'il vous plaît. J'ai faim." },
+            { "tutor": "Sorry, we don't have cheese today.", "learner": "Do you have some bread?", "fr": "Vous avez du pain ?" },
+            { "tutor": "Yes! With butter or jam?", "learner": "I don't like jam. Butter, please.", "fr": "Je n'aime pas la confiture. Du beurre, s'il vous plaît." },
+            { "tutor": "And what would you like to drink?", "learner": "I'd like a coffee with milk.", "fr": "Je voudrais un café au lait." }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : à table",
+          "focus": "Tes goûts, sans aide",
+          "items": [
+            { "en": "I don't like coffee for breakfast.", "fr": "Je n'aime pas le café au petit-déjeuner.", "from": "theme" },
+            { "en": "Do you have a glass of water?", "fr": "Vous avez un verre d'eau ?", "from": "theme" },
+            { "en": "I'm hungry, I'd like some bread.", "fr": "J'ai faim, je voudrais du pain.", "from": "theme" },
+            { "en": "In the morning, I'm very hungry.", "fr": "Le matin, j'ai très faim.", "from": "Ma journée" },
+            { "en": "Every day, I have bread for breakfast.", "fr": "Tous les jours, je mange du pain au petit-déjeuner.", "from": "Ma journée" }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "🛒",
+      "title": "Faire les courses",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Les mots du magasin",
+          "focus": "Les morceaux pour acheter",
+          "items": [
+            { "en": "how much is", "fr": "combien coûte" },
+            { "en": "I'm looking for", "fr": "je cherche" },
+            { "en": "a bottle of milk", "fr": "une bouteille de lait" },
+            { "en": "a kilo of apples", "fr": "un kilo de pommes" },
+            { "en": "I'll take it", "fr": "je le prends" },
+            { "en": "twenty euros", "fr": "vingt euros" },
+            { "en": "fifty cents", "fr": "cinquante centimes" },
+            { "en": "too expensive", "fr": "trop cher" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "Demander un prix",
+          "focus": "Chercher, demander le prix, décider",
+          "items": [
+            { "en": "How much is this?", "fr": "Ça coûte combien ?" },
+            { "en": "That's too expensive for me.", "fr": "C'est trop cher pour moi." },
+            { "en": "Twenty euros? OK, I'll take it.", "fr": "Vingt euros ? D'accord, je le prends." },
+            { "en": "How much is a kilo of apples?", "fr": "Combien coûte le kilo de pommes ?" },
+            { "en": "I'm looking for a bottle of milk.", "fr": "Je cherche une bouteille de lait." }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "À la petite épicerie",
+          "focus": "Acheter ce qu'il te faut",
+          "scenario": "Ton tuteur joue le vendeur d'une petite épicerie. Tu dois trouver ce que tu cherches et connaître le prix avant d'acheter.",
+          "change": "Cette fois, tu cherches du vin, mais la première bouteille est trop chère.",
+          "dialogue": [
+            { "tutor": "Hello! Can I help you?", "learner": "I'm looking for some apples.", "fr": "Je cherche des pommes." },
+            { "tutor": "They're here. How many?", "learner": "A kilo of apples, please.", "fr": "Un kilo de pommes, s'il vous plaît." },
+            { "tutor": "Here you are. Anything else?", "learner": "How much is a bottle of milk?", "fr": "Combien coûte une bouteille de lait ?" },
+            { "tutor": "It's one euro fifty.", "learner": "OK, I'll take two bottles.", "fr": "D'accord, je prends deux bouteilles." }
+          ],
+          "dialogue2": [
+            { "tutor": "Hello! What are you looking for?", "learner": "I'm looking for a bottle of wine.", "fr": "Je cherche une bouteille de vin." },
+            { "tutor": "This one is very good.", "learner": "How much is this bottle?", "fr": "Elle coûte combien, cette bouteille ?" },
+            { "tutor": "It's forty-five euros.", "learner": "That's too expensive for me.", "fr": "C'est trop cher pour moi." },
+            { "tutor": "And this one is twelve euros.", "learner": "Twelve euros? I'll take it.", "fr": "Douze euros ? Je la prends." }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : au magasin",
+          "focus": "Acheter sans aide",
+          "items": [
+            { "en": "How much is this bottle of water?", "fr": "Combien coûte cette bouteille d'eau ?", "from": "theme" },
+            { "en": "I'll take a kilo of apples.", "fr": "Je prends un kilo de pommes.", "from": "theme" },
+            { "en": "Thirty euros? That's too expensive.", "fr": "Trente euros ? C'est trop cher.", "from": "theme" },
+            { "en": "Do you have a bottle of milk?", "fr": "Vous avez une bouteille de lait ?", "from": "Manger et boire" },
+            { "en": "I go shopping in the evening.", "fr": "Je fais les courses le soir.", "from": "Ma journée" }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "🏠",
+      "title": "Chez moi",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Les pièces de la maison",
+          "focus": "Les morceaux pour décrire ton logement",
+          "items": [
+            { "en": "I live in", "fr": "j'habite dans" },
+            { "en": "a small apartment", "fr": "un petit appartement" },
+            { "en": "there's", "fr": "il y a (un, une)" },
+            { "en": "there are", "fr": "il y a (des, deux, trois…)" },
+            { "en": "a big kitchen", "fr": "une grande cuisine" },
+            { "en": "two bedrooms", "fr": "deux chambres" },
+            { "en": "next to", "fr": "à côté de" },
+            { "en": "upstairs", "fr": "à l'étage" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "Décrire où j'habite",
+          "focus": "Dire ce qu'il y a chez toi",
+          "items": [
+            { "en": "There's a big kitchen.", "fr": "Il y a une grande cuisine." },
+            { "en": "There are two bedrooms upstairs.", "fr": "Il y a deux chambres à l'étage." },
+            { "en": "I live in a small apartment.", "fr": "J'habite dans un petit appartement." },
+            { "en": "I live next to my brother.", "fr": "J'habite à côté de chez mon frère." },
+            { "en": "My bedroom is next to the kitchen.", "fr": "Ma chambre est à côté de la cuisine." }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "Faire visiter son logement",
+          "focus": "Montrer où sont les pièces",
+          "scenario": "Ton tuteur joue une amie qui vient chez toi pour la première fois. Tu dois lui faire visiter et lui dire où se trouve chaque pièce.",
+          "change": "Cette fois, tu habites dans une maison avec un étage et un jardin.",
+          "dialogue": [
+            { "tutor": "Wow! Do you live here?", "learner": "Yes, I live in this apartment.", "fr": "Oui, j'habite dans cet appartement." },
+            { "tutor": "It's nice! Is there a kitchen?", "learner": "Yes, there's a big kitchen.", "fr": "Oui, il y a une grande cuisine." },
+            { "tutor": "And where is your bedroom?", "learner": "My bedroom is next to the kitchen.", "fr": "Ma chambre est à côté de la cuisine." },
+            { "tutor": "Where's the bathroom, please?", "learner": "It's next to my bedroom.", "fr": "Elle est à côté de ma chambre." }
+          ],
+          "dialogue2": [
+            { "tutor": "Is this your house?", "learner": "Yes, I live in this house.", "fr": "Oui, j'habite dans cette maison." },
+            { "tutor": "How many bedrooms are there?", "learner": "There are three bedrooms upstairs.", "fr": "Il y a trois chambres à l'étage." },
+            { "tutor": "Is there a garden?", "learner": "Yes, there's a small garden.", "fr": "Oui, il y a un petit jardin." },
+            { "tutor": "And where's the bathroom?", "learner": "It's upstairs, next to my bedroom.", "fr": "Elle est à l'étage, à côté de ma chambre." }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : comme chez toi",
+          "focus": "Décrire ton logement sans aide",
+          "items": [
+            { "en": "There's a small kitchen in my apartment.", "fr": "Il y a une petite cuisine dans mon appartement.", "from": "theme" },
+            { "en": "The two bedrooms are upstairs.", "fr": "Les deux chambres sont à l'étage.", "from": "theme" },
+            { "en": "I live in a big house.", "fr": "J'habite dans une grande maison.", "from": "theme" },
+            { "en": "I'm looking for a small apartment.", "fr": "Je cherche un petit appartement.", "from": "Faire les courses" },
+            { "en": "I have lunch in my kitchen.", "fr": "Je déjeune dans ma cuisine.", "from": "Ma journée" }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "📅",
+      "title": "Les jours et la météo",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Les jours et le temps",
+          "focus": "Les jours, les mois, le temps",
+          "items": [
+            { "en": "what day is it", "fr": "on est quel jour" },
+            { "en": "today", "fr": "aujourd'hui" },
+            { "en": "tomorrow", "fr": "demain" },
+            { "en": "on Monday", "fr": "lundi / le lundi" },
+            { "en": "in July", "fr": "en juillet" },
+            { "en": "it's sunny", "fr": "il y a du soleil" },
+            { "en": "it's cold", "fr": "il fait froid" },
+            { "en": "it's raining", "fr": "il pleut" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "Dire le jour et le temps",
+          "focus": "Parler du jour et de la météo",
+          "items": [
+            { "en": "It's very cold today.", "fr": "Il fait très froid aujourd'hui." },
+            { "en": "What day is it today?", "fr": "On est quel jour aujourd'hui ?" },
+            { "en": "I don't work on Monday.", "fr": "Je ne travaille pas le lundi." },
+            { "en": "It's very sunny here in July.", "fr": "Il y a beaucoup de soleil ici en juillet." },
+            { "en": "Tomorrow is Saturday, I don't work.", "fr": "Demain c'est samedi, je ne travaille pas." }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "Un ami au téléphone",
+          "focus": "Dire le temps et le jour",
+          "scenario": "Ton tuteur joue un ami de Londres qui t'appelle. Tu dois lui dire quel temps il fait chez toi et quel jour tu ne travailles pas.",
+          "change": "Cette fois, on est dimanche, en juillet, et il fait beau chez toi.",
+          "dialogue": [
+            { "tutor": "Hi! How's the weather today?", "learner": "It's very cold today.", "fr": "Il fait très froid aujourd'hui." },
+            { "tutor": "It's raining here. Do you work today?", "learner": "No, I don't work on Friday.", "fr": "Non, je ne travaille pas le vendredi." },
+            { "tutor": "Oh, is it Friday today?", "learner": "Yes, and tomorrow is Saturday!", "fr": "Oui, et demain c'est samedi !" },
+            { "tutor": "Great! Can you call me tomorrow?", "learner": "Yes, tomorrow morning at ten.", "fr": "Oui, demain matin à dix heures." }
+          ],
+          "dialogue2": [
+            { "tutor": "Hello! Is it cold today?", "learner": "No, it's very sunny today.", "fr": "Non, il y a beaucoup de soleil aujourd'hui." },
+            { "tutor": "Lucky you! Is it always sunny?", "learner": "Yes, it's sunny here in July.", "fr": "Oui, il y a du soleil ici en juillet." },
+            { "tutor": "What day is it today?", "learner": "It's Sunday, I don't work.", "fr": "C'est dimanche, je ne travaille pas." },
+            { "tutor": "And tomorrow?", "learner": "Tomorrow is Monday, I go to work.", "fr": "Demain c'est lundi, je vais au travail." }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : quel temps aujourd'hui",
+          "focus": "Jours et météo sans aide",
+          "items": [
+            { "en": "It's raining and it's very cold.", "fr": "Il pleut et il fait très froid.", "from": "theme" },
+            { "en": "What day is it tomorrow?", "fr": "On est quel jour demain ?", "from": "theme" },
+            { "en": "It's not cold here in July.", "fr": "Il ne fait pas froid ici en juillet.", "from": "theme" },
+            { "en": "It's cold in my apartment today.", "fr": "Il fait froid dans mon appartement aujourd'hui.", "from": "Chez moi" },
+            { "en": "On Monday, I get up at six.", "fr": "Le lundi, je me lève à six heures.", "from": "Ma journée" }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "🚌",
+      "title": "Se déplacer",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Le train et le bus",
+          "focus": "Les morceaux pour voyager",
+          "items": [
+            { "en": "a ticket to", "fr": "un billet pour" },
+            { "en": "the next bus", "fr": "le prochain bus" },
+            { "en": "what time does", "fr": "à quelle heure (est-ce que)" },
+            { "en": "the train leaves", "fr": "le train part" },
+            { "en": "how long", "fr": "combien de temps" },
+            { "en": "it takes an hour", "fr": "ça prend une heure" },
+            { "en": "by train", "fr": "en train" },
+            { "en": "the bus stop", "fr": "l'arrêt de bus" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "Demander l'heure du départ",
+          "focus": "Billet, heure de départ, durée",
+          "items": [
+            { "en": "A ticket to London, please.", "fr": "Un billet pour Londres, s'il vous plaît." },
+            { "en": "How long does it take?", "fr": "Ça prend combien de temps ?" },
+            { "en": "What time does the train leave?", "fr": "À quelle heure part le train ?" },
+            { "en": "It takes an hour by train.", "fr": "Ça prend une heure en train." },
+            { "en": "What time does the next bus leave?", "fr": "À quelle heure part le prochain bus ?" }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "Au guichet de la gare",
+          "focus": "Acheter un billet et s'informer",
+          "scenario": "Ton tuteur joue l'employé du guichet à la gare. Tu dois acheter un billet pour Brighton et connaître l'heure du départ.",
+          "change": "Cette fois, le train est complet : tu dois prendre le bus.",
+          "dialogue": [
+            { "tutor": "Hello! Where are you going?", "learner": "A ticket to Brighton, please.", "fr": "Un billet pour Brighton, s'il vous plaît." },
+            { "tutor": "By train or by bus?", "learner": "By train. How long does it take?", "fr": "En train. Ça prend combien de temps ?" },
+            { "tutor": "It takes one hour.", "learner": "What time does the train leave?", "fr": "À quelle heure part le train ?" },
+            { "tutor": "At ten fifteen. That's eighteen pounds.", "learner": "Great, I'll take it. Thank you.", "fr": "Super, je le prends. Merci." }
+          ],
+          "dialogue2": [
+            { "tutor": "Sorry, the train to Brighton is full.", "learner": "What time does the next bus leave?", "fr": "À quelle heure part le prochain bus ?" },
+            { "tutor": "The next bus leaves at eleven.", "learner": "How long does it take by bus?", "fr": "Ça prend combien de temps en bus ?" },
+            { "tutor": "It takes two hours.", "learner": "OK. A ticket to Brighton, please.", "fr": "D'accord. Un billet pour Brighton, s'il vous plaît." },
+            { "tutor": "Here you are. That's nine pounds.", "learner": "Thank you. Where's the bus stop?", "fr": "Merci. Où est l'arrêt de bus ?" }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : en route",
+          "focus": "Voyager sans aide",
+          "items": [
+            { "en": "What time does the next train leave?", "fr": "À quelle heure part le prochain train ?", "from": "theme" },
+            { "en": "It takes two hours by bus.", "fr": "Ça prend deux heures en bus.", "from": "theme" },
+            { "en": "How long does it take by train?", "fr": "Ça prend combien de temps en train ?", "from": "theme" },
+            { "en": "How much is a ticket to London?", "fr": "Combien coûte un billet pour Londres ?", "from": "Faire les courses" },
+            { "en": "The next train leaves tomorrow morning.", "fr": "Le prochain train part demain matin.", "from": "Les jours et la météo" }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "⚽",
+      "title": "Mes loisirs",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Ce que j'aime faire",
+          "focus": "Les morceaux pour parler de tes loisirs",
+          "items": [
+            { "en": "I play football", "fr": "je joue au foot" },
+            { "en": "I go swimming", "fr": "je vais nager" },
+            { "en": "at the weekend", "fr": "le week-end" },
+            { "en": "do you like", "fr": "est-ce que tu aimes" },
+            { "en": "what do you do", "fr": "qu'est-ce que tu fais" },
+            { "en": "with my friends", "fr": "avec mes amis" },
+            { "en": "watching films", "fr": "regarder des films" },
+            { "en": "in my free time", "fr": "pendant mon temps libre" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "Parler de son temps libre",
+          "focus": "Dire tes loisirs, demander les siens",
+          "items": [
+            { "en": "Do you like watching films?", "fr": "Tu aimes regarder des films ?" },
+            { "en": "I play football with my friends.", "fr": "Je joue au foot avec mes amis." },
+            { "en": "I go swimming at the weekend.", "fr": "Je vais nager le week-end." },
+            { "en": "What do you do at the weekend?", "fr": "Qu'est-ce que tu fais le week-end ?" },
+            { "en": "I like watching films with my friends.", "fr": "J'aime regarder des films avec mes amis." }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "Discuter de ses loisirs",
+          "focus": "Parler loisirs avec une collègue",
+          "scenario": "Ton tuteur joue une nouvelle collègue pendant la pause. Tu dois lui dire ce que tu fais de ton temps libre et découvrir ce qu'elle aime.",
+          "change": "Cette fois, tu n'aimes pas le foot : tu préfères regarder des films.",
+          "dialogue": [
+            { "tutor": "What do you do at the weekend?", "learner": "I play football with my friends.", "fr": "Je joue au foot avec mes amis." },
+            { "tutor": "Nice! Every weekend?", "learner": "Yes, every Saturday morning.", "fr": "Oui, tous les samedis matin." },
+            { "tutor": "I don't play football. I go swimming.", "learner": "Do you go swimming every day?", "fr": "Tu vas nager tous les jours ?" },
+            { "tutor": "No, only on Sunday.", "learner": "And do you like watching films?", "fr": "Et tu aimes regarder des films ?" }
+          ],
+          "dialogue2": [
+            { "tutor": "Do you play football at the weekend?", "learner": "No, I don't like football.", "fr": "Non, je n'aime pas le foot." },
+            { "tutor": "Oh! So what do you do?", "learner": "I like watching films at home.", "fr": "J'aime regarder des films à la maison." },
+            { "tutor": "With your family?", "learner": "No, with my friends.", "fr": "Non, avec mes amis." },
+            { "tutor": "I like films too!", "learner": "What do you do on Sunday?", "fr": "Qu'est-ce que tu fais le dimanche ?" }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : ton temps libre",
+          "focus": "Parler loisirs sans aide",
+          "items": [
+            { "en": "Do you play football at the weekend?", "fr": "Tu joues au foot le week-end ?", "from": "theme" },
+            { "en": "I go swimming with my friends.", "fr": "Je vais nager avec mes amis.", "from": "theme" },
+            { "en": "In my free time, I watch films.", "fr": "Pendant mon temps libre, je regarde des films.", "from": "theme" },
+            { "en": "What do you do in the evening?", "fr": "Qu'est-ce que tu fais le soir ?", "from": "Ma journée" },
+            { "en": "I play football on Saturday morning.", "fr": "Je joue au foot le samedi matin.", "from": "Les jours et la météo" }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "🧑",
+      "title": "Décrire les gens",
+      "lessons": [
+        {
+          "kind": "words",
+          "title": "Le physique et le caractère",
+          "focus": "Les morceaux pour décrire quelqu'un",
+          "items": [
+            { "en": "he's tall", "fr": "il est grand" },
+            { "en": "she has brown hair", "fr": "elle a les cheveux bruns" },
+            { "en": "blue eyes", "fr": "les yeux bleus" },
+            { "en": "he's wearing", "fr": "il porte" },
+            { "en": "a black jacket", "fr": "une veste noire" },
+            { "en": "what does she look like", "fr": "elle est comment (physiquement)" },
+            { "en": "really friendly", "fr": "vraiment sympa" },
+            { "en": "very funny", "fr": "très drôle" }
+          ]
+        },
+        {
+          "kind": "phrases",
+          "title": "Dire comment est quelqu'un",
+          "focus": "Décrire une personne, demander",
+          "items": [
+            { "en": "What does she look like?", "fr": "Elle est comment, physiquement ?" },
+            { "en": "He's tall and really friendly.", "fr": "Il est grand et vraiment sympa." },
+            { "en": "He's wearing a black jacket.", "fr": "Il porte une veste noire." },
+            { "en": "What does your brother look like?", "fr": "Il est comment, ton frère ?" },
+            { "en": "She has brown hair and blue eyes.", "fr": "Elle a les cheveux bruns et les yeux bleus." }
+          ]
+        },
+        {
+          "kind": "scene",
+          "title": "Retrouver quelqu'un à la gare",
+          "focus": "Décrire une personne à un ami",
+          "scenario": "Ton tuteur joue un ami qui va chercher ta sœur à la gare. Tu dois la décrire pour qu'il la reconnaisse.",
+          "change": "Cette fois, il va chercher ton frère, qui porte une veste bleue.",
+          "dialogue": [
+            { "tutor": "What does your sister look like?", "learner": "She's tall and she has brown hair.", "fr": "Elle est grande et elle a les cheveux bruns." },
+            { "tutor": "OK. What colour are her eyes?", "learner": "She has blue eyes.", "fr": "Elle a les yeux bleus." },
+            { "tutor": "And what is she wearing today?", "learner": "She's wearing a black jacket.", "fr": "Elle porte une veste noire." },
+            { "tutor": "Is she nice?", "learner": "Yes, she's friendly and very funny.", "fr": "Oui, elle est sympa et très drôle." }
+          ],
+          "dialogue2": [
+            { "tutor": "What does your brother look like?", "learner": "He's very tall, with black hair.", "fr": "Il est très grand, avec les cheveux noirs." },
+            { "tutor": "Does he have blue eyes?", "learner": "No, he has brown eyes.", "fr": "Non, il a les yeux marron." },
+            { "tutor": "What is he wearing?", "learner": "He's wearing a blue jacket today.", "fr": "Il porte une veste bleue aujourd'hui." },
+            { "tutor": "Is he friendly?", "learner": "Yes, and he's really funny.", "fr": "Oui, et il est vraiment drôle." }
+          ]
+        },
+        {
+          "kind": "challenge",
+          "title": "Défi : qui est-ce",
+          "focus": "Décrire quelqu'un sans aide",
+          "items": [
+            { "en": "What does your mother look like?", "fr": "Elle est comment, ta mère ?", "from": "theme" },
+            { "en": "He's tall and he has brown hair.", "fr": "Il est grand et il a les cheveux bruns.", "from": "theme" },
+            { "en": "She's very funny and really friendly.", "fr": "Elle est très drôle et vraiment sympa.", "from": "theme" },
+            { "en": "He plays football with his friends.", "fr": "Il joue au foot avec ses amis.", "from": "Mes loisirs" },
+            { "en": "The tall man lives upstairs.", "fr": "Le grand monsieur habite au-dessus.", "from": "Chez moi" }
+          ]
+        }
+      ]
+    }
+  ]
+}
