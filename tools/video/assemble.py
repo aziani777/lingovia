@@ -4,7 +4,7 @@ Every clip starts and ends on the very same picture (frame F of the body video):
 
 Usage: python3 tools/video/assemble.py BODY.mp4 clip1,clip2,...   (run where clip1.mp3, clip2.mp3... are; writes all.mp4, all.mp3, cuts.json)"""
 import cv2, subprocess, math, json, sys
-F, SPAN, PAD, FPS = 89, 26, 0.42, 25          # the calm stretch of the body video (first frame, length), the silence added to each line
+F, SPAN, PAD, FPS = 89, 14, 0.42, 25          # the calm stretch of the body video (first frame, length: past 14 pictures his mouth opens by itself), the silence added to each line
 # 25 pictures a second: it is what the lip sync gives back, so no picture is made up or dropped on the way and every cut falls on a real picture
 BLINK = [88, 87, 86, 85, 85, 86, 87, 88, 89]  # one quick natural blink of the body video, for the resting loop
 def body(d):
