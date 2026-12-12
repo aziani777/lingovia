@@ -2406,7 +2406,7 @@ async function scStart(cfg, opts) {
   const quizIt = async x => { let got = await put(x.q, x);
     if (!got.ok && !closed) { await tell('g_qno'); if (closed) return; if (x.teach) got = await ask(x, true); else { card(x); got = await put('g_hint', x); } }
     if (closed) return; if (got.ok) { quizOk++; await praise(); } else await tell('g_skip'); };
-  const sceneRun = async run => { for (const x of run) { if (closed) return; let got = await put(x.clip, x); if (!got.ok && !closed) { card(x); got = await put('g_hint', x); } if (got.ok) roleOk++; } };
+  const sceneRun = async run => { for (const x of run) { if (closed) return; let got = await put(x.clip, x); if (!got.ok && !closed) { if (got.text) await tell('g_qno'); if (closed) return; card(x); got = await put('g_hint', x); } if (got.ok) roleOk++; } };   // a wrong answer is said to be wrong, then the answer is shown
   (async () => {
     const mine = [...new Set(JSON.stringify(LS).match(/"(t_|q_|s_|s\d_)[a-z0-9_]*"/g) || [])].map(x => x.slice(1, -1));
     (async () => { for (const k of ['idle', 'g_go1', 'g_ok1', ...mine, 'g_go2', 'g_go3', 'g_go4', 'g_ok2', 'g_ok3', 'g_ok4', 'g_retry', 'g_retry2', 'g_retry3', 'g_skip', 'g_qno', 'g_hint']) { if (closed) return; await fetch(src(k)).then(r => r.blob()).catch(() => {}); } })();   // the clips are fetched ahead, in the order they come, so that each starts at once

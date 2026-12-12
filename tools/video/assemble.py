@@ -9,8 +9,9 @@ F, SPAN, PAD, FPS = 89, 14, 0.42, 25          # the calm stretch of the body vid
 BLINK = [88, 87, 86, 85, 85, 86, 87, 88]      # one quick natural blink of the body video; the picture after it is F again
 TOP = 128                                     # the picture where his hands are open towards the learner
 SWAY = list(range(F, F + SPAN + 1)) + list(range(F + SPAN - 1, F, -1))        # forward along the calm stretch and back: 28 pictures, the next one is F
-RISE = sorted({min(TOP, round(F + q * 1.5)) for q in range(27)})              # the hands come up half as fast again as he did it
-WAVE = RISE + [TOP + 1, TOP + 2, TOP + 3, TOP + 3, TOP + 2, TOP + 1] + list(range(TOP, F, -1))   # hands up, a short hold, hands down: about two and a half seconds
+GO = 101                                      # the picture where his hands start to move: the gesture starts with his words, not after them
+RISE = sorted({min(TOP, round(GO + q * 1.5)) for q in range(19)})             # the hands come up half as fast again as he did it
+WAVE = RISE + [TOP + 1, TOP + 2, TOP + 3, TOP + 3, TOP + 2, TOP + 1] + list(range(TOP, GO, -1))   # hands up, a short hold, hands down: about two seconds
 def sway(n):                                  # n pictures (an even number, 28 at most) that leave F and come back to it
     k = n // 2; return list(range(F, F + k + 1)) + list(range(F + k - 1, F, -1)) if k else []
 def path(k, n):
