@@ -5,8 +5,8 @@ onto the same head position), and it is put back on every silent picture, follow
 The head movement is measured on the body video itself (nose, cheeks, forehead: not the mouth, not the eyes), so the mouth stays in step with the face.
 Around speech the change fades over two pictures.
 
-Usage: python3 tools/video/still.py BODY.mp4   (run where all.mp3, poses.json and synced.mp4 are; writes fixed.mp4, same pictures, no sound)"""
-import cv2, numpy as np, json, subprocess, sys
+Usage: python3 tools/video/still.py BODY.mp4   (run where all.mp3, poses.json and synced.mp4 are; writes fixed.mp4, same pictures, no sound, and shut.npy: the closed mouth, used again when shut.npy is already there)"""
+import cv2, numpy as np, json, subprocess, sys, os
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from assemble import F, FPS
 CY, CX, CH, CW = 170, 140, 220, 260            # the window around his face where everything is done
@@ -45,7 +45,8 @@ if __name__ == '__main__':
     for i in range(N):
         ok, f = cap.read()
         if dist[i] >= 6 and abs(poses[i] - F) <= 14: calm.append(back(f[CY:CY + CH, CX:CX + CW], poses[i]))
-    shut = np.median(np.array(calm), 0).astype(np.float32); print(len(calm), 'silent pictures give the closed mouth')
+    if os.path.exists('shut.npy'): shut = np.load('shut.npy'); print('closed mouth taken from shut.npy')   # the same mouth as an earlier render, for clips redone on their own
+    else: shut = np.median(np.array(calm), 0).astype(np.float32); np.save('shut.npy', shut); print(len(calm), 'silent pictures give the closed mouth')
     m = np.zeros((CH, CW), np.float32); m[MY0 + 14:MY1 - 14, MX0 + 14:MX1 - 14] = 1; m = cv2.GaussianBlur(m, (0, 0), 6)       # soft edge
     cap = cv2.VideoCapture('synced.mp4')
     w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', 'fixed.mp4'], stdin=subprocess.PIPE)

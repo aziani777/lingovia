@@ -32,10 +32,11 @@ def hands(k, n):
     ('thumb', q, a): picture q of the thumbs-up video, for the praise; a fades the change in and out over three pictures.
     Only the body below the chin is taken: in those videos his head tips or his mouth moves, and the head must stay the calm one."""
     if k.startswith('g_go'): seq = [('body', q, 1) for q in WAVE]
-    elif k.startswith('g_ok') and THUMBS: seq = [('thumb', q, min(1, (i + 1) / 3, (len(THUMB) - i) / 3)) for i, q in enumerate(THUMB)]
+    elif k.startswith('g_ok') and k not in SMILES and THUMBS: seq = [('thumb', q, min(1, (i + 1) / 3, (len(THUMB) - i) / 3)) for i, q in enumerate(THUMB)]
     else: return None
     return (seq + [None] * n)[:n]
 THUMBS = False                                # set when a thumbs-up video sits next to the body video
+SMILES = ('g_ok2', 'g_ok4', 'g_ok6')          # praise lines said with a slight smile instead of the thumbs-up (tools/video/smile.py), so that it does not repeat
 def below(n_rows, n_cols):                    # how much of each point comes from the gesture: nothing on the head, everything under the neck
     m = np.ones((n_rows, n_cols), np.float32); m[60:346, 150:390] = np.clip((np.arange(60, 346) - 318) / 28, 0, 1)[:, None]
     return cv2.GaussianBlur(m, (0, 0), 3)[..., None]
@@ -43,7 +44,7 @@ def length(k, d):                             # pictures of a clip whose sound l
     if k == 'idle': return 3 * len(SWAY) + len(BLINK)      # the resting loop: he blinks about a second in, then every four seconds
     if k == 'tail': return 2 * FPS                        # the lip sync may drop the last half second: nothing useful is put there
     n = 2 * math.ceil((d + PAD) * FPS / 2)
-    return max(n, len(WAVE)) if k.startswith('g_go') else max(n, len(THUMB) + 1) if k.startswith('g_ok') and THUMBS else n
+    return max(n, len(WAVE)) if k.startswith('g_go') else max(n, len(THUMB) + 1) if k.startswith('g_ok') and k not in SMILES and THUMBS else n
 if __name__ == '__main__':
     cap = cv2.VideoCapture(sys.argv[1]); src = []
     while True:
