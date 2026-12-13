@@ -2,7 +2,7 @@
 Every clip starts and ends on the very same picture (frame F of the body video): the body is played forward along a calm stretch
 (eyes open, no nod), then back, and so on. The clips called "idle" and "tail" have no sound: the resting loop and a spare second at the end.
 
-Usage: python3 tools/video/assemble.py BODY.mp4 clip1,clip2,... [THUMB.mp4]   (THUMB.mp4: a thumbs-up video that starts and ends on picture F of the body video, laid over it; run where clip1.mp3, clip2.mp3... are; writes all.mp4, all.mp3, cuts.json, poses.json: the body picture under each picture)"""
+Usage: python3 tools/video/assemble.py BODY.mp4 clip1,clip2,... [THUMB.mp4 [SMILE.mp4]]   (SMILE.mp4: a smile video that starts and ends on picture F, used whole for the SMILES lines; THUMB.mp4: a thumbs-up video that starts and ends on picture F of the body video, laid over it; run where clip1.mp3, clip2.mp3... are; writes all.mp4, all.mp3, cuts.json, poses.json: the body picture under each picture)"""
 import cv2, numpy as np, subprocess, math, json, sys, os
 F, SPAN, PAD, FPS = 89, 14, 0.42, 25          # the calm stretch of the body video (first frame, length: past 14 pictures his mouth opens by itself), the silence added to each line
 # 25 pictures a second: it is what the lip sync gives back, so no picture is made up or dropped on the way and every cut falls on a real picture
@@ -19,6 +19,7 @@ def path(k, n):
     He blinks at uneven moments, as people do."""
     if k == 'tail': return [F] * n
     if k == 'idle': return SWAY + BLINK + SWAY + SWAY
+    if k in SMILES and FACE: return [F] * n                   # the whole picture comes from the smile video (see face())
     out, turn = [], sum(map(ord, k)) % 3
     while n - len(out) >= len(SWAY) + (len(BLINK) if turn % 3 == 1 else 0):
         out += SWAY + (BLINK if turn % 3 == 1 else []); turn += 1
@@ -35,6 +36,10 @@ def hands(k, n):
     elif k.startswith('g_ok') and k not in SMILES and THUMBS: seq = [('thumb', q, min(1, (i + 1) / 3, (len(THUMB) - i) / 3)) for i, q in enumerate(THUMB)]
     else: return None
     return (seq + [None] * n)[:n]
+FACE = []                                     # the smile video, when given: the whole picture is taken from it for the SMILES lines
+def face(k, n):                               # pictures of the smile video for a clip of n pictures: from the start of the smile to its end, played at its own pace or a little faster
+    if k not in SMILES or not FACE: return None
+    m = len(FACE); return [FACE[min(m - 1, round(i * (m - 1) / max(1, n - 1)))] for i in range(n)]
 THUMBS = False                                # set when a thumbs-up video sits next to the body video
 SMILES = ('g_ok2', 'g_ok4', 'g_ok6')          # praise lines said with a slight smile instead of the thumbs-up (tools/video/smile.py), so that it does not repeat
 def below(n_rows, n_cols):                    # how much of each point comes from the gesture: nothing on the head, everything under the neck
@@ -44,7 +49,7 @@ def length(k, d):                             # pictures of a clip whose sound l
     if k == 'idle': return 3 * len(SWAY) + len(BLINK)      # the resting loop: he blinks about a second in, then every four seconds
     if k == 'tail': return 2 * FPS                        # the lip sync may drop the last half second: nothing useful is put there
     n = 2 * math.ceil((d + PAD) * FPS / 2)
-    return max(n, len(WAVE)) if k.startswith('g_go') else max(n, len(THUMB) + 1) if k.startswith('g_ok') and k not in SMILES and THUMBS else n
+    return max(n, len(WAVE)) if k.startswith('g_go') else max(n, len(THUMB) + 1) if k.startswith('g_ok') and k not in SMILES and THUMBS else max(n, 60) if k in SMILES and FACE else n
 if __name__ == '__main__':
     cap = cv2.VideoCapture(sys.argv[1]); src = []
     while True:
@@ -61,13 +66,20 @@ if __name__ == '__main__':
             if not ok: break
             thumb.append(f)
         THUMBS = True
+    if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
+        cap = cv2.VideoCapture(sys.argv[4])
+        while True:
+            ok, f = cap.read()
+            if not ok: break
+            FACE.append(f)
+        open('smiled.flag', 'w').write('1')   # tells still.py to keep the smile's own closed mouth on those lines
     t, cuts, al, poses = 0, {}, open('a.txt', 'w'), []
     for k in sys.argv[2].split(','):
         d = 0 if k in ('idle', 'tail') else float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', k + '.mp3'], capture_output=True, text=True).stdout)
         n = length(k, d); L = n / FPS; way = path(k, n); assert len(way) == n, (k, n, len(way))
-        hand = hands(k, n)
+        hand = hands(k, n); own = face(k, n)
         for i, q in enumerate(way):
-            f = src[q]
+            f = own[i] if own else src[q]
             if hand and hand[i] and not (hand[i][0] == 'body' and hand[i][1] == q):
                 kind, j, a = hand[i]; f = (f * (1 - low * a) + (thumb if kind == 'thumb' else src)[j] * (low * a)).astype(np.uint8)
             w.stdin.write(f.tobytes())

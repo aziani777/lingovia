@@ -48,12 +48,18 @@ if __name__ == '__main__':
     if os.path.exists('shut.npy'): shut = np.load('shut.npy'); print('closed mouth taken from shut.npy')   # the same mouth as an earlier render, for clips redone on their own
     else: shut = np.median(np.array(calm), 0).astype(np.float32); np.save('shut.npy', shut); print(len(calm), 'silent pictures give the closed mouth')
     m = np.zeros((CH, CW), np.float32); m[MY0 + 14:MY1 - 14, MX0 + 14:MX1 - 14] = 1; m = cv2.GaussianBlur(m, (0, 0), 6)       # soft edge
-    cap = cv2.VideoCapture('synced.mp4')
+    own = set()                                # pictures whose body comes from a face video (the smile): the montage picture itself gives the closed mouth there
+    try:
+        from assemble import SMILES; cuts = json.load(open('cuts.json'))
+        if os.path.exists('smiled.flag'): own = {cuts[k][2] + i for k in SMILES if k in cuts for i in range(cuts[k][3])}
+    except Exception: pass
+    cap = cv2.VideoCapture('synced.mp4'); mont = cv2.VideoCapture('all.mp4')
     w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', 'fixed.mp4'], stdin=subprocess.PIPE)
     for i in range(N):
-        ok, f = cap.read(); a = float(np.clip((dist[i] - NEAR) / (FAR - NEAR), 0, 1))
+        ok, f = cap.read(); ok2, g = mont.read(); a = float(np.clip((dist[i] - NEAR) / (FAR - NEAR), 0, 1))
         if a > 0:
             k = (forth(m, poses[i]) * a)[..., None]; win = f[CY:CY + CH, CX:CX + CW]
-            f[CY:CY + CH, CX:CX + CW] = (win * (1 - k) + forth(shut, poses[i]) * k).astype(np.uint8)
+            put = g[CY:CY + CH, CX:CX + CW].astype(np.float32) if i in own and ok2 else forth(shut, poses[i])
+            f[CY:CY + CH, CX:CX + CW] = (win * (1 - k) + put * k).astype(np.uint8)
         w.stdin.write(f.tobytes())
     w.stdin.close(); w.wait(); print(N, 'pictures,', int((dist >= FAR).sum()), 'with the mouth put back')
