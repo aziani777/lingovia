@@ -17,7 +17,7 @@ FR = lambda t: f'<lang lang="fr-FR">{t}</lang>'
 # the lines shared by all the lessons of a tutor, in the learner's language (French here)
 COMMON = {
     'g_go1': 'À toi !', 'g_go2': 'Vas-y !', 'g_go3': 'À ton tour !', 'g_go4': 'Tu peux essayer.',
-    'g_ok1': 'Bien joué !', 'g_ok2': 'Parfait !', 'g_ok3': "Super, c'est ça !", 'g_ok4': "Oui, c'est ça !",
+    'g_ok1': 'Bien joué !', 'g_ok2': 'Parfait !', 'g_ok3': "Super, c'est ça !", 'g_ok4': "Oui, c'est ça !", 'g_ok5': 'Bravo !', 'g_ok6': 'Très bien !',
     'g_retry': "Non, ce n'est pas exactement ça. Essaie encore.", 'g_retry2': 'Pas tout à fait. Écoute bien, et essaie encore.',
     'g_retry3': "Je n'ai pas bien entendu. Tu peux répéter ?", 'g_skip': 'Pas grave, on y reviendra. On continue.',
     'g_qno': "Ce n'est pas tout à fait ça.", 'g_hint': "Regarde l'écran, et lis la réponse.",

@@ -2387,7 +2387,7 @@ async function scStart(cfg, opts) {
     return { text: '', ok: false }; };
   const pick = (list, n) => list[n % list.length], tell = (k, text, near) => play(k, text === undefined ? SCRIPT.say[k] : text, near);
   let nGo = 0, nOk = 0, nNo = 0;
-  const praise = () => tell(pick(['g_ok1', 'g_ok2', 'g_ok4', 'g_ok3'], nOk++)), handOver = () => tell(pick(['g_go1', 'g_go2', 'g_go3', 'g_go4'], nGo++));
+  const praise = () => tell(pick(['g_ok1', 'g_ok5', 'g_ok4', 'g_ok2', 'g_ok6', 'g_ok3'], nOk++)), handOver = () => tell(pick(['g_go1', 'g_go2', 'g_go3', 'g_go4'], nGo++));
   const shown = x => ({ dutch: String(x.en).replace(/\{name\}/g, nm || '…'), french: String(who.gender === 'f' && x.fr_f ? x.fr_f : x.fr).replace(/\{name\}/g, nm || '…') });
   const card = x => cb(tools.show_phrase, shown(x));
   // one answer: what was heard is written down, and counted
@@ -2409,7 +2409,7 @@ async function scStart(cfg, opts) {
   const sceneRun = async run => { for (const x of run) { if (closed) return; let got = await put(x.clip, x); if (!got.ok && !closed) { if (got.text) await tell('g_qno'); if (closed) return; card(x); got = await put('g_hint', x); } if (got.ok) roleOk++; } };   // a wrong answer is said to be wrong, then the answer is shown
   (async () => {
     const mine = [...new Set(JSON.stringify(LS).match(/"(t_|q_|s_|s\d_)[a-z0-9_]*"/g) || [])].map(x => x.slice(1, -1));
-    (async () => { for (const k of ['idle', 'g_go1', 'g_ok1', ...mine, 'g_go2', 'g_go3', 'g_go4', 'g_ok2', 'g_ok3', 'g_ok4', 'g_retry', 'g_retry2', 'g_retry3', 'g_skip', 'g_qno', 'g_hint']) { if (closed) return; await fetch(src(k)).then(r => r.blob()).catch(() => {}); } })();   // the clips are fetched ahead, in the order they come, so that each starts at once
+    (async () => { for (const k of ['idle', 'g_go1', 'g_ok1', ...mine, 'g_go2', 'g_go3', 'g_go4', 'g_ok2', 'g_ok3', 'g_ok4', 'g_ok5', 'g_ok6', 'g_retry', 'g_retry2', 'g_retry3', 'g_skip', 'g_qno', 'g_hint']) { if (closed) return; await fetch(src(k)).then(r => r.blob()).catch(() => {}); } })();   // the clips are fetched ahead, in the order they come, so that each starts at once
     micOn();
     if (LS.kind === 'words' || LS.kind === 'phrases') { await tell(LS.kind === 'words' ? 'g_in_words' : 'g_in_phrases');
       for (const x of LS.items) { if (closed) break; await learnIt(x); }
