@@ -48,12 +48,16 @@ def main(pair, level, n, tutor, out):
 
     def teach(x):
         k = 't_' + slug(x['en'])
-        clips[k] = {'say': FR(f"Pour dire {plain(x['fr'])}, on dit") + ' ' + x['en'].rstrip('.') + '.', 'text': f"Pour dire « {plain(x['fr'])} », on dit {x['en']}"}
+        if '{name}' in x['en']:                       # the learner's name is never said in a video: "ton prénom" takes its place
+            fr, en = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? '), x['en'].replace('{name}', '').replace(' .', '.').strip().rstrip('.!? ')
+            clips[k] = {'say': FR(f"Pour dire {fr}, on dit") + ' ' + en + '. ' + FR('Puis ton prénom.'), 'text': f"Pour dire « {fr} », on dit {en} … puis ton prénom"}
+        else: clips[k] = {'say': FR(f"Pour dire {plain(x['fr'])}, on dit") + ' ' + x['en'].rstrip('.') + '.', 'text': f"Pour dire « {plain(x['fr'])} », on dit {x['en']}"}
         return k
 
     def ask(x):
         k = 'q_' + slug(x['en'])
-        clips[k] = {'say': FR(f"Comment on dit {plain(x['fr'])} ?"), 'text': f"Comment on dit « {plain(x['fr'])} » ?"}
+        if '{name}' in x['fr']: fr = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? '); clips[k] = {'say': FR(f"Comment on dit {fr} ?"), 'text': f"Comment on dit « {fr} » ?"}
+        else: clips[k] = {'say': FR(f"Comment on dit {plain(x['fr'])} ?"), 'text': f"Comment on dit « {plain(x['fr'])} » ?"}
         return k
 
     for l in theme['lessons']:

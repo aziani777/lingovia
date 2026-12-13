@@ -30,8 +30,8 @@ THUMB = list(range(2, 20, 2)) + list(range(20, 40)) + list(range(69, 89, 2))    
 def hands(k, n):
     """The gestures: for each picture of the clip, where his body below the chin is taken from, or None when it is his own.
     ('body', q, 1): picture q of the body video, for the lines that hand over to the learner (his hands open towards the learner and come down).
-    ('thumb', q, a): picture q of the thumbs-up video, for the praise; a fades the change in and out over three pictures.
-    Only the body below the chin is taken: in those videos his head tips or his mouth moves, and the head must stay the calm one."""
+    ('thumb', q, a): picture q of the thumbs-up video, for the praise, taken whole; a fades the change in and out over three pictures.
+    For the hand-over gesture only the body below the chin is taken: in the body video his head tips back and he speaks there."""
     if k.startswith('g_go'): seq = [('body', q, 1) for q in WAVE]
     elif k.startswith('g_ok') and k not in SMILES and THUMBS: seq = [('thumb', q, min(1, (i + 1) / 3, (len(THUMB) - i) / 3)) for i, q in enumerate(THUMB)]
     else: return None
@@ -81,7 +81,7 @@ if __name__ == '__main__':
         for i, q in enumerate(way):
             f = own[i] if own else src[q]
             if hand and hand[i] and not (hand[i][0] == 'body' and hand[i][1] == q):
-                kind, j, a = hand[i]; f = (f * (1 - low * a) + (thumb if kind == 'thumb' else src)[j] * (low * a)).astype(np.uint8)
+                kind, j, a = hand[i]; f = (f * (1 - a) + thumb[j] * a).astype(np.uint8) if kind == 'thumb' else (f * (1 - low * a) + src[j] * (low * a)).astype(np.uint8)   # the thumbs-up is taken whole: head, shirt and arm move together
             w.stdin.write(f.tobytes())
         poses += way
         if k in ('idle', 'tail'): run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', str(L), f'a_{k}.wav')
