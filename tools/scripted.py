@@ -13,6 +13,7 @@ import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 FR = lambda t: f'<lang lang="fr-FR">{t}</lang>'
+EN = lambda t: f'<lang lang="en-US">{t}</lang>'      # each part is marked with its language, so the voice speaks both like a native
 
 # the lines shared by all the lessons of a tutor, in the learner's language (French here)
 COMMON = {
@@ -43,15 +44,15 @@ def plain(fr):
 
 def main(pair, level, n, tutor, out):
     theme = json.loads((root / 'course' / pair / f'{level}.json').read_text(encoding='utf-8'))['themes'][int(n) - 1]
-    clips = {k: {'say': FR(v), 'text': v} for k, v in COMMON.items()}
+    clips = {k: {'say': EN('Hello!') + ' ' + FR(v[8:]) if v.startswith('Hello ! ') else FR(v), 'text': v} for k, v in COMMON.items()}   # his greeting in the language learnt
     lessons = []
 
     def teach(x):
         k = 't_' + slug(x['en'])
         if '{name}' in x['en']:                       # the learner's name is never said in a video: "ton prénom" takes its place
             fr, en = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? '), x['en'].replace('{name}', '').replace(' .', '.').strip().rstrip('.!? ')
-            clips[k] = {'say': FR(f"Pour dire {fr}, on dit") + ' ' + en + '. ' + FR('Puis ton prénom.'), 'text': f"Pour dire « {fr} », on dit {en} … puis ton prénom"}
-        else: clips[k] = {'say': FR(f"Pour dire {plain(x['fr'])}, on dit") + ' ' + x['en'].rstrip('.') + '.', 'text': f"Pour dire « {plain(x['fr'])} », on dit {x['en']}"}
+            clips[k] = {'say': FR(f"Pour dire {fr}, on dit") + ' ' + EN(en + '.') + ' ' + FR('Puis ton prénom.'), 'text': f"Pour dire « {fr} », on dit {en} … puis ton prénom"}
+        else: clips[k] = {'say': FR(f"Pour dire {plain(x['fr'])}, on dit") + ' ' + EN(x['en'].rstrip('.') + '.'), 'text': f"Pour dire « {plain(x['fr'])} », on dit {x['en']}"}
         return k
 
     def ask(x):
@@ -75,7 +76,7 @@ def main(pair, level, n, tutor, out):
                 run = []
                 for i, x in enumerate(l[key], 1):
                     k = f's{r}_{i}'
-                    clips[k] = {'say': x['tutor'], 'text': x['tutor']}
+                    clips[k] = {'say': EN(x['tutor']), 'text': x['tutor']}
                     run.append({'clip': k, 'en': x['learner'], 'fr': x['fr'], **({'fr_f': x['fr_f']} if x.get('fr_f') else {})})
                 runs.append(run)
             lessons.append({'kind': 'scene', 'title': l['title'], 'intro': k0, 'change': 's_change', 'run1': runs[0], 'run2': runs[1]})
