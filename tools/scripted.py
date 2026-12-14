@@ -37,9 +37,11 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '_', s.lower()).strip('_')[:28]
 
 
-def plain(fr):
-    """The French meaning as it is said inside a sentence: its first form, without the final mark."""
-    return fr.split(',')[0].strip() if len(fr.split()) <= 3 and ',' in fr else fr.strip().rstrip('.!? ').strip()
+def plain(fr, en=''):
+    """The French meaning as it is said inside a sentence: its first form, without the final mark. A list of words that the English
+    gives as a list too (un, deux, trois / one, two, three) is said whole."""
+    if len(fr.split()) <= 3 and ',' in fr and fr.count(',') != en.count(','): return fr.split(',')[0].strip()
+    return fr.strip().rstrip('.!? ').strip()
 
 
 def main(pair, level, n, tutor, out):
@@ -52,13 +54,13 @@ def main(pair, level, n, tutor, out):
         if '{name}' in x['en']:                       # the learner's name is never said in a video: "ton prénom" takes its place
             fr, en = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? '), x['en'].replace('{name}', '').replace(' .', '.').strip().rstrip('.!? ')
             clips[k] = {'say': FR(f"Pour dire {fr}, on dit") + ' ' + EN(en + '.') + ' ' + FR('Puis ton prénom.'), 'text': f"Pour dire « {fr} », on dit {en} … puis ton prénom"}
-        else: clips[k] = {'say': FR(f"Pour dire {plain(x['fr'])}, on dit") + ' ' + EN(x['en'].rstrip('.') + '.'), 'text': f"Pour dire « {plain(x['fr'])} », on dit {x['en']}"}
+        else: clips[k] = {'say': FR(f"Pour dire {plain(x['fr'], x['en'])}, on dit") + ' ' + EN(x['en'].rstrip('.') + '.'), 'text': f"Pour dire « {plain(x['fr'], x['en'])} », on dit {x['en']}"}
         return k
 
     def ask(x):
         k = 'q_' + slug(x['en'])
         if '{name}' in x['fr']: fr = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? '); clips[k] = {'say': FR(f"Comment on dit {fr} ?"), 'text': f"Comment on dit « {fr} » ?"}
-        else: clips[k] = {'say': FR(f"Comment on dit {plain(x['fr'])} ?"), 'text': f"Comment on dit « {plain(x['fr'])} » ?"}
+        else: clips[k] = {'say': FR(f"Comment on dit {plain(x['fr'], x['en'])} ?"), 'text': f"Comment on dit « {plain(x['fr'], x['en'])} » ?"}
         return k
 
     for l in theme['lessons']:
