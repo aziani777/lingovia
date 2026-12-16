@@ -49,26 +49,32 @@ def main(pair, level, n, tutor, out):
     clips = {k: {'say': EN('Hello!') + ' ' + FR(v[8:]) if v.startswith('Hello ! ') else FR(v), 'text': v} for k, v in COMMON.items()}   # his greeting in the language learnt
     lessons = []
 
+    owner = {}
+    def put(k, en, clip):
+        """Files a line under its name, which is its English cut short. Two different sentences that start alike each get their own clip."""
+        base, i, full = k, 1, re.sub(r'[^a-z0-9]+', '_', en.lower()).strip('_')
+        while owner.setdefault(k, full) != full: i += 1; k = f'{base}_{i}'
+        clips[k] = clip
+        return k
+
     def teach(x):
         k = 't_' + slug(x['en'])
         if '{name}' in x['en']:                       # the learner's name is never said in a video: "ton prénom" takes its place
             fr, en = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? '), x['en'].replace('{name}', '').replace(' .', '.').strip().rstrip('.!? ')
-            clips[k] = {'say': FR(f"Pour dire {fr}, on dit") + ' ' + EN(en + '.') + ' ' + FR('Puis ton prénom.'), 'text': f"Pour dire « {fr} », on dit {en} … puis ton prénom"}
-        else: clips[k] = {'say': FR(f"Pour dire {plain(x['fr'], x['en'])}, on dit") + ' ' + EN(x['en'].rstrip('.') + '.'), 'text': f"Pour dire « {plain(x['fr'], x['en'])} », on dit {x['en']}"}
-        return k
+            return put(k, x['en'], {'say': FR(f"Pour dire {fr}, on dit") + ' ' + EN(en + '.') + ' ' + FR('Puis ton prénom.'), 'text': f"Pour dire « {fr} », on dit {en} … puis ton prénom"})
+        return put(k, x['en'], {'say': FR(f"Pour dire {plain(x['fr'], x['en'])}, on dit") + ' ' + EN(x['en'].rstrip('.') + '.'), 'text': f"Pour dire « {plain(x['fr'], x['en'])} », on dit {x['en']}"})
 
     def ask(x):
         k = 'q_' + slug(x['en'])
-        if '{name}' in x['fr']: fr = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? '); clips[k] = {'say': FR(f"Comment on dit {fr} ?"), 'text': f"Comment on dit « {fr} » ?"}
-        else: clips[k] = {'say': FR(f"Comment on dit {plain(x['fr'], x['en'])} ?"), 'text': f"Comment on dit « {plain(x['fr'], x['en'])} » ?"}
-        return k
+        fr = x['fr'].replace('{name}', 'ton prénom').rstrip('.!? ') if '{name}' in x['fr'] else plain(x['fr'], x['en'])
+        return put(k, x['en'], {'say': FR(f"Comment on dit {fr} ?"), 'text': f"Comment on dit « {fr} » ?"})
 
     for l in theme['lessons']:
         row = lambda x: {'en': x['en'], 'fr': x['fr'], **({'fr_f': x['fr_f']} if x.get('fr_f') else {})}
         if l['kind'] in ('words', 'phrases'):
             items = [{**row(x), 'teach': teach(x)} for x in l['items']]
             quiz = l['items'] if l['kind'] == 'phrases' else l['items'][::2]          # the words: one in two comes back in the quiz
-            lessons.append({'kind': l['kind'], 'title': l['title'], 'items': items, 'quiz': [{**row(x), 'q': ask(x), 'teach': 't_' + slug(x['en'])} for x in quiz]})
+            lessons.append({'kind': l['kind'], 'title': l['title'], 'items': items, 'quiz': [{**row(x), 'q': ask(x), 'teach': teach(x)} for x in quiz]})
         elif l['kind'] == 'scene':
             k0 = 's_intro'
             clips[k0] = {'say': FR(l['scenario'].replace('Ton tuteur joue', 'Je joue')), 'text': l['scenario'].replace('Ton tuteur joue', 'Je joue')}
