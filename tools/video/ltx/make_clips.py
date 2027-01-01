@@ -6,7 +6,7 @@ import ltx_pipelines.a2vid_two_stage as m
 from ltx_pipelines.utils.constants import DISTILLED_SIGMAS
 logging.basicConfig(level=logging.WARNING)
 W='/workspace/w/'
-BASE=(['--compile'] if os.environ.get('COMPILE') else [])+['--checkpoint-path',W+'ltx-2.3-22b-distilled-1.1.safetensors','--distilled-lora',W+'ltx-2.3-spatial-upscaler-x2-1.1.safetensors','0.0','--spatial-upsampler-path',W+'ltx-2.3-spatial-upscaler-x2-1.1.safetensors','--gemma-root',W+'gemma','--quantization','fp8-cast','--frame-rate','25','--seed','42','--video-cfg-guidance-scale','1.0','--video-stg-guidance-scale','0.0','--a2v-guidance-scale','1.0','--num-inference-steps','8']
+BASE=(['--compile'] if os.environ.get('COMPILE') else [])+['--checkpoint-path',W+'ltx-2.3-22b-distilled-1.1.safetensors','--distilled-lora',W+'ltx-2.3-spatial-upscaler-x2-1.1.safetensors','0.0','--spatial-upsampler-path',W+'ltx-2.3-spatial-upscaler-x2-1.1.safetensors','--gemma-root',W+'gemma','--quantization','fp8-cast','--frame-rate','25','--seed',os.environ.get('SEED','42'),'--video-cfg-guidance-scale','1.0','--video-stg-guidance-scale','0.0','--a2v-guidance-scale','1.0','--num-inference-steps','8']
 import json
 CL=json.load(open('/workspace/in/clips.json'))
 P={'youssef':'A young man with a short beard, seen from the chest up, faces the camera and speaks calmly, with clear natural lip sync to the audio. He closes his mouth when there is silence. Small natural head movements, static camera, 3D animated film style.'}
@@ -17,7 +17,8 @@ def job(k):
     if VAR=='loop': a+=['--image',img,str(fr-1),'1.0']
     if VAR=='guide': a+=['--image',img,str(fr-1),'0.7','guide']
     return k,a
-JOBS=[job(k) for k in sorted(CL,key=lambda k:CL[k]['frames'])]
+ONLY=json.load(open(os.environ['ONLY'])) if os.environ.get('ONLY') else None
+JOBS=[job(k) for k in sorted(CL,key=lambda k:CL[k]['frames']) if ONLY is None or k in ONLY]
 def parse(argv):
     global params
     sys.argv=['x']+argv; params=m.resolve_cli_params()

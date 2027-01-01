@@ -10,3 +10,14 @@ Makes the tutor's clips from one portrait and the voice file of each sentence. T
 3. `assemble_demo.py`: cuts each clip once the tutor is back at rest with the mouth shut and still, and joins clips with a 3-frame dissolve.
 
 Measured on an L40S: about 9 s of compute for a 4 s clip, 32 s for a 14 s clip at 576x1024.
+
+## A whole level (tested on A0, Youssef, fr-en)
+
+1. `build_list.py`: the clips of the level, split into shared clips. "Pour dire X, on dit" (learner's language, `n_…`) and the sentence itself (language learnt, `x_…`) are two clips, so each is filmed once and reused in every course.
+2. `voice.py`: the voice of each clip, with 0.5 s of silence before and at least 97 frames in all.
+3. `run_pod.sh` on the pod: `make_clips.py`, then `cut.py`.
+4. `qc.py`: follows the face and measures how far the mouth opens while the tutor speaks. Under 6 the mouth is frozen, above 12 it is fine.
+   About 5 % of the clips come out frozen: run them again with another `SEED` (`ONLY=list.json SEED=7`).
+5. `lesson_preview.py THEME LESSON out.mp4`: a whole lesson joined end to end, to look at.
+
+Measured on A0: 407 clips, 53 min of compute on an L40S (7.8 s per clip), 19 clips redone.
