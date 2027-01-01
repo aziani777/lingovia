@@ -29,6 +29,9 @@ with torch.inference_mode():
     pipe=m.A2VidPipelineTwoStage(model_paths=args.model_paths,distilled_lora=[],spatial_upsampler_path=args.spatial_upsampler_path,loras=(),quantization=args.quantization,compilation_config=args.compile,offload_mode=args.offload_mode,prompt_enhancer_gemma_root=args.prompt_enhancer_gemma_root,diffvae_optimization=args.diffvae_optimization,**({'alloc_trim_strategy':AllocatorTrimStrategy.DEFER} if MODE=='defer' else {}))
     # 1. the text of the prompt is read once per tutor, before the big model takes the memory
     enc=pipe.prompt_encoder; cache={}
+    if os.environ.get('GEMMA_OFFLOAD'):   # 24 GB cards: the text model is read in pieces, once, at the start
+        from ltx_pipelines.utils.blocks.prompt_encoder import PromptEncoder
+        OM=type(args.offload_mode); enc=PromptEncoder(args.model_paths,pipe.dtype,pipe.device,offload_mode=OM.CPU)
     def cached(prompts,**kw):
         k=tuple(prompts)
         if k not in cache: cache[k]=enc(prompts,**kw)

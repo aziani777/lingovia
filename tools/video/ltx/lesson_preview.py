@@ -1,13 +1,13 @@
 import subprocess,numpy as np,json,wave,sys
 from PIL import Image,ImageDraw,ImageFont
 M=json.load(open('manifest.json')); F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',20); XF=3; SR=48000
-th=int(sys.argv[1]); li=int(sys.argv[2]); out=sys.argv[3]
-sc=json.load(open(f'th{th}/script.json')); L=sc['lessons'][li]; ids=M['themes'][str(th)]
+th=sys.argv[1]; li=int(sys.argv[2]); out=sys.argv[3]
+sc=json.load(open(f'th/{th}/script.json')); L=sc['lessons'][li]; ids=M['themes'][th]
 def vid(k):
-    raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'cut/{k}.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
+    raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'all/{k}.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     return np.frombuffer(raw,np.uint8).reshape(-1,768,576,3)
 def aud(k):
-    raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'cut/{k}.mp4','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
+    raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'all/{k}.mp4','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
     return np.frombuffer(raw,np.int16).astype(np.float32)
 def band(txt,col):
     im=Image.new('RGB',(576,44),(0,0,0)); d=ImageDraw.Draw(im); w=d.textlength(txt,font=F); d.text(((576-w)/2,11),txt,fill=col,font=F); return np.asarray(im)

@@ -21,3 +21,10 @@ Measured on an L40S: about 9 s of compute for a 4 s clip, 32 s for a 14 s clip a
 5. `lesson_preview.py THEME LESSON out.mp4`: a whole lesson joined end to end, to look at.
 
 Measured on A0: 407 clips, 53 min of compute on an L40S (7.8 s per clip), 19 clips redone.
+
+## Whole course (Youssef, fr-en, A0 to C2): what was learnt
+
+- 2 883 clips, 177 min of useful video, all checked by `cutqc.py`.
+- Only the shortest clips (97 frames) come out with a frozen mouth, about 1 in 8 of them. `run_pod.sh` now redoes those at 121 frames, then 145: that repairs them, where another seed often does not.
+- 24 GB cards: `GEMMA_OFFLOAD=1 MODE=keep` (the text model does not fit otherwise). 48 GB cards: `MODE=defer COMPILE=1`, about a third faster.
+- Clips and their list are in `assets/lessons_ltx/youssef/` on this branch. The app does not play them yet.
