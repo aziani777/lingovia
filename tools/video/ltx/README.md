@@ -39,7 +39,7 @@ Tested on the 20 worst clips, against 40 production clips synced by fal (lips st
 
 | setting | lips still | stop before the end |
 |---|---|---|
-| `VAR=loop` (used for the course) | ~30 % | 12.9 frames |
+| `VAR=loop` (used for the course) | 29 % | 12.9 frames |
 | `VAR=guide` (last frame as a soft guide, 0.7) | 20 % | 3.2 |
 | `VAR=loop A2V=3` | 16 % | 6.3 |
 | `VAR=guide A2V=3` | 11 % | 1.9 |
