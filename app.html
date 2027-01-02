@@ -1340,7 +1340,7 @@ const synthSay = (it, slow) => new Promise(res => {
   u.onend = go; u.onerror = go; synth.speak(u);
 });
 function setTalking(on) { $('#stage').classList.toggle('talking', on); if (on) $('#status').textContent = 'Parle'; else if (!$('#stage').classList.contains('thinking')) $('#status').textContent = 'À l\'écoute'; }
-function stopSpeaking() { speakRun++; if (stopClip) stopClip(); if (synth) synth.cancel(); if (!(L && L.conv)) setTalking(false); }
+function stopSpeaking() { speakRun++; resStop(); if (stopClip) stopClip(); if (synth) synth.cancel(); if (!(L && L.conv)) setTalking(false); }
 // items: [{lang:'target'|'native', text}], spoken one after the other
 async function speak(items, slow) {
   stopSpeaking();
@@ -1746,7 +1746,25 @@ function heard(text) { if (!L) return; const said = flat(text); if (!said) retur
     if (/\s/.test(said + want) || /^[a-z0-9 ]+$/.test(want) ? ` ${said} `.includes(` ${want} `) : said.includes(want)) { L.said.add(i); hit = i; } });
   if (hit < 0) return; paintRes(); const el = $('#resList').children[hit]; if (el) { el.classList.add('pop'); if ($('#res').classList.contains('open') || innerWidth >= 900) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
 $('#res').addEventListener('click', e => { if (e.target.closest('#resX')) return $('#res').classList.remove('open');
-  const say = e.target.closest('[data-say]'); if (say && L) { unlockAudio(); if (L.conv) return; speak([{ lang: 'target', text: L.info.phrases[+say.dataset.say].target }]); } });
+  const say = e.target.closest('[data-say]'); if (say && L) { unlockAudio(); if (L.conv) return; const text = L.info.phrases[+say.dataset.say].target;
+    resClip(text).then(ok => { if (!ok) speak([{ lang: 'target', text }]); }); } });
+// New clips (test): a phrase of the list is said by the tutor himself, on screen, with the clip filmed for it; false when there is none, and the voice alone says it
+let resVid = null, resRun = 0;
+function resStop() { resRun++; if (resVid) { const v = resVid; resVid = null; try { v.pause(); } catch {} v.remove(); $('#stage').classList.remove('bust'); setTalking(false); } }
+async function resClip(text) { if (CLIPS() !== 'ltx' || !L) return false;
+  const run = ++resRun, info = L.info, sc = info.__sc !== undefined ? info.__sc : (info.__sc = await scriptFor(info));
+  if (run !== resRun || !sc || !sc.parts) return false;
+  const want = flat(text), it = [...(sc.lesson.items || []), ...(sc.lesson.quiz || [])].find(x => x.teach && flat(x.en) === want), ids = it && sc.parts[it.teach];
+  if (!ids || !ids.length) return false;
+  stopSpeaking(); if (run !== resRun - 1) return false; const mine = resRun;   // stopSpeaking counts one more run
+  const stage = $('#stage'), v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.style.cssText = 'z-index:3;opacity:0;transition:opacity .12s linear';
+  v.src = sc.dir + 'clips/' + ids[ids.length - 1] + '.mp4'; v.defaultPlaybackRate = v.playbackRate = sc.rate || 1; try { v.preservesPitch = true; } catch {}
+  stage.insertBefore(v, $('#vReact')); resVid = v;
+  return new Promise(res => { let told = false; const tell = ok => { if (!told) { told = true; res(ok); } };
+    const end = () => { if (resVid === v && mine === resRun) { v.style.opacity = 0; setTimeout(() => { if (resVid === v) resStop(); }, 140); } };
+    v.onplaying = () => { if (resVid !== v) return; stage.classList.add('bust'); v.style.opacity = 1; setTalking(true); tell(true); };
+    v.onended = end; v.onerror = () => { if (resVid === v) resStop(); tell(false); };
+    v.play().catch(() => { if (resVid === v) resStop(); tell(false); }); setTimeout(() => tell(true), 4000); }); }
 $('#resBtn').addEventListener('click', () => $('#res').classList.toggle('open'));
 $('#finBtn').addEventListener('click', () => { $('#finBtn').hidden = true; endCall(); });
 function closeLesson() { simli.stop(); if (L && L.conv) { const c = L.conv; L.conv = null; c.endSession().catch(() => {}); } clearInterval(tick); releaseWake(); camOff(); stopSpeaking(); stopListening(); $('#vIdle').pause(); face.stop(); av3d.hide(); L = null; show('home'); }
@@ -2322,7 +2340,7 @@ async function scStart(cfg, opts) {
   const src = PARTS ? k => SCRIPT.dir + (k === 'idle' ? 'rest' : 'clips/' + k) + '.mp4'
     : k => (k === 'idle' ? `/assets/lessons/${SCRIPT.tutor}/` : k.startsWith('g_') ? `/assets/lessons/${SCRIPT.tutor}/${SCRIPT.pair.split('-')[0]}/` : SCRIPT.dir) + k + '.mp4';
   const t00 = Date.now(), stage = $('#stage'), tools = opts.clientTools || {};
-  if (PARTS) stage.classList.add('bust');
+  resStop(); if (PARTS) stage.classList.add('bust');
   // Two pictures, one over the other: the next clip is made ready under cover, then takes the place of the one on screen in a short fade.
   // Every clip starts and ends on the very same picture, and so does the loop played while the learner answers: nothing jumps between them.
   const mk = () => { const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.style.cssText = 'z-index:2;opacity:0;transition:opacity .12s linear'; stage.insertBefore(v, $('#vReact')); return v; };
