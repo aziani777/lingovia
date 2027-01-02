@@ -45,3 +45,12 @@ Tested on the 20 worst clips, against 40 production clips synced by fal (lips st
 | `VAR=guide A2V=3` | 11 % | 1.9 |
 
 `VAR=guide A2V=3` is the setting to use: it still comes back to the starting pose, and costs about a quarter more compute.
+
+## Course redone with `VAR=guide A2V=3` (1 201 clips)
+
+`run_pod.sh` now makes the clips with that setting, checks each one with `cutqc.py` (lips against the sound) and
+redoes the ones that fail with another seed, then with a softer last frame (`GS=0.4`), keeping the best take.
+
+Whole course after the redo (2 883 clips), same measure as the fal reference:
+lips still for 7 % of the voice (fal: 10 %), stop 0.4 frame before the end (fal: 0.7),
+58 clips (2 %) still stop more than 0.3 s early or stall 0.5 s mid-sentence; they are listed by `lips` in `manifest.json`.
