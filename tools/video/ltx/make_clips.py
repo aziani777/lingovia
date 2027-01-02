@@ -15,7 +15,7 @@ def job(k):
     fr=CL[k]['frames'+SUF]; img='/workspace/in/youssef.jpg'
     a=BASE+['--prompt',P['youssef'],'--audio-path',f'/workspace/in/{k}{SUF}.wav','--height','768','--width','576','--num-frames',str(fr),'--output-path',f'/workspace/out/{k}.mp4','--image',img,'0','1.0']
     if VAR=='loop': a+=['--image',img,str(fr-1),'1.0']
-    if VAR=='guide': a+=['--image',img,str(fr-1),'0.7','guide']
+    if VAR=='guide': a+=['--image',img,str(fr-1),os.environ.get('GS','0.7'),'guide']
     return k,a
 ONLY=json.load(open(os.environ['ONLY'])) if os.environ.get('ONLY') else None
 JOBS=[job(k) for k in sorted(CL,key=lambda k:CL[k]['frames']) if ONLY is None or k in ONLY]

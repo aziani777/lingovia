@@ -28,3 +28,20 @@ Measured on A0: 407 clips, 53 min of compute on an L40S (7.8 s per clip), 19 cli
 - Only the shortest clips (97 frames) come out with a frozen mouth, about 1 in 8 of them. `run_pod.sh` now redoes those at 121 frames, then 145: that repairs them, where another seed often does not.
 - 24 GB cards: `GEMMA_OFFLOAD=1 MODE=keep` (the text model does not fit otherwise). 48 GB cards: `MODE=defer COMPILE=1`, about a third faster.
 - Clips and their list are in `assets/lessons_ltx/youssef/` on this branch. The app does not play them yet.
+
+## Lips that stop while the voice goes on (found after the whole course was made)
+
+`lipmove.py` follows the head over the whole picture and measures the movement of the lips against the sound.
+With the portrait forced as the last frame (`VAR=loop`), the tutor goes back to that pose too early on long sentences and stands still,
+mouth shut, while the voice goes on: 1 012 clips out of 2 883 (35 %), up to 86 % of the longest ones.
+
+Tested on the 20 worst clips, against 40 production clips synced by fal (lips still for 10 % of the voice, stop 0.7 frame before the end):
+
+| setting | lips still | stop before the end |
+|---|---|---|
+| `VAR=loop` (used for the course) | ~30 % | 12.9 frames |
+| `VAR=guide` (last frame as a soft guide, 0.7) | 20 % | 3.2 |
+| `VAR=loop A2V=3` | 16 % | 6.3 |
+| `VAR=guide A2V=3` | 11 % | 1.9 |
+
+`VAR=guide A2V=3` is the setting to use: it still comes back to the starting pose, and costs about a quarter more compute.
