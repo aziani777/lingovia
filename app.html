@@ -123,6 +123,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .stage.vid>img,.stage.vid #vIdle,.stage.vid #vLive,.stage.vid #face,.stage.vid #vReact{object-fit:cover;object-position:50% 16%}
 #lesson.call .stage.vid>img,#lesson.call .stage.vid #vIdle,#lesson.call .stage.vid #vLive,#lesson.call .stage.vid #face,#lesson.call .stage.vid #vReact{object-position:50% 30%}
 .stage video,.stage>img,.stage #face{transform:scale(1.035)}
+.stage.bust video{object-position:50% 12%!important;transform:none}
 .stage #av3d{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#f7efe2 0%,#e7ddcb 45%,#b9cfc9 100%)}
 .stage #av3d canvas{position:absolute;inset:0}
 .stage.three #av3d{opacity:1}
@@ -2304,15 +2305,24 @@ async function glStart(cfg, opts) {
 // ---------- A lesson played from clips made in advance (test) ----------
 // The tutor's lines are filmed once, with his voice and his lips, and played one after the other. Between two clips the learner's answer is
 // listened to and compared with the word expected: no model thinks, no voice is made, no face is drawn during the lesson, so a minute costs almost nothing.
+// Test of the new clips (?clips=ltx, kept for the session; ?clips=old goes back): the tutor is framed from the chest up, and each line is made of
+// shared clips, one in the learner's language ("Pour dire merci, on dit") and one in the language learnt ("thanks"), filmed once and reused in every course.
+const CLIPS = () => { const q = new URLSearchParams(location.search).get('clips'); if (q) { try { sessionStorage.setItem('lv.clips', q); } catch {} }
+  let v = ''; try { v = sessionStorage.getItem('lv.clips') || ''; } catch {} return (q || v) === 'ltx' ? 'ltx' : ''; };
 // The script of the theme being studied, when its lessons have been filmed for this tutor (tools/scripted.py); null otherwise.
 async function scriptFor(i) { if (!i || i.free || i.ti == null || !courseKey()) return null;
   const dir = `/assets/lessons/${AV().id}/${courseKey()}/${i.level}-${i.ti + 1}/`;
+  if (CLIPS() === 'ltx') { try { const r = await fetch(`/assets/lessons_ltx/${AV().id}/${courseKey()}/${i.level}-${i.ti + 1}.json`);
+    if (r.ok) { const sc = await r.json(); if (sc.lessons && sc.lessons[i.li] && sc.parts) return { ...sc, dir: `/assets/lessons_ltx/${AV().id}/`, lesson: sc.lessons[i.li] }; } } catch {} }   // not made yet for this theme: the usual clips
   try { const r = await fetch(dir + 'script.json'); if (!r.ok) return null; const sc = await r.json(); return sc.lessons && sc.lessons[i.li] ? { ...sc, dir, lesson: sc.lessons[i.li] } : null; } catch { return null; } }
 async function scStart(cfg, opts) {
   const SCRIPT = cfg.script, LS = SCRIPT.lesson, who = S.profile || {}, nm = (who.name || '').trim();
   // a clip: the lines shared by all lessons are filmed once per tutor, the others belong to the theme
-  const src = k => (k === 'idle' ? `/assets/lessons/${SCRIPT.tutor}/` : k.startsWith('g_') ? `/assets/lessons/${SCRIPT.tutor}/${SCRIPT.pair.split('-')[0]}/` : SCRIPT.dir) + k + '.mp4';
+  const PARTS = SCRIPT.parts || null;   // new clips: each line is one or several shared clips, played one after the other
+  const src = PARTS ? k => SCRIPT.dir + (k === 'idle' ? 'rest' : 'clips/' + k) + '.mp4'
+    : k => (k === 'idle' ? `/assets/lessons/${SCRIPT.tutor}/` : k.startsWith('g_') ? `/assets/lessons/${SCRIPT.tutor}/${SCRIPT.pair.split('-')[0]}/` : SCRIPT.dir) + k + '.mp4';
   const t00 = Date.now(), stage = $('#stage'), tools = opts.clientTools || {};
+  if (PARTS) stage.classList.add('bust');
   // Two pictures, one over the other: the next clip is made ready under cover, then takes the place of the one on screen in a short fade.
   // Every clip starts and ends on the very same picture, and so does the loop played while the learner answers: nothing jumps between them.
   const mk = () => { const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.style.cssText = 'z-index:2;opacity:0;transition:opacity .12s linear'; stage.insertBefore(v, $('#vReact')); return v; };
@@ -2328,7 +2338,14 @@ async function scStart(cfg, opts) {
   // one clip. near() is called a moment before its end, once his last word is said: the listening opens there, not after the silence that ends the clip
   let talking = false, cut = null;
   const play = async (k, text, near) => { const fire = () => { if (near) { const f = near; near = null; cb(f); } };
-    if (closed) return; const vid = await show(k); if (!vid || closed) return fire();
+    if (closed) return;
+    const ids = PARTS ? (PARTS[k] || []) : [k];
+    for (const id of ids.slice(0, -1)) {   // the first parts of the line: played through, nothing listens yet
+      const v0 = await show(id); if (closed) return; if (!v0) continue;
+      if (!talking) { talking = true; cb(opts.onModeChange, { mode: 'speaking' }); if (text) { cb(opts.onMessage, { source: 'ai', message: text }); text = ''; } }
+      await new Promise(res => { let d = false; const e = () => { if (d) return; d = true; clearTimeout(c); clearInterval(i2); v0.onended = null; res(); }; const c = setTimeout(e, 15000), i2 = setInterval(() => { if (closed || v0.ended) e(); }, 60); v0.onended = e; });
+      if (closed) return; }
+    const vid = ids.length ? await show(ids[ids.length - 1]) : null; if (!vid || closed) { talking = false; return fire(); }
     await new Promise(res => { let done = false, iv = 0;
       const end = () => { if (done) return; done = true; clearInterval(iv); clearTimeout(cap); talking = false; cut = null; vid.onended = null; try { vid.pause(); } catch {} fire(); cb(opts.onModeChange, { mode: 'listening' }); if (!closed) show('idle', true); res(); };
       const cap = setTimeout(end, 15000); talking = true; cut = end; vid.onended = end; cb(opts.onModeChange, { mode: 'speaking' }); if (text) cb(opts.onMessage, { source: 'ai', message: text });
@@ -2409,7 +2426,7 @@ async function scStart(cfg, opts) {
   const sceneRun = async run => { for (const x of run) { if (closed) return; let got = await put(x.clip, x); if (!got.ok && !closed) { if (got.text) await tell('g_qno'); if (closed) return; card(x); got = await put('g_hint', x); } if (got.ok) roleOk++; } };   // a wrong answer is said to be wrong, then the answer is shown
   (async () => {
     const mine = [...new Set(JSON.stringify(LS).match(/"(t_|q_|s_|s\d_)[a-z0-9_]*"/g) || [])].map(x => x.slice(1, -1));
-    (async () => { for (const k of ['idle', 'g_go1', 'g_ok1', ...mine, 'g_go2', 'g_go3', 'g_go4', 'g_ok2', 'g_ok3', 'g_ok4', 'g_ok5', 'g_ok6', 'g_retry', 'g_retry2', 'g_retry3', 'g_skip', 'g_qno', 'g_hint']) { if (closed) return; await fetch(src(k)).then(r => r.blob()).catch(() => {}); } })();   // the clips are fetched ahead, in the order they come, so that each starts at once
+    (async () => { for (const k of ['idle', 'g_go1', 'g_ok1', ...mine, 'g_go2', 'g_go3', 'g_go4', 'g_ok2', 'g_ok3', 'g_ok4', 'g_ok5', 'g_ok6', 'g_retry', 'g_retry2', 'g_retry3', 'g_skip', 'g_qno', 'g_hint']) { if (closed) return; for (const id of (k === 'idle' || !PARTS ? [k] : PARTS[k] || [])) await fetch(src(id)).then(r => r.blob()).catch(() => {}); } })();   // the clips are fetched ahead, in the order they come, so that each starts at once
     micOn();
     if (LS.kind === 'words' || LS.kind === 'phrases') { await tell(LS.kind === 'words' ? 'g_in_words' : 'g_in_phrases');
       for (const x of LS.items) { if (closed) break; await learnIt(x); }
@@ -2428,7 +2445,7 @@ async function scStart(cfg, opts) {
     getOutputVolume: () => 0, getOutputByteFrequencyData: () => new Uint8Array(0),
     setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); seen.volume = spare.volume = vol; },
     setMicMuted: m => { muted = !!m; }, sendUserMessage: () => {}, sendContextualUpdate: () => {},
-    endSession: async () => { report('end'); closed = true; try { if (ear) ear.stop(); for (const v of [seen, spare]) { v.pause(); v.remove(); } } catch {} micOff(); },
+    endSession: async () => { report('end'); closed = true; stage.classList.remove('bust'); try { if (ear) ear.stop(); for (const v of [seen, spare]) { v.pause(); v.remove(); } } catch {} micOff(); },
   };
 }
 
