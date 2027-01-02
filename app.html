@@ -1726,7 +1726,7 @@ function openLesson(info, trial) {
   $('#finBtn').hidden = true; $('#resBtn').hidden = true; $('#res').classList.remove('open'); paintRes();
   $('#dayPill').textContent = info.free ? info.level : `Leçon ${info.n} · ${info.level}`;
   $('#tutorName').textContent = AV().name; $('#timer').textContent = ''; $('#helpBtn').hidden = true; $('#cctl').hidden = true; $('#lost').hidden = true; $('#subs').innerHTML = ''; $('#lesson').classList.remove('audio'); $('#orb').querySelector('b').textContent = AV().name[0];
-  show('lesson');
+  show('lesson'); bustOff(); bustOn(info);
   face.use(AV()); face.start(); av3d.show();
   add(`<h3>${esc(info.title)}</h3><p class="sub">${esc(info.intro || info.focus)}</p>
     ${info.phrases.map((p, i) => `<button class="ph" data-say="${i}"><div><b>${esc(p.target)}</b><span>${esc(p.native)}</span></div>${ICON.spk}</button>`).join('')}
@@ -1750,7 +1750,14 @@ $('#res').addEventListener('click', e => { if (e.target.closest('#resX')) return
     resClip(text).then(ok => { if (!ok) speak([{ lang: 'target', text }]); }); } });
 // New clips (test): a phrase of the list is said by the tutor himself, on screen, with the clip filmed for it; false when there is none, and the voice alone says it
 let resVid = null, resRun = 0;
-function resStop() { resRun++; if (resVid) { const v = resVid; resVid = null; try { v.pause(); } catch {} v.remove(); $('#stage').classList.remove('bust'); setTalking(false); } }
+function resStop() { resRun++; if (resVid) { const v = resVid; resVid = null; try { v.pause(); } catch {} v.remove(); if (!$('#vBust')) $('#stage').classList.remove('bust'); setTalking(false); } }
+// New clips (test): from the moment the lesson opens the tutor is framed from the chest up, on the picture every clip starts and ends on, so nothing jumps when he speaks
+function bustOff() { const v = $('#vBust'); if (v) { try { v.pause(); } catch {} v.remove(); } $('#stage').classList.remove('bust'); }
+async function bustOn(info) { if (CLIPS() !== 'ltx') return; const sc = info.__sc !== undefined ? info.__sc : (info.__sc = await scriptFor(info));
+  if (!sc || !sc.parts || !L || L.info !== info || $('#vBust')) return;
+  const stage = $('#stage'), v = document.createElement('video'); v.id = 'vBust'; v.playsInline = true; v.muted = true; v.loop = true; v.preload = 'auto'; v.style.cssText = 'z-index:2;opacity:0;transition:opacity .15s linear';
+  v.src = sc.dir + 'rest.mp4'; stage.insertBefore(v, stage.querySelector('video[style*="z-index"]') || $('#vReact'));
+  const on = () => { if ($('#vBust') === v) { stage.classList.add('bust'); v.style.opacity = 1; } }; v.onloadeddata = on; v.play().then(on).catch(() => {}); }
 async function resClip(text) { if (CLIPS() !== 'ltx' || !L) return false;
   const run = ++resRun, info = L.info, sc = info.__sc !== undefined ? info.__sc : (info.__sc = await scriptFor(info));
   if (run !== resRun || !sc || !sc.parts) return false;
@@ -1767,7 +1774,7 @@ async function resClip(text) { if (CLIPS() !== 'ltx' || !L) return false;
     v.play().catch(() => { if (resVid === v) resStop(); tell(false); }); setTimeout(() => tell(true), 4000); }); }
 $('#resBtn').addEventListener('click', () => $('#res').classList.toggle('open'));
 $('#finBtn').addEventListener('click', () => { $('#finBtn').hidden = true; endCall(); });
-function closeLesson() { simli.stop(); if (L && L.conv) { const c = L.conv; L.conv = null; c.endSession().catch(() => {}); } clearInterval(tick); releaseWake(); camOff(); stopSpeaking(); stopListening(); $('#vIdle').pause(); face.stop(); av3d.hide(); L = null; show('home'); }
+function closeLesson() { bustOff(); simli.stop(); if (L && L.conv) { const c = L.conv; L.conv = null; c.endSession().catch(() => {}); } clearInterval(tick); releaseWake(); camOff(); stopSpeaking(); stopListening(); $('#vIdle').pause(); face.stop(); av3d.hide(); L = null; show('home'); }
 $('#backBtn').addEventListener('click', closeLesson);
 $('#endBtn').addEventListener('click', () => finish());
 
@@ -2463,7 +2470,7 @@ async function scStart(cfg, opts) {
     getOutputVolume: () => 0, getOutputByteFrequencyData: () => new Uint8Array(0),
     setVolume: ({ volume }) => { vol = Math.max(0, Math.min(1, volume)); seen.volume = spare.volume = vol; },
     setMicMuted: m => { muted = !!m; }, sendUserMessage: () => {}, sendContextualUpdate: () => {},
-    endSession: async () => { report('end'); closed = true; stage.classList.remove('bust'); try { if (ear) ear.stop(); for (const v of [seen, spare]) { v.pause(); v.remove(); } } catch {} micOff(); },
+    endSession: async () => { report('end'); closed = true; if (!$('#vBust')) stage.classList.remove('bust'); try { if (ear) ear.stop(); for (const v of [seen, spare]) { v.pause(); v.remove(); } } catch {} micOff(); },
   };
 }
 
